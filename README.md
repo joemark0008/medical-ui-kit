@@ -70,7 +70,7 @@ import { PatientBanner, PatientTable, VitalsCard } from '@joemark0008/medkit'
 | `medkit-utils`   | lib       | Age, date and initials helpers                                                                              |
 | `allergy-list`   | component | Allergies and intolerances sorted by severity, prominent when dangerous; explicit NKA / not-assessed states |
 | `patient-banner` | component | Patient identity header with MRN, DOB/age and allergy badges                                                |
-| `patient-table`  | component | Sortable patient list with selection and an actions column                                                  |
+| `patient-table`  | component | Sortable patient list with selection, an actions column, and default/plain/striped/grid looks plus dense    |
 | `vitals-card`    | component | Vital-sign tiles with Normal/Low/High/Critical assessment                                                   |
 
 ## Roadmap

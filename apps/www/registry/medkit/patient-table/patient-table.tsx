@@ -1,4 +1,5 @@
 import { useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react'
+import { cva, type VariantProps } from 'class-variance-authority'
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
@@ -39,7 +40,43 @@ export interface PatientTableSort {
   direction: 'asc' | 'desc'
 }
 
-export interface PatientTableProps extends Omit<ComponentProps<'div'>, 'onSelect'> {
+/**
+ * Looks of the table. A variant changes surfaces, rules and spacing only; columns, semantics
+ * and behaviour are the same in every one. To add a look, add a key here and in `rowVariant`.
+ */
+export const patientTableVariants = cva('relative w-full', {
+  variants: {
+    variant: {
+      /** Framed card, the house default. */
+      default: 'bg-card overflow-hidden rounded-xl border',
+      /** No frame or background: for embedding in a card, sheet or page section. */
+      plain: '',
+      /** Framed, with alternate rows tinted for long lists. */
+      striped: 'bg-card overflow-hidden rounded-xl border',
+      /** Framed, with a shaded header and column rules: the classic EMR grid. */
+      grid: 'bg-card overflow-hidden rounded-xl border [&_thead_tr]:bg-muted/40 [&_td:not(:last-child)]:border-r [&_th:not(:last-child)]:border-r',
+    },
+    /** One line per row: smaller type, tighter cells, no avatar or secondary lines. */
+    dense: {
+      true: 'text-xs [&_td]:py-1 [&_th]:h-8',
+      false: '',
+    },
+  },
+  defaultVariants: { variant: 'default', dense: false },
+})
+
+export type PatientTableVariant = NonNullable<VariantProps<typeof patientTableVariants>['variant']>
+
+/** Per-row classes of each variant; kept on the row so hover and selection still win. */
+const rowVariant: Record<PatientTableVariant, string> = {
+  default: '',
+  plain: '',
+  striped: 'even:bg-muted/40',
+  grid: '',
+}
+
+export interface PatientTableProps
+  extends Omit<ComponentProps<'div'>, 'onSelect'>, VariantProps<typeof patientTableVariants> {
   patients: PatientTablePatient[]
   /** Show placeholder rows instead of data. */
   loading?: boolean
@@ -117,9 +154,13 @@ export function PatientTable({
   defaultSort,
   onSortChange,
   now,
+  variant,
+  dense,
   className,
   ...props
 }: PatientTableProps) {
+  const look: PatientTableVariant = variant ?? 'default'
+  const isDense = dense ?? false
   const [sort, setSort] = useState<PatientTableSort | undefined>(defaultSort)
   const rows = sortable ? sortPatients(patients, sort) : patients
   const columnCount = 6 + (renderActions ? 1 : 0)
@@ -166,8 +207,10 @@ export function PatientTable({
   return (
     <div
       data-slot="patient-table"
+      data-variant={look}
+      data-dense={isDense || undefined}
       aria-busy={loading || undefined}
-      className={cn('bg-card overflow-hidden rounded-xl border', className)}
+      className={cn(patientTableVariants({ variant: look, dense: isDense }), className)}
       {...props}
     >
       <Table>
@@ -190,7 +233,7 @@ export function PatientTable({
         <TableBody>
           {loading ? (
             Array.from({ length: loadingRows }, (_, i) => (
-              <TableRow key={i}>
+              <TableRow key={i} className={rowVariant[look]}>
                 {Array.from({ length: columnCount }, (_, j) => (
                   <TableCell key={j}>
                     <Skeleton className="h-4 w-full max-w-32" />
@@ -217,20 +260,23 @@ export function PatientTable({
                   onClick={onSelect ? () => onSelect(patient) : undefined}
                   onKeyDown={onSelect ? (event) => rowKeyDown(event, patient) : undefined}
                   className={cn(
+                    rowVariant[look],
                     onSelect && 'focus-visible:bg-muted/50 cursor-pointer outline-none',
                   )}
                 >
                   <TableCell>
                     <div className="flex items-center gap-3">
-                      <Avatar className="size-8">
-                        <AvatarImage src={patient.photoUrl} alt="" />
-                        <AvatarFallback className="text-xs">
-                          {initials(patient.name)}
-                        </AvatarFallback>
-                      </Avatar>
+                      {isDense ? null : (
+                        <Avatar className="size-8">
+                          <AvatarImage src={patient.photoUrl} alt="" />
+                          <AvatarFallback className="text-xs">
+                            {initials(patient.name)}
+                          </AvatarFallback>
+                        </Avatar>
+                      )}
                       <div className="min-w-0">
                         <div className="truncate font-medium">{patient.name}</div>
-                        {patient.sex ? (
+                        {patient.sex && !isDense ? (
                           <div className="text-muted-foreground text-xs capitalize">
                             {patient.sex}
                           </div>
@@ -241,9 +287,11 @@ export function PatientTable({
                   <TableCell className="font-mono">{patient.mrn}</TableCell>
                   <TableCell>
                     <div>{formatAge(patient.dateOfBirth, now)}</div>
-                    <div className="text-muted-foreground text-xs">
-                      {formatDate(patient.dateOfBirth)}
-                    </div>
+                    {isDense ? null : (
+                      <div className="text-muted-foreground text-xs">
+                        {formatDate(patient.dateOfBirth)}
+                      </div>
+                    )}
                   </TableCell>
                   <TableCell>
                     {allergies === undefined ? (

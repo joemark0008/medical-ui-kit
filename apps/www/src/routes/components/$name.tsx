@@ -16,7 +16,6 @@ function ComponentPage() {
   const { name } = Route.useParams()
   const item = findDocsItem(name)
   if (!item) return null
-  const Demo = item.demo
   const category = docsCategories.find((c) => c.id === item.category)
 
   return (
@@ -29,9 +28,12 @@ function ComponentPage() {
         <p className="text-muted-foreground max-w-prose">{item.description}</p>
       </header>
 
-      <ComponentPreview source={item.source} demoSource={item.demoSource}>
-        <Demo />
-      </ComponentPreview>
+      <ComponentPreview
+        name={item.name}
+        title={item.title}
+        source={item.source}
+        demoSource={item.demoSource}
+      />
 
       <section className="flex flex-col gap-3">
         <h2 className="type-eyebrow">Install</h2>

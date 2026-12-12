@@ -26,6 +26,10 @@ deployment on this server (Coolify, subdomain `medical-ui-kit.joemarkgimeno.com`
   `Release` GitHub workflow via npm trusted publishing; never publish from this server.
 - Every registry item ships with tests next to it (`*.test.ts[x]`, Vitest + Testing Library),
   a `registry.json` entry, and a docs page (manifest entry + demo).
+- Every item that can look more than one way takes a `variant` prop from an exported `cva` map
+  (`<item>Variants`, `default` = house look, `data-variant` on the root) plus a `dense` boolean
+  for density; variants never change structure or behaviour. See `patient-table` and the
+  `ui-design` skill, rule 10.
 - Demo data is fictional. No real patient data, ever, anywhere in the repo.
 - Node on the host comes from nvm (`. ~/.nvm/nvm.sh && nvm use 22`); the apt `/usr/bin/node`
   is 18 and too old for tsdown. Without sourcing nvm, run npm inside `node:22-alpine`

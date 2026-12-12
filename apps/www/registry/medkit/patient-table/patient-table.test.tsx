@@ -1,6 +1,11 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { PatientTable, sortPatients, type PatientTablePatient } from './patient-table'
+import {
+  PatientTable,
+  patientTableVariants,
+  sortPatients,
+  type PatientTablePatient,
+} from './patient-table'
 
 const now = new Date('2026-12-12T00:00:00Z')
 
@@ -159,5 +164,62 @@ describe('PatientTable', () => {
     await user.click(screen.getAllByRole('button', { name: 'Open' })[0]!)
     expect(onOpen).toHaveBeenCalledWith('p1')
     expect(onSelect).not.toHaveBeenCalled()
+  })
+
+  it('exposes the look as data attributes and classes, framed by default', () => {
+    const { rerender } = render(<PatientTable patients={patients} now={now} sortable={false} />)
+    const root = () => screen.getByRole('table').closest('[data-slot="patient-table"]')!
+    expect(root()).toHaveAttribute('data-variant', 'default')
+    expect(root()).not.toHaveAttribute('data-dense')
+    expect(root()).toHaveClass('border')
+
+    rerender(<PatientTable patients={patients} now={now} sortable={false} variant="plain" />)
+    expect(root()).toHaveAttribute('data-variant', 'plain')
+    expect(root()).not.toHaveClass('border')
+
+    rerender(<PatientTable patients={patients} now={now} sortable={false} variant="striped" />)
+    expect(root()).toHaveAttribute('data-variant', 'striped')
+    expect(bodyRows()[1]).toHaveClass('even:bg-muted/40')
+
+    rerender(<PatientTable patients={patients} now={now} sortable={false} variant="grid" />)
+    expect(root()).toHaveAttribute('data-variant', 'grid')
+    expect(root()).toHaveClass('border')
+  })
+
+  it('keeps every column in every variant', () => {
+    for (const variant of ['default', 'plain', 'striped', 'grid'] as const) {
+      const { unmount } = render(
+        <PatientTable patients={patients} now={now} sortable={false} variant={variant} />,
+      )
+      expect(screen.getAllByRole('columnheader').map((th) => th.textContent)).toEqual([
+        'Patient',
+        'MRN',
+        'Age',
+        'Allergies',
+        'Last visit',
+        'Status',
+      ])
+      expect(bodyRows()).toHaveLength(3)
+      unmount()
+    }
+  })
+
+  it('drops the avatar and secondary lines in dense mode but keeps the facts', () => {
+    render(<PatientTable patients={patients} now={now} sortable={false} dense />)
+    const root = screen.getByRole('table').closest('[data-slot="patient-table"]')
+    expect(root).toHaveAttribute('data-dense', 'true')
+    const first = within(bodyRows()[0]!)
+    expect(first.queryByText('MS')).not.toBeInTheDocument()
+    expect(first.queryByText('female')).not.toBeInTheDocument()
+    expect(first.queryByText('12 Apr 1990')).not.toBeInTheDocument()
+    expect(first.getByText('Maria Clara Santos')).toBeInTheDocument()
+    expect(first.getByText('36 y')).toBeInTheDocument()
+    expect(first.getByText('MRN-00042')).toBeInTheDocument()
+    expect(first.getByRole('list', { name: 'Allergies' })).toBeInTheDocument()
+  })
+
+  it('exports the variant classes for consumers composing their own wrapper', () => {
+    expect(patientTableVariants({ variant: 'plain' })).not.toContain('border')
+    expect(patientTableVariants({ variant: 'grid', dense: true })).toContain('text-xs')
   })
 })
