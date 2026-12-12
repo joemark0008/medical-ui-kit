@@ -1,7 +1,12 @@
-import { useState } from 'react'
+import { Suspense, lazy, useState } from 'react'
 import { Check, Copy } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+
+// Monaco is a few MB: load it only when a code block actually renders.
+const CodeViewer = lazy(() =>
+  import('@/components/code-viewer').then((m) => ({ default: m.CodeViewer })),
+)
 
 export interface CodeBlockProps {
   code: string
@@ -19,20 +24,26 @@ export function CodeBlock({ code, language, className }: CodeBlockProps) {
   }
 
   return (
-    <div className={cn('bg-muted/40 relative rounded-xl border', className)}>
+    <div className={cn('bg-card relative overflow-hidden rounded-xl border', className)}>
       <Button
         type="button"
         variant="ghost"
         size="icon"
-        className="absolute top-2 right-2"
+        className="absolute top-2 right-2 z-10"
         onClick={copy}
         aria-label={copied ? 'Copied' : 'Copy code'}
       >
         {copied ? <Check /> : <Copy />}
       </Button>
-      <pre className="overflow-x-auto p-4 pr-12 text-sm leading-relaxed">
-        <code data-language={language}>{code}</code>
-      </pre>
+      <Suspense
+        fallback={
+          <pre className="overflow-x-auto p-4 pr-12 text-sm leading-5">
+            <code data-language={language}>{code}</code>
+          </pre>
+        }
+      >
+        <CodeViewer code={code} language={language} />
+      </Suspense>
     </div>
   )
 }

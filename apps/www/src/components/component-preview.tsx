@@ -22,10 +22,10 @@ export function ComponentPreview({ children, source, demoSource }: ComponentPrev
         <div className="rounded-xl border p-6">{children}</div>
       </TabsContent>
       <TabsContent value="demo">
-        <CodeBlock language="tsx" code={demoSource} className="max-h-[32rem] overflow-y-auto" />
+        <CodeBlock language="tsx" code={demoSource} />
       </TabsContent>
       <TabsContent value="source">
-        <CodeBlock language="tsx" code={source} className="max-h-[32rem] overflow-y-auto" />
+        <CodeBlock language="tsx" code={source} />
       </TabsContent>
     </Tabs>
   )
