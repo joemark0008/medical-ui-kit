@@ -1,6 +1,6 @@
 /// <reference types="vitest/config" />
 import { fileURLToPath, URL } from 'node:url'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
@@ -8,6 +8,25 @@ import { tanstackRouter } from '@tanstack/router-plugin/vite'
 // Public domain the dev server is served on through a reverse proxy (live dev mode).
 // Unset for plain local development.
 const PUBLIC_HOST = process.env.PUBLIC_HOST
+
+/**
+ * Dev-server only: Vite resolves an extensionless URL such as /components against the file
+ * system with its import extensions, which turns the /components page into components.json.
+ * Serve the SPA shell for every page navigation instead (production nginx already does).
+ */
+const spaPages: Plugin = {
+  name: 'medkit-spa-pages',
+  configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      const path = req.url?.split('?')[0] ?? ''
+      const wantsHtml = req.headers.accept?.includes('text/html') ?? false
+      if (req.method === 'GET' && wantsHtml && path !== '/' && !path.includes('.')) {
+        req.url = '/index.html'
+      }
+      next()
+    })
+  },
+}
 
 export default defineConfig({
   plugins: [
@@ -20,6 +39,7 @@ export default defineConfig({
     }),
     react(),
     tailwindcss(),
+    spaPages,
   ],
   resolve: {
     alias: {
