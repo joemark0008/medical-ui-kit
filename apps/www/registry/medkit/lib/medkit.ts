@@ -971,3 +971,124 @@ export function formatLengthOfStay(admittedAt: DateInput, now: DateInput = new D
   if (hours < 24) return `${hours} h`
   return `${Math.floor(hours / 24)} d`
 }
+
+// ---------------------------------------------------------------------------------------------
+// Task record shared by the workflow items (task list, worklists). Status and priority are the
+// record's; "overdue" and "due now" are a presentation grouping from `due` and the clock.
+
+export type TaskPriority = 'routine' | 'urgent' | 'stat'
+
+export const taskPriorities: readonly TaskPriority[] = ['routine', 'urgent', 'stat']
+
+/** Priority words. Edit here to change them in every task item. */
+export const taskPriorityLabel: Record<TaskPriority, string> = {
+  routine: 'Routine',
+  urgent: 'Urgent',
+  stat: 'STAT',
+}
+
+export type TaskStatus = 'pending' | 'done' | 'cancelled'
+
+export const taskStatusLabel: Record<TaskStatus, string> = {
+  pending: 'Pending',
+  done: 'Done',
+  cancelled: 'Cancelled',
+}
+
+export type TaskKind =
+  'medication' | 'vitals' | 'assessment' | 'procedure' | 'lab' | 'communication' | 'other'
+
+export const taskKindLabel: Record<TaskKind, string> = {
+  medication: 'Medication',
+  vitals: 'Vitals',
+  assessment: 'Assessment',
+  procedure: 'Procedure',
+  lab: 'Lab',
+  communication: 'Communication',
+  other: 'Other',
+}
+
+export interface Task {
+  /** Stable identifier, used for keys, toggling and selection. */
+  id?: string
+  title: string
+  kind?: TaskKind
+  patient?: Patient
+  /** Bed or location label shown next to the patient. */
+  bed?: string
+  due?: DateInput
+  /** Defaults to `routine`. */
+  priority?: TaskPriority
+  /** Defaults to `pending`. */
+  status?: TaskStatus
+  assignee?: string
+  note?: string
+  completedAt?: DateInput
+  completedBy?: string
+}
+
+/** Grouping of a task list: pending tasks by time, then done and cancelled. */
+export type TaskBucket = 'overdue' | 'due' | 'later' | 'done' | 'cancelled'
+
+export const taskBucketOrder: readonly TaskBucket[] = [
+  'overdue',
+  'due',
+  'later',
+  'done',
+  'cancelled',
+]
+
+export const taskBucketLabel: Record<TaskBucket, string> = {
+  overdue: 'Overdue',
+  due: 'Due now',
+  later: 'Later',
+  done: 'Done',
+  cancelled: 'Cancelled',
+}
+
+/**
+ * Where a task sits at `now`: done and cancelled by status; a pending task is overdue when its
+ * due time has passed, due now within `dueWindowMinutes` (default 60), later otherwise or when
+ * it has no due time. A presentation default, not a clinical rule.
+ */
+export function taskBucketOf(
+  task: Pick<Task, 'status' | 'due'>,
+  now: DateInput = new Date(),
+  dueWindowMinutes = 60,
+): TaskBucket {
+  const status = task.status ?? 'pending'
+  if (status === 'done') return 'done'
+  if (status === 'cancelled') return 'cancelled'
+  if (!task.due) return 'later'
+  const minutes = (toDate(task.due).getTime() - toDate(now).getTime()) / 60000
+  if (minutes < 0) return 'overdue'
+  if (minutes <= dueWindowMinutes) return 'due'
+  return 'later'
+}
+
+export interface TaskGroup {
+  bucket: TaskBucket
+  tasks: Task[]
+}
+
+/**
+ * Non-empty buckets in `taskBucketOrder`. Pending buckets are sorted by due time (earliest
+ * first, tasks without one last, stable); done and cancelled keep the input order.
+ */
+export function groupTasks(
+  tasks: Task[],
+  now: DateInput = new Date(),
+  dueWindowMinutes = 60,
+): TaskGroup[] {
+  const dueTime = (task: Task) => (task.due ? toDate(task.due).getTime() : Number.POSITIVE_INFINITY)
+  return taskBucketOrder
+    .map((bucket) => {
+      const list = tasks
+        .map((task, index) => ({ task, index }))
+        .filter(({ task }) => taskBucketOf(task, now, dueWindowMinutes) === bucket)
+      if (bucket === 'overdue' || bucket === 'due' || bucket === 'later')
+        list.sort((a, b) => dueTime(a.task) - dueTime(b.task) || a.index - b.index)
+      return { bucket, tasks: list.map(({ task }) => task) }
+    })
+    .filter((group) => group.tasks.length > 0)
+}

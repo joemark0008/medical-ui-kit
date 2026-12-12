@@ -37,6 +37,9 @@ import labResultTableCardsDemoSource from '@/demos/lab-result-table-cards.tsx?ra
 import labResultTableCardsSource from '@registry/medkit/lab-result-table-cards/lab-result-table-cards.tsx?raw'
 import { AppointmentCardDemo } from '@/demos/appointment-card'
 import { BedBoardDemo } from '@/demos/bed-board'
+import { TaskListDemo } from '@/demos/task-list'
+import taskListDemoSource from '@/demos/task-list.tsx?raw'
+import taskListSource from '@registry/medkit/task-list/task-list.tsx?raw'
 import bedBoardDemoSource from '@/demos/bed-board.tsx?raw'
 import bedBoardSource from '@registry/medkit/bed-board/bed-board.tsx?raw'
 import appointmentCardDemoSource from '@/demos/appointment-card.tsx?raw'
@@ -1628,6 +1631,107 @@ const flagged = results.map((r) => ({ ...r, flag: r.flag ?? flagLabResult(r.valu
         name: 'dense',
         type: 'boolean',
         description: 'Smaller tiles with a one-line patient; MRN, flags and notes are dropped.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'task-list',
+    exportName: 'TaskList',
+    title: 'Task List',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'Nursing and ward tasks grouped by when they are due: overdue, due now, later, done, cancelled. Each row shows the title, kind, patient and bed, the due time, the priority as a word (Urgent, STAT) and the assignee, with a checkbox to mark it done. "Overdue" and "Due now" come from the due time and a clock you control.',
+    dependsOn: ['badge', 'button', 'card', 'checkbox', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: TaskListDemo,
+    demoSource: taskListDemoSource,
+    source: taskListSource,
+    usage: `import { TaskList } from '@/components/task-list'
+
+<TaskList
+  tasks={[
+    { id: 't1', title: 'Blood cultures', kind: 'lab', patient, bed: 'A1', due: '2026-12-12T11:15:00Z', priority: 'urgent' },
+    { id: 't2', title: 'Observations', kind: 'vitals', patient, bed: 'A1', due: '2026-12-12T12:45:00Z' },
+    { id: 't3', title: 'Handover note', status: 'done', completedBy: 'RN Reyes' },
+  ]}
+  onToggle={(task, done) => markTask(task, done)}
+  onSelect={(task) => openTask(task)}
+/>
+
+// a worklist in a side panel: no frame, one line per task, two hours count as "Due now"
+<TaskList tasks={tasks} variant="plain" dense dueWindowMinutes={120} />`,
+    props: [
+      {
+        name: 'tasks',
+        type: 'Task[]',
+        description:
+          'The tasks, from medkit-utils: title, kind, patient (Patient), bed, due, priority (routine | urgent | stat), status (pending | done | cancelled), assignee, note, completedAt, completedBy.',
+        required: true,
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description:
+          'The clock the groups and due words are computed against. Defaults to now; fix it in tests.',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "Time zone for the due times. Defaults to the browser's.",
+      },
+      {
+        name: 'dueWindowMinutes',
+        type: 'number',
+        description: 'How far ahead a task counts as "Due now". Default 60.',
+      },
+      {
+        name: 'groupBy',
+        type: "'bucket' | 'none'",
+        description:
+          'bucket (default): overdue, due now, later, done, cancelled, pending ones sorted by due time. none: the input order in one list.',
+      },
+      {
+        name: 'max',
+        type: 'number',
+        description: 'Show at most this many rows behind a "Show N more" control.',
+      },
+      {
+        name: 'onToggle',
+        type: '(task: Task, done: boolean) => void',
+        description:
+          'When given, each row has a checkbox labelled "Mark <title> done" that reports the new state. Cancelled tasks are disabled.',
+      },
+      {
+        name: 'onSelect',
+        type: '(task: Task) => void',
+        description: 'When given, each title is a button that reports its task.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Card title and the accessible name of the region. Default "Tasks".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder rows (loadingRows, default 3) and aria-busy.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame, or ring only. Classes are exported as taskListVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'One line per task; notes and assignee are dropped.',
       },
       {
         name: '...props',

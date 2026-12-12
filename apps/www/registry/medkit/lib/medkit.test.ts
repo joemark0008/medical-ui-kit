@@ -1,4 +1,12 @@
 import {
+  groupTasks,
+  taskBucketLabel,
+  taskBucketOf,
+  taskBucketOrder,
+  taskKindLabel,
+  taskPriorities,
+  taskPriorityLabel,
+  taskStatusLabel,
   bedStatusLabel,
   bedStatusOf,
   bedStatuses,
@@ -712,5 +720,50 @@ describe('bed vocabulary and helpers', () => {
     expect(formatLengthOfStay('2026-12-12T06:00:00Z', now)).toBe('6 h')
     expect(formatLengthOfStay('2026-12-09T13:00:00Z', now)).toBe('2 d')
     expect(formatLengthOfStay('2026-12-13T00:00:00Z', now)).toBe('<1 h')
+  })
+})
+
+describe('task vocabulary and grouping', () => {
+  const now = '2026-12-12T12:00:00Z'
+  const tasks = [
+    { id: 't1', title: 'Obs', due: '2026-12-12T13:30:00Z' },
+    { id: 't2', title: 'Bloods', due: '2026-12-12T11:15:00Z' },
+    { id: 't3', title: 'Handover', status: 'done' as const },
+    { id: 't4', title: 'Dressing' },
+    { id: 't5', title: 'Insulin', due: '2026-12-12T12:30:00Z' },
+    { id: 't6', title: 'ECG', due: '2026-12-12T10:00:00Z' },
+    { id: 't7', title: 'Old order', status: 'cancelled' as const, due: '2026-12-12T09:00:00Z' },
+  ]
+  it('has words for every priority, status, kind and bucket', () => {
+    expect(taskPriorities.map((p) => taskPriorityLabel[p])).toEqual(['Routine', 'Urgent', 'STAT'])
+    expect(Object.values(taskStatusLabel)).toEqual(['Pending', 'Done', 'Cancelled'])
+    expect(Object.keys(taskKindLabel)).toHaveLength(7)
+    expect(taskBucketOrder.map((b) => taskBucketLabel[b])).toEqual([
+      'Overdue',
+      'Due now',
+      'Later',
+      'Done',
+      'Cancelled',
+    ])
+  })
+  it('buckets by status first, then by due time against now and the window', () => {
+    expect(taskBucketOf({ status: 'done', due: '2026-12-12T10:00:00Z' }, now)).toBe('done')
+    expect(taskBucketOf({ status: 'cancelled' }, now)).toBe('cancelled')
+    expect(taskBucketOf({}, now)).toBe('later')
+    expect(taskBucketOf({ due: '2026-12-12T11:59:00Z' }, now)).toBe('overdue')
+    expect(taskBucketOf({ due: '2026-12-12T12:00:00Z' }, now)).toBe('due')
+    expect(taskBucketOf({ due: '2026-12-12T13:00:00Z' }, now)).toBe('due')
+    expect(taskBucketOf({ due: '2026-12-12T13:01:00Z' }, now)).toBe('later')
+    expect(taskBucketOf({ due: '2026-12-12T13:01:00Z' }, now, 120)).toBe('due')
+  })
+  it('groups in bucket order, pending sorted by due time, done and cancelled in input order', () => {
+    expect(groupTasks(tasks, now).map((g) => [g.bucket, g.tasks.map((t) => t.id)])).toEqual([
+      ['overdue', ['t6', 't2']],
+      ['due', ['t5']],
+      ['later', ['t1', 't4']],
+      ['done', ['t3']],
+      ['cancelled', ['t7']],
+    ])
+    expect(groupTasks([], now)).toEqual([])
   })
 })
