@@ -39,7 +39,7 @@
       "name": "medkit-utils",
       "type": "registry:lib",
       "title": "MedKit utilities",
-      "description": "Date, age, time and duration helpers, the Patient record shared by the patient items (with a matchPatients lookup for client-side lists), the Medication, Problem, LabResult and Immunization records shared by the clinical items (with the lab flag and status words, range text and an opt-in flag helper, and the immunization status words, grouping by vaccine and status summary), and the triage level vocabulary, the Appointment record (status and modality words) and the Encounter record (kind and status words, day grouping) shared by the workflow items.",
+      "description": "Date, age, time and duration helpers, the Patient record shared by the patient items (with a matchPatients lookup for client-side lists), the Medication, Problem, LabResult and Immunization records shared by the clinical items (with the lab flag and status words, range text and an opt-in flag helper, and the immunization status words, grouping by vaccine and status summary), and the triage level vocabulary, the Appointment record (status and modality words) and the Encounter record (kind and status words, day grouping) shared by the workflow items, and the Bed record shared by the workflow boards.",
       "files": [
         {
           "path": "registry/medkit/lib/medkit.ts",
@@ -353,6 +353,28 @@
         }
       ],
       "categories": ["patient"]
+    },
+    {
+      "name": "bed-board",
+      "type": "registry:component",
+      "title": "Bed Board",
+      "description": "A unit's beds as a grid grouped by bay: bed label, status as icon and word (occupied, empty, cleaning, blocked, reserved), patient with sex and age, triage badge, length of stay and flags; counts in the header; default/plain/outline looks, dense, selectable tiles.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "card",
+        "skeleton",
+        "@medkit/triage-badge",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/bed-board/bed-board.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
     }
   ]
 }

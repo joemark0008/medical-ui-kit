@@ -880,3 +880,94 @@ export function summarizeImmunizations(entries: Immunization[]): ImmunizationSum
   for (const entry of entries) summary[entry.status ?? 'given'] += 1
   return summary
 }
+
+// ---------------------------------------------------------------------------------------------
+// Bed record shared by the workflow items (bed board, unit lists). The status is the record's:
+// the items never infer it from the clock or from the presence of a patient beyond the default.
+
+export type BedStatus = 'occupied' | 'empty' | 'cleaning' | 'blocked' | 'reserved'
+
+export const bedStatuses: readonly BedStatus[] = [
+  'occupied',
+  'empty',
+  'cleaning',
+  'blocked',
+  'reserved',
+]
+
+/** Status words. Edit here to change them in every bed item. */
+export const bedStatusLabel: Record<BedStatus, string> = {
+  occupied: 'Occupied',
+  empty: 'Empty',
+  cleaning: 'Cleaning',
+  blocked: 'Blocked',
+  reserved: 'Reserved',
+}
+
+export interface Bed {
+  /** Stable identifier, used for keys and selection. */
+  id?: string
+  /** Bed label as the ward calls it ("A4", "12-1"). */
+  label: string
+  /** Bay, room or zone the bed belongs to; boards group by it. */
+  bay?: string
+  /** Defaults to `occupied` when a patient is given, otherwise `empty`. */
+  status?: BedStatus
+  patient?: Patient
+  triageLevel?: TriageLevel
+  admittedAt?: DateInput
+  /** Short flags shown as words ("Isolation", "Falls risk"). */
+  flags?: string[]
+  /** Free text: who the bed is reserved for, why it is blocked, the expected discharge. */
+  note?: string
+}
+
+/** The record's status, or `occupied`/`empty` from the presence of a patient. */
+export function bedStatusOf(bed: Pick<Bed, 'status' | 'patient'>): BedStatus {
+  return bed.status ?? (bed.patient ? 'occupied' : 'empty')
+}
+
+export interface BedGroup {
+  /** `null` for beds without a bay. */
+  bay: string | null
+  beds: Bed[]
+}
+
+/** Beds grouped by bay in first-seen order (or `order`), input order kept inside a group. */
+export function groupBeds(beds: Bed[], order?: readonly string[]): BedGroup[] {
+  const groups = new Map<string | null, Bed[]>()
+  for (const bay of order ?? []) groups.set(bay, [])
+  for (const bed of beds) {
+    const key = bed.bay ?? null
+    const list = groups.get(key)
+    if (list) list.push(bed)
+    else groups.set(key, [bed])
+  }
+  return [...groups.entries()]
+    .filter(([, list]) => list.length > 0)
+    .map(([bay, list]) => ({ bay, beds: list }))
+}
+
+export type BedSummary = Record<BedStatus, number> & { total: number }
+
+/** Counts per status for a board header. */
+export function summarizeBeds(beds: Bed[]): BedSummary {
+  const summary: BedSummary = {
+    occupied: 0,
+    empty: 0,
+    cleaning: 0,
+    blocked: 0,
+    reserved: 0,
+    total: beds.length,
+  }
+  for (const bed of beds) summary[bedStatusOf(bed)] += 1
+  return summary
+}
+
+/** Length of stay as words: "<1 h", "6 h", "3 d". Negative spans read "<1 h". */
+export function formatLengthOfStay(admittedAt: DateInput, now: DateInput = new Date()): string {
+  const hours = Math.floor((toDate(now).getTime() - toDate(admittedAt).getTime()) / 3600000)
+  if (hours < 1) return '<1 h'
+  if (hours < 24) return `${hours} h`
+  return `${Math.floor(hours / 24)} d`
+}

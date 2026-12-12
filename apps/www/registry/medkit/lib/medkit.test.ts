@@ -1,4 +1,10 @@
 import {
+  bedStatusLabel,
+  bedStatusOf,
+  bedStatuses,
+  formatLengthOfStay,
+  groupBeds,
+  summarizeBeds,
   ageFromDateOfBirth,
   appointmentModalities,
   appointmentModalityLabel,
@@ -651,5 +657,60 @@ describe('summarizeImmunizations', () => {
       contraindicated: 0,
       'not-given': 0,
     })
+  })
+})
+
+describe('bed vocabulary and helpers', () => {
+  const beds = [
+    {
+      label: 'A1',
+      bay: 'Bay A',
+      patient: { name: 'Maria Clara Santos', mrn: 'MRN-1', dateOfBirth: '1990-04-12' },
+    },
+    { label: 'A2', bay: 'Bay A' },
+    { label: 'B1', bay: 'Bay B', status: 'cleaning' as const },
+    { label: 'X9' },
+    { label: 'B2', bay: 'Bay B', status: 'blocked' as const, note: 'Broken rail' },
+  ]
+  it('has a word for every status', () => {
+    expect(bedStatuses.map((s) => bedStatusLabel[s])).toEqual([
+      'Occupied',
+      'Empty',
+      'Cleaning',
+      'Blocked',
+      'Reserved',
+    ])
+  })
+  it("defaults the status from the patient and keeps the record's when given", () => {
+    expect(bedStatusOf(beds[0]!)).toBe('occupied')
+    expect(bedStatusOf(beds[1]!)).toBe('empty')
+    expect(bedStatusOf(beds[2]!)).toBe('cleaning')
+    expect(bedStatusOf({ status: 'reserved', patient: beds[0]!.patient })).toBe('reserved')
+  })
+  it('groups by bay in first-seen order, beds without a bay in their own group', () => {
+    expect(groupBeds(beds).map((g) => [g.bay, g.beds.map((b) => b.label)])).toEqual([
+      ['Bay A', ['A1', 'A2']],
+      ['Bay B', ['B1', 'B2']],
+      [null, ['X9']],
+    ])
+    expect(groupBeds(beds, ['Bay B', 'Bay A']).map((g) => g.bay)).toEqual(['Bay B', 'Bay A', null])
+    expect(groupBeds([])).toEqual([])
+  })
+  it('counts beds per status', () => {
+    expect(summarizeBeds(beds)).toEqual({
+      occupied: 1,
+      empty: 2,
+      cleaning: 1,
+      blocked: 1,
+      reserved: 0,
+      total: 5,
+    })
+  })
+  it('formats a length of stay in hours then days', () => {
+    const now = '2026-12-12T12:00:00Z'
+    expect(formatLengthOfStay('2026-12-12T11:30:00Z', now)).toBe('<1 h')
+    expect(formatLengthOfStay('2026-12-12T06:00:00Z', now)).toBe('6 h')
+    expect(formatLengthOfStay('2026-12-09T13:00:00Z', now)).toBe('2 d')
+    expect(formatLengthOfStay('2026-12-13T00:00:00Z', now)).toBe('<1 h')
   })
 })

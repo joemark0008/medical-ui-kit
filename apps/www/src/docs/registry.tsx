@@ -36,6 +36,9 @@ import { LabResultTableCardsDemo } from '@/demos/lab-result-table-cards'
 import labResultTableCardsDemoSource from '@/demos/lab-result-table-cards.tsx?raw'
 import labResultTableCardsSource from '@registry/medkit/lab-result-table-cards/lab-result-table-cards.tsx?raw'
 import { AppointmentCardDemo } from '@/demos/appointment-card'
+import { BedBoardDemo } from '@/demos/bed-board'
+import bedBoardDemoSource from '@/demos/bed-board.tsx?raw'
+import bedBoardSource from '@registry/medkit/bed-board/bed-board.tsx?raw'
 import appointmentCardDemoSource from '@/demos/appointment-card.tsx?raw'
 import appointmentCardSource from '@registry/medkit/appointment-card/appointment-card.tsx?raw'
 import { EncounterTimelineDemo } from '@/demos/encounter-timeline'
@@ -1538,6 +1541,93 @@ const flagged = results.map((r) => ({ ...r, flag: r.flag ?? flagLabResult(r.valu
         type: 'boolean',
         description:
           'One line per event (time, kind icon with its hidden word, title, flag badge and status word) and smaller day headings.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'bed-board',
+    exportName: 'BedBoard',
+    title: 'Bed Board',
+    type: 'component',
+    category: 'workflow',
+    description:
+      "A unit's beds as a grid grouped by bay. Each tile shows the bed label, its status as an icon and a word (occupied, empty, cleaning, blocked, reserved), the patient with sex and age, a triage badge, the length of stay and flags. The header counts beds per status; tiles can be selectable.",
+    dependsOn: ['badge', 'card', 'skeleton', 'triage-badge', 'medkit-utils', 'medkit-theme'],
+    demo: BedBoardDemo,
+    demoSource: bedBoardDemoSource,
+    source: bedBoardSource,
+    usage: `import { BedBoard } from '@/components/bed-board'
+
+<BedBoard
+  title="Ward 3 West"
+  beds={[
+    {
+      label: 'A1',
+      bay: 'Bay A',
+      patient: { name: 'Maria Clara Santos', mrn: 'MRN-00042', dateOfBirth: '1990-04-12', sex: 'female' },
+      triageLevel: 2,
+      admittedAt: '2026-12-09T08:10:00Z',
+      flags: ['Isolation'],
+    },
+    { label: 'A2', bay: 'Bay A' },
+    { label: 'B1', bay: 'Bay B', status: 'cleaning' },
+  ]}
+  onSelect={(bed) => openBed(bed)}
+/>
+
+// a wall board: no frame, small tiles
+<BedBoard beds={beds} variant="plain" dense />`,
+    props: [
+      {
+        name: 'beds',
+        type: 'Bed[]',
+        description:
+          'The beds, from medkit-utils: label, bay, status (occupied | empty | cleaning | blocked | reserved; defaults from the patient), patient (Patient), triageLevel, admittedAt, flags, note.',
+        required: true,
+      },
+      {
+        name: 'bays',
+        type: 'string[]',
+        description:
+          'Bay order. Bays not listed follow in first-seen order; beds without a bay are listed last under the title.',
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description:
+          'Reference time for lengths of stay and ages. Defaults to now; fix it in tests.',
+      },
+      {
+        name: 'onSelect',
+        type: '(bed: Bed) => void',
+        description: 'When given, each tile is a button that reports its bed.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Board title and the accessible name of the region. Default "Beds".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder tiles (loadingTiles, default 6) and aria-busy.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame for a page that is the board, or ring only. Classes are exported as bedBoardVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Smaller tiles with a one-line patient; MRN, flags and notes are dropped.',
       },
       {
         name: '...props',
