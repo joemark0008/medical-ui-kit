@@ -39,7 +39,7 @@
       "name": "medkit-utils",
       "type": "registry:lib",
       "title": "MedKit utilities",
-      "description": "Date, age and name helpers, the Patient record shared by the patient items, the Medication record shared by the medication items, and the triage level vocabulary shared by the workflow items.",
+      "description": "Date, age and name helpers, the Patient record shared by the patient items, the Medication and Problem records shared by the clinical lists, and the triage level vocabulary shared by the workflow items.",
       "files": [
         {
           "path": "registry/medkit/lib/medkit.ts",
@@ -186,6 +186,28 @@
       "files": [
         {
           "path": "registry/medkit/medication-list/medication-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "problem-list",
+      "type": "registry:component",
+      "title": "Problem List",
+      "description": "A patient's conditions and diagnoses grouped by status (active, chronic, inactive, resolved) with a count per group: name, code verbatim with its system, onset (date or free text), severity in words; explicit \"No active problems\" and \"Problems not assessed\" states; default/plain/striped looks, dense, a row cap and selectable rows.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/problem-list/problem-list.tsx",
           "type": "registry:component"
         }
       ],

@@ -22,6 +22,9 @@ import { MedicationListDemo } from '@/demos/medication-list'
 import medicationListDemoSource from '@/demos/medication-list.tsx?raw'
 import medicationListSource from '@registry/medkit/medication-list/medication-list.tsx?raw'
 import allergyListDemoSource from '@/demos/allergy-list?raw'
+import { ProblemListDemo } from '@/demos/problem-list'
+import problemListDemoSource from '@/demos/problem-list.tsx?raw'
+import problemListSource from '@registry/medkit/problem-list/problem-list.tsx?raw'
 import allergyListSource from '@registry/medkit/allergy-list/allergy-list.tsx?raw'
 
 export interface DocsProp {
@@ -638,6 +641,106 @@ export const docsItems: DocsItem[] = [
         name: 'dense',
         type: 'boolean',
         description: 'One line per row (name, sig, status word) and tighter spacing.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'problem-list',
+    exportName: 'ProblemList',
+    title: 'Problem List',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'A patient\'s conditions and diagnoses grouped by status (active, chronic, inactive, resolved) with a count per group. Each row shows the name, the code verbatim with its system ("ICD-10 E11.9"), the onset (a date or free text such as "childhood") and the severity in words. "No active problems" and "Problems not assessed" are explicit, distinct states.',
+    dependsOn: ['badge', 'button', 'card', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: ProblemListDemo,
+    demoSource: problemListDemoSource,
+    source: problemListSource,
+    usage: `import { ProblemList } from '@/components/problem-list'
+
+<ProblemList
+  problems={[
+    { name: 'Type 2 diabetes', code: { system: 'ICD-10', value: 'E11.9' }, onset: '2024-06-20', status: 'chronic' },
+    { name: 'Community-acquired pneumonia', onset: '2026-11-30', severity: 'severe' },
+    { name: 'Fractured left radius', onset: '2025-02-14', status: 'resolved' },
+  ]}
+  max={5}
+  onSelect={(problem) => openProblem(problem)}
+/>
+
+// assessed, nothing active
+<ProblemList problems={[]} status="none" recordedAt="2026-02-10" recordedBy="Dr Reyes" />
+
+// inside a sheet: no frame, one line per problem
+<ProblemList problems={problems} dense />`,
+    props: [
+      {
+        name: 'problems',
+        type: 'Problem[]',
+        description:
+          'The conditions, from medkit-utils: name, code { system, value }, onset (date or free text), status (active | chronic | inactive | resolved, default active), severity (mild | moderate | severe), recordedBy, note.',
+        required: true,
+      },
+      {
+        name: 'status',
+        type: "'known' | 'none' | 'unknown'",
+        description:
+          'none: "No active problems" (with recordedAt / recordedBy). unknown: "Problems not assessed". Defaults to known with entries and unknown without; never to none.',
+      },
+      {
+        name: 'groupBy',
+        type: "'status' | 'none'",
+        description:
+          'status (default): one labelled group per status in problemStatusOrder with a count, empty groups hidden. none: one list, still sorted by status then onset.',
+      },
+      {
+        name: 'max',
+        type: 'number',
+        description:
+          'Show at most this many rows, counted across groups in display order, behind a "Show N more" control.',
+      },
+      {
+        name: 'onSelect',
+        type: '(problem: Problem) => void',
+        description: 'When given, each row is a button that reports its problem.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Card title and the accessible name of the region. Default "Problems".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder rows (loadingRows, default 3) and aria-busy.',
+      },
+      {
+        name: 'recordedAt / recordedBy',
+        type: 'DateInput / string',
+        description: 'When and by whom "No active problems" was recorded (status none).',
+      },
+      {
+        name: 'now',
+        type: 'DateInput',
+        description: 'Reference date for the "N ago" after a dated onset. Defaults to today.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'striped'",
+        description:
+          'Framed card (default), no frame for sheets and sections, or zebra rows for long histories. Classes are exported as problemListVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description:
+          'One line per row (name, code, onset, severity word), no frame, tighter spacing.',
       },
       {
         name: '...props',

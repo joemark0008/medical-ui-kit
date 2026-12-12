@@ -200,3 +200,102 @@ export function groupMedications(
     }))
     .filter((group) => group.medications.length > 0)
 }
+
+// ---------------------------------------------------------------------------------------------
+// Problem record shared by the problem-list items (list and any later design). Codes are shown
+// verbatim with their system name; the items never interpret them.
+
+export type ProblemStatus = 'active' | 'chronic' | 'inactive' | 'resolved'
+
+export type ProblemSeverity = 'mild' | 'moderate' | 'severe'
+
+export interface ProblemCode {
+  /** Coding system as the chart names it ("ICD-10", "SNOMED CT", "Local"). */
+  system: string
+  /** The code, verbatim ("E11.9"). */
+  value: string
+}
+
+export interface Problem {
+  /** Stable identifier, used for keys and selection. */
+  id?: string
+  /** Condition or diagnosis as the chart shows it. */
+  name: string
+  code?: ProblemCode
+  /**
+   * When it started: a `Date` or an ISO calendar date ("2024-06-20") is formatted and sorted;
+   * any other string ("childhood", "2015") is free text, shown verbatim and sorted as undated.
+   */
+  onset?: DateInput
+  /** Defaults to `active`. */
+  status?: ProblemStatus
+  /** Shown as a word; `severe` in the abnormal tone. */
+  severity?: ProblemSeverity
+  recordedBy?: string
+  note?: string
+}
+
+/** Status words. Edit here to change them in every problem item. */
+export const problemStatusLabel: Record<ProblemStatus, string> = {
+  active: 'Active',
+  chronic: 'Chronic',
+  inactive: 'Inactive',
+  resolved: 'Resolved',
+}
+
+/** Group order: current problems first, history last. */
+export const problemStatusOrder: readonly ProblemStatus[] = [
+  'active',
+  'chronic',
+  'inactive',
+  'resolved',
+]
+
+/** Severity words. Edit here to change them in every problem item. */
+export const problemSeverityLabel: Record<ProblemSeverity, string> = {
+  mild: 'Mild',
+  moderate: 'Moderate',
+  severe: 'Severe',
+}
+
+const isoDate = /^\d{4}-\d{2}-\d{2}/
+
+/** The onset as a date, or `null` when it is missing or free text. */
+export function problemOnsetDate(problem: Pick<Problem, 'onset'>): Date | null {
+  const { onset } = problem
+  if (onset instanceof Date) return Number.isNaN(onset.getTime()) ? null : onset
+  if (typeof onset === 'string' && isoDate.test(onset)) {
+    const date = new Date(onset)
+    return Number.isNaN(date.getTime()) ? null : date
+  }
+  return null
+}
+
+/**
+ * A new array in `order` (missing status counts as `active`), then by onset newest first, then
+ * undated (or free-text onset) entries in their input order. Stable.
+ */
+export function sortProblems(
+  problems: Problem[],
+  order: readonly ProblemStatus[] = problemStatusOrder,
+): Problem[] {
+  const rank = (status: ProblemStatus) => {
+    const index = order.indexOf(status)
+    return index === -1 ? order.length : index
+  }
+  return problems
+    .map((problem, index) => ({
+      problem,
+      index,
+      rank: rank(problem.status ?? 'active'),
+      time: problemOnsetDate(problem)?.getTime() ?? null,
+    }))
+    .sort((a, b) => {
+      if (a.rank !== b.rank) return a.rank - b.rank
+      if (a.time !== null && b.time !== null && a.time !== b.time) return b.time - a.time
+      if (a.time === null && b.time !== null) return 1
+      if (a.time !== null && b.time === null) return -1
+      return a.index - b.index
+    })
+    .map(({ problem }) => problem)
+}

@@ -7,3 +7,4 @@ package-lock.json
 .specify
 .claude/skills
 packages/react/dist
+.claude/settings.local.json
