@@ -10,7 +10,8 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { useThemePreference } from '@/hooks/use-theme-preference'
-import { DEFAULT_PRESET, isPresetName, presets } from '@/lib/presets'
+import { PaletteRadioItems } from '@/components/palette-menu'
+import { isPresetName } from '@/lib/presets'
 import { isThemePreference } from '@/lib/theme'
 
 const choices = [
@@ -53,18 +54,7 @@ export function ThemeToggle({ className }: { className?: string }) {
             if (isPresetName(value)) setPreset(value)
           }}
         >
-          {presets.map((candidate) => (
-            <DropdownMenuRadioItem key={candidate.name} value={candidate.name}>
-              <span
-                aria-hidden="true"
-                className="size-3.5 rounded-full border"
-                style={{ backgroundColor: candidate[resolved].primary }}
-              />
-              {candidate.name === DEFAULT_PRESET
-                ? 'Default'
-                : candidate.title.replace(/ theme$/i, '')}
-            </DropdownMenuRadioItem>
-          ))}
+          <PaletteRadioItems />
         </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>

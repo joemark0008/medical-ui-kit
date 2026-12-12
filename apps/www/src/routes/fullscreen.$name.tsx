@@ -7,6 +7,7 @@ import {
   viewportWidth,
   type PreviewViewport,
 } from '@/components/component-preview'
+import { PaletteMenu } from '@/components/palette-menu'
 import { Button } from '@/components/ui/button'
 import { findDocsItem } from '@/docs/registry'
 
@@ -42,8 +43,8 @@ function FullscreenPage() {
         </Button>
         <h1 className="truncate text-sm font-semibold">{item.title}</h1>
         <span className="type-eyebrow hidden sm:inline">preview</span>
+        <PaletteMenu className="ml-auto" />
         <ViewportToggle
-          className="ml-auto"
           value={viewport}
           onChange={(next) => navigate({ search: { viewport: next }, replace: true })}
         />

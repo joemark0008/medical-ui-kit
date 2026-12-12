@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Maximize2, Monitor, Smartphone, Tablet } from 'lucide-react'
 import { CodeBlock } from '@/components/code-block'
+import { PaletteMenu } from '@/components/palette-menu'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
@@ -104,6 +105,7 @@ export function ComponentPreview({
           <TabsTrigger value="source">Component source</TabsTrigger>
         </TabsList>
         <div className="ml-auto flex items-center gap-1">
+          <PaletteMenu />
           <ViewportToggle value={viewport} onChange={setViewport} />
           <Button asChild variant="ghost" size="icon-sm" aria-label="Open fullscreen preview">
             <a href={fullscreenPath(name, viewport)} target="_blank" rel="noreferrer">
