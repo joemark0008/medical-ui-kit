@@ -8,20 +8,37 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { useThemePreference } from '@/hooks/use-theme-preference'
-import { DEFAULT_PRESET, isPresetName, presets, type PresetName } from '@/lib/presets'
+import { DEFAULT_PRESET, presets } from '@/lib/presets'
+import { isPaletteChoice, type PaletteChoice } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 
-export function presetLabel(name: PresetName): string {
+export function presetLabel(name: PaletteChoice): string {
   if (name === DEFAULT_PRESET) return 'Default'
+  if (name === 'custom') return 'Custom'
   const preset = presets.find((candidate) => candidate.name === name)
   return preset ? preset.title.replace(/ theme$/i, '') : name
 }
 
-/** The palette radio items: one per preset, a swatch of its primary in the appearance in force. */
+/**
+ * The palette radio items: one per preset with a swatch of its primary in the appearance in
+ * force, plus Custom while a customizer design is stored.
+ */
 export function PaletteRadioItems() {
-  const { resolved } = useThemePreference()
+  const { resolved, custom } = useThemePreference()
+  const customPrimary =
+    custom && typeof custom.design.primary === 'string' ? custom.design.primary : undefined
   return (
     <>
+      {custom ? (
+        <DropdownMenuRadioItem value="custom">
+          <span
+            aria-hidden="true"
+            className="size-3.5 rounded-full border"
+            style={{ backgroundColor: customPrimary }}
+          />
+          Custom
+        </DropdownMenuRadioItem>
+      ) : null}
       {presets.map((candidate) => (
         <DropdownMenuRadioItem key={candidate.name} value={candidate.name}>
           <span
@@ -57,7 +74,7 @@ export function PaletteMenu({ className }: { className?: string }) {
         <DropdownMenuRadioGroup
           value={preset}
           onValueChange={(value) => {
-            if (isPresetName(value)) setPreset(value)
+            if (isPaletteChoice(value)) setPreset(value)
           }}
         >
           <PaletteRadioItems />

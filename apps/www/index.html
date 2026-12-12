@@ -21,6 +21,18 @@
           if (preset && preset !== 'teal' && /^[a-z-]+$/.test(preset)) {
             document.documentElement.setAttribute('data-preset', preset)
           }
+          // A customizer design carries its own stylesheet (this browser's stored text).
+          if (preset === 'custom') {
+            var custom = JSON.parse(localStorage.getItem('medkit-custom') || 'null')
+            if (custom && typeof custom.css === 'string') {
+              var style = document.createElement('style')
+              style.id = 'medkit-custom-theme'
+              style.textContent = custom.css
+              document.head.appendChild(style)
+            } else {
+              document.documentElement.removeAttribute('data-preset')
+            }
+          }
         } catch (error) {
           /* storage blocked: the app applies the theme after it mounts */
         }

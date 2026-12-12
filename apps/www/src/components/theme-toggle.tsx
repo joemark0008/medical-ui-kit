@@ -11,8 +11,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { useThemePreference } from '@/hooks/use-theme-preference'
 import { PaletteRadioItems } from '@/components/palette-menu'
-import { isPresetName } from '@/lib/presets'
-import { isThemePreference } from '@/lib/theme'
+import { isPaletteChoice, isThemePreference } from '@/lib/theme'
 
 const choices = [
   { value: 'light', label: 'Light', Icon: Sun },
@@ -51,7 +50,7 @@ export function ThemeToggle({ className }: { className?: string }) {
         <DropdownMenuRadioGroup
           value={preset}
           onValueChange={(value) => {
-            if (isPresetName(value)) setPreset(value)
+            if (isPaletteChoice(value)) setPreset(value)
           }}
         >
           <PaletteRadioItems />

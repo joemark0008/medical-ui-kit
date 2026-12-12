@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
+  CUSTOM_STORAGE_KEY,
   PRESET_STORAGE_KEY,
   THEME_STORAGE_KEY,
   applyTheme,
@@ -7,6 +8,7 @@ import {
   readPreference,
   readPreset,
   resolveTheme,
+  setCustom,
   setPreference,
   setPreset,
   subscribe,
@@ -181,5 +183,31 @@ describe('presets', () => {
     )
     expect(document.documentElement.dataset.preset).toBe('slate')
     stop()
+  })
+})
+
+describe('custom design', () => {
+  const css = '[data-preset="custom"] {\n  --primary: #7e22ce;\n}\n'
+
+  it('setCustom stores the design, marks the document and injects its stylesheet', () => {
+    stubSystemDark(false)
+    setCustom({ primary: '#7e22ce' }, css)
+    expect(readPreset()).toBe('custom')
+    expect(document.documentElement.dataset.preset).toBe('custom')
+    expect(document.getElementById('medkit-custom-theme')?.textContent).toBe(css)
+    expect(JSON.parse(window.localStorage.getItem(CUSTOM_STORAGE_KEY)!)).toEqual({
+      design: { primary: '#7e22ce' },
+      css,
+    })
+    setPreset('navy')
+    expect(document.getElementById('medkit-custom-theme')).toBeNull()
+    expect(document.documentElement.dataset.preset).toBe('navy')
+  })
+
+  it('custom without a stored design falls back to the default palette', () => {
+    window.localStorage.setItem(PRESET_STORAGE_KEY, 'custom')
+    expect(readPreset()).toBe('teal')
+    window.localStorage.setItem(CUSTOM_STORAGE_KEY, '{not json')
+    expect(readPreset()).toBe('teal')
   })
 })

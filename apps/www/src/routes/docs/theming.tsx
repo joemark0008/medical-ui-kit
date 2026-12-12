@@ -216,6 +216,13 @@ function Theming() {
           From npm, import <Code>{site.npmPackage}/themes/&lt;name&gt;.css</Code> instead of{' '}
           <Code>theme.css</Code>.
         </p>
+        <p className="text-sm">
+          None of them your colour? The{' '}
+          <Link to="/docs/customizer" className="underline underline-offset-4">
+            Customizer
+          </Link>{' '}
+          starts from any preset, takes your primary, radius and fonts, and writes the CSS.
+        </p>
       </Section>
 
       <Section id="npm" title="The npm stylesheet and the registry">

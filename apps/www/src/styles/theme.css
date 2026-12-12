@@ -2,7 +2,9 @@
    Shared by the docs site and the @joemark0008/medkit CSS build. */
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
+/* Radius and fonts are plain theme variables (not inline), so utilities reference them and a
+   preset, the customizer or an inline style can override them at runtime. */
+@theme {
   /* DESIGN.md radius scale → the Tailwind class each nova component uses. */
   --radius-sm: 3px; /* xs: accents */
   --radius-md: 4px; /* sm: menu items, small buttons (capped) */
@@ -11,6 +13,12 @@
   --radius-2xl: 12px;
   --radius-3xl: 16px;
   --radius-4xl: 9999px; /* pill: badges */
+  --font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading: var(--font-sans);
+}
+
+@theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -49,9 +57,6 @@
   --color-medkit-normal-soft: var(--medkit-normal-soft);
   --color-medkit-abnormal-soft: var(--medkit-abnormal-soft);
   --color-medkit-critical-soft: var(--medkit-critical-soft);
-  --font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-heading: var(--font-sans);
 }
 
 /* Hairline-only system: shadows exist for floating layers alone. */
