@@ -37,6 +37,9 @@ import labResultTableCardsDemoSource from '@/demos/lab-result-table-cards.tsx?ra
 import labResultTableCardsSource from '@registry/medkit/lab-result-table-cards/lab-result-table-cards.tsx?raw'
 import { AppointmentCardDemo } from '@/demos/appointment-card'
 import { BedBoardDemo } from '@/demos/bed-board'
+import { ClinicalNoteDemo } from '@/demos/clinical-note'
+import clinicalNoteDemoSource from '@/demos/clinical-note.tsx?raw'
+import clinicalNoteSource from '@registry/medkit/clinical-note/clinical-note.tsx?raw'
 import { OrderListDemo } from '@/demos/order-list'
 import orderListDemoSource from '@/demos/order-list.tsx?raw'
 import orderListSource from '@registry/medkit/order-list/order-list.tsx?raw'
@@ -1902,6 +1905,84 @@ const flagged = results.map((r) => ({ ...r, flag: r.flag ?? flagLabResult(r.valu
         name: '...props',
         type: "ComponentProps<'div'>",
         description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'clinical-note',
+    exportName: 'ClinicalNote',
+    title: 'Clinical Note',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'One note as a document: title or kind (progress, admission, discharge, consult, procedure, nursing), author and role, time, the status as a word (Draft, Signed, Amended) with signing and cosigning lines, tags, and the sections (SOAP or any headings) with paragraphs and line breaks kept. Optionally collapsible.',
+    dependsOn: ['badge', 'button', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: ClinicalNoteDemo,
+    demoSource: clinicalNoteDemoSource,
+    source: clinicalNoteSource,
+    usage: `import { ClinicalNote } from '@/components/clinical-note'
+import { soapSections } from '@/lib/medkit'
+
+<ClinicalNote
+  note={{
+    kind: 'progress',
+    author: 'Dr Rosa Reyes',
+    authorRole: 'Attending physician',
+    authoredAt: '2026-12-12T08:30:00Z',
+    status: 'signed',
+    signedAt: '2026-12-12T09:05:00Z',
+    sections: soapSections({
+      subjective: 'Feels better. Slept through the night.',
+      objective: 'Afebrile, HR 72, BP 118/76.',
+      assessment: 'Improving.',
+      plan: 'Continue current treatment.\\nReview tomorrow.',
+    }),
+  }}
+/>
+
+// in a note list: no frame, compact, collapsed until opened
+<ClinicalNote note={note} variant="plain" dense collapsible defaultCollapsed />`,
+    props: [
+      {
+        name: 'note',
+        type: 'ClinicalNoteRecord',
+        description:
+          'The note, from medkit-utils: title, kind, author, authorRole, authoredAt, status (draft | signed | amended; nothing shown when omitted), signedAt, cosigner, cosignedAt, amendedAt, tags, sections [{ heading, body }]. soapSections() builds the four SOAP sections.',
+        required: true,
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "Time zone for the times. Defaults to the browser's.",
+      },
+      {
+        name: 'collapsible',
+        type: 'boolean',
+        description:
+          'Adds a "Show note" / "Show less" control that hides the sections; the header stays.',
+      },
+      {
+        name: 'defaultCollapsed',
+        type: 'boolean',
+        description: 'Start collapsed (with collapsible).',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      { name: 'loading', type: 'boolean', description: 'Placeholder shapes and aria-busy.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame for sheets and print, or ring only. Classes are exported as clinicalNoteVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Tighter spacing and smaller text; signing lines and tags are dropped.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'article'>",
+        description: 'Forwarded to the root article; className is merged.',
       },
     ],
   },

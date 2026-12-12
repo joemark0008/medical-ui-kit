@@ -443,6 +443,27 @@
         }
       ],
       "categories": ["clinical"]
+    },
+    {
+      "name": "clinical-note",
+      "type": "registry:component",
+      "title": "Clinical Note",
+      "description": "One note as a document: kind or title, author and role, time, status as a word (Draft, Signed, Amended) with signing lines, tags, and sections (SOAP via soapSections or any headings) with paragraphs kept; collapsible; default/plain/outline looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/clinical-note/clinical-note.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
     }
   ]
 }

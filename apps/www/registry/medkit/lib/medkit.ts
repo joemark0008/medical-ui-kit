@@ -1234,3 +1234,83 @@ export function groupOrders(orders: Order[], by: 'kind' | 'status' = 'kind'): Or
     }))
     .filter((group) => group.orders.length > 0)
 }
+
+// ---------------------------------------------------------------------------------------------
+// Clinical note shared by the document items (note view, note lists). Sections are free text
+// with the record's headings; `soapSections` builds the common four.
+
+export type NoteKind =
+  'progress' | 'admission' | 'discharge' | 'consult' | 'procedure' | 'nursing' | 'other'
+
+export const noteKinds: readonly NoteKind[] = [
+  'progress',
+  'admission',
+  'discharge',
+  'consult',
+  'procedure',
+  'nursing',
+  'other',
+]
+
+export const noteKindLabel: Record<NoteKind, string> = {
+  progress: 'Progress note',
+  admission: 'Admission note',
+  discharge: 'Discharge summary',
+  consult: 'Consult note',
+  procedure: 'Procedure note',
+  nursing: 'Nursing note',
+  other: 'Note',
+}
+
+export type NoteStatus = 'draft' | 'signed' | 'amended'
+
+export const noteStatusLabel: Record<NoteStatus, string> = {
+  draft: 'Draft',
+  signed: 'Signed',
+  amended: 'Amended',
+}
+
+export interface NoteSection {
+  id?: string
+  heading: string
+  /** Plain text; blank lines separate paragraphs, single line breaks are kept. */
+  body: string
+}
+
+export interface ClinicalNoteRecord {
+  id?: string
+  /** Shown as the title; defaults to the kind's word ("Progress note"). */
+  title?: string
+  kind?: NoteKind
+  author: string
+  authorRole?: string
+  authoredAt: DateInput
+  /** The record's status; nothing is shown when omitted. */
+  status?: NoteStatus
+  signedAt?: DateInput
+  cosigner?: string
+  cosignedAt?: DateInput
+  amendedAt?: DateInput
+  sections: NoteSection[]
+  tags?: string[]
+}
+
+export interface SoapInput {
+  subjective?: string
+  objective?: string
+  assessment?: string
+  plan?: string
+}
+
+/** The four SOAP sections, in order, leaving out the ones that are empty. */
+export function soapSections(soap: SoapInput): NoteSection[] {
+  const entries: [keyof SoapInput, string][] = [
+    ['subjective', 'Subjective'],
+    ['objective', 'Objective'],
+    ['assessment', 'Assessment'],
+    ['plan', 'Plan'],
+  ]
+  return entries
+    .filter(([key]) => (soap[key] ?? '').trim().length > 0)
+    .map(([key, heading]) => ({ id: key, heading, body: (soap[key] ?? '').trim() }))
+}

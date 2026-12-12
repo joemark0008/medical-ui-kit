@@ -1,4 +1,8 @@
 import {
+  noteKindLabel,
+  noteKinds,
+  noteStatusLabel,
+  soapSections,
   groupOrders,
   orderKindLabel,
   orderKinds,
@@ -833,5 +837,29 @@ describe('order vocabulary and grouping', () => {
       ['completed', ['o4']],
     ])
     expect(groupOrders([], 'kind')).toEqual([])
+  })
+})
+
+describe('note vocabulary and soapSections', () => {
+  it('has a word for every kind and status', () => {
+    expect(noteKinds.map((k) => noteKindLabel[k])).toEqual([
+      'Progress note',
+      'Admission note',
+      'Discharge summary',
+      'Consult note',
+      'Procedure note',
+      'Nursing note',
+      'Note',
+    ])
+    expect(Object.values(noteStatusLabel)).toEqual(['Draft', 'Signed', 'Amended'])
+  })
+  it('builds the SOAP sections in order and skips empty ones', () => {
+    expect(
+      soapSections({ subjective: 'Feels better', plan: ' Home tomorrow ', objective: '  ' }),
+    ).toEqual([
+      { id: 'subjective', heading: 'Subjective', body: 'Feels better' },
+      { id: 'plan', heading: 'Plan', body: 'Home tomorrow' },
+    ])
+    expect(soapSections({})).toEqual([])
   })
 })
