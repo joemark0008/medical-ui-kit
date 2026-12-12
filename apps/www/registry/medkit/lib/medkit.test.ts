@@ -1,4 +1,11 @@
-import { ageFromDateOfBirth, formatAge, formatDate, formatDateTime, initials } from './medkit'
+import {
+  ageFromDateOfBirth,
+  formatAge,
+  formatDate,
+  formatDateTime,
+  initials,
+  patientStatusLabel,
+} from './medkit'
 
 const now = new Date('2026-12-12T00:00:00Z')
 
@@ -54,5 +61,17 @@ describe('initials', () => {
   it('handles a single name and blanks', () => {
     expect(initials('Cher')).toBe('C')
     expect(initials('   ')).toBe('')
+  })
+})
+
+describe('patientStatusLabel', () => {
+  it('has a word for every status', () => {
+    expect(Object.keys(patientStatusLabel).sort()).toEqual([
+      'active',
+      'admitted',
+      'deceased',
+      'inactive',
+    ])
+    expect(Object.values(patientStatusLabel).every((w) => w.length > 0)).toBe(true)
   })
 })

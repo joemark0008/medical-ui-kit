@@ -39,7 +39,7 @@
       "name": "medkit-utils",
       "type": "registry:lib",
       "title": "MedKit utilities",
-      "description": "Date, age and name helpers shared by MedKit components.",
+      "description": "Date, age and name helpers, plus the Patient record shared by the patient items.",
       "files": [
         {
           "path": "registry/medkit/lib/medkit.ts",
@@ -62,6 +62,27 @@
       "categories": ["patient"]
     },
     {
+      "name": "patient-card",
+      "type": "registry:component",
+      "title": "Patient Card",
+      "description": "Compact patient summary for lists, dashboards, search results and side panels: identity (avatar, name, sex, MRN, date of birth and age), flags in words (allergies, code status, isolation precautions, alerts), optional facts (PCP, payer, contact), a clickable card with an actions slot, default/plain/outline looks, dense and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/patient-card/patient-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
       "name": "patient-table",
       "type": "registry:component",
       "title": "Patient Table",
@@ -78,6 +99,21 @@
       "files": [
         {
           "path": "registry/medkit/patient-table/patient-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
+      "name": "patient-table-cards",
+      "type": "registry:component",
+      "title": "Patient Table (cards)",
+      "description": "Cards design of the patient table: the same patient list as a responsive grid of cards for touch screens, dashboards and narrow panels, with selection, actions, framed or plain looks and a dense mode.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["avatar", "badge", "skeleton", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/patient-table-cards/patient-table-cards.tsx",
           "type": "registry:component"
         }
       ],

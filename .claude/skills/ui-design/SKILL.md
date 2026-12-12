@@ -61,6 +61,16 @@ CLI, registry authoring): follow both; where its commands say `npx shadcn@latest
     variant passes the same tests. Density is a separate boolean `dense` (as in `allergy-list`),
     never a variant. Add a variant by adding a key to the map; the docs demo offers a switch so
     each look is visible. Reference: `patient-table`.
+11. **Designs, three levels.** Same structure, different skin: a `variant` (rule 10). Same
+    data, different arrangement, mostly shared code: a `layout` prop in the same file. A
+    genuinely different design (other structure, sub-parts or interactions): a **separate
+    item** named `<component>-<design>` (`patient-table-cards`), the way shadcn ships
+    `sidebar-01…16`. The designs share their record type from `@/lib/medkit` (`Patient`), so a
+    consumer swaps designs without reshaping data; each design has its own folder, tests,
+    demo, `registry.json` entry, npm export and changeset, plus its own `variant`/`dense`.
+    In `src/docs/registry.tsx` set `designOf: '<base>'` and `design: '<Label>'` (and `design`
+    on the base): the docs page then shows a Designs switcher and the sidebar nests them.
+    Reference: `patient-table` + `patient-table-cards`.
 
 ## Review checklist
 
@@ -70,6 +80,8 @@ CLI, registry authoring): follow both; where its commands say `npx shadcn@latest
 - [ ] Empty/loading/error handled.
 - [ ] Looks are `variant` keys in an exported `cva` map; density is `dense`; all variants share
       the same tests.
+- [ ] A different design is a separate `<component>-<design>` item on the shared record type,
+      with `designOf` in the docs manifest.
 - [ ] `registry.json`, docs manifest, demo and tests present; `npm run build` emits
       `public/r/<item>.json`.
 - [ ] Demo data fictional; copy makes no clinical claim.

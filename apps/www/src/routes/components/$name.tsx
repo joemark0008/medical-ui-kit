@@ -2,7 +2,7 @@ import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { CodeBlock } from '@/components/code-block'
 import { ComponentPreview } from '@/components/component-preview'
 import { Badge } from '@/components/ui/badge'
-import { docsCategories, findDocsItem } from '@/docs/registry'
+import { designFamily, docsCategories, findDocsItem } from '@/docs/registry'
 import { site } from '@/site'
 
 export const Route = createFileRoute('/components/$name')({
@@ -17,6 +17,7 @@ function ComponentPage() {
   const item = findDocsItem(name)
   if (!item) return null
   const category = docsCategories.find((c) => c.id === item.category)
+  const family = designFamily(item.name)
 
   return (
     <article className="flex flex-col gap-10">
@@ -26,6 +27,25 @@ function ComponentPage() {
         </p>
         <h1 className="type-display">{item.title}</h1>
         <p className="text-muted-foreground max-w-prose">{item.description}</p>
+        {family.length > 1 ? (
+          <nav aria-label="Designs" className="mt-2 flex flex-wrap items-center gap-2">
+            <span className="type-eyebrow">Designs</span>
+            <ul className="flex flex-wrap gap-1">
+              {family.map((design) => (
+                <li key={design.name}>
+                  <Link
+                    to="/components/$name"
+                    params={{ name: design.name }}
+                    className="text-muted-foreground hover:text-foreground hover:bg-accent focus-visible:ring-ring/50 rounded-lg border px-2.5 py-1 text-sm transition-colors focus-visible:ring-[3px] focus-visible:outline-none"
+                    activeProps={{ className: 'bg-accent text-accent-foreground border-primary' }}
+                  >
+                    {design.design ?? design.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
       </header>
 
       <ComponentPreview

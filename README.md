@@ -64,18 +64,27 @@ import { PatientBanner, PatientTable, VitalsCard } from '@joemark0008/medkit'
 
 ## Components
 
-| Item             | Type      | Description                                                                                                 |
-| ---------------- | --------- | ----------------------------------------------------------------------------------------------------------- |
-| `medkit-theme`   | theme     | Clinical status colours: `medkit-normal`, `-abnormal`, `-critical`                                          |
-| `medkit-utils`   | lib       | Age, date and initials helpers                                                                              |
-| `allergy-list`   | component | Allergies and intolerances sorted by severity, prominent when dangerous; explicit NKA / not-assessed states |
-| `patient-banner` | component | Patient identity header with MRN, DOB/age and allergy badges                                                |
-| `patient-table`  | component | Sortable patient list with selection, an actions column, and default/plain/striped/grid looks plus dense    |
-| `vitals-card`    | component | Vital-sign tiles with Normal/Low/High/Critical assessment                                                   |
+| Item                  | Type      | Description                                                                                                   |
+| --------------------- | --------- | ------------------------------------------------------------------------------------------------------------- |
+| `medkit-theme`        | theme     | Clinical status colours: `medkit-normal`, `-abnormal`, `-critical`                                            |
+| `medkit-utils`        | lib       | Age, date and initials helpers                                                                                |
+| `allergy-list`        | component | Allergies and intolerances sorted by severity, prominent when dangerous; explicit NKA / not-assessed states   |
+| `patient-banner`      | component | Patient identity header with MRN, DOB/age and allergy badges                                                  |
+| `patient-card`        | component | Compact patient summary: identity, safety flags in words (allergies, code status, precautions, alerts), facts |
+| `patient-table`       | component | Sortable patient list with selection, an actions column, and default/plain/striped/grid looks plus dense      |
+| `patient-table-cards` | component | Cards design of the patient table: the same list as a responsive card grid, same `Patient` record             |
+| `vitals-card`         | component | Vital-sign tiles with Normal/Low/High/Critical assessment                                                     |
+
+## Looks and designs
+
+Every item takes `variant` (looks from an exported `cva` map, e.g. `patientTableVariants`) and
+`dense`. A different arrangement of the same data ships as its own item named
+`<component>-<design>` (e.g. `patient-table-cards`), built on the same record type from
+`medkit-utils`, so you can swap designs without reshaping your data.
 
 ## Roadmap
 
-- Patient: `patient-card`, `patient-search`
+- Patient: `patient-search`
 - Clinical data: `medication-card`, `problem-list`,
   `lab-result-table`
 - Workflow: `appointment-card`, `triage-badge`, `encounter-timeline`

@@ -1,6 +1,6 @@
 /**
- * Shared helpers for MedKit components. Dates are compared on their UTC calendar day so an
- * ISO date string such as "1990-04-12" gives the same age in every time zone.
+ * Shared helpers and record types for MedKit components. Dates are compared on their UTC
+ * calendar day so an ISO date string such as "1990-04-12" gives the same age in every time zone.
  */
 
 export type DateInput = string | Date
@@ -75,4 +75,37 @@ export function formatDateTime(value: DateInput, locale = 'en-GB', timeZone?: st
     minute: '2-digit',
     timeZone,
   }).format(toDate(value))
+}
+
+// ---------------------------------------------------------------------------------------------
+// Patient record shared by the patient items (banner, table and its designs), so a consumer can
+// swap one design for another without reshaping their data.
+
+export type PatientSex = 'female' | 'male' | 'other' | 'unknown'
+
+export type PatientStatus = 'active' | 'inactive' | 'admitted' | 'deceased'
+
+export interface Patient {
+  /** Stable identifier, required by list items for keys and selection. */
+  id?: string
+  /** Full display name. */
+  name: string
+  /** Medical record number, shown verbatim. */
+  mrn: string
+  /** ISO date string ("1990-04-12") or Date. */
+  dateOfBirth: DateInput
+  sex?: PatientSex
+  photoUrl?: string
+  /** Known allergies; an empty list means "none known". Omit when unknown or not assessed. */
+  allergies?: string[]
+  lastVisit?: DateInput
+  status?: PatientStatus
+}
+
+/** Status words. Edit here to change them in every patient item. */
+export const patientStatusLabel: Record<PatientStatus, string> = {
+  active: 'Active',
+  inactive: 'Inactive',
+  admitted: 'Admitted',
+  deceased: 'Deceased',
 }

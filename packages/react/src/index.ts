@@ -3,5 +3,7 @@
 export * from '@registry/medkit/lib/medkit'
 export * from '@registry/medkit/allergy-list/allergy-list'
 export * from '@registry/medkit/patient-banner/patient-banner'
+export * from '@registry/medkit/patient-card/patient-card'
 export * from '@registry/medkit/patient-table/patient-table'
+export * from '@registry/medkit/patient-table-cards/patient-table-cards'
 export * from '@registry/medkit/vitals-card/vitals-card'

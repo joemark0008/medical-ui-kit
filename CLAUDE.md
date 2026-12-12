@@ -30,6 +30,9 @@ deployment on this server (Coolify, subdomain `medical-ui-kit.joemarkgimeno.com`
   (`<item>Variants`, `default` = house look, `data-variant` on the root) plus a `dense` boolean
   for density; variants never change structure or behaviour. See `patient-table` and the
   `ui-design` skill, rule 10.
+- A different design of a component (other arrangement or interactions, same data) is its own
+  item named `<component>-<design>` (e.g. `patient-table-cards`) on the shared record type from
+  `medkit-utils`, with `designOf` in `src/docs/registry.tsx`. Skill rule 11.
 - Demo data is fictional. No real patient data, ever, anywhere in the repo.
 - Node on the host comes from nvm (`. ~/.nvm/nvm.sh && nvm use 22`); the apt `/usr/bin/node`
   is 18 and too old for tsdown. Without sourcing nvm, run npm inside `node:22-alpine`

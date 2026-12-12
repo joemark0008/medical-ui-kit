@@ -2,9 +2,15 @@ import type { ComponentType } from 'react'
 import patientBannerSource from '@registry/medkit/patient-banner/patient-banner.tsx?raw'
 import patientBannerDemoSource from '@/demos/patient-banner.tsx?raw'
 import { PatientBannerDemo } from '@/demos/patient-banner'
+import { PatientCardDemo } from '@/demos/patient-card'
+import patientCardDemoSource from '@/demos/patient-card?raw'
+import patientCardSource from '@registry/medkit/patient-card/patient-card.tsx?raw'
 import patientTableSource from '@registry/medkit/patient-table/patient-table.tsx?raw'
 import patientTableDemoSource from '@/demos/patient-table.tsx?raw'
 import { PatientTableDemo } from '@/demos/patient-table'
+import patientTableCardsSource from '@registry/medkit/patient-table-cards/patient-table-cards.tsx?raw'
+import patientTableCardsDemoSource from '@/demos/patient-table-cards.tsx?raw'
+import { PatientTableCardsDemo } from '@/demos/patient-table-cards'
 import vitalsCardSource from '@registry/medkit/vitals-card/vitals-card.tsx?raw'
 import vitalsCardDemoSource from '@/demos/vitals-card.tsx?raw'
 import { VitalsCardDemo } from '@/demos/vitals-card'
@@ -48,6 +54,10 @@ export interface DocsItem {
   source: string
   usage: string
   props: DocsProp[]
+  /** Name of the base item this item is an alternative design of. */
+  designOf?: string
+  /** Short label in the Designs switcher ("Table", "Cards"). */
+  design?: string
 }
 
 export const docsItems: DocsItem[] = [
@@ -78,7 +88,7 @@ export const docsItems: DocsItem[] = [
     props: [
       {
         name: 'patient',
-        type: 'PatientBannerPatient',
+        type: 'PatientBannerPatient (the shared Patient record)',
         description: 'Name, MRN, date of birth, optional sex, photo and allergies.',
         required: true,
       },
@@ -169,11 +179,90 @@ export const docsItems: DocsItem[] = [
     ],
   },
   {
+    name: 'patient-card',
+    exportName: 'PatientCard',
+    title: 'Patient Card',
+    type: 'component',
+    category: 'patient',
+    description:
+      'Compact patient summary for lists, dashboards, search results and side panels: identity, safety flags in words (allergies, code status, precautions, alerts) and a few facts. Clickable as a whole, with an actions slot.',
+    dependsOn: ['avatar', 'badge', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: PatientCardDemo,
+    demoSource: patientCardDemoSource,
+    source: patientCardSource,
+    usage: `import { PatientCard } from '@/components/patient-card'
+
+<PatientCard
+  patient={{
+    name: 'Maria Clara Santos',
+    mrn: 'MRN-00042',
+    dateOfBirth: '1990-04-12',
+    sex: 'female',
+    allergies: ['Penicillin', 'Latex'],
+    codeStatus: 'dnr',
+    precautions: ['airborne'],
+    alerts: ['Falls risk'],
+    primaryCareProvider: 'Dr. A. Reyes',
+  }}
+  onSelect={(patient) => openChart(patient)}
+  actions={<Button variant="outline" size="sm">Open</Button>}
+/>
+
+// in a long list: tighter, no facts
+<PatientCard patient={patient} variant="outline" dense onSelect={openChart} />`,
+    props: [
+      {
+        name: 'patient',
+        type: 'PatientCardPatient',
+        description:
+          'The shared Patient record plus codeStatus, precautions, alerts, primaryCareProvider, payer and contact.',
+        required: true,
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look of the card, from patientCardVariants. Default: framed card.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Tighter spacing, smaller avatar, no date of birth line and no facts.',
+      },
+      {
+        name: 'onSelect',
+        type: '(patient) => void',
+        description: 'Makes the whole card a button (click, Enter, Space).',
+      },
+      {
+        name: 'actions',
+        type: 'ReactNode',
+        description: 'Rendered at the end of the identity row; never triggers onSelect.',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder shapes instead of the patient.',
+      },
+      {
+        name: 'maxAllergies',
+        type: 'number',
+        description: 'Allergen names shown before "+N". Default 3.',
+      },
+      { name: 'now', type: 'Date', description: 'Reference date for the age. Defaults to today.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
     name: 'patient-table',
     exportName: 'PatientTable',
     title: 'Patient Table',
     type: 'component',
     category: 'patient',
+    design: 'Table',
     description:
       'Sortable patient list with identity, age, allergies, last visit and status; keyboard-accessible row selection, an optional actions column, and framed, plain, striped or grid looks with a dense mode.',
     dependsOn: ['avatar', 'badge', 'button', 'skeleton', 'table', 'medkit-utils'],
@@ -262,6 +351,85 @@ export const docsItems: DocsItem[] = [
     ],
   },
   {
+    name: 'patient-table-cards',
+    exportName: 'PatientTableCards',
+    title: 'Patient Table (cards)',
+    type: 'component',
+    category: 'patient',
+    designOf: 'patient-table',
+    design: 'Cards',
+    description:
+      'Cards design of the patient table: the same patient list as a responsive grid of cards for touch screens, dashboards and narrow panels. Same Patient record as the table, so you can swap one for the other.',
+    dependsOn: ['avatar', 'badge', 'skeleton', 'medkit-utils'],
+    demo: PatientTableCardsDemo,
+    demoSource: patientTableCardsDemoSource,
+    source: patientTableCardsSource,
+    usage: `import { PatientTableCards } from '@/components/patient-table-cards'
+
+<PatientTableCards
+  patients={patients}
+  selectedId={selectedId}
+  onSelect={(patient) => setSelectedId(patient.id)}
+  renderActions={(patient) => <Button size="sm" variant="outline">Open</Button>}
+/>
+
+// a dashboard: flat tiles, small
+<PatientTableCards patients={patients} variant="plain" dense />`,
+    props: [
+      {
+        name: 'patients',
+        type: 'PatientTableCardsPatient[]',
+        description:
+          'Cards to show: the shared Patient record (id, name, mrn, dateOfBirth, optional sex, photoUrl, allergies, lastVisit, status).',
+        required: true,
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain'",
+        description:
+          'Look of the cards: framed (default) or flat tiles. Classes are exported as patientTableCardsVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Smaller cards: no avatar or detail list, allergies inline.',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Shows placeholder cards and marks the list busy.',
+      },
+      {
+        name: 'loadingCards',
+        type: 'number',
+        description: 'Placeholder cards while loading. Defaults to 6.',
+      },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description: 'Shown when there are no patients. Defaults to "No patients".',
+      },
+      {
+        name: 'label',
+        type: 'string',
+        description: 'Accessible name of the list. Defaults to "Patients".',
+      },
+      { name: 'selectedId', type: 'string', description: 'Card marked as selected.' },
+      {
+        name: 'onSelect',
+        type: '(patient) => void',
+        description: 'Makes cards interactive: the name becomes a button covering the card.',
+      },
+      {
+        name: 'renderActions',
+        type: '(patient) => ReactNode',
+        description: 'Actions at the foot of each card; clicks inside do not select it.',
+      },
+      { name: 'now', type: 'Date', description: 'Reference date for ages. Defaults to today.' },
+      { name: '...props', type: "ComponentProps<'ul'>", description: 'Forwarded to the list.' },
+    ],
+  },
+  {
     name: 'vitals-card',
     exportName: 'VitalsCard',
     title: 'Vitals Card',
@@ -335,4 +503,15 @@ export const docsItems: DocsItem[] = [
 
 export function findDocsItem(name: string): DocsItem | undefined {
   return docsItems.find((item) => item.name === name)
+}
+
+/** The base item and all its designs, base first; just the item itself when it has none. */
+export function designFamily(name: string): DocsItem[] {
+  const root = findDocsItem(name)?.designOf ?? name
+  return docsItems.filter((item) => item.name === root || item.designOf === root)
+}
+
+/** Alternative designs of a base item. */
+export function designsOf(name: string): DocsItem[] {
+  return docsItems.filter((item) => item.designOf === name)
 }
