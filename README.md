@@ -95,7 +95,8 @@ Every item takes `variant` (looks from an exported `cva` map, e.g. `patientTable
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md). Phase 2 (the clinical core) is complete; what comes next is listed under phase 3 there.
+See [ROADMAP.md](ROADMAP.md). Phase 2 (the clinical core) is live. Phase 3, in order:
+`bed-board`, `task-list`, `care-team-card`, `order-list`, `clinical-note`, `vitals-chart`.
 
 ## Develop
 

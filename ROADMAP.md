@@ -40,15 +40,25 @@ ones first.
 | 9   | `medication-list-table`  | clinical | Table design of the medication list for MAR-style screens: same `Medication[]`, columns for dose/route/frequency, sortable.                                                        | `Medication`                 | live   |
 | 10  | `lab-result-table-cards` | clinical | Cards design of lab results for phones and side panels: one card per test with value, range bar and flag word.                                                                     | `LabResult`                  | live   |
 
-## Phase 3 - later
+## Phase 3 - workflow surfaces, documents and the first chart (build queue, in order)
 
-Not scheduled. Candidates, roughly in order of pull:
+Scheduled 2026-12-12 after phase 2 shipped. Same rules: shared record types first, one commit
+per item, `variant` + `dense` on every item.
 
-- Charts: `vitals-chart` (trend lines with reference bands), `growth-chart`, `fluid-balance`.
-- Workflow surfaces: `bed-board`, `schedule-grid`, `task-list` (nursing tasks), `care-team-card`.
-- Documents: `clinical-note` (SOAP sections), `order-list`, `discharge-summary`.
-- Forms: `intake-form`, `consent-form`, `vitals-entry` (shadcn `form` + `react-hook-form`).
-- Listing in the shadcn registry directory.
+| #   | Item             | Category | Serves                                                                                                                                                                                   | Shared type (`medkit-utils`)  | Status |
+| --- | ---------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | ------ |
+| 1   | `bed-board`      | workflow | A unit's beds as a grid grouped by bay: bed label, status (occupied/empty/cleaning/blocked/reserved) as icon + word, patient identity, triage badge, length of stay; counts; selectable. | `Bed`                         | queued |
+| 2   | `task-list`      | workflow | Nursing and ward tasks: title, patient, kind, due time, priority (routine/urgent/stat) in words, assignee; grouped overdue/due/later/done; checkbox to complete; selectable.             | `Task`                        | queued |
+| 3   | `care-team-card` | workflow | The patient's care team: name, role, specialty, service, primary and on-call in words, contact lines; primary first; actions slot.                                                       | `CareTeamMember`              | queued |
+| 4   | `order-list`     | clinical | Active orders: kind (medication/lab/imaging/procedure/diet/nursing/consult), name, detail, priority (routine/urgent/stat) and status in words, ordered by/at; grouped by kind.           | `Order`                       | queued |
+| 5   | `clinical-note`  | clinical | One note as a document: kind, author, time, status (draft/signed/amended) in words, cosigner; sections (SOAP or any headings) with preserved line breaks; collapsible.                   | `ClinicalNote`, `NoteSection` | queued |
+| 6   | `vitals-chart`   | clinical | Trend of one vital over time on the shadcn `chart` primitive: line with points, reference range band, critical bounds, flagged points in words in the tooltip; period and `now`.         | `VitalRange` (vitals-card)    | queued |
+
+## Phase 4 - later
+
+Not scheduled. Candidates: `growth-chart`, `fluid-balance`, `schedule-grid`, `discharge-summary`,
+forms (`intake-form`, `consent-form`, `vitals-entry` on shadcn `form` + `react-hook-form`), and
+listing in the shadcn registry directory.
 
 ## Rules of the queue
 
