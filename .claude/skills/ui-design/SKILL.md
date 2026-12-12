@@ -53,6 +53,14 @@ CLI, registry authoring): follow both; where its commands say `npx shadcn@latest
 9. **shadcn conventions** from the `shadcn` skill apply: `gap-*` not `space-*`, `size-*` for
    equal dimensions, `data-icon` on icons inside `Button`, `Skeleton` for loading, `Badge` for
    status, full `Card` composition (`CardHeader`/`CardTitle`/`CardAction`/`CardContent`).
+10. **Variants, the shadcn way.** When an item needs more than one look (a patient table as a
+    framed card, a plain embed, zebra rows, a grid), express it as a `variant` prop backed by a
+    `cva` map exported as `<item>Variants` (like `buttonVariants`), typed with `VariantProps`,
+    with `default` = the house look. Put `data-variant` on the root. A variant changes surfaces,
+    rules and spacing only: columns, copy, semantics and behaviour stay identical, and every
+    variant passes the same tests. Density is a separate boolean `dense` (as in `allergy-list`),
+    never a variant. Add a variant by adding a key to the map; the docs demo offers a switch so
+    each look is visible. Reference: `patient-table`.
 
 ## Review checklist
 
@@ -60,6 +68,8 @@ CLI, registry authoring): follow both; where its commands say `npx shadcn@latest
 - [ ] Only shadcn primitives and theme tokens; status states have a text/icon cue.
 - [ ] Tests use `getByRole`/`getByLabelText`; keyboard path covered for interactive items.
 - [ ] Empty/loading/error handled.
+- [ ] Looks are `variant` keys in an exported `cva` map; density is `dense`; all variants share
+      the same tests.
 - [ ] `registry.json`, docs manifest, demo and tests present; `npm run build` emits
       `public/r/<item>.json`.
 - [ ] Demo data fictional; copy makes no clinical claim.

@@ -60,6 +60,12 @@ implementation; no shared base component until a third item needs the same thing
   Importing anything from `apps/www/src/` is prohibited and fenced by ESLint.
 - Shared helpers go in the `medkit-utils` lib item (`registry/medkit/lib/medkit.ts`), which
   items depend on rather than duplicating code.
+- Every item that needs more than one look exposes it as a `variant` prop backed by a `cva`
+  map exported as `<item>Variants` (shadcn's `buttonVariants` pattern), with `default` as the
+  house look and `data-variant` on the root. A variant changes surfaces, rules and spacing
+  only: structure, copy, semantics and behaviour are identical across variants and share the
+  same tests. Density is a separate boolean `dense`, never a variant. Reference:
+  `patient-table`; details in the `ui-design` skill.
 - Theme tokens are declared once in `medkit-theme` (registry.json `cssVars`) and mirrored in
   `src/styles/app.css` for the docs site; both MUST change together.
 - Every item ships with: source, tests, a `registry.json` entry, a manifest entry in
@@ -96,4 +102,4 @@ This constitution supersedes other conventions in this repository. Amendments ar
 that updates this file, states the rationale and bumps the version below. Reviews verify
 compliance; deviations are recorded in the plan's Complexity Tracking table.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-12
+**Version**: 1.1.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-12

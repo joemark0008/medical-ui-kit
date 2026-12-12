@@ -175,7 +175,7 @@ export const docsItems: DocsItem[] = [
     type: 'component',
     category: 'patient',
     description:
-      'Sortable patient list with identity, age, allergies, last visit and status; keyboard-accessible row selection and an optional actions column.',
+      'Sortable patient list with identity, age, allergies, last visit and status; keyboard-accessible row selection, an optional actions column, and framed, plain, striped or grid looks with a dense mode.',
     dependsOn: ['avatar', 'badge', 'button', 'skeleton', 'table', 'medkit-utils'],
     demo: PatientTableDemo,
     demoSource: patientTableDemoSource,
@@ -188,7 +188,13 @@ export const docsItems: DocsItem[] = [
   onSelect={(patient) => setSelectedId(patient.id)}
   defaultSort={{ key: 'name', direction: 'asc' }}
   renderActions={(patient) => <Button size="sm" variant="outline">Open</Button>}
-/>`,
+/>
+
+// a long worklist: zebra rows, one line each
+<PatientTable patients={patients} variant="striped" dense />
+
+// inside your own Card: no frame
+<PatientTable patients={patients} variant="plain" />`,
     props: [
       {
         name: 'patients',
@@ -211,6 +217,18 @@ export const docsItems: DocsItem[] = [
         name: 'emptyMessage',
         type: 'ReactNode',
         description: 'Shown when there are no patients. Defaults to "No patients".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'striped' | 'grid'",
+        description:
+          'Look of the table: framed card (default), no frame for embedding, zebra rows, or a shaded header with column rules. Columns and behaviour are the same in all four. Classes are exported as patientTableVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description:
+          'One line per row: smaller type, tighter cells, no avatar, sex or date of birth. Combines with any variant.',
       },
       { name: 'caption', type: 'ReactNode', description: 'Table caption.' },
       { name: 'selectedId', type: 'string', description: 'Row marked as selected.' },

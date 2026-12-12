@@ -2,8 +2,18 @@ import { useState } from 'react'
 import {
   PatientTable,
   type PatientTablePatient,
+  type PatientTableVariant,
 } from '@registry/medkit/patient-table/patient-table'
 import { Button } from '@/components/ui/button'
+import { Toggle } from '@/components/ui/toggle'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+
+const variants: { id: PatientTableVariant; label: string }[] = [
+  { id: 'default', label: 'Default' },
+  { id: 'plain', label: 'Plain' },
+  { id: 'striped', label: 'Striped' },
+  { id: 'grid', label: 'Grid' },
+]
 
 // Fictional patients.
 const patients: PatientTablePatient[] = [
@@ -59,12 +69,38 @@ const patients: PatientTablePatient[] = [
 
 export function PatientTableDemo() {
   const [selectedId, setSelectedId] = useState<string | undefined>('p2')
+  const [variant, setVariant] = useState<PatientTableVariant>('default')
+  const [dense, setDense] = useState(false)
   const selected = patients.find((p) => p.id === selectedId)
 
   return (
     <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <ToggleGroup
+          type="single"
+          size="sm"
+          variant="outline"
+          spacing={0}
+          aria-label="Table look"
+          value={variant}
+          onValueChange={(value) => {
+            if (value) setVariant(value as PatientTableVariant)
+          }}
+        >
+          {variants.map((v) => (
+            <ToggleGroupItem key={v.id} value={v.id}>
+              {v.label}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+        <Toggle size="sm" variant="outline" pressed={dense} onPressedChange={setDense}>
+          Dense
+        </Toggle>
+      </div>
       <PatientTable
         patients={patients}
+        variant={variant}
+        dense={dense}
         selectedId={selectedId}
         onSelect={(patient) => setSelectedId(patient.id)}
         defaultSort={{ key: 'name', direction: 'asc' }}

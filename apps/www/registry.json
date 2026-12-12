@@ -65,7 +65,8 @@
       "name": "patient-table",
       "type": "registry:component",
       "title": "Patient Table",
-      "description": "Sortable patient list with identity, age, allergies, last visit and status; keyboard-accessible row selection and an optional actions column.",
+      "description": "Sortable patient list with identity, age, allergies, last visit and status; keyboard-accessible row selection, an optional actions column, and framed, plain, striped or grid looks with a dense mode.",
+      "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "avatar",
         "badge",
