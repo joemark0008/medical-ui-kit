@@ -66,6 +66,28 @@ import patientSearchSource from '@registry/medkit/patient-search/patient-search.
 import immunizationListDemoSource from '@/demos/immunization-list.tsx?raw'
 import immunizationListSource from '@registry/medkit/immunization-list/immunization-list.tsx?raw'
 
+import { AppSidebarDemo } from '@/demos/app-sidebar'
+import appSidebarDemoSource from '@/demos/app-sidebar.tsx?raw'
+import appSidebarSource from '@registry/medkit/app-sidebar/app-sidebar.tsx?raw'
+import { AppSidebarRailDemo } from '@/demos/app-sidebar-rail'
+import appSidebarRailDemoSource from '@/demos/app-sidebar-rail.tsx?raw'
+import appSidebarRailSource from '@registry/medkit/app-sidebar-rail/app-sidebar-rail.tsx?raw'
+import { AppSidebarPatientDemo } from '@/demos/app-sidebar-patient'
+import appSidebarPatientDemoSource from '@/demos/app-sidebar-patient.tsx?raw'
+import appSidebarPatientSource from '@registry/medkit/app-sidebar-patient/app-sidebar-patient.tsx?raw'
+import { DashboardShellDemo } from '@/demos/dashboard-shell'
+import dashboardShellDemoSource from '@/demos/dashboard-shell.tsx?raw'
+import dashboardShellSource from '@registry/medkit/dashboard-shell/dashboard-shell.tsx?raw'
+import { DashboardShellTopnavDemo } from '@/demos/dashboard-shell-topnav'
+import dashboardShellTopnavDemoSource from '@/demos/dashboard-shell-topnav.tsx?raw'
+import dashboardShellTopnavSource from '@registry/medkit/dashboard-shell-topnav/dashboard-shell-topnav.tsx?raw'
+import { DashboardShellSplitDemo } from '@/demos/dashboard-shell-split'
+import dashboardShellSplitDemoSource from '@/demos/dashboard-shell-split.tsx?raw'
+import dashboardShellSplitSource from '@registry/medkit/dashboard-shell-split/dashboard-shell-split.tsx?raw'
+import { StatCardDemo } from '@/demos/stat-card'
+import statCardDemoSource from '@/demos/stat-card.tsx?raw'
+import statCardSource from '@registry/medkit/stat-card/stat-card.tsx?raw'
+
 export interface DocsProp {
   name: string
   type: string
@@ -80,6 +102,7 @@ export interface DocsCategory {
 
 /** Sidebar groups, in display order. Items name one of these by id. */
 export const docsCategories: DocsCategory[] = [
+  { id: 'shell', title: 'App shell' },
   { id: 'patient', title: 'Patient' },
   { id: 'clinical', title: 'Clinical data' },
   { id: 'workflow', title: 'Workflow' },
@@ -102,6 +125,11 @@ export interface DocsItem {
   source: string
   usage: string
   props: DocsProp[]
+  /**
+   * Fixed preview height in px for full-page demos (shells, sidebars): the frame no longer
+   * grows with the content and the preview page drops its padding.
+   */
+  previewHeight?: number
   /** Name of the base item this item is an alternative design of. */
   designOf?: string
   /** Short label in the Designs switcher ("Table", "Cards"). */
@@ -2086,6 +2114,481 @@ import { soapSections } from '@/lib/medkit'
         name: '...props',
         type: "ComponentProps<'figure'>",
         description: 'Forwarded to the root figure; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'app-sidebar',
+    exportName: 'AppSidebar',
+    title: 'App Sidebar',
+    type: 'component',
+    category: 'shell',
+    design: 'Sections',
+    previewHeight: 560,
+    description:
+      "The application's primary navigation on the shadcn sidebar: grouped links with icons and counts, one level of collapsible sections, the product at the top and the signed-in user with a menu at the bottom. Collapses to icons on a desktop and opens as a drawer on a phone. Needs a SidebarProvider; the dashboard shells provide one.",
+    dependsOn: ['sidebar', 'collapsible', 'dropdown-menu', 'avatar', 'tooltip', 'medkit-utils'],
+    demo: AppSidebarDemo,
+    demoSource: appSidebarDemoSource,
+    source: appSidebarSource,
+    usage: `import { AppSidebar } from '@/components/app-sidebar'
+import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
+
+<SidebarProvider>
+  <AppSidebar
+    brand={{ name: 'MedKit Clinic', tagline: 'Ward 3', icon: Stethoscope }}
+    groups={[
+      {
+        label: 'Clinical',
+        items: [
+          { id: 'patients', label: 'Patients', href: '/patients', icon: Users, badge: 28 },
+          { id: 'results', label: 'Results', icon: FlaskConical, items: [
+            { id: 'labs', label: 'Labs', href: '/results/labs' },
+          ] },
+        ],
+      },
+    ]}
+    user={{ name: 'Dr. A. Reyes', role: 'Attending' }}
+    userMenu={[{ id: 'signout', label: 'Sign out' }]}
+    activeId="patients"
+    onNavigate={(item, event) => { event.preventDefault(); navigate(item.href) }}
+  />
+  <SidebarInset>
+    <SidebarTrigger />
+    …
+  </SidebarInset>
+</SidebarProvider>
+
+// floating card, small rows
+<AppSidebar variant="floating" dense … />`,
+    props: [
+      {
+        name: 'brand',
+        type: 'AppBrand',
+        description: 'Name, tagline, icon and optional href shown at the top.',
+        required: true,
+      },
+      {
+        name: 'groups',
+        type: 'NavGroup[]',
+        description:
+          'Groups of NavItems: id, label, href, icon, badge, items (one level), disabled.',
+        required: true,
+      },
+      {
+        name: 'user',
+        type: 'AppUser',
+        description: 'Signed-in person in the footer, with a menu of userMenu items.',
+      },
+      { name: 'userMenu', type: 'NavItem[]', description: 'Items of the user menu.' },
+      {
+        name: 'activeId',
+        type: 'string',
+        description: 'Id of the current item: marked aria-current and highlighted.',
+      },
+      {
+        name: 'onNavigate',
+        type: '(item, event) => void',
+        description:
+          'Called on activation of any item; links keep their href, so call preventDefault for a router.',
+      },
+      {
+        name: 'collapsible',
+        type: "'icon' | 'offcanvas' | 'none'",
+        description: 'How it collapses. Default: icon.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'floating' | 'inset'",
+        description: 'Look, from appSidebarVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller type and shorter rows.' },
+      {
+        name: '...props',
+        type: 'ComponentProps<typeof Sidebar>',
+        description: 'Forwarded to the shadcn Sidebar (side, className).',
+      },
+    ],
+  },
+  {
+    name: 'app-sidebar-rail',
+    exportName: 'AppSidebarRail',
+    title: 'App Sidebar (rail)',
+    type: 'component',
+    category: 'shell',
+    designOf: 'app-sidebar',
+    design: 'Rail',
+    previewHeight: 560,
+    description:
+      'Rail design of the app sidebar: a narrow column of icon-only items that never expands, for monitor walls, kiosks and tablets. Labels live in tooltips and accessible names; groups are separated by rules; sub-items are not shown.',
+    dependsOn: ['sidebar', 'dropdown-menu', 'avatar', 'tooltip', 'medkit-utils'],
+    demo: AppSidebarRailDemo,
+    demoSource: appSidebarRailDemoSource,
+    source: appSidebarRailSource,
+    usage: `import { AppSidebarRail } from '@/components/app-sidebar-rail'
+
+<SidebarProvider>
+  <AppSidebarRail brand={brand} groups={groups} user={user} activeId="patients" onNavigate={go} />
+  <SidebarInset>…</SidebarInset>
+</SidebarProvider>
+
+// a floating rail
+<AppSidebarRail variant="floating" … />`,
+    props: [
+      {
+        name: 'brand',
+        type: 'AppBrand',
+        description: 'Icon tile at the top, named by brand.name.',
+        required: true,
+      },
+      {
+        name: 'groups',
+        type: 'NavGroup[]',
+        description: 'Top-level items of each group; sub-items are ignored.',
+        required: true,
+      },
+      {
+        name: 'user',
+        type: 'AppUser',
+        description: 'Avatar at the bottom with a menu of userMenu items.',
+      },
+      { name: 'userMenu', type: 'NavItem[]', description: 'Items of the user menu.' },
+      {
+        name: 'activeId',
+        type: 'string',
+        description: 'Id of the current item: marked aria-current and highlighted.',
+      },
+      {
+        name: 'onNavigate',
+        type: '(item, event) => void',
+        description:
+          'Called on activation of any item; links keep their href, so call preventDefault for a router.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'floating' | 'plain'",
+        description: 'Look, from appSidebarRailVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller buttons.' },
+      {
+        name: '...props',
+        type: 'ComponentProps<typeof Sidebar>',
+        description: 'Forwarded to the shadcn Sidebar.',
+      },
+    ],
+  },
+  {
+    name: 'app-sidebar-patient',
+    exportName: 'AppSidebarPatient',
+    title: 'App Sidebar (patient)',
+    type: 'component',
+    category: 'shell',
+    designOf: 'app-sidebar',
+    design: 'Patient',
+    previewHeight: 560,
+    description:
+      "Patient design of the app sidebar for the chart: the patient at the top (avatar, name, MRN, age, sex and an explicit allergy line), the chart's sections with counts, a way back to the list and the signed-in user. Same Patient record as the other patient items.",
+    dependsOn: ['sidebar', 'avatar', 'tooltip', 'app-sidebar', 'medkit-utils', 'medkit-theme'],
+    demo: AppSidebarPatientDemo,
+    demoSource: appSidebarPatientDemoSource,
+    source: appSidebarPatientSource,
+    usage: `import { AppSidebarPatient } from '@/components/app-sidebar-patient'
+
+<SidebarProvider>
+  <AppSidebarPatient
+    patient={patient}
+    sections={[
+      { id: 'summary', label: 'Summary', href: '/chart/' + patient.id, icon: ClipboardList },
+      { id: 'meds', label: 'Medications', href: '/chart/' + patient.id + '/meds', icon: Pill, badge: 6 },
+    ]}
+    activeId="summary"
+    backHref="/patients"
+    user={user}
+  />
+  <SidebarInset>…</SidebarInset>
+</SidebarProvider>`,
+    props: [
+      {
+        name: 'patient',
+        type: 'Patient',
+        description: 'The shared Patient record: name, mrn, dateOfBirth, sex, photoUrl, allergies.',
+        required: true,
+      },
+      { name: 'sections', type: 'NavItem[]', description: 'Chart sections; badge is the count.' },
+      {
+        name: 'sectionsLabel',
+        type: 'string',
+        description: 'Heading of the sections. Default: Chart.',
+      },
+      {
+        name: 'activeId',
+        type: 'string',
+        description: 'Id of the current item: marked aria-current and highlighted.',
+      },
+      {
+        name: 'onNavigate',
+        type: '(item, event) => void',
+        description:
+          'Called on activation of any item; links keep their href, so call preventDefault for a router.',
+      },
+      {
+        name: 'onBack',
+        type: '(event) => void',
+        description: 'Back control handler; a button when no backHref.',
+      },
+      { name: 'backHref', type: 'string', description: 'Makes the back control a link.' },
+      { name: 'backLabel', type: 'string', description: 'Default: Back to patients.' },
+      {
+        name: 'user',
+        type: 'AppUser',
+        description: 'Signed-in person with a menu of userMenu items.',
+      },
+      { name: 'now', type: 'Date', description: 'Reference date for the age. Defaults to today.' },
+      {
+        name: 'collapsible',
+        type: "'icon' | 'offcanvas' | 'none'",
+        description: 'How it collapses. Default: icon.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'floating' | 'inset'",
+        description: 'Look, from appSidebarPatientVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller type and shorter rows.' },
+    ],
+  },
+  {
+    name: 'dashboard-shell',
+    exportName: 'DashboardShell',
+    title: 'Dashboard Shell',
+    type: 'component',
+    category: 'shell',
+    design: 'Sidebar',
+    previewHeight: 560,
+    description:
+      'The page frame of an application: your sidebar on the left, a header with the sidebar toggle, breadcrumbs, the page title and page actions, and the content in main. Provides the SidebarProvider.',
+    dependsOn: ['sidebar', 'breadcrumb', 'separator', 'medkit-utils'],
+    demo: DashboardShellDemo,
+    demoSource: dashboardShellDemoSource,
+    source: dashboardShellSource,
+    usage: `import { DashboardShell } from '@/components/dashboard-shell'
+import { AppSidebar } from '@/components/app-sidebar'
+
+<DashboardShell
+  sidebar={<AppSidebar brand={brand} groups={groups} user={user} activeId="patients" />}
+  crumbs={[{ label: 'Ward 3', href: '/ward-3' }, { label: 'Today' }]}
+  title="Ward dashboard"
+  actions={<Button size="sm">New patient</Button>}
+>
+  <StatCard stat={census} />
+  <PatientTable patients={patients} />
+</DashboardShell>
+
+// content in a rounded panel, pair with an inset sidebar
+<DashboardShell variant="inset" sidebar={<AppSidebar variant="inset" … />}>…</DashboardShell>`,
+    props: [
+      { name: 'sidebar', type: 'ReactNode', description: 'An AppSidebar or any shadcn Sidebar.' },
+      {
+        name: 'crumbs',
+        type: 'Crumb[]',
+        description: 'Breadcrumb trail; the last one is the current page.',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Page heading (h1) in the header.' },
+      { name: 'actions', type: 'ReactNode', description: 'Page actions at the end of the header.' },
+      { name: 'children', type: 'ReactNode', description: 'Page content, inside main.' },
+      {
+        name: 'defaultOpen',
+        type: 'boolean',
+        description: 'Whether the sidebar starts open. Default: true.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'inset' | 'contained'",
+        description: 'Look, from dashboardShellVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Shorter header and tighter padding.' },
+      {
+        name: '...props',
+        type: 'ComponentProps<typeof SidebarProvider>',
+        description: 'Forwarded to the provider (open, onOpenChange, className).',
+      },
+    ],
+  },
+  {
+    name: 'dashboard-shell-topnav',
+    exportName: 'DashboardShellTopnav',
+    title: 'Dashboard Shell (top nav)',
+    type: 'component',
+    category: 'shell',
+    designOf: 'dashboard-shell',
+    design: 'Top nav',
+    previewHeight: 560,
+    description:
+      'Top-nav design of the dashboard shell: a horizontal navigation bar with brand, items and the user instead of a sidebar, for small applications and portals. Items move into a drawer on small screens; optional breadcrumbs, title and actions row; content in main.',
+    dependsOn: ['sheet', 'dropdown-menu', 'avatar', 'button', 'dashboard-shell', 'medkit-utils'],
+    demo: DashboardShellTopnavDemo,
+    demoSource: dashboardShellTopnavDemoSource,
+    source: dashboardShellTopnavSource,
+    usage: `import { DashboardShellTopnav } from '@/components/dashboard-shell-topnav'
+
+<DashboardShellTopnav
+  brand={{ name: 'MedKit Clinic', href: '/', icon: Stethoscope }}
+  items={[
+    { id: 'patients', label: 'Patients', href: '/patients', icon: Users },
+    { id: 'schedule', label: 'Schedule', href: '/schedule', icon: CalendarDays },
+  ]}
+  user={user}
+  activeId="patients"
+  crumbs={[{ label: 'Ward 3', href: '/ward-3' }, { label: 'Today' }]}
+  title="Ward dashboard"
+>
+  …
+</DashboardShellTopnav>`,
+    props: [
+      {
+        name: 'brand',
+        type: 'AppBrand',
+        description: 'Brand at the start of the bar; a link when it has an href.',
+        required: true,
+      },
+      { name: 'items', type: 'NavItem[]', description: 'Navigation items (flat).', required: true },
+      { name: 'user', type: 'AppUser', description: 'User menu at the end of the bar.' },
+      { name: 'userMenu', type: 'NavItem[]', description: 'Items of the user menu.' },
+      {
+        name: 'activeId',
+        type: 'string',
+        description: 'Id of the current item: marked aria-current and highlighted.',
+      },
+      {
+        name: 'onNavigate',
+        type: '(item, event) => void',
+        description:
+          'Called on activation of any item; links keep their href, so call preventDefault for a router.',
+      },
+      { name: 'crumbs', type: 'Crumb[]', description: 'Breadcrumb trail in the page row.' },
+      { name: 'title', type: 'ReactNode', description: 'Page heading (h1) in the page row.' },
+      { name: 'actions', type: 'ReactNode', description: 'Page actions in the page row.' },
+      { name: 'children', type: 'ReactNode', description: 'Page content, inside main.' },
+      {
+        name: 'variant',
+        type: "'default' | 'inset' | 'contained'",
+        description: 'Look, from dashboardShellTopnavVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Shorter bars and tighter padding.' },
+    ],
+  },
+  {
+    name: 'dashboard-shell-split',
+    exportName: 'DashboardShellSplit',
+    title: 'Dashboard Shell (split)',
+    type: 'component',
+    category: 'shell',
+    designOf: 'dashboard-shell',
+    design: 'Split',
+    previewHeight: 560,
+    description:
+      'Split design of the dashboard shell: sidebar, header, then a list pane beside a detail pane, the worklist-and-chart layout. The list stacks above the detail on narrow screens.',
+    dependsOn: ['sidebar', 'separator', 'dashboard-shell', 'medkit-utils'],
+    demo: DashboardShellSplitDemo,
+    demoSource: dashboardShellSplitDemoSource,
+    source: dashboardShellSplitSource,
+    usage: `import { DashboardShellSplit } from '@/components/dashboard-shell-split'
+
+<DashboardShellSplit
+  sidebar={<AppSidebarRail brand={brand} groups={groups} activeId="patients" />}
+  crumbs={[{ label: 'Ward 3', href: '/ward-3' }, { label: 'Worklist' }]}
+  listTitle="Patients on the ward"
+  list={<ul>{patients.map((p) => <li key={p.id}><PatientCard patient={p} variant="plain" dense onSelect={open} /></li>)}</ul>}
+>
+  {selected ? <PatientBanner patient={selected} /> : undefined}
+</DashboardShellSplit>`,
+    props: [
+      { name: 'list', type: 'ReactNode', description: 'Content of the list pane.', required: true },
+      {
+        name: 'listTitle',
+        type: 'string',
+        description: 'Names and heads the list pane.',
+        required: true,
+      },
+      { name: 'listActions', type: 'ReactNode', description: 'Controls in the list pane heading.' },
+      {
+        name: 'children',
+        type: 'ReactNode',
+        description: 'The detail; emptyDetail shows when absent.',
+      },
+      {
+        name: 'emptyDetail',
+        type: 'ReactNode',
+        description: 'Placeholder text. Default: Select an item to see its details.',
+      },
+      {
+        name: 'sidebar',
+        type: 'ReactNode',
+        description: 'An AppSidebar, a rail, or any shadcn Sidebar.',
+      },
+      { name: 'crumbs', type: 'Crumb[]', description: 'Breadcrumb trail in the header.' },
+      { name: 'title', type: 'ReactNode', description: 'Page heading in the header.' },
+      { name: 'actions', type: 'ReactNode', description: 'Page actions at the end of the header.' },
+      {
+        name: 'variant',
+        type: "'default' | 'inset' | 'contained'",
+        description: 'Look, from dashboardShellSplitVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Shorter header and tighter padding.' },
+    ],
+  },
+  {
+    name: 'stat-card',
+    exportName: 'StatCard',
+    title: 'Stat Card',
+    type: 'component',
+    category: 'shell',
+    description:
+      'One KPI figure for a dashboard tile: label, value with unit, the change since a reference with a trend icon and word, a tone in words when the figure needs attention, and a hint. The whole tile is a button when onSelect is given.',
+    dependsOn: ['card', 'badge', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: StatCardDemo,
+    demoSource: statCardDemoSource,
+    source: statCardSource,
+    usage: `import { StatCard } from '@/components/stat-card'
+
+<StatCard
+  stat={{
+    label: 'Beds free',
+    value: 4,
+    delta: -2,
+    deltaLabel: 'since 08:00',
+    tone: 'abnormal',
+    hint: 'Of 28',
+  }}
+  onSelect={() => navigate('/beds')}
+/>
+
+// a string value, and "down" as the good direction
+<StatCard stat={{ label: 'Mean ED wait', value: '42 min', delta: -6, deltaLabel: 'vs last week', tone: 'normal' }} />`,
+    props: [
+      {
+        name: 'stat',
+        type: 'Stat',
+        description:
+          'label, value (number or string), unit, delta, deltaLabel, trend, tone (neutral | normal | abnormal | critical), hint.',
+        required: true,
+      },
+      {
+        name: 'onSelect',
+        type: '(stat) => void',
+        description: 'Makes the tile a button (click, Enter, Space).',
+      },
+      { name: 'loading', type: 'boolean', description: 'Placeholders instead of the figure.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from statCardVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter padding and a smaller figure.' },
+      {
+        name: '...props',
+        type: 'ComponentProps<typeof Card>',
+        description: 'Forwarded to the root card.',
       },
     ],
   },

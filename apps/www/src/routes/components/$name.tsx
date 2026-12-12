@@ -53,6 +53,7 @@ function ComponentPage() {
         title={item.title}
         source={item.source}
         demoSource={item.demoSource}
+        height={item.previewHeight}
       />
 
       <section className="flex flex-col gap-3">

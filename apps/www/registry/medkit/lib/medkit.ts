@@ -3,6 +3,8 @@
  * calendar day so an ISO date string such as "1990-04-12" gives the same age in every time zone.
  */
 
+import type { ComponentType } from 'react'
+
 export type DateInput = string | Date
 
 export function toDate(value: DateInput): Date {
@@ -1313,4 +1315,132 @@ export function soapSections(soap: SoapInput): NoteSection[] {
   return entries
     .filter(([key]) => (soap[key] ?? '').trim().length > 0)
     .map(([key, heading]) => ({ id: key, heading, body: (soap[key] ?? '').trim() }))
+}
+
+// ---------------------------------------------------------------------------------------------
+// App shell: navigation, brand, user, breadcrumbs and KPI stats shared by the sidebars, the
+// dashboard shells and the stat card, so a consumer can swap one design for another.
+
+/** A navigation item. With `href` it renders as a link, otherwise as a button. */
+export interface NavItem {
+  id: string
+  label: string
+  href?: string
+  /** An icon component (lucide or any component taking `className`); hidden from assistive technology. */
+  icon?: ComponentType<{ className?: string }>
+  /** Count or short text shown after the label; `0` is not shown. */
+  badge?: string | number
+  /** One level of sub-items, rendered as a collapsible section. */
+  items?: NavItem[]
+  disabled?: boolean
+}
+
+export interface NavGroup {
+  id?: string
+  label?: string
+  items: NavItem[]
+}
+
+/** The product shown at the top of a sidebar or a top nav. */
+export interface AppBrand {
+  name: string
+  tagline?: string
+  icon?: ComponentType<{ className?: string }>
+  href?: string
+}
+
+/** The signed-in person. */
+export interface AppUser {
+  name: string
+  role?: string
+  email?: string
+  avatarUrl?: string
+}
+
+/** One breadcrumb step; the last one is the current page and needs no `href`. */
+export interface Crumb {
+  label: string
+  href?: string
+}
+
+/** Every item in every group, sub-items included, in reading order. */
+export function flattenNav(groups: readonly NavGroup[]): NavItem[] {
+  const out: NavItem[] = []
+  const walk = (items: readonly NavItem[]) => {
+    for (const item of items) {
+      out.push(item)
+      if (item.items) walk(item.items)
+    }
+  }
+  for (const group of groups) walk(group.items)
+  return out
+}
+
+export function findNavItem(
+  groups: readonly NavGroup[],
+  id: string | undefined,
+): NavItem | undefined {
+  if (!id) return undefined
+  return flattenNav(groups).find((item) => item.id === id)
+}
+
+/** True when `item` or one of its sub-items has the id (used to open the active section). */
+export function navItemContains(item: NavItem, id: string | undefined): boolean {
+  if (!id) return false
+  if (item.id === id) return true
+  return item.items?.some((child) => navItemContains(child, id)) ?? false
+}
+
+export type StatTone = 'neutral' | 'normal' | 'abnormal' | 'critical'
+export type StatTrend = 'up' | 'down' | 'flat'
+
+/** Tone words; `neutral` shows no badge. Edit here to change them everywhere. */
+export const statToneLabel: Record<StatTone, string> = {
+  neutral: '',
+  normal: 'Normal',
+  abnormal: 'Attention',
+  critical: 'Critical',
+}
+
+export const statTrendLabel: Record<StatTrend, string> = {
+  up: 'up',
+  down: 'down',
+  flat: 'no change',
+}
+
+/** One KPI figure for a dashboard tile. */
+export interface Stat {
+  id?: string
+  label: string
+  /** A number is formatted with thousands separators; a string is shown verbatim ("12 min"). */
+  value: number | string
+  unit?: string
+  /** Change since the reference described by `deltaLabel` ("since yesterday"). */
+  delta?: number
+  deltaLabel?: string
+  /** Defaults to the sign of `delta`. Set it when "down" is the good direction and the colour must say so. */
+  trend?: StatTrend
+  tone?: StatTone
+  /** One short line under the figure ("Target under 30 min"). */
+  hint?: string
+}
+
+export function trendOf(delta: number | undefined): StatTrend | undefined {
+  if (delta === undefined || Number.isNaN(delta)) return undefined
+  if (delta > 0) return 'up'
+  if (delta < 0) return 'down'
+  return 'flat'
+}
+
+/** Signed delta with a real minus sign: "+4", "−2.5", "0". */
+export function formatStatDelta(delta: number, unit?: string, locale = 'en-GB'): string {
+  const abs = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(Math.abs(delta))
+  const sign = delta > 0 ? '+' : delta < 0 ? '−' : ''
+  return unit ? `${sign}${abs} ${unit}` : `${sign}${abs}`
+}
+
+/** Thousands separators for numbers; strings verbatim. */
+export function formatStatValue(value: number | string, locale = 'en-GB'): string {
+  if (typeof value === 'string') return value
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value)
 }

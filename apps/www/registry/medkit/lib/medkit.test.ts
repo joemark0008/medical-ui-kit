@@ -77,6 +77,13 @@ import {
   type ImmunizationStatus,
   type LabFlag,
   type LabResult,
+  type NavGroup,
+  flattenNav,
+  findNavItem,
+  navItemContains,
+  trendOf,
+  formatStatDelta,
+  formatStatValue,
 } from './medkit'
 
 const now = new Date('2026-12-12T00:00:00Z')
@@ -861,5 +868,69 @@ describe('note vocabulary and soapSections', () => {
       { id: 'plan', heading: 'Plan', body: 'Home tomorrow' },
     ])
     expect(soapSections({})).toEqual([])
+  })
+})
+
+describe('app shell records', () => {
+  const groups: NavGroup[] = [
+    {
+      label: 'Clinical',
+      items: [
+        { id: 'patients', label: 'Patients', href: '/patients' },
+        {
+          id: 'results',
+          label: 'Results',
+          items: [
+            { id: 'labs', label: 'Labs', href: '/results/labs' },
+            { id: 'imaging', label: 'Imaging', href: '/results/imaging' },
+          ],
+        },
+      ],
+    },
+    { label: 'Admin', items: [{ id: 'settings', label: 'Settings', href: '/settings' }] },
+  ]
+
+  it('flattens groups and sub-items in reading order', () => {
+    expect(flattenNav(groups).map((i) => i.id)).toEqual([
+      'patients',
+      'results',
+      'labs',
+      'imaging',
+      'settings',
+    ])
+  })
+
+  it('finds an item by id, including nested ones', () => {
+    expect(findNavItem(groups, 'imaging')?.label).toBe('Imaging')
+    expect(findNavItem(groups, 'missing')).toBeUndefined()
+    expect(findNavItem(groups, undefined)).toBeUndefined()
+  })
+
+  it('tells whether a section contains the active id', () => {
+    const results = groups[0]!.items[1]!
+    expect(navItemContains(results, 'labs')).toBe(true)
+    expect(navItemContains(results, 'results')).toBe(true)
+    expect(navItemContains(results, 'patients')).toBe(false)
+    expect(navItemContains(results, undefined)).toBe(false)
+  })
+
+  it('derives the trend from the delta', () => {
+    expect(trendOf(3)).toBe('up')
+    expect(trendOf(-0.5)).toBe('down')
+    expect(trendOf(0)).toBe('flat')
+    expect(trendOf(undefined)).toBeUndefined()
+  })
+
+  it('formats deltas with a sign and a real minus', () => {
+    expect(formatStatDelta(4)).toBe('+4')
+    expect(formatStatDelta(-2.5)).toBe('−2.5')
+    expect(formatStatDelta(0)).toBe('0')
+    expect(formatStatDelta(1200, 'ml')).toBe('+1,200 ml')
+  })
+
+  it('formats stat values', () => {
+    expect(formatStatValue(1234)).toBe('1,234')
+    expect(formatStatValue(12.345)).toBe('12.35')
+    expect(formatStatValue('12 min')).toBe('12 min')
   })
 })

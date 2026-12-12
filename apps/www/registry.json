@@ -486,6 +486,149 @@
         }
       ],
       "categories": ["clinical"]
+    },
+    {
+      "name": "app-sidebar",
+      "type": "registry:component",
+      "title": "App Sidebar",
+      "description": "The application's primary navigation on the shadcn sidebar: grouped links with icons and counts, one level of collapsible sections, the product at the top, the signed-in user with a menu at the bottom; default/floating/inset looks, dense, collapses to icons or off the canvas.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "sidebar",
+        "collapsible",
+        "dropdown-menu",
+        "avatar",
+        "tooltip",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/app-sidebar/app-sidebar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["shell"]
+    },
+    {
+      "name": "app-sidebar-rail",
+      "type": "registry:component",
+      "title": "App Sidebar (rail)",
+      "description": "Rail design of the app sidebar: a narrow column of icon-only items with tooltips that never expands, for monitor walls, kiosks and tablets; default/floating/plain looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "sidebar",
+        "dropdown-menu",
+        "avatar",
+        "tooltip",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/app-sidebar-rail/app-sidebar-rail.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["shell"]
+    },
+    {
+      "name": "app-sidebar-patient",
+      "type": "registry:component",
+      "title": "App Sidebar (patient)",
+      "description": "Patient design of the app sidebar for the chart: the patient's identity and an explicit allergy line at the top, the chart's sections with counts, a way back to the list and the signed-in user; same Patient record as the other patient items.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "sidebar",
+        "avatar",
+        "tooltip",
+        "@medkit/app-sidebar",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/app-sidebar-patient/app-sidebar-patient.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["shell"]
+    },
+    {
+      "name": "dashboard-shell",
+      "type": "registry:component",
+      "title": "Dashboard Shell",
+      "description": "The page frame of an application: your sidebar on the left, a header with the sidebar toggle, breadcrumbs, page title and actions, and the content in main; default/inset/contained looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["sidebar", "breadcrumb", "separator", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/dashboard-shell/dashboard-shell.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["shell"]
+    },
+    {
+      "name": "dashboard-shell-topnav",
+      "type": "registry:component",
+      "title": "Dashboard Shell (top nav)",
+      "description": "Top-nav design of the dashboard shell: a horizontal navigation bar with brand, items and the user instead of a sidebar, a drawer on small screens, optional breadcrumbs/title/actions row; default/inset/contained looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "sheet",
+        "dropdown-menu",
+        "avatar",
+        "button",
+        "@medkit/dashboard-shell",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/dashboard-shell-topnav/dashboard-shell-topnav.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["shell"]
+    },
+    {
+      "name": "dashboard-shell-split",
+      "type": "registry:component",
+      "title": "Dashboard Shell (split)",
+      "description": "Split design of the dashboard shell: sidebar, header, then a list pane beside a detail pane, the worklist-and-chart layout; the list stacks above the detail on narrow screens; default/inset/contained looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "sidebar",
+        "separator",
+        "@medkit/dashboard-shell",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/dashboard-shell-split/dashboard-shell-split.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["shell"]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:component",
+      "title": "Stat Card",
+      "description": "One KPI figure for a dashboard tile: label, value with unit, the change since a reference with a trend icon and word, a tone in words when it needs attention, a hint; clickable; default/plain/outline looks, dense, loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "card",
+        "badge",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/stat-card/stat-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["shell"]
     }
   ]
 }

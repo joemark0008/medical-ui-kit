@@ -60,6 +60,22 @@ Not scheduled. Candidates: `growth-chart`, `fluid-balance`, `schedule-grid`, `di
 forms (`intake-form`, `consent-form`, `vitals-entry` on shadcn `form` + `react-hook-form`), and
 listing in the shadcn registry directory.
 
+## App shell (live)
+
+Added 2026-12-12 on request: the frame the clinical components live in. Shared navigation and
+KPI records (`NavItem`, `NavGroup`, `AppBrand`, `AppUser`, `Crumb`, `Stat`) in `medkit-utils`;
+every item takes `variant` + `dense`; designs follow rule 11.
+
+| Item                     | Category | Serves                                                                                            | Status |
+| ------------------------ | -------- | ------------------------------------------------------------------------------------------------- | ------ |
+| `app-sidebar`            | shell    | Primary navigation on the shadcn sidebar: groups, counts, collapsible sections, brand, user menu. | live   |
+| `app-sidebar-rail`       | shell    | Rail design: icon-only column with tooltips, never expands.                                       | live   |
+| `app-sidebar-patient`    | shell    | Patient design for the chart: identity, allergy line, sections with counts, back to the list.     | live   |
+| `dashboard-shell`        | shell    | Page frame: sidebar, header with toggle, breadcrumbs, title, actions, content in main.            | live   |
+| `dashboard-shell-topnav` | shell    | Top-nav design: horizontal bar with brand, items and user; drawer on small screens.               | live   |
+| `dashboard-shell-split`  | shell    | Split design: list pane beside a detail pane (worklist and chart).                                | live   |
+| `stat-card`              | shell    | KPI tile: value with unit, delta with trend word, tone in words, hint; clickable.                 | live   |
+
 ## Phase 5 - medical websites (later)
 
 MedKit is for medical **websites** as well as clinical web applications: the public site of a
