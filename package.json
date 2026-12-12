@@ -5,8 +5,7 @@
   "description": "@medkit: medical UI components for React, built on shadcn/ui and distributed as a shadcn registry",
   "license": "MIT",
   "workspaces": [
-    "apps/*",
-    "packages/*"
+    "apps/*"
   ],
   "engines": {
     "node": ">=22.0.0"
