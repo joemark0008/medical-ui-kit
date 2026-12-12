@@ -700,3 +700,155 @@ export function groupEncountersByDay(
   if (undated.length) groups.push({ day: unknownDay, label: unknownDayLabel, encounters: undated })
   return groups
 }
+
+// ---------------------------------------------------------------------------------------------
+// Immunization record shared by the immunization items (list and any later design). The status
+// is the record's own word: items show it and never decide that a dose is overdue from the
+// dates, because that rule belongs to the schedule the consumer validated.
+
+export type ImmunizationStatus =
+  'given' | 'due' | 'overdue' | 'refused' | 'contraindicated' | 'not-given'
+
+/** Every status in a fixed order: doses had, doses pending, doses declined. */
+export const immunizationStatuses: readonly ImmunizationStatus[] = [
+  'given',
+  'due',
+  'overdue',
+  'refused',
+  'contraindicated',
+  'not-given',
+]
+
+/** Summary order ("12 given · 1 due · 1 overdue"); the same list as `immunizationStatuses`. */
+export const immunizationStatusOrder: readonly ImmunizationStatus[] = immunizationStatuses
+
+/** Status words. Edit here to change them in every immunization item. */
+export const immunizationStatusLabel: Record<ImmunizationStatus, string> = {
+  given: 'Given',
+  due: 'Due',
+  overdue: 'Overdue',
+  refused: 'Refused',
+  contraindicated: 'Contraindicated',
+  'not-given': 'Not given',
+}
+
+export interface ImmunizationSeries {
+  /** Position in the series, 1-based ("Dose 2"). */
+  dose: number
+  /** Series size when known ("Dose 2 of 3"). */
+  of?: number
+}
+
+export interface Immunization {
+  /** Stable identifier, used for keys and selection. */
+  id?: string
+  /** Vaccine as the chart names it ("Hepatitis B", "MMR"); doses are grouped by this name. */
+  vaccine: string
+  /** Date given, or the date a refusal or contraindication was recorded. */
+  date?: DateInput
+  /** When a pending dose is due; shown for `due` and `overdue`. */
+  dueDate?: DateInput
+  /** Defaults to `given`. */
+  status?: ImmunizationStatus
+  series?: ImmunizationSeries
+  /** Free text shown instead of the series ("Booster", "2026–27 season"). */
+  doseLabel?: string
+  /** Anatomical site, free text ("Left deltoid"). */
+  site?: string
+  /** Route as written ("IM", "Oral"). */
+  route?: string
+  /** Lot number, shown verbatim. */
+  lot?: string
+  manufacturer?: string
+  administeredBy?: string
+  /** Reason refused or contraindicated, or any free text. */
+  note?: string
+}
+
+/** The `date` as a `Date`, or `null` when it is missing or invalid (never throws). */
+export function immunizationDate(entry: Pick<Immunization, 'date'>): Date | null {
+  if (entry.date === undefined) return null
+  const date = entry.date instanceof Date ? entry.date : new Date(entry.date)
+  return Number.isNaN(date.getTime()) ? null : date
+}
+
+function immunizationDueTime(entry: Pick<Immunization, 'dueDate'>): number | null {
+  if (entry.dueDate === undefined) return null
+  const time = (entry.dueDate instanceof Date ? entry.dueDate : new Date(entry.dueDate)).getTime()
+  return Number.isNaN(time) ? null : time
+}
+
+/**
+ * Stable sort by `date` (ascending by default), then entries without a date by `dueDate`
+ * ascending, then the rest in input order.
+ */
+export function sortImmunizations(
+  entries: Immunization[],
+  order: 'asc' | 'desc' = 'asc',
+): Immunization[] {
+  return entries
+    .map((entry, index) => ({
+      entry,
+      index,
+      time: immunizationDate(entry)?.getTime() ?? null,
+      due: immunizationDueTime(entry),
+    }))
+    .sort((a, b) => {
+      if (a.time !== null && b.time !== null && a.time !== b.time)
+        return order === 'asc' ? a.time - b.time : b.time - a.time
+      if (a.time !== null && b.time === null) return -1
+      if (a.time === null && b.time !== null) return 1
+      if (a.time === null && b.time === null) {
+        if (a.due !== null && b.due !== null && a.due !== b.due) return a.due - b.due
+        if (a.due !== null && b.due === null) return -1
+        if (a.due === null && b.due !== null) return 1
+      }
+      return a.index - b.index
+    })
+    .map(({ entry }) => entry)
+}
+
+export interface ImmunizationGroup {
+  /** The vaccine name, trimmed. */
+  vaccine: string
+  /** The doses, oldest first, pending ones last. */
+  entries: Immunization[]
+  /** Entries whose status is `given` (the default). */
+  given: number
+  /** The largest series size among the entries, when any. */
+  of?: number
+}
+
+/**
+ * One group per vaccine in order of first appearance (names compared after trimming), the
+ * doses within it sorted by `sortImmunizations` (oldest first, pending last), with the count
+ * of given doses and the series size.
+ */
+export function groupImmunizations(entries: Immunization[]): ImmunizationGroup[] {
+  const groups: ImmunizationGroup[] = []
+  for (const entry of entries) {
+    const vaccine = entry.vaccine.trim()
+    let group = groups.find((g) => g.vaccine === vaccine)
+    if (!group) {
+      group = { vaccine, entries: [], given: 0 }
+      groups.push(group)
+    }
+    group.entries.push(entry)
+    if ((entry.status ?? 'given') === 'given') group.given += 1
+    const of = entry.series?.of
+    if (of !== undefined && (group.of === undefined || of > group.of)) group.of = of
+  }
+  for (const group of groups) group.entries = sortImmunizations(group.entries)
+  return groups
+}
+
+export type ImmunizationSummary = Record<ImmunizationStatus, number>
+
+/** A count per status, every status present (zero when absent); no status counts as `given`. */
+export function summarizeImmunizations(entries: Immunization[]): ImmunizationSummary {
+  const summary = Object.fromEntries(
+    immunizationStatuses.map((status) => [status, 0]),
+  ) as ImmunizationSummary
+  for (const entry of entries) summary[entry.status ?? 'given'] += 1
+  return summary
+}

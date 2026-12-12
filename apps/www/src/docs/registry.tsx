@@ -35,6 +35,9 @@ import appointmentCardSource from '@registry/medkit/appointment-card/appointment
 import { EncounterTimelineDemo } from '@/demos/encounter-timeline'
 import encounterTimelineDemoSource from '@/demos/encounter-timeline.tsx?raw'
 import encounterTimelineSource from '@registry/medkit/encounter-timeline/encounter-timeline.tsx?raw'
+import { ImmunizationListDemo } from '@/demos/immunization-list'
+import immunizationListDemoSource from '@/demos/immunization-list.tsx?raw'
+import immunizationListSource from '@registry/medkit/immunization-list/immunization-list.tsx?raw'
 
 export interface DocsProp {
   name: string
@@ -750,6 +753,108 @@ export const docsItems: DocsItem[] = [
         type: 'boolean',
         description:
           'One line per row (name, code, onset, severity word), no frame, tighter spacing.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'immunization-list',
+    exportName: 'ImmunizationList',
+    title: 'Immunization List',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'A patient\'s vaccination record for the chart summary, school and travel clinics and the patient portal. Doses are grouped by vaccine under a heading that counts them ("2 of 3", "2 doses", "None given"), oldest first with pending doses last; each row shows the dose label ("Dose 2 of 3", or free text such as "Booster"), the date given or "Due <date>", the record\'s status word (Given, Due, Overdue in the abnormal tone with an icon, Refused, Contraindicated and Not given muted), the site, route, lot verbatim in a monospace face, manufacturer, who gave it and the note. The header counts the statuses ("12 given · 1 due · 1 overdue"). The list never decides that a dose is overdue: the status is the record\'s own. "No immunizations recorded" and "Immunization history not available" are explicit, distinct states.',
+    dependsOn: ['badge', 'button', 'card', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: ImmunizationListDemo,
+    demoSource: immunizationListDemoSource,
+    source: immunizationListSource,
+    usage: `import { ImmunizationList } from '@/components/immunization-list'
+
+<ImmunizationList
+  immunizations={[
+    { vaccine: 'Hepatitis B', date: '2023-12-01', series: { dose: 1, of: 3 }, site: 'Left deltoid', route: 'IM', lot: 'HB-2311A' },
+    { vaccine: 'Hepatitis B', date: '2024-01-05', series: { dose: 2, of: 3 } },
+    { vaccine: 'MMR', status: 'overdue', dueDate: '2026-02-14', series: { dose: 2, of: 2 } },
+    { vaccine: 'Influenza', status: 'refused', date: '2026-10-05', doseLabel: '2026–27 season', note: 'Patient declined' },
+  ]}
+  max={6}
+  onSelect={(dose) => openDose(dose)}
+/>
+
+// reviewed, nothing recorded
+<ImmunizationList immunizations={[]} status="none" recordedAt="2026-02-10" recordedBy="Dr Reyes" />
+
+// a side panel: one flat list, newest first, one line per dose
+<ImmunizationList immunizations={record} groupBy="none" dense />`,
+    props: [
+      {
+        name: 'immunizations',
+        type: 'Immunization[]',
+        description:
+          'The doses, from medkit-utils: vaccine, date, dueDate, status (given | due | overdue | refused | contraindicated | not-given, default given), series { dose, of }, doseLabel, site, route, lot, manufacturer, administeredBy, note.',
+        required: true,
+      },
+      {
+        name: 'status',
+        type: "'known' | 'none' | 'unknown'",
+        description:
+          'none: "No immunizations recorded" (with recordedAt / recordedBy). unknown: "Immunization history not available". Defaults to known with entries and unknown without; never to none.',
+      },
+      {
+        name: 'groupBy',
+        type: "'vaccine' | 'none'",
+        description:
+          'vaccine (default): one labelled group per vaccine in order of first appearance, doses oldest first, pending last, with a dose count. none: one list, newest first, each row led by the vaccine name.',
+      },
+      {
+        name: 'max',
+        type: 'number',
+        description:
+          'Show at most this many rows, counted across groups in display order, behind a "Show N more" control.',
+      },
+      {
+        name: 'onSelect',
+        type: '(immunization: Immunization) => void',
+        description: 'When given, each row is a button that reports its dose.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Card title and the accessible name of the region. Default "Immunizations".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder rows (loadingRows, default 3) and aria-busy.',
+      },
+      {
+        name: 'recordedAt / recordedBy',
+        type: 'DateInput / string',
+        description: 'When and by whom "No immunizations recorded" was recorded (status none).',
+      },
+      {
+        name: 'now',
+        type: 'DateInput',
+        description:
+          'Reference date for the "N ago" after a given date. Defaults to today. Never turns a due dose into an overdue one.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'striped'",
+        description:
+          'Framed card (default), no frame for sheets and sections, or zebra rows for long records. Classes are exported as immunizationListVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description:
+          'One line per row (dose label, date, status word with icon), no frame, tighter spacing.',
       },
       {
         name: '...props',

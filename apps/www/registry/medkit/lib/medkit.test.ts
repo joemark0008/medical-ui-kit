@@ -19,7 +19,12 @@ import {
   formatTime,
   groupEncountersByDay,
   groupLabResults,
+  groupImmunizations,
   groupMedications,
+  immunizationDate,
+  immunizationStatusLabel,
+  immunizationStatusOrder,
+  immunizationStatuses,
   initials,
   labFlagLabel,
   labFlagStatus,
@@ -31,7 +36,9 @@ import {
   problemSeverityLabel,
   problemStatusLabel,
   problemStatusOrder,
+  sortImmunizations,
   sortProblems,
+  summarizeImmunizations,
   triageLevelLabel,
   triageLevelStatus,
   triageLevels,
@@ -40,6 +47,8 @@ import {
   type Encounter,
   type EncounterKind,
   type EncounterStatus,
+  type Immunization,
+  type ImmunizationStatus,
   type LabFlag,
   type LabResult,
 } from './medkit'
@@ -477,5 +486,135 @@ describe('groupEncountersByDay', () => {
       '2026-12-11',
       '2026-12-10',
     ])
+  })
+})
+
+describe('immunization vocabulary', () => {
+  it('has a word for every status, in a fixed order shared with the summary order', () => {
+    const statuses: ImmunizationStatus[] = [
+      'given',
+      'due',
+      'overdue',
+      'refused',
+      'contraindicated',
+      'not-given',
+    ]
+    expect(immunizationStatuses).toEqual(statuses)
+    expect(immunizationStatusOrder).toEqual(statuses)
+    expect(statuses.map((status) => immunizationStatusLabel[status])).toEqual([
+      'Given',
+      'Due',
+      'Overdue',
+      'Refused',
+      'Contraindicated',
+      'Not given',
+    ])
+  })
+})
+
+describe('immunizationDate', () => {
+  it('returns the date, or null when missing or invalid', () => {
+    expect(immunizationDate({ date: '2026-10-12' })?.toISOString()).toBe('2026-10-12T00:00:00.000Z')
+    expect(immunizationDate({ date: new Date('2026-10-12T00:00:00Z') })?.getTime()).toBe(
+      Date.UTC(2026, 9, 12),
+    )
+    expect(immunizationDate({})).toBeNull()
+    expect(immunizationDate({ date: 'unknown' })).toBeNull()
+  })
+})
+
+// Fictional record.
+const record: Immunization[] = [
+  { id: 'i1', vaccine: 'Hepatitis B', date: '2024-02-01', series: { dose: 2, of: 3 } },
+  { id: 'i2', vaccine: 'MMR', date: '2023-05-10', series: { dose: 1, of: 2 } },
+  { id: 'i3', vaccine: 'Hepatitis B', date: '2023-12-01', series: { dose: 1, of: 3 } },
+  { id: 'i4', vaccine: 'Influenza', status: 'refused', date: '2026-10-05', note: 'Declined' },
+  { id: 'i5', vaccine: 'MMR', status: 'overdue', dueDate: '2024-05-10', series: { dose: 2 } },
+  { id: 'i6', vaccine: 'Hepatitis B ', date: '2024-08-01', series: { dose: 3, of: 3 } },
+  { id: 'i7', vaccine: 'Influenza', date: '2025-10-01' },
+  { id: 'i8', vaccine: 'Tdap', status: 'due', dueDate: '2027-01-15', doseLabel: 'Booster' },
+  { id: 'i9', vaccine: 'Tdap', status: 'due', doseLabel: 'Undated' },
+  { id: 'i10', vaccine: 'Influenza', date: '2025-10-01', doseLabel: 'Same day' },
+]
+
+describe('sortImmunizations', () => {
+  it('sorts dated entries ascending, then undated by due date, then the rest, keeping ties', () => {
+    expect(sortImmunizations(record).map((e) => e.id)).toEqual([
+      'i2',
+      'i3',
+      'i1',
+      'i6',
+      'i7',
+      'i10',
+      'i4',
+      'i5',
+      'i8',
+      'i9',
+    ])
+  })
+  it('reverses the dated entries when descending and leaves the undated tail in place', () => {
+    const sorted = sortImmunizations(record, 'desc')
+    expect(sorted).not.toBe(record)
+    expect(sorted.map((e) => e.id)).toEqual([
+      'i4',
+      'i7',
+      'i10',
+      'i6',
+      'i1',
+      'i3',
+      'i2',
+      'i5',
+      'i8',
+      'i9',
+    ])
+    expect(sortImmunizations([])).toEqual([])
+  })
+})
+
+describe('groupImmunizations', () => {
+  it('groups by trimmed vaccine in order of first appearance, doses oldest first, pending last', () => {
+    const groups = groupImmunizations(record)
+    expect(groups.map((g) => [g.vaccine, g.entries.map((e) => e.id)])).toEqual([
+      ['Hepatitis B', ['i3', 'i1', 'i6']],
+      ['MMR', ['i2', 'i5']],
+      ['Influenza', ['i7', 'i10', 'i4']],
+      ['Tdap', ['i8', 'i9']],
+    ])
+  })
+  it('counts the given doses and takes the largest series size', () => {
+    const groups = groupImmunizations(record)
+    expect(groups.map((g) => [g.vaccine, g.given, g.of])).toEqual([
+      ['Hepatitis B', 3, 3],
+      ['MMR', 1, 2],
+      ['Influenza', 2, undefined],
+      ['Tdap', 0, undefined],
+    ])
+  })
+  it('returns nothing for no entries and does not change the input', () => {
+    expect(groupImmunizations([])).toEqual([])
+    const copy = [...record]
+    groupImmunizations(record)
+    expect(record).toEqual(copy)
+  })
+})
+
+describe('summarizeImmunizations', () => {
+  it('counts every status, zero when absent, a missing status as given', () => {
+    expect(summarizeImmunizations(record)).toEqual({
+      given: 6,
+      due: 2,
+      overdue: 1,
+      refused: 1,
+      contraindicated: 0,
+      'not-given': 0,
+    })
+    expect(summarizeImmunizations([])).toEqual({
+      given: 0,
+      due: 0,
+      overdue: 0,
+      refused: 0,
+      contraindicated: 0,
+      'not-given': 0,
+    })
   })
 })
