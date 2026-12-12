@@ -29,6 +29,7 @@ import {
   labFlagLabel,
   labFlagStatus,
   labResultStatusLabel,
+  matchPatients,
   medicationStatusLabel,
   medicationStatusOrder,
   patientStatusLabel,
@@ -119,6 +120,40 @@ describe('patientStatusLabel', () => {
       'inactive',
     ])
     expect(Object.values(patientStatusLabel).every((w) => w.length > 0)).toBe(true)
+  })
+})
+
+describe('matchPatients', () => {
+  const directory = [
+    { id: 'p1', name: 'Maria Clara Santos', mrn: 'MRN-00042', dateOfBirth: '1990-04-12' },
+    { id: 'p2', name: 'Andres Bonifacio', mrn: 'MRN-00007', dateOfBirth: '1975-11-30' },
+    { id: 'p3', name: 'Marcelo del Pilar', mrn: 'MRN-00420', dateOfBirth: '1988-08-30' },
+    { id: 'p4', name: 'Juan Dela Cruz', mrn: '42-MRN', dateOfBirth: '2001-01-01' },
+  ]
+  const ids = (list: { id?: string }[]) => list.map((p) => p.id)
+
+  it('matches name and MRN as a case-insensitive substring, input order kept', () => {
+    expect(ids(matchPatients(directory, 'MAR'))).toEqual(['p1', 'p3'])
+    expect(ids(matchPatients(directory, 'del'))).toEqual(['p3', 'p4'])
+  })
+
+  it('puts MRN prefix matches first, then the rest', () => {
+    expect(ids(matchPatients(directory, 'mrn-004'))).toEqual(['p3'])
+    expect(ids(matchPatients(directory, '42'))).toEqual(['p4', 'p1', 'p3'])
+  })
+
+  it('returns nothing for an empty or too-short query and respects minLength', () => {
+    expect(matchPatients(directory, '')).toEqual([])
+    expect(matchPatients(directory, '  m ')).toEqual([])
+    expect(ids(matchPatients(directory, 'm', { minLength: 1 }))).toEqual(['p1', 'p2', 'p3', 'p4'])
+    expect(matchPatients(directory, '   ', { minLength: 0 })).toEqual([])
+  })
+
+  it('treats pattern characters literally and returns a new array', () => {
+    expect(matchPatients(directory, '.*')).toEqual([])
+    const all = matchPatients(directory, 'mrn', { minLength: 3 })
+    expect(all).not.toBe(directory)
+    expect(all).toHaveLength(4)
   })
 })
 

@@ -39,7 +39,7 @@
       "name": "medkit-utils",
       "type": "registry:lib",
       "title": "MedKit utilities",
-      "description": "Date, age, time and duration helpers, the Patient record shared by the patient items, the Medication, Problem, LabResult and Immunization records shared by the clinical items (with the lab flag and status words, range text and an opt-in flag helper, and the immunization status words, grouping by vaccine and status summary), and the triage level vocabulary, the Appointment record (status and modality words) and the Encounter record (kind and status words, day grouping) shared by the workflow items.",
+      "description": "Date, age, time and duration helpers, the Patient record shared by the patient items (with a matchPatients lookup for client-side lists), the Medication, Problem, LabResult and Immunization records shared by the clinical items (with the lab flag and status words, range text and an opt-in flag helper, and the immunization status words, grouping by vaccine and status summary), and the triage level vocabulary, the Appointment record (status and modality words) and the Encounter record (kind and status words, day grouping) shared by the workflow items.",
       "files": [
         {
           "path": "registry/medkit/lib/medkit.ts",
@@ -301,6 +301,21 @@
         }
       ],
       "categories": ["clinical"]
+    },
+    {
+      "name": "patient-search",
+      "type": "registry:component",
+      "title": "Patient Search",
+      "description": "A controlled patient lookup box for the registration desk, the chart switcher and worklists, built on the shadcn command primitive: the consumer owns the query and the results (no filtering inside), the box owns the rows and the keyboard. Rows show avatar, name, sex and age, MRN in mono, date of birth and the record's status word, with the matched stretch of the name or MRN marked; arrow keys move, Enter or click picks. States in words: \"Type at least N characters\", loading placeholders, \"No patients match\", \"N more, refine your search\", and a \"Recent\" group on an empty query. default/plain/inline looks, dense one-line rows, custom row rendering.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["avatar", "badge", "command", "skeleton", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/patient-search/patient-search.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
     }
   ]
 }

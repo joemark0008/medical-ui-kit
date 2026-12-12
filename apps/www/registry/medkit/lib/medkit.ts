@@ -130,6 +130,34 @@ export const patientStatusLabel: Record<PatientStatus, string> = {
   deceased: 'Deceased',
 }
 
+export interface MatchPatientsOptions {
+  /** Shortest trimmed query that returns matches; shorter queries return `[]`. Default 2. */
+  minLength?: number
+}
+
+/**
+ * Client-side lookup for small directories (the server does the real search): a
+ * case-insensitive substring match of the trimmed query on `name` and `mrn`. Patients whose
+ * MRN starts with the query come first, then the other matches; each bucket keeps the input
+ * order. Returns a new array; an empty or too-short query returns `[]`.
+ */
+export function matchPatients<T extends Patient>(
+  patients: T[],
+  query: string,
+  { minLength = 2 }: MatchPatientsOptions = {},
+): T[] {
+  const q = query.trim().toLowerCase()
+  if (q === '' || q.length < Math.max(0, minLength)) return []
+  const byMrn: T[] = []
+  const byText: T[] = []
+  for (const patient of patients) {
+    const mrn = patient.mrn.toLowerCase()
+    if (mrn.startsWith(q)) byMrn.push(patient)
+    else if (mrn.includes(q) || patient.name.toLowerCase().includes(q)) byText.push(patient)
+  }
+  return [...byMrn, ...byText]
+}
+
 // ---------------------------------------------------------------------------------------------
 // Triage vocabulary shared by the workflow items (triage badge, boards, worklists).
 

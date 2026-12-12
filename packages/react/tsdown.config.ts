@@ -27,6 +27,7 @@ export default defineConfig({
     /^radix-ui\//,
     'lucide-react',
     'class-variance-authority',
+    'cmdk',
     'cn',
   ],
 })

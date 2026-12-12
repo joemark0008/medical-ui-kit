@@ -36,6 +36,9 @@ import { EncounterTimelineDemo } from '@/demos/encounter-timeline'
 import encounterTimelineDemoSource from '@/demos/encounter-timeline.tsx?raw'
 import encounterTimelineSource from '@registry/medkit/encounter-timeline/encounter-timeline.tsx?raw'
 import { ImmunizationListDemo } from '@/demos/immunization-list'
+import { PatientSearchDemo } from '@/demos/patient-search'
+import patientSearchDemoSource from '@/demos/patient-search.tsx?raw'
+import patientSearchSource from '@registry/medkit/patient-search/patient-search.tsx?raw'
 import immunizationListDemoSource from '@/demos/immunization-list.tsx?raw'
 import immunizationListSource from '@registry/medkit/immunization-list/immunization-list.tsx?raw'
 
@@ -274,6 +277,129 @@ export const docsItems: DocsItem[] = [
         name: '...props',
         type: "ComponentProps<'section'>",
         description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'patient-search',
+    exportName: 'PatientSearch',
+    title: 'Patient Search',
+    type: 'component',
+    category: 'patient',
+    description:
+      'A controlled patient lookup box for the registration desk, the chart switcher and worklists, built on the shadcn command primitive. You own the query and the results (a server search with MRN and phonetic matching, or matchPatients over a client-side list); the box never filters. Each row shows the avatar, name, sex and age, MRN, date of birth and the record\'s status word, with the matched stretch of the name or MRN marked. Arrow keys move through the rows, Enter or a click picks. States are words: "Type at least 2 characters", loading placeholders, "No patients match", "N more, refine your search", and recent patients under a "Recent" heading while the query is empty. It is not a dialog or popover: compose that yourself, as the demo does.',
+    dependsOn: ['avatar', 'badge', 'command', 'skeleton', 'medkit-utils'],
+    demo: PatientSearchDemo,
+    demoSource: patientSearchDemoSource,
+    source: patientSearchSource,
+    usage: `import { PatientSearch } from '@/components/patient-search'
+import { matchPatients } from '@/lib/medkit'
+
+const [query, setQuery] = useState('')
+const results = useSearch(query) // your server search, or matchPatients(directory, query)
+
+<PatientSearch
+  query={query}
+  onQueryChange={setQuery}
+  results={results.data ?? []}
+  loading={results.isLoading}
+  recent={recentPatients}
+  onSelect={(patient) => openChart(patient)}
+/>
+
+// inside your own dialog: no frame
+<DialogContent>
+  <DialogTitle className="sr-only">Switch patient</DialogTitle>
+  <PatientSearch variant="plain" query={query} onQueryChange={setQuery} results={results} onSelect={pick} />
+</DialogContent>
+
+// a page header: input only until something is typed, one-line rows
+<PatientSearch variant="inline" dense query={query} onQueryChange={setQuery} results={results} onSelect={pick} />`,
+    props: [
+      {
+        name: 'results',
+        type: 'Patient[]',
+        description:
+          'The matches you computed for the query, rendered as given: the box never filters, sorts or de-duplicates.',
+        required: true,
+      },
+      {
+        name: 'query / onQueryChange',
+        type: 'string / (query: string) => void',
+        description:
+          'Controlled query. Omit query to let the box keep its own, starting from defaultQuery; onQueryChange still fires.',
+      },
+      {
+        name: 'onSelect',
+        type: '(patient: Patient) => void',
+        description: 'Called with the picked patient on click or Enter.',
+      },
+      {
+        name: 'recent',
+        type: 'Patient[]',
+        description:
+          'Shown under a "Recent" heading while the query is empty (not in the inline look).',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description:
+          'Placeholder rows (loadingRows, default 3) and aria-busy; hides the hint and the empty message.',
+      },
+      {
+        name: 'minLength',
+        type: 'number',
+        description:
+          'Shortest trimmed query that shows results; below it the list says "Type at least N characters". Default 2; 0 disables.',
+      },
+      {
+        name: 'maxResults',
+        type: 'number',
+        description: 'Rows shown before "N more, refine your search". Default 8.',
+      },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description: 'Shown when a long-enough query has no results. Default "No patients match".',
+      },
+      {
+        name: 'label / placeholder',
+        type: 'string',
+        description:
+          'Accessible name of the input and list ("Search patients") and the input placeholder ("Search by name or MRN").',
+      },
+      {
+        name: 'highlight',
+        type: 'boolean',
+        description:
+          'Wrap the matched stretch of the name and MRN in a mark (literal, case-insensitive). Default true.',
+      },
+      {
+        name: 'renderResult',
+        type: '(patient: Patient) => ReactNode',
+        description:
+          'Replaces the row body; the row stays a selectable option. PatientSearchResult is the default body.',
+      },
+      {
+        name: 'now',
+        type: 'DateInput',
+        description: 'Reference date for the ages. Defaults to today.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'inline'",
+        description:
+          'Framed box (default), no frame for your own dialog or popover, or inline: the input alone until there is a query, then the list drops below it. Classes are exported as patientSearchVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'One line per row, no avatar, no date of birth.',
+      },
+      {
+        name: '...props',
+        type: 'ComponentProps<Command>',
+        description: 'Forwarded to the command root; className is merged.',
       },
     ],
   },
