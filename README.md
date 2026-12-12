@@ -3,8 +3,7 @@
 Medical UI components for React, built on [shadcn/ui](https://ui.shadcn.com) and installed the
 same way: the source is copied into your project, so you own it and can change it.
 
-> Status: early. `patient-banner`, `patient-table` and `vitals-card` are live; see the
-> [roadmap](#roadmap). Contributions welcome.
+> Status: early. Eight items are live; see the [roadmap](ROADMAP.md). Contributions welcome.
 
 ## Install
 
@@ -84,11 +83,10 @@ Every item takes `variant` (looks from an exported `cva` map, e.g. `patientTable
 
 ## Roadmap
 
-- Patient: `patient-search`
-- Clinical data: `medication-card`, `problem-list`,
-  `lab-result-table`
-- Workflow: `appointment-card`, `triage-badge`, `encounter-timeline`
-- Later: vitals charts, clinical forms, the shadcn directory listing.
+See [ROADMAP.md](ROADMAP.md). Next up, in order: `triage-badge`, `medication-list`,
+`problem-list`, `lab-result-table`, `appointment-card`, `encounter-timeline`,
+`immunization-list`, `patient-search`, then table and cards designs of the medication list and
+lab results.
 
 ## Develop
 
