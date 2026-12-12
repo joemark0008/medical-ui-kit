@@ -60,6 +60,33 @@ Not scheduled. Candidates: `growth-chart`, `fluid-balance`, `schedule-grid`, `di
 forms (`intake-form`, `consent-form`, `vitals-entry` on shadcn `form` + `react-hook-form`), and
 listing in the shadcn registry directory.
 
+## Phase 5 - medical websites (later)
+
+MedKit is for medical **websites** as well as clinical web applications: the public site of a
+clinic, hospital, practice, lab or pharmacy, built with the same registry. These items are
+marketing and information blocks, not chart components, so they take no patient data. They
+live in a `site` category, keep the same rules (`variant` + `dense`, tokens only, tests, docs,
+npm export) and share site-level record types (`Practitioner`, `Location`, `Service`) in
+`medkit-utils`.
+
+Candidates, roughly in build order:
+
+| Item                  | Serves                                                                                                     |
+| --------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `site-header`         | Clinic header: logo, navigation, phone, "Book an appointment" call to action, emergency line               |
+| `clinic-hero`         | Landing hero: headline, supporting copy, primary/secondary calls to action, trust line (accreditations)    |
+| `service-grid`        | Services and specialties as cards with icon, summary and link; filterable by department                    |
+| `doctor-card`         | One practitioner: photo, name, credentials, specialty, languages, accepting-new-patients, book link        |
+| `doctor-directory`    | Searchable, filterable list of practitioners on `doctor-card` (specialty, location, language, gender)      |
+| `opening-hours`       | Weekly hours with "open now" state, holidays and emergency hours; readable by assistive technology         |
+| `location-card`       | Address, map link or embed, parking and transport notes, phone, hours per site; multi-site list            |
+| `appointment-request` | Appointment request form: reason, preferred time, new or returning, contact, consent (shadcn `form`)       |
+| `insurance-list`      | Accepted insurers and payment options, grouped, with a search                                              |
+| `testimonial-list`    | Patient reviews with rating in words, source and date; carousel and grid designs                           |
+| `faq-list`            | Questions and answers on shadcn `accordion`, grouped by topic, deep-linkable                               |
+| `health-article-card` | Article teaser for health information pages: title, summary, author, reviewed-by and date, reading time    |
+| `site-footer`         | Footer: contact, hours summary, legal links (privacy, accessibility, notice of privacy practices), socials |
+
 ## Rules of the queue
 
 - One item per commit on `staging`, gates green (`lint`, `format:check`, `typecheck`, `test`,

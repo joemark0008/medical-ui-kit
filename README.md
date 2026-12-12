@@ -98,6 +98,8 @@ Every item takes `variant` (looks from an exported `cva` map, e.g. `patientTable
 
 See [ROADMAP.md](ROADMAP.md). Phase 2 (the clinical core) is live. Phase 3, in order:
 `bed-board`, `task-list`, `care-team-card`, `order-list`, `clinical-note`, `vitals-chart`.
+Phase 5 adds building blocks for medical **websites** (clinic headers, heroes, services, doctor
+directories, opening hours, locations, appointment requests), not only web applications.
 
 ## Develop
 
