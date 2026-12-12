@@ -18,6 +18,9 @@ import { TriageBadgeDemo } from '@/demos/triage-badge'
 import triageBadgeDemoSource from '@/demos/triage-badge.tsx?raw'
 import triageBadgeSource from '@registry/medkit/triage-badge/triage-badge.tsx?raw'
 import { AllergyListDemo } from '@/demos/allergy-list'
+import { MedicationListDemo } from '@/demos/medication-list'
+import medicationListDemoSource from '@/demos/medication-list.tsx?raw'
+import medicationListSource from '@registry/medkit/medication-list/medication-list.tsx?raw'
 import allergyListDemoSource from '@/demos/allergy-list?raw'
 import allergyListSource from '@registry/medkit/allergy-list/allergy-list.tsx?raw'
 
@@ -560,6 +563,86 @@ export const docsItems: DocsItem[] = [
         name: '...props',
         type: "ComponentProps<'span'>",
         description: 'Forwarded to the root badge; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'medication-list',
+    exportName: 'MedicationList',
+    title: 'Medication List',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'The current medications on a chart, grouped by status (active, as needed, held, discontinued). Each row shows name, dose, route and frequency, then indication, prescriber and start/stop dates. "High alert" and "Held" are words, never colour alone.',
+    dependsOn: ['badge', 'button', 'card', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: MedicationListDemo,
+    demoSource: medicationListDemoSource,
+    source: medicationListSource,
+    usage: `import { MedicationList } from '@/components/medication-list'
+
+<MedicationList
+  medications={[
+    { name: 'Metformin', dose: '500 mg', route: 'PO', frequency: 'twice daily' },
+    { name: 'Insulin glargine', dose: '12 units', route: 'Subcut', frequency: 'at bedtime', highAlert: true },
+    { name: 'Warfarin', dose: '3 mg', route: 'PO', frequency: 'daily', status: 'held', note: 'Held before procedure' },
+  ]}
+  max={5}
+  onSelect={(medication) => openOrder(medication)}
+/>
+
+// inside a sheet: no frame, one line per order
+<MedicationList medications={medications} variant="plain" dense />`,
+    props: [
+      {
+        name: 'medications',
+        type: 'Medication[]',
+        description:
+          'The orders, from medkit-utils: name, dose, route, frequency, indication, prescriber, startDate, stopDate, status (active | prn | held | discontinued, default active), highAlert, note.',
+        required: true,
+      },
+      {
+        name: 'groupBy',
+        type: "'status' | 'none'",
+        description:
+          'status (default): one labelled group per status in medicationStatusOrder, empty groups hidden. none: the input order in one list.',
+      },
+      {
+        name: 'max',
+        type: 'number',
+        description:
+          'Show at most this many rows, counted across groups in display order, behind a "Show N more" control.',
+      },
+      {
+        name: 'onSelect',
+        type: '(medication: Medication) => void',
+        description: 'When given, each row is a button that reports its medication.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Card title and the accessible name of the region. Default "Medications".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder rows (loadingRows, default 3) and aria-busy.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame for sheets and sections, or ring only. Classes are exported as medicationListVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'One line per row (name, sig, status word) and tighter spacing.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root card; className is merged.',
       },
     ],
   },

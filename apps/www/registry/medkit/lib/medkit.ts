@@ -137,3 +137,66 @@ export const triageLevelStatus: Record<TriageLevel, TriageStatus> = {
   4: 'normal',
   5: 'normal',
 }
+
+// ---------------------------------------------------------------------------------------------
+// Medication record shared by the medication items (list and its designs). Dose, route and
+// frequency are free text shown verbatim: the items present the order, they do not parse it.
+
+export type MedicationStatus = 'active' | 'prn' | 'held' | 'discontinued'
+
+export interface Medication {
+  /** Stable identifier, used for keys and selection. */
+  id?: string
+  /** Generic or brand name as the chart shows it. */
+  name: string
+  /** Dose with its unit ("500 mg", "2 puffs"). */
+  dose?: string
+  /** Route as written ("PO", "IV", "Subcut"). */
+  route?: string
+  /** Frequency as written ("twice daily", "q8h", "at bedtime"). */
+  frequency?: string
+  indication?: string
+  prescriber?: string
+  startDate?: DateInput
+  stopDate?: DateInput
+  /** Defaults to `active`. `prn` is an active as-needed order. */
+  status?: MedicationStatus
+  /** The record's high-alert flag; items show it as the words "High alert". */
+  highAlert?: boolean
+  /** Reason held or discontinued, the PRN reason, or any free text. */
+  note?: string
+}
+
+/** Status words. Edit here to change them in every medication item. */
+export const medicationStatusLabel: Record<MedicationStatus, string> = {
+  active: 'Active',
+  prn: 'As needed',
+  held: 'Held',
+  discontinued: 'Discontinued',
+}
+
+/** Group order: scheduled orders first, stopped ones last. */
+export const medicationStatusOrder: readonly MedicationStatus[] = [
+  'active',
+  'prn',
+  'held',
+  'discontinued',
+]
+
+export interface MedicationGroup {
+  status: MedicationStatus
+  medications: Medication[]
+}
+
+/** Non-empty groups in `order`, input order kept inside each; no status counts as `active`. */
+export function groupMedications(
+  medications: Medication[],
+  order: readonly MedicationStatus[] = medicationStatusOrder,
+): MedicationGroup[] {
+  return order
+    .map((status) => ({
+      status,
+      medications: medications.filter((m) => (m.status ?? 'active') === status),
+    }))
+    .filter((group) => group.medications.length > 0)
+}

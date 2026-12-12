@@ -3,7 +3,10 @@ import {
   formatAge,
   formatDate,
   formatDateTime,
+  groupMedications,
   initials,
+  medicationStatusLabel,
+  medicationStatusOrder,
   patientStatusLabel,
   triageLevelLabel,
   triageLevelStatus,
@@ -98,5 +101,45 @@ describe('triage vocabulary', () => {
       'normal',
       'normal',
     ])
+  })
+})
+
+describe('medication vocabulary', () => {
+  it('has a word for every status, in group order', () => {
+    expect(medicationStatusOrder).toEqual(['active', 'prn', 'held', 'discontinued'])
+    expect(medicationStatusOrder.map((status) => medicationStatusLabel[status])).toEqual([
+      'Active',
+      'As needed',
+      'Held',
+      'Discontinued',
+    ])
+  })
+})
+
+describe('groupMedications', () => {
+  const meds = [
+    { name: 'Amoxicillin', status: 'discontinued' as const },
+    { name: 'Metformin' },
+    { name: 'Paracetamol', status: 'prn' as const },
+    { name: 'Lisinopril', status: 'active' as const },
+    { name: 'Warfarin', status: 'held' as const },
+  ]
+  it('groups in status order, keeps input order inside a group and treats no status as active', () => {
+    expect(groupMedications(meds).map((g) => [g.status, g.medications.map((m) => m.name)])).toEqual(
+      [
+        ['active', ['Metformin', 'Lisinopril']],
+        ['prn', ['Paracetamol']],
+        ['held', ['Warfarin']],
+        ['discontinued', ['Amoxicillin']],
+      ],
+    )
+  })
+  it('leaves out empty groups and takes a custom order', () => {
+    expect(groupMedications([{ name: 'Metformin' }]).map((g) => g.status)).toEqual(['active'])
+    expect(groupMedications(meds, ['held', 'active']).map((g) => g.status)).toEqual([
+      'held',
+      'active',
+    ])
+    expect(groupMedications([])).toEqual([])
   })
 })
