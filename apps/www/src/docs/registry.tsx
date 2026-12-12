@@ -37,6 +37,9 @@ import labResultTableCardsDemoSource from '@/demos/lab-result-table-cards.tsx?ra
 import labResultTableCardsSource from '@registry/medkit/lab-result-table-cards/lab-result-table-cards.tsx?raw'
 import { AppointmentCardDemo } from '@/demos/appointment-card'
 import { BedBoardDemo } from '@/demos/bed-board'
+import { CareTeamCardDemo } from '@/demos/care-team-card'
+import careTeamCardDemoSource from '@/demos/care-team-card.tsx?raw'
+import careTeamCardSource from '@registry/medkit/care-team-card/care-team-card.tsx?raw'
 import { TaskListDemo } from '@/demos/task-list'
 import taskListDemoSource from '@/demos/task-list.tsx?raw'
 import taskListSource from '@registry/medkit/task-list/task-list.tsx?raw'
@@ -1732,6 +1735,82 @@ const flagged = results.map((r) => ({ ...r, flag: r.flag ?? flagLabResult(r.valu
         name: 'dense',
         type: 'boolean',
         description: 'One line per task; notes and assignee are dropped.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'care-team-card',
+    exportName: 'CareTeamCard',
+    title: 'Care Team Card',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'The patient\'s care team: each member with name, role and specialty, service, phone, pager and email, and when they joined; "Primary" and "On call" as words. Primary members are listed first.',
+    dependsOn: ['avatar', 'badge', 'button', 'card', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: CareTeamCardDemo,
+    demoSource: careTeamCardDemoSource,
+    source: careTeamCardSource,
+    usage: `import { CareTeamCard } from '@/components/care-team-card'
+
+<CareTeamCard
+  members={[
+    { name: 'Dr Rosa Reyes', role: 'Attending physician', specialty: 'Cardiology', contact: { pager: '4471' } },
+    { name: 'Nurse Ana Bonifacio', role: 'Primary nurse', primary: true, onCall: true, contact: { phone: '+63 917 555 0100' } },
+  ]}
+  onSelect={(member) => openProfile(member)}
+/>
+
+// in a side panel: no frame, one line per member
+<CareTeamCard members={team} variant="plain" dense />`,
+    props: [
+      {
+        name: 'members',
+        type: 'CareTeamMember[]',
+        description:
+          'The team, from medkit-utils: name, role, specialty, service, primary, onCall, contact { phone, pager, email }, since, photoUrl.',
+        required: true,
+      },
+      {
+        name: 'sort',
+        type: "'primary' | 'none'",
+        description: 'primary (default): primary members first. none: the input order.',
+      },
+      {
+        name: 'max',
+        type: 'number',
+        description: 'Show at most this many members behind a "Show N more" control.',
+      },
+      {
+        name: 'onSelect',
+        type: '(member: CareTeamMember) => void',
+        description: 'When given, each name is a button that reports its member.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Card title and the accessible name of the region. Default "Care team".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder rows (loadingRows, default 3) and aria-busy.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame, or ring only. Classes are exported as careTeamCardVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'One line per member with a smaller avatar; contact lines are dropped.',
       },
       {
         name: '...props',

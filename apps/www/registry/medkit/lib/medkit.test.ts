@@ -1,4 +1,5 @@
 import {
+  sortCareTeam,
   groupTasks,
   taskBucketLabel,
   taskBucketOf,
@@ -765,5 +766,18 @@ describe('task vocabulary and grouping', () => {
       ['cancelled', ['t7']],
     ])
     expect(groupTasks([], now)).toEqual([])
+  })
+})
+
+describe('sortCareTeam', () => {
+  it('puts primary members first and keeps the input order otherwise', () => {
+    const team = [
+      { name: 'A', primary: false },
+      { name: 'B' },
+      { name: 'C', primary: true },
+      { name: 'D', primary: true },
+    ]
+    expect(sortCareTeam(team).map((m) => m.name)).toEqual(['C', 'D', 'A', 'B'])
+    expect(sortCareTeam([])).toEqual([])
   })
 })

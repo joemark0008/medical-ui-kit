@@ -1092,3 +1092,42 @@ export function groupTasks(
     })
     .filter((group) => group.tasks.length > 0)
 }
+
+// ---------------------------------------------------------------------------------------------
+// Care team member shared by the workflow items (care team card, directories).
+
+export interface CareTeamContact {
+  phone?: string
+  pager?: string
+  email?: string
+}
+
+export interface CareTeamMember {
+  /** Stable identifier, used for keys and selection. */
+  id?: string
+  name: string
+  /** Role as the record names it ("Attending physician", "Primary nurse"). */
+  role: string
+  specialty?: string
+  /** Service, team or ward ("Cardiology", "Ward 3 West"). */
+  service?: string
+  /** The lead contact for the patient; listed first and shown as the word "Primary". */
+  primary?: boolean
+  /** Shown as the word "On call". */
+  onCall?: boolean
+  contact?: CareTeamContact
+  /** When the member joined the patient's team. */
+  since?: DateInput
+  photoUrl?: string
+}
+
+/** Primary members first, input order kept otherwise. */
+export function sortCareTeam<T extends Pick<CareTeamMember, 'primary'>>(members: T[]): T[] {
+  return members
+    .map((member, index) => ({ member, index }))
+    .sort(
+      (a, b) =>
+        Number(Boolean(b.member.primary)) - Number(Boolean(a.member.primary)) || a.index - b.index,
+    )
+    .map(({ member }) => member)
+}
