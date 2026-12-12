@@ -3,7 +3,7 @@
 Medical UI components for React, built on [shadcn/ui](https://ui.shadcn.com) and installed the
 same way: the source is copied into your project, so you own it and can change it.
 
-> Status: early. `patient-banner` and `patient-table` are live; see the
+> Status: early. `patient-banner`, `patient-table` and `vitals-card` are live; see the
 > [roadmap](#roadmap). Contributions welcome.
 
 ## Install
@@ -52,11 +52,12 @@ Docs and live demos: https://medical-ui-kit.joemarkgimeno.com
 | `medkit-utils`   | lib       | Age, date and initials helpers                                     |
 | `patient-banner` | component | Patient identity header with MRN, DOB/age and allergy badges       |
 | `patient-table`  | component | Sortable patient list with selection and an actions column         |
+| `vitals-card`    | component | Vital-sign tiles with Normal/Low/High/Critical assessment          |
 
 ## Roadmap
 
 - Patient: `patient-card`, `patient-search`
-- Clinical data: `vital-sign`, `vitals-card`, `allergy-list`, `medication-card`, `problem-list`,
+- Clinical data: `allergy-list`, `medication-card`, `problem-list`,
   `lab-result-table`
 - Workflow: `appointment-card`, `triage-badge`, `encounter-timeline`
 - Later: an npm package (`@medkit/react`) built from the same sources, vitals charts, clinical

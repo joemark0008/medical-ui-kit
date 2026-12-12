@@ -72,6 +72,26 @@
         }
       ],
       "categories": ["patient"]
+    },
+    {
+      "name": "vitals-card",
+      "type": "registry:component",
+      "title": "Vitals Card",
+      "description": "Latest vital signs as tiles with units, time taken and a Normal/Low/High/Critical assessment against overridable reference ranges.",
+      "registryDependencies": [
+        "badge",
+        "card",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/vitals-card/vitals-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
     }
   ]
 }

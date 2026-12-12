@@ -5,6 +5,9 @@ import { PatientBannerDemo } from '@/demos/patient-banner'
 import patientTableSource from '@registry/medkit/patient-table/patient-table.tsx?raw'
 import patientTableDemoSource from '@/demos/patient-table.tsx?raw'
 import { PatientTableDemo } from '@/demos/patient-table'
+import vitalsCardSource from '@registry/medkit/vitals-card/vitals-card.tsx?raw'
+import vitalsCardDemoSource from '@/demos/vitals-card.tsx?raw'
+import { VitalsCardDemo } from '@/demos/vitals-card'
 
 export interface DocsProp {
   name: string
@@ -154,6 +157,75 @@ export const docsItems: DocsItem[] = [
       },
       { name: 'now', type: 'Date', description: 'Reference date for ages. Defaults to today.' },
       { name: '...props', type: "ComponentProps<'div'>", description: 'Forwarded to the wrapper.' },
+    ],
+  },
+  {
+    name: 'vitals-card',
+    title: 'Vitals Card',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'Latest vital signs as tiles with units, time taken and a Normal/Low/High/Critical assessment against overridable reference ranges.',
+    dependsOn: ['badge', 'card', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: VitalsCardDemo,
+    demoSource: vitalsCardDemoSource,
+    source: vitalsCardSource,
+    usage: `import { VitalsCard } from '@/components/vitals-card'
+
+<VitalsCard
+  takenAt="2026-12-12T08:30:00Z"
+  vitals={[
+    { kind: 'bloodPressure', value: { systolic: 148, diastolic: 92 } },
+    { kind: 'heartRate', value: 104 },
+    { kind: 'spo2', value: 89 },
+    { kind: 'temperature', value: 38.4 },
+  ]}
+  // paediatric or local ranges: override per card...
+  definitions={{ heartRate: { range: { low: 70, high: 120 } } }}
+  // ...or per reading, or pass status from your own rules
+/>`,
+    props: [
+      {
+        name: 'vitals',
+        type: 'VitalReading[]',
+        description:
+          'Readings: kind (built-in or custom), value (number or { systolic, diastolic }), optional label, unit, takenAt, range, status.',
+        required: true,
+      },
+      { name: 'title', type: 'ReactNode', description: 'Card title. Defaults to "Vital signs".' },
+      {
+        name: 'takenAt',
+        type: 'string | Date',
+        description: 'When the set was taken; shown under the title.',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'definitions',
+        type: 'Partial<Record<kind, Partial<VitalDefinition>>>',
+        description:
+          'Per-kind overrides (label, unit, range, fractionDigits) merged over the adult defaults.',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Shows placeholder tiles and marks the card busy.',
+      },
+      {
+        name: 'loadingTiles',
+        type: 'number',
+        description: 'Placeholder tiles while loading. Defaults to 6.',
+      },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description: 'Shown with no readings. Defaults to "No vitals recorded".',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "IANA zone for timestamps. Defaults to the viewer's.",
+      },
+      { name: '...props', type: 'ComponentProps<Card>', description: 'Forwarded to the card.' },
     ],
   },
 ]

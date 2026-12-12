@@ -64,3 +64,15 @@ export function initials(name: string): string {
   const last = parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? '') : ''
   return (first + last).toUpperCase()
 }
+
+/** Formats a timestamp as "12 Dec 2026, 08:30". Local time zone unless `timeZone` is given. */
+export function formatDateTime(value: DateInput, locale = 'en-GB', timeZone?: string): string {
+  return new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone,
+  }).format(toDate(value))
+}

@@ -1,4 +1,4 @@
-import { ageFromDateOfBirth, formatAge, formatDate, initials } from './medkit'
+import { ageFromDateOfBirth, formatAge, formatDate, formatDateTime, initials } from './medkit'
 
 const now = new Date('2026-12-12T00:00:00Z')
 
@@ -35,6 +35,15 @@ describe('formatAge', () => {
 describe('formatDate', () => {
   it('formats in UTC regardless of local zone', () => {
     expect(formatDate('1990-04-12')).toBe('12 Apr 1990')
+  })
+})
+
+describe('formatDateTime', () => {
+  it('formats day and time in the given zone', () => {
+    expect(formatDateTime('2026-12-12T08:30:00Z', 'en-GB', 'UTC')).toBe('12 Dec 2026, 08:30')
+    expect(formatDateTime('2026-12-12T08:30:00Z', 'en-GB', 'Asia/Manila')).toBe(
+      '12 Dec 2026, 16:30',
+    )
   })
 })
 
