@@ -77,6 +77,26 @@ export function formatDateTime(value: DateInput, locale = 'en-GB', timeZone?: st
   }).format(toDate(value))
 }
 
+/** Formats the time of day ("08:30"), the time part of `formatDateTime`. */
+export function formatTime(value: DateInput, locale = 'en-GB', timeZone?: string): string {
+  return new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone }).format(
+    toDate(value),
+  )
+}
+
+/**
+ * Whole minutes between two times as words: "45 min", "1 h", "1 h 15 min". Seconds are dropped
+ * and a zero or negative span reads "0 min"; an invalid date throws like the other helpers.
+ */
+export function formatDuration(start: DateInput, end: DateInput): string {
+  const minutes = Math.max(0, Math.floor((toDate(end).getTime() - toDate(start).getTime()) / 60000))
+  const hours = Math.floor(minutes / 60)
+  const rest = minutes % 60
+  if (hours === 0) return `${rest} min`
+  if (rest === 0) return `${hours} h`
+  return `${hours} h ${rest} min`
+}
+
 // ---------------------------------------------------------------------------------------------
 // Patient record shared by the patient items (banner, table and its designs), so a consumer can
 // swap one design for another without reshaping their data.
@@ -455,4 +475,77 @@ export function groupLabResults(results: LabResult[]): LabPanel[] {
   }
   if (unnamed) panels.push(unnamed)
   return panels
+}
+
+// ---------------------------------------------------------------------------------------------
+// Appointment record shared by the workflow items (card, schedule designs). The status is the
+// scheduling system's own word: items show it and never infer "late" or "overdue" from the clock.
+
+export type AppointmentStatus =
+  'scheduled' | 'confirmed' | 'checked-in' | 'in-progress' | 'completed' | 'cancelled' | 'no-show'
+
+/** Every status in lifecycle order, for demos and tests. */
+export const appointmentStatuses: readonly AppointmentStatus[] = [
+  'scheduled',
+  'confirmed',
+  'checked-in',
+  'in-progress',
+  'completed',
+  'cancelled',
+  'no-show',
+]
+
+/** Status words. Edit here to change them in every appointment item. */
+export const appointmentStatusLabel: Record<AppointmentStatus, string> = {
+  scheduled: 'Scheduled',
+  confirmed: 'Confirmed',
+  'checked-in': 'Checked in',
+  'in-progress': 'In progress',
+  completed: 'Completed',
+  cancelled: 'Cancelled',
+  'no-show': 'No-show',
+}
+
+export type AppointmentModality = 'in-person' | 'video' | 'phone'
+
+export const appointmentModalities: readonly AppointmentModality[] = ['in-person', 'video', 'phone']
+
+/** Modality words. Edit here to change them in every appointment item. */
+export const appointmentModalityLabel: Record<AppointmentModality, string> = {
+  'in-person': 'In person',
+  video: 'Video',
+  phone: 'Phone',
+}
+
+export interface AppointmentProvider {
+  name: string
+  /** Role or specialty ("Cardiologist", "Nurse practitioner"), shown after the name. */
+  role?: string
+}
+
+/** The shared patient record plus the acuity a ward may record for the visit. */
+export interface AppointmentPatient extends Patient {
+  triageLevel?: TriageLevel
+}
+
+export interface Appointment {
+  /** Stable identifier, used for keys and selection. */
+  id?: string
+  /** ISO timestamp ("2026-12-12T08:30:00Z") or Date. */
+  start: DateInput
+  /** When given, items show the end time and the duration. */
+  end?: DateInput
+  /** Defaults to `scheduled`. */
+  status?: AppointmentStatus
+  modality?: AppointmentModality
+  /** Visit type as the schedule names it ("Follow-up", "New patient"). */
+  type?: string
+  /** Reason for the visit, free text. */
+  reason?: string
+  /** Clinic, room or site, free text. */
+  location?: string
+  provider?: AppointmentProvider
+  /** Omit on patient-facing screens where the patient is implicit. */
+  patient?: AppointmentPatient
+  note?: string
 }

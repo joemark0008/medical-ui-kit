@@ -39,7 +39,7 @@
       "name": "medkit-utils",
       "type": "registry:lib",
       "title": "MedKit utilities",
-      "description": "Date, age and name helpers, the Patient record shared by the patient items, the Medication, Problem and LabResult records shared by the clinical items (with the lab flag and status words, range text and an opt-in flag helper), and the triage level vocabulary shared by the workflow items.",
+      "description": "Date, age, time and duration helpers, the Patient record shared by the patient items, the Medication, Problem and LabResult records shared by the clinical items (with the lab flag and status words, range text and an opt-in flag helper), and the triage level vocabulary and the Appointment record (status and modality words) shared by the workflow items.",
       "files": [
         {
           "path": "registry/medkit/lib/medkit.ts",
@@ -234,6 +234,29 @@
         }
       ],
       "categories": ["clinical"]
+    },
+    {
+      "name": "appointment-card",
+      "type": "registry:component",
+      "title": "Appointment Card",
+      "description": "One appointment for clinic schedules, patient portals, check-in desks and provider worklists: start, end time and duration, the schedule's status word (scheduled to no-show, never inferred from the clock), modality as an icon and word (in person, video, phone), type, reason, location, provider, and the patient as a compact identity line with an optional triage badge; hidePatient for portals; clickable as a whole with an actions slot; default/plain/outline looks, dense one-row form and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "skeleton",
+        "@medkit/triage-badge",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/appointment-card/appointment-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
     }
   ]
 }

@@ -1,12 +1,18 @@
 import {
   ageFromDateOfBirth,
+  appointmentModalities,
+  appointmentModalityLabel,
+  appointmentStatusLabel,
+  appointmentStatuses,
   flagLabResult,
   formatAge,
   formatDate,
   formatDateTime,
+  formatDuration,
   formatLabDelta,
   formatLabRange,
   formatLabValue,
+  formatTime,
   groupLabResults,
   groupMedications,
   initials,
@@ -24,6 +30,8 @@ import {
   triageLevelLabel,
   triageLevelStatus,
   triageLevels,
+  type AppointmentModality,
+  type AppointmentStatus,
   type LabFlag,
   type LabResult,
 } from './medkit'
@@ -332,5 +340,62 @@ describe('groupLabResults', () => {
     expect(panels[1]).toMatchObject({ collectedAt: '2026-12-12T08:35:00Z', specimen: 'Serum' })
     expect(panels[1]!.lab).toBeUndefined()
     expect(groupLabResults([])).toEqual([])
+  })
+})
+
+describe('formatTime', () => {
+  it('formats the time of day in the given zone', () => {
+    expect(formatTime('2026-12-12T08:30:00Z', 'en-GB', 'UTC')).toBe('08:30')
+    expect(formatTime('2026-12-12T08:30:00Z', 'en-GB', 'Asia/Manila')).toBe('16:30')
+    expect(formatTime(new Date('2026-12-12T23:05:00Z'), 'en-GB', 'UTC')).toBe('23:05')
+  })
+  it('rejects invalid dates', () => {
+    expect(() => formatTime('soon', 'en-GB', 'UTC')).toThrow(RangeError)
+  })
+})
+
+describe('formatDuration', () => {
+  it('reads minutes, whole hours, and hours with minutes', () => {
+    expect(formatDuration('2026-12-12T08:00:00Z', '2026-12-12T08:30:00Z')).toBe('30 min')
+    expect(formatDuration('2026-12-12T08:00:00Z', '2026-12-12T09:00:00Z')).toBe('1 h')
+    expect(formatDuration('2026-12-12T08:00:00Z', '2026-12-12T09:15:00Z')).toBe('1 h 15 min')
+    expect(formatDuration('2026-12-12T08:00:00Z', '2026-12-13T10:05:00Z')).toBe('26 h 5 min')
+  })
+  it('drops seconds and clamps a zero or negative span to 0 min', () => {
+    expect(formatDuration('2026-12-12T08:00:00Z', '2026-12-12T08:29:59Z')).toBe('29 min')
+    expect(formatDuration('2026-12-12T08:00:00Z', '2026-12-12T08:00:00Z')).toBe('0 min')
+    expect(formatDuration('2026-12-12T09:00:00Z', '2026-12-12T08:00:00Z')).toBe('0 min')
+  })
+  it('rejects invalid dates', () => {
+    expect(() => formatDuration('2026-12-12T08:00:00Z', 'later')).toThrow(RangeError)
+  })
+})
+
+describe('appointment vocabulary', () => {
+  it('has a word for every status, in lifecycle order', () => {
+    const statuses: AppointmentStatus[] = [
+      'scheduled',
+      'confirmed',
+      'checked-in',
+      'in-progress',
+      'completed',
+      'cancelled',
+      'no-show',
+    ]
+    expect(appointmentStatuses).toEqual(statuses)
+    for (const status of statuses) {
+      expect(appointmentStatusLabel[status]).toMatch(/^[A-Z]/)
+    }
+    expect(appointmentStatusLabel['checked-in']).toBe('Checked in')
+    expect(appointmentStatusLabel['no-show']).toBe('No-show')
+  })
+  it('has a word for every modality', () => {
+    const modalities: AppointmentModality[] = ['in-person', 'video', 'phone']
+    expect(appointmentModalities).toEqual(modalities)
+    expect(appointmentModalityLabel).toEqual({
+      'in-person': 'In person',
+      video: 'Video',
+      phone: 'Phone',
+    })
   })
 })

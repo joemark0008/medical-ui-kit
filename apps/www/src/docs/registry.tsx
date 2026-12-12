@@ -29,6 +29,9 @@ import allergyListSource from '@registry/medkit/allergy-list/allergy-list.tsx?ra
 import { LabResultTableDemo } from '@/demos/lab-result-table'
 import labResultTableDemoSource from '@/demos/lab-result-table.tsx?raw'
 import labResultTableSource from '@registry/medkit/lab-result-table/lab-result-table.tsx?raw'
+import { AppointmentCardDemo } from '@/demos/appointment-card'
+import appointmentCardDemoSource from '@/demos/appointment-card.tsx?raw'
+import appointmentCardSource from '@registry/medkit/appointment-card/appointment-card.tsx?raw'
 
 export interface DocsProp {
   name: string
@@ -858,6 +861,113 @@ const flagged = results.map((r) => ({ ...r, flag: r.flag ?? flagLabResult(r.valu
         name: '...props',
         type: "ComponentProps<'div'>",
         description: 'Forwarded to the wrapper (the native results attribute is not).',
+      },
+    ],
+  },
+  {
+    name: 'appointment-card',
+    exportName: 'AppointmentCard',
+    title: 'Appointment Card',
+    type: 'component',
+    category: 'workflow',
+    description:
+      "One appointment for clinic schedules, patient portals, check-in desks and provider worklists: the start, the end time and duration, the schedule's status as a word (Scheduled, Confirmed, Checked in, In progress, Completed, Cancelled, No-show; never inferred from the clock), the modality as an icon and word, the type, reason, location and provider, and the patient as a compact identity line (initials, name, MRN, age, sex) with the triage badge when the record carries an acuity. hidePatient for patient-facing screens. Clickable as a whole, with an actions slot for Check in, Reschedule or Join.",
+    dependsOn: [
+      'avatar',
+      'badge',
+      'button',
+      'skeleton',
+      'triage-badge',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: AppointmentCardDemo,
+    demoSource: appointmentCardDemoSource,
+    source: appointmentCardSource,
+    usage: `import { AppointmentCard } from '@/components/appointment-card'
+
+<AppointmentCard
+  appointment={{
+    id: 'a3',
+    start: '2026-12-12T01:00:00Z',
+    end: '2026-12-12T01:15:00Z',
+    status: 'checked-in',
+    modality: 'in-person',
+    type: 'Urgent visit',
+    reason: 'Abdominal pain since last night',
+    location: 'Cardiology clinic, room 4',
+    provider: { name: 'L. Villanueva', role: 'Nurse practitioner' },
+    patient: { name: 'Gabriela Silang', mrn: 'MRN-00088', dateOfBirth: '1963-03-19', sex: 'female', triageLevel: 3 },
+  }}
+  timeZone="Asia/Manila"
+  onSelect={(appointment) => openAppointment(appointment)}
+  actions={<Button variant="outline" size="sm">Start</Button>}
+/>
+
+// a schedule list: one row each
+<AppointmentCard appointment={appointment} variant="outline" dense onSelect={openAppointment} />
+
+// a patient portal: the patient is implicit, the join link rides in actions
+<AppointmentCard
+  appointment={{ start, end, status: 'confirmed', modality: 'video', type: 'Results review', provider }}
+  hidePatient
+  actions={<Button size="sm" asChild><a href={joinUrl}>Join video visit</a></Button>}
+/>`,
+    props: [
+      {
+        name: 'appointment',
+        type: 'Appointment',
+        description:
+          'The shared Appointment record from medkit-utils: id, start, end, status (defaults to scheduled), modality (in-person | video | phone), type, reason, location, provider { name, role }, patient (the shared Patient plus triageLevel), note.',
+        required: true,
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look of the card, from appointmentCardVariants. Default: framed card.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description:
+          'One row: start and end time of day, the patient name (or the type when hidden), the modality icon with its word for screen readers, the status word and the actions. No facts, MRN, age or sex.',
+      },
+      {
+        name: 'hidePatient',
+        type: 'boolean',
+        description:
+          'Leaves the patient line out and names the card by its type, for patient-facing screens.',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "IANA zone for the start and end times. Defaults to the viewer's.",
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description:
+          "Reference date for the patient's age only; never used to judge the status. Defaults to today.",
+      },
+      {
+        name: 'onSelect',
+        type: '(appointment) => void',
+        description: 'Makes the whole card a button (click, Enter, Space).',
+      },
+      {
+        name: 'actions',
+        type: 'ReactNode',
+        description: 'Rendered at the end of the header row; never triggers onSelect.',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder shapes instead of the appointment; actions stay.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section; className is merged.',
       },
     ],
   },
