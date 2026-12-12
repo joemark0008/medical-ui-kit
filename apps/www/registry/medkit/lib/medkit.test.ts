@@ -4,6 +4,10 @@ import {
   appointmentModalityLabel,
   appointmentStatusLabel,
   appointmentStatuses,
+  encounterKindLabel,
+  encounterKinds,
+  encounterStatusLabel,
+  encounterStatuses,
   flagLabResult,
   formatAge,
   formatDate,
@@ -13,6 +17,7 @@ import {
   formatLabRange,
   formatLabValue,
   formatTime,
+  groupEncountersByDay,
   groupLabResults,
   groupMedications,
   initials,
@@ -32,6 +37,9 @@ import {
   triageLevels,
   type AppointmentModality,
   type AppointmentStatus,
+  type Encounter,
+  type EncounterKind,
+  type EncounterStatus,
   type LabFlag,
   type LabResult,
 } from './medkit'
@@ -397,5 +405,77 @@ describe('appointment vocabulary', () => {
       video: 'Video',
       phone: 'Phone',
     })
+  })
+})
+
+describe('encounter vocabulary', () => {
+  it('has a word for every kind, in a fixed order', () => {
+    const kinds: EncounterKind[] = [
+      'visit',
+      'admission',
+      'discharge',
+      'procedure',
+      'result',
+      'note',
+      'medication',
+      'imaging',
+      'referral',
+      'other',
+    ]
+    expect(encounterKinds).toEqual(kinds)
+    for (const kind of kinds) expect(encounterKindLabel[kind]).toMatch(/^[A-Z]/)
+    expect(encounterKindLabel.visit).toBe('Visit')
+  })
+  it('has a word for every status, in lifecycle order', () => {
+    const statuses: EncounterStatus[] = ['planned', 'in-progress', 'completed', 'cancelled']
+    expect(encounterStatuses).toEqual(statuses)
+    expect(encounterStatusLabel['in-progress']).toBe('In progress')
+  })
+})
+
+describe('groupEncountersByDay', () => {
+  // Fictional history; two events straddle midnight in Manila.
+  const history: Encounter[] = [
+    { id: 'e1', kind: 'visit', at: '2026-12-10T02:00:00Z', title: 'Clinic visit' },
+    { id: 'e2', kind: 'result', at: '2026-12-11T16:30:00Z', title: 'Late result' },
+    { id: 'e3', kind: 'note', at: '2026-12-11T16:30:00Z', title: 'Same instant note' },
+    { id: 'e4', kind: 'admission', at: '2026-12-11T09:00:00Z', title: 'Admitted' },
+    { id: 'e5', kind: 'other', at: 'sometime', title: 'Undated' },
+  ]
+
+  it('buckets by UTC day newest first, events within a day newest first, ties in input order', () => {
+    const groups = groupEncountersByDay(history, 'desc', 'UTC')
+    expect(groups.map((g) => [g.day, g.label, g.encounters.map((e) => e.id)])).toEqual([
+      ['2026-12-11', '11 Dec 2026', ['e2', 'e3', 'e4']],
+      ['2026-12-10', '10 Dec 2026', ['e1']],
+      ['unknown', 'Date unknown', ['e5']],
+    ])
+  })
+
+  it('reverses days and events when ascending, keeping the undated group last', () => {
+    const groups = groupEncountersByDay(history, 'asc', 'UTC')
+    expect(groups.map((g) => [g.day, g.encounters.map((e) => e.id)])).toEqual([
+      ['2026-12-10', ['e1']],
+      ['2026-12-11', ['e4', 'e2', 'e3']],
+      ['unknown', ['e5']],
+    ])
+  })
+
+  it('places an event on the calendar day of the display zone', () => {
+    const groups = groupEncountersByDay(history, 'desc', 'Asia/Manila')
+    expect(groups.map((g) => [g.day, g.label, g.encounters.map((e) => e.id)])).toEqual([
+      ['2026-12-12', '12 Dec 2026', ['e2', 'e3']],
+      ['2026-12-11', '11 Dec 2026', ['e4']],
+      ['2026-12-10', '10 Dec 2026', ['e1']],
+      ['unknown', 'Date unknown', ['e5']],
+    ])
+  })
+
+  it('defaults to newest first and returns nothing for no encounters', () => {
+    expect(groupEncountersByDay([], 'desc', 'UTC')).toEqual([])
+    expect(groupEncountersByDay(history.slice(0, 2), undefined, 'UTC').map((g) => g.day)).toEqual([
+      '2026-12-11',
+      '2026-12-10',
+    ])
   })
 })

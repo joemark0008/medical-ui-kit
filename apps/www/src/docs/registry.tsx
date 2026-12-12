@@ -32,6 +32,9 @@ import labResultTableSource from '@registry/medkit/lab-result-table/lab-result-t
 import { AppointmentCardDemo } from '@/demos/appointment-card'
 import appointmentCardDemoSource from '@/demos/appointment-card.tsx?raw'
 import appointmentCardSource from '@registry/medkit/appointment-card/appointment-card.tsx?raw'
+import { EncounterTimelineDemo } from '@/demos/encounter-timeline'
+import encounterTimelineDemoSource from '@/demos/encounter-timeline.tsx?raw'
+import encounterTimelineSource from '@registry/medkit/encounter-timeline/encounter-timeline.tsx?raw'
 
 export interface DocsProp {
   name: string
@@ -968,6 +971,107 @@ const flagged = results.map((r) => ({ ...r, flag: r.flag ?? flagLabResult(r.valu
         name: '...props',
         type: "ComponentProps<'section'>",
         description: 'Forwarded to the root section; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'encounter-timeline',
+    exportName: 'EncounterTimeline',
+    title: 'Encounter Timeline',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'A patient\'s history as a vertical timeline for the chart overview and the encounter history screen. Events are grouped by calendar day in the display zone with a sticky day heading ("12 Dec 2026"), newest first by default; each row shows the time of day, the kind as a marker icon with its word (Visit, Admission, Discharge, Procedure, Result, Note, Medication, Imaging, Referral, Other), the title, a summary clamped to two lines, the location, the clinician, the record\'s status word (Planned, In progress, Completed, Cancelled muted), a "Needs attention" badge when the record is flagged (never inferred) and tags. Rows are selectable, a kind filter and an event cap with "Show N more" shorten long histories, and the kind words and icons are exported so a screen can build its own filter.',
+    dependsOn: ['badge', 'button', 'card', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: EncounterTimelineDemo,
+    demoSource: encounterTimelineDemoSource,
+    source: encounterTimelineSource,
+    usage: `import { EncounterTimeline } from '@/components/encounter-timeline'
+
+<EncounterTimeline
+  encounters={[
+    { kind: 'visit', at: '2026-12-08T01:30:00Z', title: 'Outpatient visit · Cardiology', clinician: { name: 'Dr. A. Reyes', role: 'Cardiologist' }, status: 'completed' },
+    { kind: 'result', at: '2026-12-08T06:15:00Z', title: 'Troponin I', flagged: true },
+    { kind: 'admission', at: '2026-12-09T00:05:00Z', title: 'Admitted · Cardiac ward', location: 'Ward 4B, bed 12' },
+  ]}
+  timeZone="Asia/Manila"
+  onSelect={(encounter) => openEncounter(encounter)}
+/>
+
+// chart overview: the latest four events, the rest behind "Show N more"
+<EncounterTimeline encounters={history} max={4} title="Recent history" />
+
+// a side panel: no frame, one line per event, only results and imaging
+<EncounterTimeline encounters={history} variant="plain" dense filter={['result', 'imaging']} />`,
+    props: [
+      {
+        name: 'encounters',
+        type: 'Encounter[]',
+        description:
+          'The events, from medkit-utils: kind (visit | admission | discharge | procedure | result | note | medication | imaging | referral | other), at, title, summary, location, clinician { name, role }, status (planned | in-progress | completed | cancelled), flagged, tags.',
+        required: true,
+      },
+      {
+        name: 'order',
+        type: "'desc' | 'asc'",
+        description:
+          'desc (default): newest day first and newest event first within a day. asc: oldest first. Reported as data-order on the root.',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description:
+          "IANA zone for the day grouping and the times of day. Defaults to the viewer's.",
+      },
+      {
+        name: 'filter',
+        type: 'EncounterKind[]',
+        description:
+          'Show only these kinds; omit for all. An empty list shows nothing and reads "No encounters match the filter". Build the control from encounterKinds, encounterKindLabel and encounterKindIcon.',
+      },
+      {
+        name: 'max',
+        type: 'number',
+        description:
+          'Show at most this many events, counted across days in display order, behind a "Show N more" control.',
+      },
+      {
+        name: 'onSelect',
+        type: '(encounter: Encounter) => void',
+        description: 'When given, each row is a button that reports its encounter.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Card title and the accessible name of the region. Default "History".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description: 'Shown when there are no encounters at all. Default "No encounters recorded".',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder rows (loadingRows, default 3) and aria-busy.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain'",
+        description:
+          'Framed card (default) or no frame for sheets and page sections. Classes are exported as encounterTimelineVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description:
+          'One line per event (time, kind icon with its hidden word, title, flag badge and status word) and smaller day headings.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root card; className is merged.',
       },
     ],
   },

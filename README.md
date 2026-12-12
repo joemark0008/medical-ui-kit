@@ -5,7 +5,7 @@
 Medical UI components for React, built on [shadcn/ui](https://ui.shadcn.com) and installed the
 same way: the source is copied into your project, so you own it and can change it.
 
-> Status: early. Thirteen items are live; see the [roadmap](ROADMAP.md). Contributions welcome.
+> Status: early. Fourteen items are live; see the [roadmap](ROADMAP.md). Contributions welcome.
 
 ## Install
 
@@ -68,9 +68,10 @@ import { PatientBanner, PatientTable, VitalsCard } from '@joemark0008/medkit'
 | Item                  | Type      | Description                                                                                                                                                           |
 | --------------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `medkit-theme`        | theme     | Clinical status colours: `medkit-normal`, `-abnormal`, `-critical`                                                                                                    |
-| `medkit-utils`        | lib       | Age, date, time and duration helpers; the shared `Patient`, `Medication`, `Problem`, `LabResult` and `Appointment` records and triage vocabulary                      |
+| `medkit-utils`        | lib       | Age, date, time and duration helpers; the shared `Patient`, `Medication`, `Problem`, `LabResult`, `Appointment` and `Encounter` records and triage vocabulary         |
 | `allergy-list`        | component | Allergies and intolerances sorted by severity, prominent when dangerous; explicit NKA / not-assessed states                                                           |
 | `appointment-card`    | component | One appointment: start/end and duration, status word (never inferred), modality icon + word, type, provider, patient line with triage badge; selectable, actions slot |
+| `encounter-timeline`  | component | A patient's history as a vertical timeline grouped by day: kind icon + word, status word, "Needs attention" flag, tags; filter, cap, selectable rows                  |
 | `lab-result-table`    | component | Lab results by panel: value with unit, reference text, the record's flag in words, status, change; sortable, rows selectable                                          |
 | `medication-list`     | component | Current medications grouped by status (active, as needed, held, discontinued); high-alert and held in words                                                           |
 | `patient-banner`      | component | Patient identity header with MRN, DOB/age and allergy badges                                                                                                          |
@@ -90,8 +91,7 @@ Every item takes `variant` (looks from an exported `cva` map, e.g. `patientTable
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md). Next up, in order: `encounter-timeline`, `immunization-list`,
-`patient-search`, then table and cards designs of the medication list and lab results.
+See [ROADMAP.md](ROADMAP.md). Next up, in order: `immunization-list`, `patient-search`, then table and cards designs of the medication list and lab results.
 
 ## Develop
 

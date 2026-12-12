@@ -549,3 +549,154 @@ export interface Appointment {
   patient?: AppointmentPatient
   note?: string
 }
+
+// ---------------------------------------------------------------------------------------------
+// Encounter record shared by the history items (timeline and any later design). The kind, the
+// status and the attention flag are the record's own: items show them and never infer them.
+
+export type EncounterKind =
+  | 'visit'
+  | 'admission'
+  | 'discharge'
+  | 'procedure'
+  | 'result'
+  | 'note'
+  | 'medication'
+  | 'imaging'
+  | 'referral'
+  | 'other'
+
+/** Every kind in a fixed order, for filters, demos and tests. */
+export const encounterKinds: readonly EncounterKind[] = [
+  'visit',
+  'admission',
+  'discharge',
+  'procedure',
+  'result',
+  'note',
+  'medication',
+  'imaging',
+  'referral',
+  'other',
+]
+
+/** Kind words. Edit here to change them in every encounter item. */
+export const encounterKindLabel: Record<EncounterKind, string> = {
+  visit: 'Visit',
+  admission: 'Admission',
+  discharge: 'Discharge',
+  procedure: 'Procedure',
+  result: 'Result',
+  note: 'Note',
+  medication: 'Medication',
+  imaging: 'Imaging',
+  referral: 'Referral',
+  other: 'Other',
+}
+
+export type EncounterStatus = 'planned' | 'in-progress' | 'completed' | 'cancelled'
+
+/** Every status in lifecycle order, for demos and tests. */
+export const encounterStatuses: readonly EncounterStatus[] = [
+  'planned',
+  'in-progress',
+  'completed',
+  'cancelled',
+]
+
+/** Status words. Edit here to change them in every encounter item. */
+export const encounterStatusLabel: Record<EncounterStatus, string> = {
+  planned: 'Planned',
+  'in-progress': 'In progress',
+  completed: 'Completed',
+  cancelled: 'Cancelled',
+}
+
+export interface EncounterClinician {
+  name: string
+  /** Role or specialty ("Cardiologist", "Ward nurse"), shown after the name. */
+  role?: string
+}
+
+export interface Encounter {
+  /** Stable identifier, used for keys and selection. */
+  id?: string
+  kind: EncounterKind
+  /** ISO timestamp ("2026-12-12T08:30:00Z") or Date; grouped by calendar day in the display zone. */
+  at: DateInput
+  /** What happened, as the chart names it ("Outpatient visit · Cardiology"). */
+  title: string
+  /** One or two lines of free text; items clamp it. */
+  summary?: string
+  /** Ward, clinic or site, free text. */
+  location?: string
+  clinician?: EncounterClinician
+  /** Shown as a word only when given. */
+  status?: EncounterStatus
+  /** The consumer's attention flag; items show it as the words "Needs attention". */
+  flagged?: boolean
+  /** Free-text labels shown as outline badges, verbatim, in order. */
+  tags?: string[]
+}
+
+export interface EncounterDayGroup {
+  /** Calendar date in the display zone ("2026-12-12"), or "unknown" for undated events. */
+  day: string
+  /** "12 Dec 2026" in the display zone, or "Date unknown". */
+  label: string
+  encounters: Encounter[]
+}
+
+/** Day key for an undated group and its label. */
+export const unknownDay = 'unknown'
+export const unknownDayLabel = 'Date unknown'
+
+/**
+ * Encounters bucketed by calendar day in `timeZone` (the viewer's zone when omitted), days and
+ * the events within them sorted by instant in `order` (`desc`: newest first); ties keep input
+ * order. Events whose `at` is not a date form one trailing group keyed `unknown`.
+ */
+export function groupEncountersByDay(
+  encounters: Encounter[],
+  order: 'desc' | 'asc' = 'desc',
+  timeZone?: string,
+): EncounterDayGroup[] {
+  const keyFormat = new Intl.DateTimeFormat('en-CA', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone,
+  })
+  const labelFormat = new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone,
+  })
+  const dated: { encounter: Encounter; time: number; index: number }[] = []
+  const undated: Encounter[] = []
+  encounters.forEach((encounter, index) => {
+    try {
+      dated.push({ encounter, time: toDate(encounter.at).getTime(), index })
+    } catch {
+      undated.push(encounter)
+    }
+  })
+  dated.sort((a, b) => {
+    if (a.time !== b.time) return order === 'desc' ? b.time - a.time : a.time - b.time
+    return a.index - b.index
+  })
+  const groups: EncounterDayGroup[] = []
+  for (const { encounter, time } of dated) {
+    const date = new Date(time)
+    const day = keyFormat.format(date)
+    let group = groups[groups.length - 1]
+    if (!group || group.day !== day) {
+      group = { day, label: labelFormat.format(date), encounters: [] }
+      groups.push(group)
+    }
+    group.encounters.push(encounter)
+  }
+  if (undated.length) groups.push({ day: unknownDay, label: unknownDayLabel, encounters: undated })
+  return groups
+}

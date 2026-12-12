@@ -39,7 +39,7 @@
       "name": "medkit-utils",
       "type": "registry:lib",
       "title": "MedKit utilities",
-      "description": "Date, age, time and duration helpers, the Patient record shared by the patient items, the Medication, Problem and LabResult records shared by the clinical items (with the lab flag and status words, range text and an opt-in flag helper), and the triage level vocabulary and the Appointment record (status and modality words) shared by the workflow items.",
+      "description": "Date, age, time and duration helpers, the Patient record shared by the patient items, the Medication, Problem and LabResult records shared by the clinical items (with the lab flag and status words, range text and an opt-in flag helper), and the triage level vocabulary, the Appointment record (status and modality words) and the Encounter record (kind and status words, day grouping) shared by the workflow items.",
       "files": [
         {
           "path": "registry/medkit/lib/medkit.ts",
@@ -253,6 +253,28 @@
       "files": [
         {
           "path": "registry/medkit/appointment-card/appointment-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
+      "name": "encounter-timeline",
+      "type": "registry:component",
+      "title": "Encounter Timeline",
+      "description": "A patient's history as a vertical timeline grouped by calendar day in the display zone, newest first or oldest first: each event with its time, kind as an icon and word (visit, admission, discharge, procedure, result, note, medication, imaging, referral, other), title, clamped summary, location, clinician, the record's status word (cancelled muted), a \"Needs attention\" badge when flagged and tags; kind filter, an event cap with \"Show N more\", selectable rows; default/plain looks, dense one-line rows, loading and empty states.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/encounter-timeline/encounter-timeline.tsx",
           "type": "registry:component"
         }
       ],
