@@ -17,7 +17,7 @@ const PUBLIC_HOST = process.env.PUBLIC_HOST
 const spaPages: Plugin = {
   name: 'medkit-spa-pages',
   configureServer(server) {
-    server.middlewares.use((req, res, next) => {
+    server.middlewares.use((req, _res, next) => {
       const path = req.url?.split('?')[0] ?? ''
       const wantsHtml = req.headers.accept?.includes('text/html') ?? false
       if (req.method === 'GET' && wantsHtml && path !== '/' && !path.includes('.')) {
