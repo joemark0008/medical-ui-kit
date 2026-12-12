@@ -1131,3 +1131,106 @@ export function sortCareTeam<T extends Pick<CareTeamMember, 'primary'>>(members:
     )
     .map(({ member }) => member)
 }
+
+// ---------------------------------------------------------------------------------------------
+// Order record shared by the clinical items (order list, order entry summaries). Priority words
+// are the task words; status is the record's.
+
+export type OrderKind =
+  'medication' | 'lab' | 'imaging' | 'procedure' | 'diet' | 'nursing' | 'consult' | 'other'
+
+export const orderKinds: readonly OrderKind[] = [
+  'medication',
+  'lab',
+  'imaging',
+  'procedure',
+  'diet',
+  'nursing',
+  'consult',
+  'other',
+]
+
+export const orderKindLabel: Record<OrderKind, string> = {
+  medication: 'Medication',
+  lab: 'Lab',
+  imaging: 'Imaging',
+  procedure: 'Procedure',
+  diet: 'Diet',
+  nursing: 'Nursing',
+  consult: 'Consult',
+  other: 'Other',
+}
+
+export type OrderPriority = TaskPriority
+
+export const orderPriorityLabel: Record<OrderPriority, string> = taskPriorityLabel
+
+/** Sort rank, highest first. */
+export const orderPriorityRank: Record<OrderPriority, number> = { stat: 2, urgent: 1, routine: 0 }
+
+export type OrderStatus = 'active' | 'pending' | 'held' | 'completed' | 'cancelled'
+
+/** Group order when grouping by status: current orders first, finished ones last. */
+export const orderStatusOrder: readonly OrderStatus[] = [
+  'active',
+  'pending',
+  'held',
+  'completed',
+  'cancelled',
+]
+
+export const orderStatusLabel: Record<OrderStatus, string> = {
+  active: 'Active',
+  pending: 'Pending',
+  held: 'Held',
+  completed: 'Completed',
+  cancelled: 'Cancelled',
+}
+
+export interface Order {
+  /** Stable identifier, used for keys and selection. */
+  id?: string
+  kind: OrderKind
+  /** What was ordered, verbatim ("CBC with differential", "Chest X-ray PA"). */
+  name: string
+  /** The sig, the indication, or any detail shown under the name. */
+  detail?: string
+  /** Defaults to `routine`. */
+  priority?: OrderPriority
+  /** Defaults to `pending`. */
+  status?: OrderStatus
+  orderedBy?: string
+  orderedAt?: DateInput
+  dueAt?: DateInput
+  note?: string
+}
+
+export interface OrderGroup<K extends OrderKind | OrderStatus = OrderKind | OrderStatus> {
+  key: K
+  orders: Order[]
+}
+
+/**
+ * Non-empty groups by kind (in `orderKinds`) or by status (in `orderStatusOrder`); inside a
+ * group STAT first, then urgent, then routine, stable.
+ */
+export function groupOrders(orders: Order[], by: 'kind'): OrderGroup<OrderKind>[]
+export function groupOrders(orders: Order[], by: 'status'): OrderGroup<OrderStatus>[]
+export function groupOrders(orders: Order[], by: 'kind' | 'status' = 'kind'): OrderGroup[] {
+  const keys: readonly (OrderKind | OrderStatus)[] = by === 'kind' ? orderKinds : orderStatusOrder
+  const keyOf = (order: Order) => (by === 'kind' ? order.kind : (order.status ?? 'pending'))
+  return keys
+    .map((key) => ({
+      key,
+      orders: orders
+        .map((order, index) => ({ order, index }))
+        .filter(({ order }) => keyOf(order) === key)
+        .sort(
+          (a, b) =>
+            orderPriorityRank[b.order.priority ?? 'routine'] -
+              orderPriorityRank[a.order.priority ?? 'routine'] || a.index - b.index,
+        )
+        .map(({ order }) => order),
+    }))
+    .filter((group) => group.orders.length > 0)
+}

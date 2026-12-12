@@ -37,6 +37,9 @@ import labResultTableCardsDemoSource from '@/demos/lab-result-table-cards.tsx?ra
 import labResultTableCardsSource from '@registry/medkit/lab-result-table-cards/lab-result-table-cards.tsx?raw'
 import { AppointmentCardDemo } from '@/demos/appointment-card'
 import { BedBoardDemo } from '@/demos/bed-board'
+import { OrderListDemo } from '@/demos/order-list'
+import orderListDemoSource from '@/demos/order-list.tsx?raw'
+import orderListSource from '@registry/medkit/order-list/order-list.tsx?raw'
 import { CareTeamCardDemo } from '@/demos/care-team-card'
 import careTeamCardDemoSource from '@/demos/care-team-card.tsx?raw'
 import careTeamCardSource from '@registry/medkit/care-team-card/care-team-card.tsx?raw'
@@ -1811,6 +1814,89 @@ const flagged = results.map((r) => ({ ...r, flag: r.flag ?? flagLabResult(r.valu
         name: 'dense',
         type: 'boolean',
         description: 'One line per member with a smaller avatar; contact lines are dropped.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'order-list',
+    exportName: 'OrderList',
+    title: 'Order List',
+    type: 'component',
+    category: 'clinical',
+    description:
+      "A patient's orders grouped by kind (medication, lab, imaging, procedure, diet, nursing, consult) or by status. Each row shows the name and detail, the priority as a word (Urgent, STAT), the status word (Active, Pending, Held, Completed, Cancelled), who ordered it and when, and the due time. STAT orders sort first in their group.",
+    dependsOn: ['badge', 'button', 'card', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: OrderListDemo,
+    demoSource: orderListDemoSource,
+    source: orderListSource,
+    usage: `import { OrderList } from '@/components/order-list'
+
+<OrderList
+  orders={[
+    { kind: 'medication', name: 'Insulin glargine 12 units', detail: 'Subcut at bedtime', priority: 'stat', status: 'active', orderedBy: 'Dr Reyes' },
+    { kind: 'lab', name: 'Troponin', priority: 'urgent', status: 'active', dueAt: '2026-12-12T14:10:00Z' },
+    { kind: 'imaging', name: 'Chest X-ray PA', status: 'completed' },
+  ]}
+  onSelect={(order) => openOrder(order)}
+/>
+
+// grouped by status, one line per order
+<OrderList orders={orders} groupBy="status" variant="plain" dense />`,
+    props: [
+      {
+        name: 'orders',
+        type: 'Order[]',
+        description:
+          'The orders, from medkit-utils: kind, name, detail, priority (routine | urgent | stat), status (active | pending | held | completed | cancelled, default pending), orderedBy, orderedAt, dueAt, note.',
+        required: true,
+      },
+      {
+        name: 'groupBy',
+        type: "'kind' | 'status' | 'none'",
+        description:
+          'kind (default): one group per kind in orderKinds order, the kind word hidden on rows. status: one per status. none: the input order in one list. STAT, then urgent, sort first inside a group.',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "Time zone for the ordered and due times. Defaults to the browser's.",
+      },
+      {
+        name: 'max',
+        type: 'number',
+        description: 'Show at most this many rows behind a "Show N more" control.',
+      },
+      {
+        name: 'onSelect',
+        type: '(order: Order) => void',
+        description: 'When given, each row is a button that reports its order.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Card title and the accessible name of the region. Default "Orders".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder rows (loadingRows, default 3) and aria-busy.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame, or ring only. Classes are exported as orderListVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'One line per order; the ordered-by line and notes are dropped.',
       },
       {
         name: '...props',

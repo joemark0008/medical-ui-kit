@@ -421,6 +421,28 @@
         }
       ],
       "categories": ["workflow"]
+    },
+    {
+      "name": "order-list",
+      "type": "registry:component",
+      "title": "Order List",
+      "description": "A patient's orders grouped by kind or status: name and detail, priority (Urgent, STAT) and status (Active, Pending, Held, Completed, Cancelled) as words, ordered by/at and due time; STAT first in a group; default/plain/outline looks, dense, a row cap and selectable rows.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/order-list/order-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
     }
   ]
 }

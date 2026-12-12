@@ -1,4 +1,10 @@
 import {
+  groupOrders,
+  orderKindLabel,
+  orderKinds,
+  orderPriorityLabel,
+  orderStatusLabel,
+  orderStatusOrder,
   sortCareTeam,
   groupTasks,
   taskBucketLabel,
@@ -779,5 +785,53 @@ describe('sortCareTeam', () => {
     ]
     expect(sortCareTeam(team).map((m) => m.name)).toEqual(['C', 'D', 'A', 'B'])
     expect(sortCareTeam([])).toEqual([])
+  })
+})
+
+describe('order vocabulary and grouping', () => {
+  const orders = [
+    { id: 'o1', kind: 'lab' as const, name: 'CBC' },
+    {
+      id: 'o2',
+      kind: 'medication' as const,
+      name: 'Insulin',
+      priority: 'stat' as const,
+      status: 'active' as const,
+    },
+    {
+      id: 'o3',
+      kind: 'lab' as const,
+      name: 'Troponin',
+      priority: 'urgent' as const,
+      status: 'active' as const,
+    },
+    { id: 'o4', kind: 'imaging' as const, name: 'CXR', status: 'completed' as const },
+    { id: 'o5', kind: 'lab' as const, name: 'Lactate', priority: 'stat' as const },
+  ]
+  it('has words for every kind, priority and status', () => {
+    expect(orderKinds.map((k) => orderKindLabel[k])).toHaveLength(8)
+    expect(orderPriorityLabel.stat).toBe('STAT')
+    expect(orderStatusOrder.map((s) => orderStatusLabel[s])).toEqual([
+      'Active',
+      'Pending',
+      'Held',
+      'Completed',
+      'Cancelled',
+    ])
+  })
+  it('groups by kind in kind order with STAT first inside a group', () => {
+    expect(groupOrders(orders, 'kind').map((g) => [g.key, g.orders.map((o) => o.id)])).toEqual([
+      ['medication', ['o2']],
+      ['lab', ['o5', 'o3', 'o1']],
+      ['imaging', ['o4']],
+    ])
+  })
+  it('groups by status in status order, defaulting to pending', () => {
+    expect(groupOrders(orders, 'status').map((g) => [g.key, g.orders.map((o) => o.id)])).toEqual([
+      ['active', ['o2', 'o3']],
+      ['pending', ['o5', 'o1']],
+      ['completed', ['o4']],
+    ])
+    expect(groupOrders([], 'kind')).toEqual([])
   })
 })
