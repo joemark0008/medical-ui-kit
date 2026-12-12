@@ -14,8 +14,12 @@ export interface CodeBlockProps {
   className?: string
 }
 
+/** Snippets up to this many lines render as plain text; Monaco is for real code. */
+const PLAIN_MAX_LINES = 2
+
 export function CodeBlock({ code, language, className }: CodeBlockProps) {
   const [copied, setCopied] = useState(false)
+  const plain = code.split('\n').length <= PLAIN_MAX_LINES
 
   async function copy() {
     await navigator.clipboard.writeText(code)
@@ -35,15 +39,21 @@ export function CodeBlock({ code, language, className }: CodeBlockProps) {
       >
         {copied ? <Check /> : <Copy />}
       </Button>
-      <Suspense
-        fallback={
-          <pre className="overflow-x-auto p-4 pr-12 text-sm leading-5">
-            <code data-language={language}>{code}</code>
-          </pre>
-        }
-      >
-        <CodeViewer code={code} language={language} />
-      </Suspense>
+      {plain ? (
+        <pre className="overflow-x-auto px-4 py-3.5 pr-12 font-mono text-sm leading-5">
+          <code data-language={language}>{code}</code>
+        </pre>
+      ) : (
+        <Suspense
+          fallback={
+            <pre className="overflow-x-auto p-4 pr-12 font-mono text-sm leading-5">
+              <code data-language={language}>{code}</code>
+            </pre>
+          }
+        >
+          <CodeViewer code={code} language={language} />
+        </Suspense>
+      )}
     </div>
   )
 }

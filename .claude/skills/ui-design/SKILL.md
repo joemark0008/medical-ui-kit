@@ -13,13 +13,13 @@ The constitution (`.specify/memory/constitution.md`) wins on any conflict. This 
 "how should it look and behave" for MedKit specifically. The official `shadcn` skill
 (`.claude/skills/shadcn/`) holds the general shadcn/ui rules (composition, styling, forms, icons,
 CLI, registry authoring): follow both; where its commands say `npx shadcn@latest`, use the pinned
-`npx shadcn@4.23.0`.
+`npx shadcn@4.24.1`.
 
 ## Workflow for a new item
 
 1. **Spec it** (purpose, the clinical screen it belongs to, props, states) via Spec Kit.
 2. **Collect primitives.** Check `apps/www/src/components/ui/`. Add missing shadcn components with
-   the `shadcn` MCP server (`.mcp.json`) or `npx shadcn@4.23.0 add <name>` run in `apps/www`.
+   the `shadcn` MCP server (`.mcp.json`) or `npx shadcn@4.24.1 add <name>` run in `apps/www`.
    Never hand-write an imitation of a catalog component.
 3. **Create the item** at `apps/www/registry/medkit/<item>/<item>.tsx` with a colocated
    `<item>.test.tsx`. Imports allowed: `@/components/ui/*`, `@/lib/utils`, `@/lib/medkit`,

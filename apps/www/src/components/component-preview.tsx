@@ -12,14 +12,14 @@ export interface ComponentPreviewProps {
 
 export function ComponentPreview({ children, source, demoSource }: ComponentPreviewProps) {
   return (
-    <Tabs defaultValue="preview">
+    <Tabs defaultValue="preview" className="gap-3">
       <TabsList>
         <TabsTrigger value="preview">Preview</TabsTrigger>
         <TabsTrigger value="demo">Demo code</TabsTrigger>
         <TabsTrigger value="source">Component source</TabsTrigger>
       </TabsList>
       <TabsContent value="preview">
-        <div className="rounded-xl border p-6">{children}</div>
+        <div className="bg-dotgrid rounded-xl border p-4 sm:p-6">{children}</div>
       </TabsContent>
       <TabsContent value="demo">
         <CodeBlock language="tsx" code={demoSource} />

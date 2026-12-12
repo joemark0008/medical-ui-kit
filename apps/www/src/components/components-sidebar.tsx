@@ -1,18 +1,17 @@
 import { Link } from '@tanstack/react-router'
-import { Badge } from '@/components/ui/badge'
 import { docsCategories, docsItems, type DocsCategory } from '@/docs/registry'
 
 const linkClass =
-  'text-muted-foreground hover:text-foreground hover:bg-accent focus-visible:ring-ring/50 flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-sm transition-colors focus-visible:ring-[3px] focus-visible:outline-none'
-const activeClass = 'bg-accent text-foreground font-medium'
+  'text-muted-foreground hover:text-foreground hover:bg-accent focus-visible:ring-ring/50 flex items-center justify-between gap-2 rounded-lg border-l-2 border-transparent px-2.5 py-1.5 text-sm transition-colors focus-visible:ring-[3px] focus-visible:outline-none'
+const activeClass = 'bg-accent text-accent-foreground border-primary rounded-l-none font-medium'
 
 export function ComponentsSidebar() {
   return (
     <aside className="md:sticky md:top-20 md:w-56 md:shrink-0 md:self-start">
-      <nav aria-label="Components" className="space-y-6">
-        <div className="space-y-1">
-          <h2 className="px-2 text-xs font-semibold tracking-wide uppercase">Getting started</h2>
-          <ul>
+      <nav aria-label="Components" className="flex flex-col gap-6">
+        <div className="flex flex-col gap-1">
+          <h2 className="type-eyebrow px-2.5 pb-1">Getting started</h2>
+          <ul className="flex flex-col gap-0.5">
             <li>
               <Link
                 to="/docs/installation"
@@ -23,6 +22,11 @@ export function ComponentsSidebar() {
               </Link>
             </li>
             <li>
+              <Link to="/docs/brand" className={linkClass} activeProps={{ className: activeClass }}>
+                Brand
+              </Link>
+            </li>
+            <li>
               <Link
                 to="/components"
                 activeOptions={{ exact: true }}
@@ -30,9 +34,7 @@ export function ComponentsSidebar() {
                 activeProps={{ className: activeClass }}
               >
                 All components
-                <Badge variant="secondary" className="tabular-nums">
-                  {docsItems.length}
-                </Badge>
+                <span className="text-muted-foreground font-mono text-xs">{docsItems.length}</span>
               </Link>
             </li>
           </ul>
@@ -50,9 +52,9 @@ function CategoryGroup({ category }: { category: DocsCategory }) {
   const items = docsItems.filter((item) => item.category === category.id)
   if (items.length === 0) return null
   return (
-    <div className="space-y-1">
-      <h2 className="px-2 text-xs font-semibold tracking-wide uppercase">{category.title}</h2>
-      <ul>
+    <div className="flex flex-col gap-1">
+      <h2 className="type-eyebrow px-2.5 pb-1">{category.title}</h2>
+      <ul className="flex flex-col gap-0.5">
         {items.map((item) => (
           <li key={item.name}>
             <Link

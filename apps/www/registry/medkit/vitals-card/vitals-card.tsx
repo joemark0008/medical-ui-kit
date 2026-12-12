@@ -175,9 +175,9 @@ const statusClass: Record<VitalStatus, string> = {
 
 const badgeClass: Record<VitalStatus, string> = {
   unknown: '',
-  normal: 'text-medkit-normal border-medkit-normal/40',
-  abnormal: 'text-medkit-abnormal border-medkit-abnormal/40',
-  critical: 'text-medkit-critical border-medkit-critical/40',
+  normal: 'bg-medkit-normal-soft text-medkit-normal border-transparent',
+  abnormal: 'bg-medkit-abnormal-soft text-medkit-abnormal border-transparent',
+  critical: 'bg-medkit-critical-soft text-medkit-critical border-transparent',
 }
 
 export interface VitalSignProps extends ComponentProps<'div'> {
@@ -201,7 +201,7 @@ export function VitalSign({ reading, definition, timeZone, className, ...props }
       data-slot="vital-sign"
       data-status={assessment.status}
       className={cn(
-        'bg-card flex flex-col gap-1 rounded-lg border border-l-4 p-3',
+        'bg-card flex flex-col gap-1 rounded-lg border border-l-[3px] p-3',
         statusClass[assessment.status],
         className,
       )}
@@ -217,7 +217,7 @@ export function VitalSign({ reading, definition, timeZone, className, ...props }
       {text || reading.takenAt ? (
         <dd className="flex flex-wrap items-center gap-2 text-xs">
           {text ? (
-            <Badge variant="outline" className={cn('px-1.5 py-0', badgeClass[assessment.status])}>
+            <Badge variant="outline" className={cn('font-semibold', badgeClass[assessment.status])}>
               {text}
             </Badge>
           ) : null}

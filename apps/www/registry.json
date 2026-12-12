@@ -7,22 +7,31 @@
       "name": "medkit-theme",
       "type": "registry:theme",
       "title": "MedKit theme",
-      "description": "Clinical status colours (normal, abnormal, critical) as theme tokens for light and dark mode.",
+      "description": "Clinical status colours (normal, abnormal, critical) with soft tints, as theme tokens for light and dark mode. Pair every colour with words.",
       "cssVars": {
         "theme": {
           "color-medkit-normal": "var(--medkit-normal)",
           "color-medkit-abnormal": "var(--medkit-abnormal)",
-          "color-medkit-critical": "var(--medkit-critical)"
+          "color-medkit-critical": "var(--medkit-critical)",
+          "color-medkit-normal-soft": "var(--medkit-normal-soft)",
+          "color-medkit-abnormal-soft": "var(--medkit-abnormal-soft)",
+          "color-medkit-critical-soft": "var(--medkit-critical-soft)"
         },
         "light": {
-          "medkit-normal": "oklch(0.627 0.17 149.2)",
-          "medkit-abnormal": "oklch(0.769 0.165 70.1)",
-          "medkit-critical": "oklch(0.577 0.245 27.3)"
+          "medkit-normal": "#1a7f4b",
+          "medkit-abnormal": "#b7791f",
+          "medkit-critical": "#c53030",
+          "medkit-normal-soft": "#e3f3ea",
+          "medkit-abnormal-soft": "#fbf0d9",
+          "medkit-critical-soft": "#fde8e8"
         },
         "dark": {
-          "medkit-normal": "oklch(0.723 0.19 149.6)",
-          "medkit-abnormal": "oklch(0.828 0.189 84.4)",
-          "medkit-critical": "oklch(0.704 0.191 22.2)"
+          "medkit-normal": "#3fbf78",
+          "medkit-abnormal": "#e2a93b",
+          "medkit-critical": "#f26b6b",
+          "medkit-normal-soft": "#12301f",
+          "medkit-abnormal-soft": "#33290f",
+          "medkit-critical-soft": "#3a1818"
         }
       }
     },

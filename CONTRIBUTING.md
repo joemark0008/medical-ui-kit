@@ -6,7 +6,7 @@ Thanks for helping. Issues and pull requests are welcome.
 
 - **Fictional data only.** Never commit anything that looks like real patient data.
 - **shadcn first.** Build on the primitives in `apps/www/src/components/ui/`. Add missing ones
-  with `npx shadcn@4.23.0 add <name>`; don't hand-write copies.
+  with `npx shadcn@4.24.1 add <name>`; don't hand-write copies.
 - **Ship what you add.** A new item needs: the source under `apps/www/registry/medkit/<item>/`,
   tests next to it, an entry in `apps/www/registry.json`, and a docs page (manifest entry in
   `apps/www/src/docs/registry.tsx` plus a demo in `apps/www/src/demos/`).

@@ -1,27 +1,31 @@
 import { Link } from '@tanstack/react-router'
 import { ExternalLink } from 'lucide-react'
+import { Logo } from '@/components/logo'
 import { Button } from '@/components/ui/button'
 import { site } from '@/site'
 
 const nav = [
   { to: '/docs/installation', label: 'Docs' },
   { to: '/components', label: 'Components' },
+  { to: '/docs/brand', label: 'Brand' },
 ] as const
 
 export function SiteHeader() {
   return (
-    <header className="bg-background/95 sticky top-0 z-40 border-b backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-5xl items-center gap-6 px-4 sm:px-6">
-        <Link to="/" className="font-semibold tracking-tight">
-          {site.name}
+    <header className="bg-background/90 sticky top-0 z-40 border-b backdrop-blur">
+      <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4 sm:px-6">
+        <Link to="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
+          <Logo />
+          <span>{site.name}</span>
+          <span className="type-eyebrow hidden sm:inline">registry</span>
         </Link>
-        <nav aria-label="Main" className="flex items-center gap-4 text-sm">
+        <nav aria-label="Main" className="flex items-center gap-1 text-sm">
           {nav.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className="text-muted-foreground hover:text-foreground transition-colors"
-              activeProps={{ className: 'text-foreground' }}
+              className="text-muted-foreground hover:text-foreground hover:bg-accent rounded-lg px-2.5 py-1.5 transition-colors"
+              activeProps={{ className: 'text-foreground bg-accent' }}
             >
               {item.label}
             </Link>

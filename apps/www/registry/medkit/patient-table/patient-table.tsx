@@ -78,6 +78,9 @@ const statusVariant: Record<PatientTableStatus, ComponentProps<typeof Badge>['va
 
 const MAX_ALLERGY_BADGES = 2
 
+/** Column headers read as eyebrow labels. */
+const headClass = 'text-muted-foreground text-xs font-semibold tracking-wider uppercase'
+
 function compare(a: PatientTablePatient, b: PatientTablePatient, sort: PatientTableSort) {
   const dir = sort.direction === 'asc' ? 1 : -1
   switch (sort.key) {
@@ -131,17 +134,18 @@ export function PatientTable({
   }
 
   function header(label: string, key?: PatientTableSortKey, className?: string) {
-    if (!key || !sortable) return <TableHead className={className}>{label}</TableHead>
+    if (!key || !sortable)
+      return <TableHead className={cn(headClass, className)}>{label}</TableHead>
     const active = sort?.key === key
     const ariaSort = active ? (sort.direction === 'asc' ? 'ascending' : 'descending') : 'none'
     const Icon = active ? (sort.direction === 'asc' ? ArrowUp : ArrowDown) : ArrowUpDown
     return (
-      <TableHead aria-sort={ariaSort} className={className}>
+      <TableHead aria-sort={ariaSort} className={cn(headClass, className)}>
         <Button
           type="button"
           variant="ghost"
           size="sm"
-          className="-ml-3 h-8"
+          className="-ml-2.5 h-8 text-xs font-semibold tracking-wider uppercase"
           onClick={() => toggleSort(key)}
         >
           {label}
@@ -173,11 +177,11 @@ export function PatientTable({
             {header('Patient', 'name')}
             {header('MRN', 'mrn')}
             {header('Age', 'dateOfBirth')}
-            <TableHead>Allergies</TableHead>
+            <TableHead className={headClass}>Allergies</TableHead>
             {header('Last visit', 'lastVisit')}
-            <TableHead>Status</TableHead>
+            <TableHead className={headClass}>Status</TableHead>
             {renderActions ? (
-              <TableHead className="text-right">
+              <TableHead className={cn(headClass, 'text-right')}>
                 <span className="sr-only">Actions</span>
               </TableHead>
             ) : null}

@@ -2,7 +2,7 @@ import { createFileRoute, notFound } from '@tanstack/react-router'
 import { CodeBlock } from '@/components/code-block'
 import { ComponentPreview } from '@/components/component-preview'
 import { Badge } from '@/components/ui/badge'
-import { findDocsItem } from '@/docs/registry'
+import { docsCategories, findDocsItem } from '@/docs/registry'
 import { site } from '@/site'
 
 export const Route = createFileRoute('/components/$name')({
@@ -17,59 +17,65 @@ function ComponentPage() {
   const item = findDocsItem(name)
   if (!item) return null
   const Demo = item.demo
+  const category = docsCategories.find((c) => c.id === item.category)
 
   return (
-    <article className="space-y-8">
-      <header className="space-y-2">
-        <div className="flex items-center gap-2">
-          <h1 className="text-3xl font-bold tracking-tight">{item.title}</h1>
-          <Badge variant="outline">{item.type}</Badge>
-        </div>
-        <p className="text-muted-foreground">{item.description}</p>
+    <article className="flex flex-col gap-10">
+      <header className="flex flex-col gap-2">
+        <p className="type-eyebrow">
+          {category?.title ?? 'Component'} · {item.type}
+        </p>
+        <h1 className="type-display">{item.title}</h1>
+        <p className="text-muted-foreground max-w-prose">{item.description}</p>
       </header>
 
       <ComponentPreview source={item.source} demoSource={item.demoSource}>
         <Demo />
       </ComponentPreview>
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold">Install</h2>
+      <section className="flex flex-col gap-3">
+        <h2 className="type-eyebrow">Install</h2>
         <CodeBlock language="sh" code={`npx shadcn@latest add ${site.namespace}/${item.name}`} />
         {item.dependsOn.length > 0 ? (
-          <p className="text-muted-foreground text-sm">
-            Also installs: {item.dependsOn.join(', ')}.
+          <p className="text-muted-foreground flex flex-wrap items-center gap-1.5 text-sm">
+            Also installs
+            {item.dependsOn.map((dep) => (
+              <Badge key={dep} variant="secondary" className="font-mono">
+                {dep}
+              </Badge>
+            ))}
           </p>
         ) : null}
       </section>
 
-      <section className="space-y-3">
-        <h2 className="text-xl font-semibold">Usage</h2>
+      <section className="flex flex-col gap-3">
+        <h2 className="type-eyebrow">Usage</h2>
         <CodeBlock language="tsx" code={item.usage} />
       </section>
 
       {item.props.length > 0 ? (
-        <section className="space-y-3">
-          <h2 className="text-xl font-semibold">Props</h2>
-          <div className="overflow-x-auto rounded-xl border">
+        <section className="flex flex-col gap-3">
+          <h2 className="type-eyebrow">Props</h2>
+          <div className="bg-card overflow-x-auto rounded-xl border">
             <table className="w-full text-sm">
-              <thead className="bg-muted/50 text-left">
-                <tr>
-                  <th className="px-3 py-2 font-medium">Prop</th>
-                  <th className="px-3 py-2 font-medium">Type</th>
-                  <th className="px-3 py-2 font-medium">Description</th>
+              <thead>
+                <tr className="type-eyebrow border-b text-left">
+                  <th className="px-3 py-2.5">Prop</th>
+                  <th className="px-3 py-2.5">Type</th>
+                  <th className="px-3 py-2.5">Description</th>
                 </tr>
               </thead>
               <tbody>
                 {item.props.map((prop) => (
-                  <tr key={prop.name} className="border-t">
-                    <td className="px-3 py-2 font-mono">
+                  <tr key={prop.name} className="border-b last:border-b-0">
+                    <td className="px-3 py-2.5 font-mono whitespace-nowrap">
                       {prop.name}
-                      {prop.required ? <span className="text-destructive">*</span> : null}
+                      {prop.required ? <span className="text-medkit-critical"> *</span> : null}
                     </td>
-                    <td className="text-muted-foreground px-3 py-2 font-mono text-xs">
+                    <td className="text-muted-foreground px-3 py-2.5 font-mono text-xs">
                       {prop.type}
                     </td>
-                    <td className="px-3 py-2">{prop.description}</td>
+                    <td className="px-3 py-2.5">{prop.description}</td>
                   </tr>
                 ))}
               </tbody>
