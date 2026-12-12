@@ -32,25 +32,30 @@ const statuses = [
 function Home() {
   return (
     <div className="flex flex-col gap-16">
-      <section className="grid items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="flex flex-col gap-6 lg:sticky lg:top-24">
-          <p className="type-eyebrow">Open source · shadcn registry</p>
-          <h1 className="type-display">Clinical UI for React, built on shadcn/ui.</h1>
-          <p className="text-muted-foreground max-w-prose text-base">
-            Patient banners, ward lists, vital signs with reference ranges. Installed with the
-            shadcn CLI, so the source lands in your project and you change it as your clinic needs.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Button asChild>
-              <Link to="/docs/installation">Get started</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/components">Browse {docsItems.length} components</Link>
-            </Button>
+      <section className="flex min-w-0 flex-col gap-8">
+        <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end">
+          <div className="flex min-w-0 flex-col gap-4">
+            <p className="type-eyebrow">Open source · shadcn registry</p>
+            <h1 className="type-display">Clinical UI for React, built on shadcn/ui.</h1>
           </div>
-          <CodeBlock language="sh" code={`npx shadcn@latest add ${site.namespace}/vitals-card`} />
+          <div className="flex min-w-0 flex-col gap-4">
+            <p className="text-muted-foreground max-w-prose text-base">
+              Patient banners, ward lists, vital signs with reference ranges. Installed with the
+              shadcn CLI, so the source lands in your project and you change it as your clinic
+              needs.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Button asChild>
+                <Link to="/docs/installation">Get started</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/components">Browse {docsItems.length} components</Link>
+              </Button>
+            </div>
+            <CodeBlock language="sh" code={`npx shadcn@latest add ${site.namespace}/vitals-card`} />
+          </div>
         </div>
-        <div className="bg-dotgrid rounded-xl border p-4 sm:p-6">
+        <div className="bg-dotgrid min-w-0 rounded-xl border p-3 sm:p-6">
           <PatientSummaryDemo />
         </div>
       </section>
