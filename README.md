@@ -5,7 +5,7 @@
 Medical UI components for React, built on [shadcn/ui](https://ui.shadcn.com) and installed the
 same way: the source is copied into your project, so you own it and can change it.
 
-> Status: early. Twenty-three items are live; see the [roadmap](ROADMAP.md). Contributions welcome.
+> Status: early. Twenty-four items are live; see the [roadmap](ROADMAP.md). Contributions welcome.
 
 ## Install
 
@@ -90,6 +90,7 @@ import { PatientBanner, PatientTable, VitalsCard } from '@joemark0008/medkit'
 | `task-list`              | component | Ward tasks grouped overdue / due now / later / done against a clock you control; priority and due in words; checkbox to mark done; selectable                                                                                                                  |
 | `triage-badge`           | component | Acuity badge: triage level as number + word (ESI default, any five-level scale), default/solid/outline looks                                                                                                                                                   |
 | `vitals-card`            | component | Vital-sign tiles with Normal/Low/High/Critical assessment                                                                                                                                                                                                      |
+| `vitals-chart`           | component | Trend of one vital over time: line, reference band, critical bounds, flagged readings in words; readings table for screen readers                                                                                                                              |
 
 ## Looks and designs
 

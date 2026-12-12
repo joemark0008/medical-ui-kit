@@ -37,6 +37,9 @@ import labResultTableCardsDemoSource from '@/demos/lab-result-table-cards.tsx?ra
 import labResultTableCardsSource from '@registry/medkit/lab-result-table-cards/lab-result-table-cards.tsx?raw'
 import { AppointmentCardDemo } from '@/demos/appointment-card'
 import { BedBoardDemo } from '@/demos/bed-board'
+import { VitalsChartDemo } from '@/demos/vitals-chart'
+import vitalsChartDemoSource from '@/demos/vitals-chart.tsx?raw'
+import vitalsChartSource from '@registry/medkit/vitals-chart/vitals-chart.tsx?raw'
 import { ClinicalNoteDemo } from '@/demos/clinical-note'
 import clinicalNoteDemoSource from '@/demos/clinical-note.tsx?raw'
 import clinicalNoteSource from '@registry/medkit/clinical-note/clinical-note.tsx?raw'
@@ -1983,6 +1986,106 @@ import { soapSections } from '@/lib/medkit'
         name: '...props',
         type: "ComponentProps<'article'>",
         description: 'Forwarded to the root article; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'vitals-chart',
+    exportName: 'VitalsChart',
+    title: 'Vitals Chart',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'The trend of one vital over time on the shadcn chart primitive: a line with a point per reading, the reference range as a band, the critical bounds as dashed lines, and flagged readings in the status colour with the word (Low, High, Critical high) in the tooltip, the header and a readings table that screen readers always get. Labels, units and ranges come from the vitals-card definitions or your own.',
+    dependsOn: ['chart', 'skeleton', 'table', 'vitals-card', 'medkit-utils', 'medkit-theme'],
+    demo: VitalsChartDemo,
+    demoSource: vitalsChartDemoSource,
+    source: vitalsChartSource,
+    usage: `import { VitalsChart } from '@/components/vitals-chart'
+
+<VitalsChart
+  kind="heartRate"
+  points={[
+    { at: '2026-12-12T08:00:00Z', value: 72 },
+    { at: '2026-12-12T12:00:00Z', value: 88 },
+    { at: '2026-12-12T16:00:00Z', value: 104 },
+  ]}
+/>
+
+// a custom vital with its own reference range, and the readings table shown
+<VitalsChart
+  kind="lactate"
+  label="Lactate"
+  unit="mmol/L"
+  range={{ high: 2, criticalHigh: 4 }}
+  fractionDigits={1}
+  points={lactate}
+  showTable
+/>
+
+// a dashboard tile: no frame, shorter plot
+<VitalsChart kind="spo2" points={spo2} variant="plain" dense />`,
+    props: [
+      {
+        name: 'kind',
+        type: 'VitalKind | string',
+        description:
+          'A built-in kind (label, unit, range and digits from vitalDefinitions in vitals-card) or any string for a custom vital with label, unit and range.',
+        required: true,
+      },
+      {
+        name: 'points',
+        type: 'VitalPoint[]',
+        description:
+          'Readings { at, value, status? } in any order; sorted by time. Blood pressure is two charts (systolic and diastolic).',
+        required: true,
+      },
+      { name: 'label', type: 'string', description: "Vital name; defaults to the definition's." },
+      {
+        name: 'unit',
+        type: 'string',
+        description: "Unit shown after values; defaults to the definition's.",
+      },
+      {
+        name: 'range',
+        type: 'VitalRange',
+        description:
+          "Reference range { low, high, criticalLow, criticalHigh }; the band and bounds are drawn from it. Defaults to the definition's.",
+      },
+      {
+        name: 'fractionDigits',
+        type: 'number',
+        description: 'Decimal places for values and ticks.',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "Time zone for the axis and the table. Defaults to the browser's.",
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading and accessible name of the figure. Defaults to the label.',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'showTable',
+        type: 'boolean',
+        description:
+          'Show the readings table under the plot. It is always present for screen readers.',
+      },
+      { name: 'loading', type: 'boolean', description: 'Placeholder shapes and aria-busy.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame for a tile that is already framed, or ring only. Classes are exported as vitalsChartVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Shorter plot and a one-line header.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'figure'>",
+        description: 'Forwarded to the root figure; className is merged.',
       },
     ],
   },

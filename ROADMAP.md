@@ -52,7 +52,7 @@ per item, `variant` + `dense` on every item.
 | 3   | `care-team-card` | workflow | The patient's care team: name, role, specialty, service, primary and on-call in words, contact lines; primary first; actions slot.                                                       | `CareTeamMember`                    | live   |
 | 4   | `order-list`     | clinical | Active orders: kind (medication/lab/imaging/procedure/diet/nursing/consult), name, detail, priority (routine/urgent/stat) and status in words, ordered by/at; grouped by kind.           | `Order`                             | live   |
 | 5   | `clinical-note`  | clinical | One note as a document: kind, author, time, status (draft/signed/amended) in words, cosigner; sections (SOAP or any headings) with preserved line breaks; collapsible.                   | `ClinicalNoteRecord`, `NoteSection` | live   |
-| 6   | `vitals-chart`   | clinical | Trend of one vital over time on the shadcn `chart` primitive: line with points, reference range band, critical bounds, flagged points in words in the tooltip; period and `now`.         | `VitalRange` (vitals-card)          | queued |
+| 6   | `vitals-chart`   | clinical | Trend of one vital over time on the shadcn `chart` primitive: line with points, reference range band, critical bounds, flagged points in words in the tooltip; period and `now`.         | `VitalRange` (vitals-card)          | live   |
 
 ## Phase 4 - later
 

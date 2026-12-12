@@ -29,5 +29,6 @@ export default defineConfig({
     'class-variance-authority',
     'cmdk',
     'cn',
+    'recharts',
   ],
 })

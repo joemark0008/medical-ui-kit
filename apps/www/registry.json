@@ -464,6 +464,28 @@
         }
       ],
       "categories": ["clinical"]
+    },
+    {
+      "name": "vitals-chart",
+      "type": "registry:component",
+      "title": "Vitals Chart",
+      "description": "Trend of one vital over time on the shadcn chart primitive: line with a point per reading, the reference range as a band, critical bounds as dashed lines, flagged readings in the status colour with the word in the tooltip, header and an always-present readings table; default/plain/outline looks and dense.",
+      "dependencies": ["class-variance-authority", "recharts"],
+      "registryDependencies": [
+        "chart",
+        "skeleton",
+        "table",
+        "@medkit/vitals-card",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/vitals-chart/vitals-chart.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
     }
   ]
 }
