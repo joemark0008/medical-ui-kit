@@ -36,7 +36,7 @@ Ordered so each item lands on a shared record type the next ones reuse, small on
 | 6   | `encounter-timeline`     | workflow | A patient's history as a vertical timeline grouped by day: visits, admissions, discharges, procedures, results, notes, medication changes; type icon + word; `max` with show more. | `Encounter`                  | live   |
 | 7   | `immunization-list`      | clinical | Vaccination record: vaccine, date, dose in series, site, lot, status given/due/overdue/refused; due and overdue explicit in words; grouped by vaccine.                             | `Immunization`               | live   |
 | 8   | `patient-search`         | patient  | Find a patient by name or MRN: controlled query, results as rows with identity and DOB, keyboard navigation (shadcn `command`), loading, "no patients match", recent patients.     | `Patient` (existing)         | live   |
-| 9   | `medication-list-table`  | clinical | Table design of the medication list for MAR-style screens: same `Medication[]`, columns for dose/route/frequency, sortable.                                                        | `Medication`                 | queued |
+| 9   | `medication-list-table`  | clinical | Table design of the medication list for MAR-style screens: same `Medication[]`, columns for dose/route/frequency, sortable.                                                        | `Medication`                 | live   |
 | 10  | `lab-result-table-cards` | clinical | Cards design of lab results for phones and side panels: one card per test with value, range bar and flag word.                                                                     | `LabResult`                  | queued |
 
 ## Phase 3 - later

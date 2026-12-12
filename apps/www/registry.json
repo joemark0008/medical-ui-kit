@@ -192,6 +192,28 @@
       "categories": ["clinical"]
     },
     {
+      "name": "medication-list-table",
+      "type": "registry:component",
+      "title": "Medication List (table)",
+      "description": "Table design of the medication list for MAR-style screens, reconciliation and pharmacy review: the same Medication[] as medication-list in columns (Medication with \"High alert\" in words and the note, Dose, Route, Frequency, Indication, Prescriber, Started, Stopped, Status with \"Held\" in words), one row group per status with a heading row and count; sortable inside groups, selectable rows, an actions column, a columns prop to hide columns, explicit \"No current medications\" / \"Medications not reconciled\" states; default/plain/striped/grid looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "skeleton",
+        "table",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/medication-list-table/medication-list-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
       "name": "problem-list",
       "type": "registry:component",
       "title": "Problem List",
@@ -284,7 +306,7 @@
       "name": "immunization-list",
       "type": "registry:component",
       "title": "Immunization List",
-      "description": "A patient's vaccination record grouped by vaccine with a dose count per heading (\"2 of 3\", \"2 doses\", \"None given\"), doses oldest first and pending ones last: each row with its dose label (\"Dose 2 of 3\" or free text), the date given or \"Due <date>\", the record's status word (Given, Due, Overdue in the abnormal tone with an icon, Refused, Contraindicated, Not given muted; never computed from dates), site, route, lot verbatim in mono, manufacturer, administered-by and note; a header summary (\"12 given · 1 due · 1 overdue\"), a flat newest-first mode, an entry cap with \"Show N more\", selectable rows; default/plain/striped looks, dense one-line rows, loading, and explicit \"No immunizations recorded\" and \"Immunization history not available\" states.",
+      "description": "A patient's vaccination record grouped by vaccine with a dose count per heading (\"2 of 3\", \"2 doses\", \"None given\"), doses oldest first and pending ones last: each row with its dose label (\"Dose 2 of 3\" or free text), the date given or \"Due <date>\", the record's status word (Given, Due, Overdue in the abnormal tone with an icon, Refused, Contraindicated, Not given muted; never computed from dates), site, route, lot verbatim in mono, manufacturer, administered-by and note; a header summary (\"12 given \u00b7 1 due \u00b7 1 overdue\"), a flat newest-first mode, an entry cap with \"Show N more\", selectable rows; default/plain/striped looks, dense one-line rows, loading, and explicit \"No immunizations recorded\" and \"Immunization history not available\" states.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "badge",

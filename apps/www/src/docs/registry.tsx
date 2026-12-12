@@ -21,6 +21,9 @@ import { AllergyListDemo } from '@/demos/allergy-list'
 import { MedicationListDemo } from '@/demos/medication-list'
 import medicationListDemoSource from '@/demos/medication-list.tsx?raw'
 import medicationListSource from '@registry/medkit/medication-list/medication-list.tsx?raw'
+import { MedicationListTableDemo } from '@/demos/medication-list-table'
+import medicationListTableDemoSource from '@/demos/medication-list-table.tsx?raw'
+import medicationListTableSource from '@registry/medkit/medication-list-table/medication-list-table.tsx?raw'
 import allergyListDemoSource from '@/demos/allergy-list?raw'
 import { ProblemListDemo } from '@/demos/problem-list'
 import problemListDemoSource from '@/demos/problem-list.tsx?raw'
@@ -713,6 +716,7 @@ const results = useSearch(query) // your server search, or matchPatients(directo
     title: 'Medication List',
     type: 'component',
     category: 'clinical',
+    design: 'List',
     description:
       'The current medications on a chart, grouped by status (active, as needed, held, discontinued). Each row shows name, dose, route and frequency, then indication, prescriber and start/stop dates. "High alert" and "Held" are words, never colour alone.',
     dependsOn: ['badge', 'button', 'card', 'skeleton', 'medkit-utils', 'medkit-theme'],
@@ -784,6 +788,135 @@ const results = useSearch(query) // your server search, or matchPatients(directo
         name: '...props',
         type: "ComponentProps<'div'>",
         description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'medication-list-table',
+    exportName: 'MedicationListTable',
+    title: 'Medication List (table)',
+    type: 'component',
+    category: 'clinical',
+    designOf: 'medication-list',
+    design: 'Table',
+    description:
+      'Table design of the medication list for MAR-style screens, reconciliation and pharmacy review. The same Medication record as the list, in columns: Medication (with "High alert" in words and the note), Dose, Route, Frequency, Indication, Prescriber, Started, Stopped and Status ("Held" in the abnormal tone with an icon, "Discontinued" muted). One row group per status with a heading row that counts it; sortable inside groups; selectable rows; an actions column; a columns prop to hide what the screen has no room for.',
+    dependsOn: ['badge', 'button', 'skeleton', 'table', 'medkit-utils', 'medkit-theme'],
+    demo: MedicationListTableDemo,
+    demoSource: medicationListTableDemoSource,
+    source: medicationListTableSource,
+    usage: `import { MedicationListTable } from '@/components/medication-list-table'
+
+<MedicationListTable
+  medications={[
+    { id: 'm1', name: 'Metformin', dose: '500 mg', route: 'PO', frequency: 'twice daily', indication: 'Type 2 diabetes', prescriber: 'Dr Reyes', startDate: '2025-11-03' },
+    { id: 'm2', name: 'Insulin glargine', dose: '12 units', route: 'Subcut', frequency: 'at bedtime', highAlert: true },
+    { id: 'm3', name: 'Warfarin', dose: '3 mg', route: 'PO', frequency: 'daily', status: 'held', note: 'Held before procedure' },
+  ]}
+  selectedId={selectedId}
+  onSelect={(medication) => setSelectedId(medication.id)}
+  defaultSort={{ key: 'name', direction: 'asc' }}
+  renderActions={(medication) => <Button size="sm" variant="outline">Open</Button>}
+/>
+
+// a side panel: no frame, one line per order, only the columns that fit
+<MedicationListTable medications={medications} variant="plain" dense columns={['dose', 'route', 'frequency']} />
+
+// an empty chart that has not been reconciled
+<MedicationListTable medications={[]} status="unknown" />`,
+    props: [
+      {
+        name: 'medications',
+        type: 'Medication[]',
+        description:
+          'The orders, from medkit-utils (the same record as medication-list): name, dose, route, frequency, indication, prescriber, startDate, stopDate, status (active | prn | held | discontinued, default active), highAlert, note. id is used for keys and selection.',
+        required: true,
+      },
+      {
+        name: 'groupBy',
+        type: "'status' | 'none'",
+        description:
+          'status (default): one row group per status in medicationStatusOrder, each with a heading row showing the word and the count ("Active (4)"); empty groups hidden. none: one list without heading rows.',
+      },
+      {
+        name: 'columns',
+        type: 'MedicationTableColumn[]',
+        description:
+          'Columns to show, rendered in the fixed order (medication, dose, route, frequency, indication, prescriber, startDate, stopDate, status). Medication and Status always show. Default: all, minus Indication when dense.',
+      },
+      {
+        name: 'status',
+        type: "'known' | 'none' | 'unknown'",
+        description:
+          'Describes an empty list: known (default) shows emptyMessage; none shows "No current medications"; unknown shows "Medications not reconciled" in the abnormal tone with an icon. Rows always win over it.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'striped' | 'grid'",
+        description:
+          'Look of the table: framed card (default), no frame for embedding, zebra rows, or a shaded header with column rules. Columns and behaviour are the same in all four. Classes are exported as medicationListTableVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description:
+          'One line per row: smaller type, tighter cells, no note, and the Indication column off unless columns names it. The High alert and status words stay.',
+      },
+      {
+        name: 'sortable',
+        type: 'boolean',
+        description:
+          'Client-side sorting on Medication, Started, Stopped and Status, inside each group; missing dates sort last; Status follows medicationStatusOrder. Defaults to true.',
+      },
+      {
+        name: 'defaultSort',
+        type: 'MedicationListTableSort',
+        description: 'Initial sort: { key: name | startDate | stopDate | status, direction }.',
+      },
+      {
+        name: 'onSortChange',
+        type: '(sort) => void',
+        description: 'Called when the user changes the sort.',
+      },
+      { name: 'selectedId', type: 'string', description: 'Row marked as selected.' },
+      {
+        name: 'onSelect',
+        type: '(medication: Medication) => void',
+        description:
+          'Makes medication rows interactive: click, Enter or Space. Heading rows never are.',
+      },
+      {
+        name: 'renderActions',
+        type: '(medication: Medication) => ReactNode',
+        description: 'Adds an Actions column; clicks and keys inside it do not select the row.',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Shows placeholder rows and marks the table busy.',
+      },
+      {
+        name: 'loadingRows',
+        type: 'number',
+        description: 'Placeholder rows while loading. Defaults to 5.',
+      },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description:
+          'Shown when there are no medications and status is known. Defaults to "No medications".',
+      },
+      { name: 'caption', type: 'ReactNode', description: 'Table caption.' },
+      {
+        name: 'now',
+        type: 'Date',
+        description:
+          'Accepted for parity with the other items; the table computes nothing from today.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the wrapper; className is merged.',
       },
     ],
   },
