@@ -1,0 +1,66 @@
+/**
+ * Shared helpers for MedKit components. Dates are compared on their UTC calendar day so an
+ * ISO date string such as "1990-04-12" gives the same age in every time zone.
+ */
+
+export type DateInput = string | Date
+
+export function toDate(value: DateInput): Date {
+  const date = value instanceof Date ? value : new Date(value)
+  if (Number.isNaN(date.getTime())) throw new RangeError(`Invalid date: ${String(value)}`)
+  return date
+}
+
+export interface Age {
+  years: number
+  months: number
+  days: number
+}
+
+/** Whole years, months and days elapsed from `dateOfBirth` to `now` (defaults to today). */
+export function ageFromDateOfBirth(dateOfBirth: DateInput, now: DateInput = new Date()): Age {
+  const dob = toDate(dateOfBirth)
+  const ref = toDate(now)
+  let years = ref.getUTCFullYear() - dob.getUTCFullYear()
+  let months = ref.getUTCMonth() - dob.getUTCMonth()
+  let days = ref.getUTCDate() - dob.getUTCDate()
+  if (days < 0) {
+    months -= 1
+    // days in the month before the reference month
+    days += new Date(Date.UTC(ref.getUTCFullYear(), ref.getUTCMonth(), 0)).getUTCDate()
+  }
+  if (months < 0) {
+    years -= 1
+    months += 12
+  }
+  if (years < 0) return { years: 0, months: 0, days: 0 }
+  return { years, months, days }
+}
+
+/** Clinical short age: "34 y" for adults, "7 mo" under two years, "12 d" under one month. */
+export function formatAge(dateOfBirth: DateInput, now: DateInput = new Date()): string {
+  const age = ageFromDateOfBirth(dateOfBirth, now)
+  if (age.years >= 2) return `${age.years} y`
+  const months = age.years * 12 + age.months
+  if (months >= 1) return `${months} mo`
+  return `${age.days} d`
+}
+
+/** Formats a date as a short, unambiguous day ("12 Apr 1990"), in UTC. */
+export function formatDate(value: DateInput, locale = 'en-GB'): string {
+  return new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(toDate(value))
+}
+
+/** Up to two initials from a full name ("Maria Clara Santos" → "MS"). */
+export function initials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean)
+  if (parts.length === 0) return ''
+  const first = parts[0]?.[0] ?? ''
+  const last = parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? '') : ''
+  return (first + last).toUpperCase()
+}

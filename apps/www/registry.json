@@ -1,0 +1,51 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "medkit",
+  "homepage": "https://medical-ui-kit.joemarkgimeno.com",
+  "items": [
+    {
+      "name": "medkit-theme",
+      "type": "registry:theme",
+      "title": "MedKit theme",
+      "description": "Clinical status colours (normal, abnormal, critical) as theme tokens for light and dark mode.",
+      "cssVars": {
+        "theme": {
+          "color-medkit-normal": "var(--medkit-normal)",
+          "color-medkit-abnormal": "var(--medkit-abnormal)",
+          "color-medkit-critical": "var(--medkit-critical)"
+        },
+        "light": {
+          "medkit-normal": "oklch(0.627 0.17 149.2)",
+          "medkit-abnormal": "oklch(0.769 0.165 70.1)",
+          "medkit-critical": "oklch(0.577 0.245 27.3)"
+        },
+        "dark": {
+          "medkit-normal": "oklch(0.723 0.19 149.6)",
+          "medkit-abnormal": "oklch(0.828 0.189 84.4)",
+          "medkit-critical": "oklch(0.704 0.191 22.2)"
+        }
+      }
+    },
+    {
+      "name": "medkit-utils",
+      "type": "registry:lib",
+      "title": "MedKit utilities",
+      "description": "Date, age and name helpers shared by MedKit components.",
+      "files": [{ "path": "registry/medkit/lib/medkit.ts", "type": "registry:lib" }]
+    },
+    {
+      "name": "patient-banner",
+      "type": "registry:component",
+      "title": "Patient Banner",
+      "description": "Patient identity header: photo, name, sex, MRN, date of birth with age, and allergy badges.",
+      "registryDependencies": ["avatar", "badge", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/patient-banner/patient-banner.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    }
+  ]
+}

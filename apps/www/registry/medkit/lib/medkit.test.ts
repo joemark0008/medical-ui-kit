@@ -1,0 +1,49 @@
+import { ageFromDateOfBirth, formatAge, formatDate, initials } from './medkit'
+
+const now = new Date('2026-12-12T00:00:00Z')
+
+describe('ageFromDateOfBirth', () => {
+  it('counts whole years, months and days', () => {
+    expect(ageFromDateOfBirth('1990-04-12', now)).toEqual({ years: 36, months: 8, days: 0 })
+  })
+  it('does not round up before the birthday', () => {
+    expect(ageFromDateOfBirth('1990-12-13', now).years).toBe(35)
+  })
+  it('borrows days from the previous month', () => {
+    expect(ageFromDateOfBirth('2026-11-30', now)).toEqual({ years: 0, months: 0, days: 12 })
+  })
+  it('clamps a future date of birth to zero', () => {
+    expect(ageFromDateOfBirth('2027-01-01', now)).toEqual({ years: 0, months: 0, days: 0 })
+  })
+  it('rejects invalid dates', () => {
+    expect(() => ageFromDateOfBirth('not a date', now)).toThrow(RangeError)
+  })
+})
+
+describe('formatAge', () => {
+  it('uses years from two years old', () => {
+    expect(formatAge('2024-12-12', now)).toBe('2 y')
+  })
+  it('uses months under two years', () => {
+    expect(formatAge('2025-05-01', now)).toBe('19 mo')
+  })
+  it('uses days under one month', () => {
+    expect(formatAge('2026-12-01', now)).toBe('11 d')
+  })
+})
+
+describe('formatDate', () => {
+  it('formats in UTC regardless of local zone', () => {
+    expect(formatDate('1990-04-12')).toBe('12 Apr 1990')
+  })
+})
+
+describe('initials', () => {
+  it('takes first and last initials', () => {
+    expect(initials('Maria Clara Santos')).toBe('MS')
+  })
+  it('handles a single name and blanks', () => {
+    expect(initials('Cher')).toBe('C')
+    expect(initials('   ')).toBe('')
+  })
+})

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+
+# generated
+apps/www/src/routeTree.gen.ts
+apps/www/public/r/
+
+# editors
+.idea/
+.vscode/
+.DS_Store
+*.tsbuildinfo
