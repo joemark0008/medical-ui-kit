@@ -109,3 +109,31 @@ export const patientStatusLabel: Record<PatientStatus, string> = {
   admitted: 'Admitted',
   deceased: 'Deceased',
 }
+
+// ---------------------------------------------------------------------------------------------
+// Triage vocabulary shared by the workflow items (triage badge, boards, worklists).
+
+/** Five-level triage acuity, 1 being the most urgent. */
+export type TriageLevel = 1 | 2 | 3 | 4 | 5
+
+export const triageLevels: readonly TriageLevel[] = [1, 2, 3, 4, 5]
+
+/** Default words, after the five-level Emergency Severity Index. Edit here for every item. */
+export const triageLevelLabel: Record<TriageLevel, string> = {
+  1: 'Resuscitation',
+  2: 'Emergent',
+  3: 'Urgent',
+  4: 'Less urgent',
+  5: 'Non-urgent',
+}
+
+export type TriageStatus = 'critical' | 'abnormal' | 'normal'
+
+/** Status tone per level. A presentation default, not a clinical rule. */
+export const triageLevelStatus: Record<TriageLevel, TriageStatus> = {
+  1: 'critical',
+  2: 'critical',
+  3: 'abnormal',
+  4: 'normal',
+  5: 'normal',
+}

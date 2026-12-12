@@ -5,6 +5,9 @@ import {
   formatDateTime,
   initials,
   patientStatusLabel,
+  triageLevelLabel,
+  triageLevelStatus,
+  triageLevels,
 } from './medkit'
 
 const now = new Date('2026-12-12T00:00:00Z')
@@ -73,5 +76,27 @@ describe('patientStatusLabel', () => {
       'inactive',
     ])
     expect(Object.values(patientStatusLabel).every((w) => w.length > 0)).toBe(true)
+  })
+})
+
+describe('triage vocabulary', () => {
+  it('lists the five levels in order with a word each', () => {
+    expect(triageLevels).toEqual([1, 2, 3, 4, 5])
+    expect(triageLevels.map((level) => triageLevelLabel[level])).toEqual([
+      'Resuscitation',
+      'Emergent',
+      'Urgent',
+      'Less urgent',
+      'Non-urgent',
+    ])
+  })
+  it('maps 1-2 to critical, 3 to abnormal and 4-5 to normal', () => {
+    expect(triageLevels.map((level) => triageLevelStatus[level])).toEqual([
+      'critical',
+      'critical',
+      'abnormal',
+      'normal',
+      'normal',
+    ])
   })
 })

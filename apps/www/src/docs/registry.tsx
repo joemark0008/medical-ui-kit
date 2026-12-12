@@ -14,6 +14,9 @@ import { PatientTableCardsDemo } from '@/demos/patient-table-cards'
 import vitalsCardSource from '@registry/medkit/vitals-card/vitals-card.tsx?raw'
 import vitalsCardDemoSource from '@/demos/vitals-card.tsx?raw'
 import { VitalsCardDemo } from '@/demos/vitals-card'
+import { TriageBadgeDemo } from '@/demos/triage-badge'
+import triageBadgeDemoSource from '@/demos/triage-badge.tsx?raw'
+import triageBadgeSource from '@registry/medkit/triage-badge/triage-badge.tsx?raw'
 import { AllergyListDemo } from '@/demos/allergy-list'
 import allergyListDemoSource from '@/demos/allergy-list?raw'
 import allergyListSource from '@registry/medkit/allergy-list/allergy-list.tsx?raw'
@@ -497,6 +500,67 @@ export const docsItems: DocsItem[] = [
         description: "IANA zone for timestamps. Defaults to the viewer's.",
       },
       { name: '...props', type: 'ComponentProps<Card>', description: 'Forwarded to the card.' },
+    ],
+  },
+  {
+    name: 'triage-badge',
+    exportName: 'TriageBadge',
+    title: 'Triage Badge',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'Acuity at a glance on ED boards, triage queues and worklists: the triage level as its number and word ("3 Urgent"), never colour alone. ESI words by default; any five-level scale by override. Levels 1-2 read as critical, 3 as abnormal, 4-5 as normal.',
+    dependsOn: ['badge', 'medkit-utils', 'medkit-theme'],
+    demo: TriageBadgeDemo,
+    demoSource: triageBadgeDemoSource,
+    source: triageBadgeSource,
+    usage: `import { TriageBadge } from '@/components/triage-badge'
+
+<TriageBadge level={3} />
+
+// a wall board: filled
+<TriageBadge level={1} variant="solid" />
+
+// a table cell under an "Acuity" header: small, word for screen readers only
+<TriageBadge level={4} dense showLabel={false} />
+
+// a local scale
+<TriageBadge
+  level={2}
+  scale={{ name: 'MTS', labels: { 1: 'Immediate', 2: 'Very urgent', 4: 'Standard' } }}
+/>`,
+    props: [
+      {
+        name: 'level',
+        type: 'TriageLevel (1 | 2 | 3 | 4 | 5)',
+        description:
+          'The triage level. Words and tone come from triageLevelLabel and triageLevelStatus in medkit-utils.',
+        required: true,
+      },
+      {
+        name: 'scale',
+        type: 'TriageScale',
+        description:
+          'Local words per level and a scale name for the tooltip. Missing words fall back to ESI; the name defaults to "ESI".',
+      },
+      {
+        name: 'showLabel',
+        type: 'boolean',
+        description:
+          'Show the word next to the number. When false it stays as hidden text for screen readers. Default true.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'solid' | 'outline'",
+        description:
+          'Look of the badge: soft tint (default), filled with the status colour, or border and text only. Classes are exported as triageBadgeVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller badge for table cells.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'span'>",
+        description: 'Forwarded to the root badge; className is merged.',
+      },
     ],
   },
 ]
