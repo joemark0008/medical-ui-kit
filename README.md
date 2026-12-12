@@ -1,5 +1,7 @@
 # MedKit
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-ffdd00?logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/joemark0008)
+
 Medical UI components for React, built on [shadcn/ui](https://ui.shadcn.com) and installed the
 same way: the source is copied into your project, so you own it and can change it.
 
@@ -137,6 +139,11 @@ One-time setup on npmjs.com (account `joemark0008`):
 
 - `docker-compose.yml`: live dev server with hot reload (what the public site runs today).
 - `apps/www/Dockerfile`: static production image (nginx) serving the site and `/r/*.json`.
+
+## Support
+
+MedKit is free and MIT licensed. If it saves you time, you can
+[buy me a coffee](https://buymeacoffee.com/joemark0008) to help keep it going.
 
 ## Disclaimer
 
