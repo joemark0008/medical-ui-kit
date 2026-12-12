@@ -20,15 +20,16 @@ deployment on this server (Coolify, subdomain `medical-ui-kit.joemarkgimeno.com`
   don't edit the copied files). Where the `shadcn` skill says `npx shadcn@latest`, run the
   pinned `npx shadcn@4.24.1` instead; its `info --json` preamble needs Node, so on this host run
   it inside the container.
-- `packages/react` (`@medkit/react`) bundles the same registry sources for npm with tsdown and
+- `packages/react` (`@joemark0008/medkit`) bundles the same registry sources for npm with tsdown and
   the Tailwind CLI (`npm run build -w packages/react`). A new item needs an export line in
   `packages/react/src/index.ts` and a changeset (`npx changeset`). Publishing runs in the
   `Release` GitHub workflow via npm trusted publishing; never publish from this server.
 - Every registry item ships with tests next to it (`*.test.ts[x]`, Vitest + Testing Library),
   a `registry.json` entry, and a docs page (manifest entry + demo).
 - Demo data is fictional. No real patient data, ever, anywhere in the repo.
-- Node is **not** installed on the host: run npm inside `node:22-alpine`
-  (`docker run --rm -v "$PWD":/app -w /app node:22-alpine npm <cmd>`), or in the live dev
-  container once deployed.
+- Node on the host comes from nvm (`. ~/.nvm/nvm.sh && nvm use 22`); the apt `/usr/bin/node`
+  is 18 and too old for tsdown. Without sourcing nvm, run npm inside `node:22-alpine`
+  (`docker run --rm -v "$PWD":/app -w /app node:22-alpine npm <cmd>`) or in the live dev
+  container.
 - New components and features go through Spec Kit (`/speckit-specify` → `/speckit-plan` →
   `/speckit-tasks` → `/speckit-implement`); artifacts live in `specs/`.

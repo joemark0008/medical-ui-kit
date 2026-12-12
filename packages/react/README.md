@@ -1,4 +1,4 @@
-# @medkit/react
+# @joemark0008/medkit
 
 Medical UI components for React, built on [shadcn/ui](https://ui.shadcn.com): patient banner,
 patient table and vitals card, as an npm package.
@@ -10,7 +10,7 @@ want a dependency instead.
 ## Install
 
 ```sh
-npm install @medkit/react
+npm install @joemark0008/medkit
 ```
 
 React 19 is a peer dependency.
@@ -19,8 +19,8 @@ React 19 is a peer dependency.
 
 ```css
 /* your global CSS */
-@import '@medkit/react/styles.css'; /* component utilities, no reset */
-@import '@medkit/react/theme.css'; /* optional: default light/dark tokens */
+@import '@joemark0008/medkit/styles.css'; /* component utilities, no reset */
+@import '@joemark0008/medkit/theme.css'; /* optional: default light/dark tokens */
 ```
 
 `styles.css` resolves colours through the shadcn CSS variables (`--background`, `--primary`,
@@ -30,7 +30,7 @@ the `medkit-theme` registry item (or define the six `--medkit-*` variables) inst
 ## Use
 
 ```tsx
-import { PatientBanner, PatientTable, VitalsCard } from '@medkit/react'
+import { PatientBanner, PatientTable, VitalsCard } from '@joemark0008/medkit'
 
 ;<VitalsCard
   takenAt="2026-12-12T08:30:00Z"

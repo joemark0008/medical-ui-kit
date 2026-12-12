@@ -46,20 +46,20 @@ Docs and live demos: https://medical-ui-kit.joemarkgimeno.com
 
 ### Or as an npm package
 
-The same components ship as [`@medkit/react`](packages/react) for projects that prefer a
+The same components ship as [`@joemark0008/medkit`](packages/react) for projects that prefer a
 dependency over owning the source:
 
 ```sh
-npm install @medkit/react
+npm install @joemark0008/medkit
 ```
 
 ```css
-@import '@medkit/react/styles.css'; /* component utilities */
-@import '@medkit/react/theme.css'; /* optional default tokens */
+@import '@joemark0008/medkit/styles.css'; /* component utilities */
+@import '@joemark0008/medkit/theme.css'; /* optional default tokens */
 ```
 
 ```tsx
-import { PatientBanner, PatientTable, VitalsCard } from '@medkit/react'
+import { PatientBanner, PatientTable, VitalsCard } from '@joemark0008/medkit'
 ```
 
 ## Components
@@ -100,7 +100,7 @@ apps/www/registry/medkit/       shipped sources, one folder per item, tests next
 apps/www/src/                   docs site (TanStack Router, Tailwind 4)
 apps/www/src/docs/registry.tsx  docs manifest: one entry per item (demo, props, install)
 apps/www/src/demos/             live examples shown on the docs pages
-packages/react/                 @medkit/react: the same sources bundled for npm (tsdown + Tailwind CLI)
+packages/react/                 @joemark0008/medkit: the same sources bundled for npm (tsdown + Tailwind CLI)
 .changeset/                     release notes; `npx changeset` with every package change
 ```
 
@@ -109,18 +109,18 @@ Rules for contributors are in [CONTRIBUTING.md](CONTRIBUTING.md) and
 
 ## Release (npm)
 
-`@medkit/react` is versioned with [Changesets](.changeset/README.md). Every push to `main`
+`@joemark0008/medkit` is versioned with [Changesets](.changeset/README.md). Every push to `main`
 runs the `Release` workflow: pending changesets become a "Version Packages" pull request, and
 merging that PR publishes to npm through trusted publishing (OIDC). No npm token is stored
 anywhere.
 
 One-time setup on npmjs.com (account `joemark0008`):
 
-1. Create the `medkit` organization (Add Organization, free plan) so the `@medkit` scope is
-   yours.
+1. The package lives under the `@joemark0008` user scope, so no organization is needed.
 2. Publish the first version from your own machine, because a trusted publisher is configured
    on an existing package: `npm login`, then `npm run build -w packages/react` and
-   `npm publish -w packages/react`.
+   `npm publish -w packages/react` (publishing needs 2FA: an authenticator code or a granular
+   token with 2FA bypass).
 3. On the package page, Settings → Trusted Publisher → GitHub Actions: organization or user
    `joemark0008`, repository `medical-ui-kit`, workflow filename `release.yml`. Every later
    release is then automatic.

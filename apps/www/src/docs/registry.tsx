@@ -32,7 +32,7 @@ export const docsCategories: DocsCategory[] = [
 export interface DocsItem {
   /** Registry item name, as in registry.json. */
   name: string
-  /** Named export in @medkit/react and in the installed file. */
+  /** Named export in @joemark0008/medkit and in the installed file. */
   exportName: string
   title: string
   type: 'component' | 'lib' | 'theme'

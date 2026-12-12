@@ -1,5 +1,5 @@
 {
-  "name": "@medkit/react",
+  "name": "@joemark0008/medkit",
   "version": "0.0.0",
   "description": "Medical UI components for React, built on shadcn/ui: patient banner, patient table, vitals card.",
   "license": "MIT",

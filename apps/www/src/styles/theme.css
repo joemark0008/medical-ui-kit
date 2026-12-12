@@ -1,5 +1,5 @@
 /* Tailwind registrations for the tokens, the radius scale and the elevation ladder.
-   Shared by the docs site and the @medkit/react CSS build. */
+   Shared by the docs site and the @joemark0008/medkit CSS build. */
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {

@@ -1,5 +1,5 @@
 ---
-'@medkit/react': minor
+'@joemark0008/medkit': minor
 ---
 
 `VitalsCard` redesigned as a ruled observation chart: each reading shows a reference-range bar
