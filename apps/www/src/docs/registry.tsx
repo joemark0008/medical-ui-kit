@@ -32,6 +32,9 @@ import allergyListSource from '@registry/medkit/allergy-list/allergy-list.tsx?ra
 import { LabResultTableDemo } from '@/demos/lab-result-table'
 import labResultTableDemoSource from '@/demos/lab-result-table.tsx?raw'
 import labResultTableSource from '@registry/medkit/lab-result-table/lab-result-table.tsx?raw'
+import { LabResultTableCardsDemo } from '@/demos/lab-result-table-cards'
+import labResultTableCardsDemoSource from '@/demos/lab-result-table-cards.tsx?raw'
+import labResultTableCardsSource from '@registry/medkit/lab-result-table-cards/lab-result-table-cards.tsx?raw'
 import { AppointmentCardDemo } from '@/demos/appointment-card'
 import appointmentCardDemoSource from '@/demos/appointment-card.tsx?raw'
 import appointmentCardSource from '@registry/medkit/appointment-card/appointment-card.tsx?raw'
@@ -1128,6 +1131,7 @@ const results = useSearch(query) // your server search, or matchPatients(directo
     title: 'Lab Result Table',
     type: 'component',
     category: 'clinical',
+    design: 'Table',
     description:
       'Laboratory results for a results-review screen, grouped by panel with the collected time, specimen and lab in the heading row. Each row shows the test and its code, the value with unit (numbers right aligned, strings such as "See note" verbatim), the reference text, the record\'s flag as a word (Low/High in the abnormal tone, Critical low/high in the critical tone with an icon and a spoken "Critical result"), a status word when not final, the note and the signed change from the previous result. The table never computes a flag: flagLabResult in medkit-utils is there for consumers with validated ranges.',
     dependsOn: ['badge', 'button', 'skeleton', 'table', 'medkit-utils', 'medkit-theme'],
@@ -1228,6 +1232,109 @@ const flagged = results.map((r) => ({ ...r, flag: r.flag ?? flagLabResult(r.valu
         name: '...props',
         type: "ComponentProps<'div'>",
         description: 'Forwarded to the wrapper (the native results attribute is not).',
+      },
+    ],
+  },
+  {
+    name: 'lab-result-table-cards',
+    exportName: 'LabResultTableCards',
+    title: 'Lab Result Table (cards)',
+    type: 'component',
+    category: 'clinical',
+    designOf: 'lab-result-table',
+    design: 'Cards',
+    description:
+      'Cards design of the lab result table for phones, patient portals and side panels: the same LabResult record as the table, one card per test in a responsive grid (one column on phones, two from the small breakpoint, three from the large one) grouped under a heading per panel with the collected time, specimen and lab. Each card shows the test and code, a status word when not final, the value large with its unit and the signed change, the record\'s flag as a word (Low/High in the abnormal tone, Critical low/high in the critical tone with an icon, a spoken "Critical result" and a tinted card), a small reference bar with the normal band and a marker at the value when the value and both bounds are numbers (decorative: the words carry the meaning), the reference text and the note. No sorting: cards keep input order. The cards never compute a flag.',
+    dependsOn: ['badge', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: LabResultTableCardsDemo,
+    demoSource: labResultTableCardsDemoSource,
+    source: labResultTableCardsSource,
+    usage: `import { LabResultTableCards } from '@/components/lab-result-table-cards'
+
+<LabResultTableCards
+  results={[
+    { id: 'k', test: 'Potassium', code: 'K', value: 6.4, unit: 'mmol/L', range: { low: 3.5, high: 5.1 }, flag: 'critical-high', previous: 4.9, collectedAt: '2026-12-12T08:35:00Z', panel: 'Basic metabolic panel', specimen: 'Serum' },
+    { id: 'glu', test: 'Glucose', value: 48, unit: 'mg/dL', range: { text: '70–99 fasting' }, flag: 'critical-low', collectedAt: '2026-12-12T08:35:00Z', panel: 'Basic metabolic panel' },
+    { id: 'film', test: 'Blood film', value: 'See note', flag: 'abnormal', note: 'Occasional atypical lymphocytes', panel: 'Complete blood count' },
+  ]}
+  selectedId={selectedId}
+  onSelect={(result) => setSelectedId(result.id)}
+  renderActions={(result) => <Button size="sm" variant="outline">Trend</Button>}
+  timeZone="Asia/Manila"
+/>
+
+// a side panel: flat tiles, one grid, small cards
+<LabResultTableCards results={results} variant="plain" dense groupBy="none" />`,
+    props: [
+      {
+        name: 'results',
+        type: 'LabResult[]',
+        description:
+          'Cards to show, from medkit-utils (the same record as lab-result-table): id, test, code, value (number | string), unit, range { low, high, text }, flag, status, collectedAt, previous, note, panel, specimen, lab. Input order is kept.',
+        required: true,
+      },
+      {
+        name: 'groupBy',
+        type: "'panel' | 'none'",
+        description:
+          'panel (default): a section with a heading per panel in order of first appearance, results without a panel last under "Other results". none: one grid without headings.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain'",
+        description:
+          'Look of the cards: framed (default) or flat tiles with a hairline. Content and behaviour are the same in both. Classes are exported as labResultTableCardsVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description:
+          'Smaller cards: the value and the flag on one line, no reference bar, no note. The reference text, change, status and critical words stay.',
+      },
+      { name: 'selectedId', type: 'string', description: 'Card marked as selected.' },
+      {
+        name: 'onSelect',
+        type: '(result: LabResult) => void',
+        description:
+          'Makes cards interactive: the test name becomes a button that covers the card (click, Enter, Space). Headings never select.',
+      },
+      {
+        name: 'renderActions',
+        type: '(result: LabResult) => ReactNode',
+        description: 'Actions at the foot of each card. Clicks inside never select the card.',
+      },
+      {
+        name: 'label',
+        type: 'string',
+        description:
+          'Accessible name of the grid; grouped grids add the panel name ("Lab results: Complete blood count"). Defaults to "Lab results".',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Shows placeholder cards and marks the root busy.',
+      },
+      {
+        name: 'loadingCards',
+        type: 'number',
+        description: 'Placeholder cards while loading. Defaults to 6.',
+      },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description: 'Shown when there are no results. Defaults to "No results".',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description:
+          "IANA zone for the collected time in panel headings. Defaults to the viewer's.",
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description:
+          'Forwarded to the root (the native results attribute is not); className is merged.',
       },
     ],
   },

@@ -258,6 +258,21 @@
       "categories": ["clinical"]
     },
     {
+      "name": "lab-result-table-cards",
+      "type": "registry:component",
+      "title": "Lab Result Table (cards)",
+      "description": "Cards design of the lab result table for phones, patient portals and side panels: the same LabResult[] as lab-result-table as a responsive grid of cards grouped by panel (heading with collected time, specimen and lab); each card shows the test and code, status word when not final, the value large with unit and signed change, the record's flag as a word (critical with icon and a tinted card), a decorative reference bar when the value and both bounds are numeric, the reference text and the note; selectable cards, an actions foot, default/plain looks and dense. Never computes a flag.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["badge", "skeleton", "@medkit/medkit-utils", "@medkit/medkit-theme"],
+      "files": [
+        {
+          "path": "registry/medkit/lab-result-table-cards/lab-result-table-cards.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
       "name": "appointment-card",
       "type": "registry:component",
       "title": "Appointment Card",

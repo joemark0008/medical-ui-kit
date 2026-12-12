@@ -22,9 +22,10 @@ Status words: **live** (on the docs site and in the registry), **building**, **q
 | `allergy-list`        | patient  | live   |
 | `vitals-card`         | clinical | live   |
 
-## Phase 2 - the clinical core (build queue, in order)
+## Phase 2 - the clinical core (live)
 
-Ordered so each item lands on a shared record type the next ones reuse, small ones first.
+Built in this order so each item landed on a shared record type the next ones reuse, small
+ones first.
 
 | #   | Item                     | Category | Serves                                                                                                                                                                             | Shared type (`medkit-utils`) | Status |
 | --- | ------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ------ |
@@ -37,7 +38,7 @@ Ordered so each item lands on a shared record type the next ones reuse, small on
 | 7   | `immunization-list`      | clinical | Vaccination record: vaccine, date, dose in series, site, lot, status given/due/overdue/refused; due and overdue explicit in words; grouped by vaccine.                             | `Immunization`               | live   |
 | 8   | `patient-search`         | patient  | Find a patient by name or MRN: controlled query, results as rows with identity and DOB, keyboard navigation (shadcn `command`), loading, "no patients match", recent patients.     | `Patient` (existing)         | live   |
 | 9   | `medication-list-table`  | clinical | Table design of the medication list for MAR-style screens: same `Medication[]`, columns for dose/route/frequency, sortable.                                                        | `Medication`                 | live   |
-| 10  | `lab-result-table-cards` | clinical | Cards design of lab results for phones and side panels: one card per test with value, range bar and flag word.                                                                     | `LabResult`                  | queued |
+| 10  | `lab-result-table-cards` | clinical | Cards design of lab results for phones and side panels: one card per test with value, range bar and flag word.                                                                     | `LabResult`                  | live   |
 
 ## Phase 3 - later
 
