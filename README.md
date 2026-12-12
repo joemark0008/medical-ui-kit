@@ -122,7 +122,7 @@ One-time setup on npmjs.com (account `joemark0008`):
    on an existing package: `npm login`, then `npm run build -w packages/react` and
    `npm publish -w packages/react`.
 3. On the package page, Settings → Trusted Publisher → GitHub Actions: organization or user
-   `joemark0008`, repository `-medical-ui-kit`, workflow filename `release.yml`. Every later
+   `joemark0008`, repository `medical-ui-kit`, workflow filename `release.yml`. Every later
    release is then automatic.
 
 ## Deploy
