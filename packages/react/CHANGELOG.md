@@ -1,5 +1,13 @@
 # @joemark0008/medkit
 
+## 0.3.0
+
+### Minor Changes
+
+- [#3](https://github.com/joemark0008/medical-ui-kit/pull/3) [`06c4d0d`](https://github.com/joemark0008/medical-ui-kit/commit/06c4d0d625276df8d6d075cc70010cce7e1b4db4) Thanks [@joemark0008](https://github.com/joemark0008)! - `PatientTable` gains a `variant` prop (`default`, `plain`, `striped`, `grid`) and a `dense`
+  boolean. The classes are exported as `patientTableVariants`; the root carries `data-variant`
+  and `data-dense`. Columns and behaviour are the same in every look.
+
 ## 0.2.0
 
 ### Minor Changes
