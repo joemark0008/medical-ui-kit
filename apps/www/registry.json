@@ -39,7 +39,7 @@
       "name": "medkit-utils",
       "type": "registry:lib",
       "title": "MedKit utilities",
-      "description": "Date, age and name helpers, the Patient record shared by the patient items, the Medication and Problem records shared by the clinical lists, and the triage level vocabulary shared by the workflow items.",
+      "description": "Date, age and name helpers, the Patient record shared by the patient items, the Medication, Problem and LabResult records shared by the clinical items (with the lab flag and status words, range text and an opt-in flag helper), and the triage level vocabulary shared by the workflow items.",
       "files": [
         {
           "path": "registry/medkit/lib/medkit.ts",
@@ -208,6 +208,28 @@
       "files": [
         {
           "path": "registry/medkit/problem-list/problem-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "lab-result-table",
+      "type": "registry:component",
+      "title": "Lab Result Table",
+      "description": "Laboratory results for a results-review screen, grouped by panel with the collected time, specimen and lab in the heading: test and code, value with unit (numeric right aligned, strings verbatim), reference text, the record's flag as a word (Low/High in the abnormal tone, Critical low/high in the critical tone with an icon), status word when not final, note, signed change; sortable inside each panel, selectable rows; default/plain/striped/grid looks and dense. Never computes a flag.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "skeleton",
+        "table",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/lab-result-table/lab-result-table.tsx",
           "type": "registry:component"
         }
       ],

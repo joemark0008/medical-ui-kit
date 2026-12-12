@@ -299,3 +299,160 @@ export function sortProblems(
     })
     .map(({ problem }) => problem)
 }
+
+// ---------------------------------------------------------------------------------------------
+// Laboratory result record shared by the lab items (table and its designs). The flag and the
+// status are the record's own words: the items show them and never derive a flag from the
+// value and the range. `flagLabResult` is an opt-in helper for consumers with validated bounds.
+
+export type LabFlag = 'normal' | 'low' | 'high' | 'critical-low' | 'critical-high' | 'abnormal'
+
+/** Tone of a flag: which theme colour (always next to the word) the items use. */
+export type LabFlagStatus = 'normal' | 'abnormal' | 'critical'
+
+export type LabResultStatus = 'final' | 'preliminary' | 'corrected' | 'cancelled'
+
+export interface LabRange {
+  /** Lower bound, inclusive. */
+  low?: number
+  /** Upper bound, inclusive. */
+  high?: number
+  /** Range as the lab reports it ("< 200", "Negative"); shown verbatim when given. */
+  text?: string
+}
+
+export interface LabResult {
+  /** Stable identifier, used for keys and selection. */
+  id?: string
+  /** Test name as the report shows it. */
+  test: string
+  /** Short code ("HGB", "2345-7"), shown verbatim, never interpreted. */
+  code?: string
+  /** A number is formatted and aligned; a string ("Positive", "See note") is shown verbatim. */
+  value: number | string
+  /** Shown after a numeric value. */
+  unit?: string
+  range?: LabRange
+  /** The record's flag. Omit it and the items show no flag word. */
+  flag?: LabFlag
+  /** Defaults to `final`; any other status is shown as a word. */
+  status?: LabResultStatus
+  collectedAt?: DateInput
+  resultedAt?: DateInput
+  /** The previous result; shown as a signed change when it and `value` are numbers. */
+  previous?: number | string
+  note?: string
+  /** Panel the test belongs to ("Complete blood count"); results without one group last. */
+  panel?: string
+  /** Specimen type ("Venous blood"); shown in the panel heading. */
+  specimen?: string
+  /** Reporting laboratory; shown in the panel heading. */
+  lab?: string
+}
+
+/** Flag words. Edit here to change them in every lab item. */
+export const labFlagLabel: Record<LabFlag, string> = {
+  normal: 'Normal',
+  low: 'Low',
+  high: 'High',
+  'critical-low': 'Critical low',
+  'critical-high': 'Critical high',
+  abnormal: 'Abnormal',
+}
+
+/** Tone per flag. A presentation default, not a clinical rule. */
+export const labFlagStatus: Record<LabFlag, LabFlagStatus> = {
+  normal: 'normal',
+  low: 'abnormal',
+  high: 'abnormal',
+  'critical-low': 'critical',
+  'critical-high': 'critical',
+  abnormal: 'abnormal',
+}
+
+/** Status words. Edit here to change them in every lab item. */
+export const labResultStatusLabel: Record<LabResultStatus, string> = {
+  final: 'Final',
+  preliminary: 'Preliminary',
+  corrected: 'Corrected',
+  cancelled: 'Cancelled',
+}
+
+const labNumber = new Intl.NumberFormat('en', { maximumFractionDigits: 3 })
+
+/** A number with up to three fraction digits, as given ("13.2", "4", "0.025"); a string verbatim. */
+export function formatLabValue(value: number | string): string {
+  return typeof value === 'number' ? labNumber.format(value) : value
+}
+
+/** "4–10", "≥ 4", "≤ 10", the `text` verbatim when given, or `null` without bounds. */
+export function formatLabRange(range?: LabRange): string | null {
+  if (!range) return null
+  if (range.text) return range.text
+  const { low, high } = range
+  if (low !== undefined && high !== undefined)
+    return `${formatLabValue(low)}–${formatLabValue(high)}`
+  if (low !== undefined) return `≥ ${formatLabValue(low)}`
+  if (high !== undefined) return `≤ ${formatLabValue(high)}`
+  return null
+}
+
+/**
+ * The flag a numeric value earns against numeric bounds (inclusive): `low`, `high` or
+ * `normal`. `undefined` for a string value or a range without numeric bounds. The lab items
+ * never call this: it is for consumers who have validated the bounds and want to fill
+ * `LabResult.flag` before rendering. Critical limits are not part of `LabRange`.
+ */
+export function flagLabResult(value: number | string, range?: LabRange): LabFlag | undefined {
+  if (typeof value !== 'number' || !range) return undefined
+  const { low, high } = range
+  if (low === undefined && high === undefined) return undefined
+  if (low !== undefined && value < low) return 'low'
+  if (high !== undefined && value > high) return 'high'
+  return 'normal'
+}
+
+/** "+0.8", "−1.2" or "±0" from the previous value; `null` unless both are numbers. */
+export function formatLabDelta(
+  value: number | string,
+  previous: number | string | undefined,
+): string | null {
+  if (typeof value !== 'number' || typeof previous !== 'number') return null
+  const diff = value - previous
+  const text = formatLabValue(Math.abs(diff))
+  if (Number(text) === 0) return '±0'
+  return `${diff > 0 ? '+' : '−'}${text}`
+}
+
+export interface LabPanel {
+  /** Panel name; `null` for results without one. */
+  name: string | null
+  /** The first collected time, specimen and lab found among the panel's results. */
+  collectedAt?: DateInput
+  specimen?: string
+  lab?: string
+  results: LabResult[]
+}
+
+/** Panels in order of first appearance, the unnamed one last; input order kept inside each. */
+export function groupLabResults(results: LabResult[]): LabPanel[] {
+  const panels: LabPanel[] = []
+  let unnamed: LabPanel | undefined
+  for (const result of results) {
+    const name = result.panel?.trim() || null
+    let panel = name === null ? unnamed : panels.find((p) => p.name === name)
+    if (!panel) {
+      panel = { name, results: [] }
+      if (name === null) unnamed = panel
+      else panels.push(panel)
+    }
+    panel.results.push(result)
+    if (panel.collectedAt === undefined && result.collectedAt !== undefined)
+      panel.collectedAt = result.collectedAt
+    if (panel.specimen === undefined && result.specimen !== undefined)
+      panel.specimen = result.specimen
+    if (panel.lab === undefined && result.lab !== undefined) panel.lab = result.lab
+  }
+  if (unnamed) panels.push(unnamed)
+  return panels
+}

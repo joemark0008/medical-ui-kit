@@ -2,6 +2,7 @@
 
 export * from '@registry/medkit/lib/medkit'
 export * from '@registry/medkit/allergy-list/allergy-list'
+export * from '@registry/medkit/lab-result-table/lab-result-table'
 export * from '@registry/medkit/medication-list/medication-list'
 export * from '@registry/medkit/patient-banner/patient-banner'
 export * from '@registry/medkit/patient-card/patient-card'

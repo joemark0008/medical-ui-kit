@@ -1,10 +1,18 @@
 import {
   ageFromDateOfBirth,
+  flagLabResult,
   formatAge,
   formatDate,
   formatDateTime,
+  formatLabDelta,
+  formatLabRange,
+  formatLabValue,
+  groupLabResults,
   groupMedications,
   initials,
+  labFlagLabel,
+  labFlagStatus,
+  labResultStatusLabel,
   medicationStatusLabel,
   medicationStatusOrder,
   patientStatusLabel,
@@ -16,6 +24,8 @@ import {
   triageLevelLabel,
   triageLevelStatus,
   triageLevels,
+  type LabFlag,
+  type LabResult,
 } from './medkit'
 
 const now = new Date('2026-12-12T00:00:00Z')
@@ -211,5 +221,116 @@ describe('sortProblems', () => {
       'Inactive',
     ])
     expect(sortProblems([])).toEqual([])
+  })
+})
+
+describe('lab vocabulary', () => {
+  it('has a word and a tone for every flag', () => {
+    const flags: LabFlag[] = ['normal', 'low', 'high', 'critical-low', 'critical-high', 'abnormal']
+    expect(flags.map((flag) => labFlagLabel[flag])).toEqual([
+      'Normal',
+      'Low',
+      'High',
+      'Critical low',
+      'Critical high',
+      'Abnormal',
+    ])
+    expect(flags.map((flag) => labFlagStatus[flag])).toEqual([
+      'normal',
+      'abnormal',
+      'abnormal',
+      'critical',
+      'critical',
+      'abnormal',
+    ])
+  })
+  it('has a word for every status', () => {
+    expect(labResultStatusLabel).toEqual({
+      final: 'Final',
+      preliminary: 'Preliminary',
+      corrected: 'Corrected',
+      cancelled: 'Cancelled',
+    })
+  })
+})
+
+describe('formatLabValue', () => {
+  it('formats numbers as given, up to three fraction digits, and strings verbatim', () => {
+    expect(formatLabValue(13.2)).toBe('13.2')
+    expect(formatLabValue(4)).toBe('4')
+    expect(formatLabValue(0.0254)).toBe('0.025')
+    expect(formatLabValue(1234.5)).toBe('1,234.5')
+    expect(formatLabValue('Positive')).toBe('Positive')
+  })
+})
+
+describe('formatLabRange', () => {
+  it('prefers the text, else builds it from the bounds', () => {
+    expect(formatLabRange({ low: 4, high: 10 })).toBe('4–10')
+    expect(formatLabRange({ low: 4.5, high: 11 })).toBe('4.5–11')
+    expect(formatLabRange({ low: 95 })).toBe('≥ 95')
+    expect(formatLabRange({ high: 200 })).toBe('≤ 200')
+    expect(formatLabRange({ low: 0, high: 200, text: '< 200' })).toBe('< 200')
+    expect(formatLabRange({ text: 'Negative' })).toBe('Negative')
+    expect(formatLabRange({})).toBeNull()
+    expect(formatLabRange()).toBeNull()
+  })
+})
+
+describe('flagLabResult', () => {
+  const range = { low: 4, high: 10 }
+  it('flags below, above and inside the inclusive bounds', () => {
+    expect(flagLabResult(3.9, range)).toBe('low')
+    expect(flagLabResult(4, range)).toBe('normal')
+    expect(flagLabResult(7, range)).toBe('normal')
+    expect(flagLabResult(10, range)).toBe('normal')
+    expect(flagLabResult(10.1, range)).toBe('high')
+    expect(flagLabResult(50, { high: 40 })).toBe('high')
+    expect(flagLabResult(90, { low: 95 })).toBe('low')
+  })
+  it('declines to flag a string value or a range without numeric bounds', () => {
+    expect(flagLabResult('Positive', range)).toBeUndefined()
+    expect(flagLabResult(7)).toBeUndefined()
+    expect(flagLabResult(7, { text: '< 200' })).toBeUndefined()
+    expect(flagLabResult(7, {})).toBeUndefined()
+  })
+})
+
+describe('formatLabDelta', () => {
+  it('signs the change and handles equal and non-numeric values', () => {
+    expect(formatLabDelta(13.2, 12.4)).toBe('+0.8')
+    expect(formatLabDelta(3.1, 4.3)).toBe('−1.2')
+    expect(formatLabDelta(7, 7)).toBe('±0')
+    expect(formatLabDelta(7, 7.00001)).toBe('±0')
+    expect(formatLabDelta(7, undefined)).toBeNull()
+    expect(formatLabDelta('Positive', 7)).toBeNull()
+    expect(formatLabDelta(7, 'Negative')).toBeNull()
+  })
+})
+
+describe('groupLabResults', () => {
+  const results: LabResult[] = [
+    { test: 'Haemoglobin', value: 13.2, panel: 'CBC', collectedAt: '2026-12-12T08:30:00Z' },
+    { test: 'Sodium', value: 138, panel: 'BMP', specimen: 'Serum' },
+    { test: 'Lipase', value: 40 },
+    { test: 'WBC', value: 9, panel: 'CBC', specimen: 'Whole blood', lab: 'Central lab' },
+    { test: 'Potassium', value: 4, panel: 'BMP', collectedAt: '2026-12-12T08:35:00Z' },
+    { test: 'INR', value: 1.1, panel: '  ' },
+  ]
+  it('keeps panels in order of first appearance, the unnamed one last, and takes the first facts', () => {
+    const panels = groupLabResults(results)
+    expect(panels.map((p) => [p.name, p.results.map((r) => r.test)])).toEqual([
+      ['CBC', ['Haemoglobin', 'WBC']],
+      ['BMP', ['Sodium', 'Potassium']],
+      [null, ['Lipase', 'INR']],
+    ])
+    expect(panels[0]).toMatchObject({
+      collectedAt: '2026-12-12T08:30:00Z',
+      specimen: 'Whole blood',
+      lab: 'Central lab',
+    })
+    expect(panels[1]).toMatchObject({ collectedAt: '2026-12-12T08:35:00Z', specimen: 'Serum' })
+    expect(panels[1]!.lab).toBeUndefined()
+    expect(groupLabResults([])).toEqual([])
   })
 })

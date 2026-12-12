@@ -26,6 +26,9 @@ import { ProblemListDemo } from '@/demos/problem-list'
 import problemListDemoSource from '@/demos/problem-list.tsx?raw'
 import problemListSource from '@registry/medkit/problem-list/problem-list.tsx?raw'
 import allergyListSource from '@registry/medkit/allergy-list/allergy-list.tsx?raw'
+import { LabResultTableDemo } from '@/demos/lab-result-table'
+import labResultTableDemoSource from '@/demos/lab-result-table.tsx?raw'
+import labResultTableSource from '@registry/medkit/lab-result-table/lab-result-table.tsx?raw'
 
 export interface DocsProp {
   name: string
@@ -746,6 +749,115 @@ export const docsItems: DocsItem[] = [
         name: '...props',
         type: "ComponentProps<'div'>",
         description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'lab-result-table',
+    exportName: 'LabResultTable',
+    title: 'Lab Result Table',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'Laboratory results for a results-review screen, grouped by panel with the collected time, specimen and lab in the heading row. Each row shows the test and its code, the value with unit (numbers right aligned, strings such as "See note" verbatim), the reference text, the record\'s flag as a word (Low/High in the abnormal tone, Critical low/high in the critical tone with an icon and a spoken "Critical result"), a status word when not final, the note and the signed change from the previous result. The table never computes a flag: flagLabResult in medkit-utils is there for consumers with validated ranges.',
+    dependsOn: ['badge', 'button', 'skeleton', 'table', 'medkit-utils', 'medkit-theme'],
+    demo: LabResultTableDemo,
+    demoSource: labResultTableDemoSource,
+    source: labResultTableSource,
+    usage: `import { LabResultTable } from '@/components/lab-result-table'
+
+<LabResultTable
+  results={[
+    { id: 'k', test: 'Potassium', code: 'K', value: 6.4, unit: 'mmol/L', range: { low: 3.5, high: 5.1 }, flag: 'critical-high', previous: 4.9, collectedAt: '2026-12-12T08:35:00Z', panel: 'Basic metabolic panel', specimen: 'Serum' },
+    { id: 'glu', test: 'Glucose', value: 48, unit: 'mg/dL', range: { text: '70–99 fasting' }, flag: 'critical-low', collectedAt: '2026-12-12T08:35:00Z', panel: 'Basic metabolic panel' },
+    { id: 'film', test: 'Blood film', value: 'See note', flag: 'abnormal', note: 'Occasional atypical lymphocytes', panel: 'Complete blood count' },
+  ]}
+  selectedId={selectedId}
+  onSelect={(result) => setSelectedId(result.id)}
+  defaultSort={{ key: 'test', direction: 'asc' }}
+  timeZone="Asia/Manila"
+/>
+
+// a long report: zebra rows, one line each
+<LabResultTable results={results} variant="striped" dense />
+
+// your own validated ranges: fill the flag before rendering (opt-in)
+import { flagLabResult } from '@/lib/medkit'
+const flagged = results.map((r) => ({ ...r, flag: r.flag ?? flagLabResult(r.value, r.range) }))`,
+    props: [
+      {
+        name: 'results',
+        type: 'LabResult[]',
+        description:
+          'Rows to show, from medkit-utils: id, test, code, value (number | string), unit, range { low, high, text }, flag (normal | low | high | critical-low | critical-high | abnormal), status (final | preliminary | corrected | cancelled), collectedAt, resultedAt, previous, note, panel, specimen, lab.',
+        required: true,
+      },
+      {
+        name: 'groupBy',
+        type: "'panel' | 'none'",
+        description:
+          'panel (default): a heading row per panel in order of first appearance, results without a panel under "Other results". none: one list without headings.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'striped' | 'grid'",
+        description:
+          'Look of the table: framed card (default), no frame for embedding, zebra rows, or a shaded header with column rules. Columns and behaviour are the same in all four. Classes are exported as labResultTableVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description:
+          'One line per row: smaller type, tighter cells, no note or resulted time. The flag, status and change words stay. Combines with any variant.',
+      },
+      {
+        name: 'sortable',
+        type: 'boolean',
+        description:
+          'Client-side sorting on Test, Value and Collected, inside each panel; strings and missing times sort last. Defaults to true.',
+      },
+      {
+        name: 'defaultSort',
+        type: 'LabResultTableSort',
+        description: 'Initial sort: { key: test | value | collectedAt, direction }.',
+      },
+      {
+        name: 'onSortChange',
+        type: '(sort) => void',
+        description: 'Called when the user changes the sort.',
+      },
+      { name: 'selectedId', type: 'string', description: 'Row marked as selected.' },
+      {
+        name: 'onSelect',
+        type: '(result: LabResult) => void',
+        description:
+          'Makes result rows interactive: click, Enter or Space. Heading rows never are.',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Shows placeholder rows and marks the table busy.',
+      },
+      {
+        name: 'loadingRows',
+        type: 'number',
+        description: 'Placeholder rows while loading. Defaults to 5.',
+      },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description: 'Shown when there are no results. Defaults to "No results".',
+      },
+      { name: 'caption', type: 'ReactNode', description: 'Table caption.' },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "IANA zone for the collected and resulted times. Defaults to the viewer's.",
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the wrapper (the native results attribute is not).',
       },
     ],
   },
