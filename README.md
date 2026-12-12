@@ -43,7 +43,8 @@ same way: the source is copied into your project, so you own it and can change i
    />
    ```
 
-Docs and live demos: https://medical-ui-kit.joemarkgimeno.com
+Docs and live demos: https://medical-ui-kit.joemarkgimeno.com (Installation, Theming for
+colours, fonts and dark mode, Brand; the header's Theme menu switches light, dark or system).
 
 ### Or as an npm package
 

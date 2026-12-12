@@ -1,12 +1,14 @@
 import { Link } from '@tanstack/react-router'
 import { Coffee, ExternalLink } from 'lucide-react'
 import { Logo } from '@/components/logo'
+import { ThemeToggle } from '@/components/theme-toggle'
 import { Button } from '@/components/ui/button'
 import { site } from '@/site'
 
 const nav = [
   { to: '/docs/installation', label: 'Docs' },
   { to: '/components', label: 'Components' },
+  { to: '/docs/theming', label: 'Theming' },
   { to: '/docs/brand', label: 'Brand' },
 ] as const
 
@@ -32,6 +34,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-1">
+          <ThemeToggle />
           <Button asChild variant="ghost" size="sm" aria-label="Buy me a coffee">
             <a href={site.sponsor} target="_blank" rel="noreferrer">
               <Coffee aria-hidden="true" data-icon="inline-start" />

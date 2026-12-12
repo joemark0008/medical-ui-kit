@@ -63,6 +63,7 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
-    css: false,
+    // Stylesheets are stubbed out, except the token file the docs read with `?raw`.
+    css: { include: [/tokens\.css/] },
   },
 })

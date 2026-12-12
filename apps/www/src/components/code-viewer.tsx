@@ -1,5 +1,6 @@
 import Editor from '@monaco-editor/react'
 import '@/lib/monaco'
+import { useThemePreference } from '@/hooks/use-theme-preference'
 
 const languages: Record<string, string> = {
   tsx: 'typescript',
@@ -26,14 +27,14 @@ export interface CodeViewerProps {
 export function CodeViewer({ code, language = 'plaintext' }: CodeViewerProps) {
   const lines = code.split('\n').length
   const height = Math.min(lines * LINE_HEIGHT + PADDING, MAX_HEIGHT)
-  const isDark = document.documentElement.classList.contains('dark')
+  const { resolved } = useThemePreference()
 
   return (
     <Editor
       height={height}
       language={languages[language] ?? language}
       value={code}
-      theme={isDark ? 'vs-dark' : 'vs'}
+      theme={resolved === 'dark' ? 'vs-dark' : 'vs'}
       loading={null}
       options={{
         readOnly: true,

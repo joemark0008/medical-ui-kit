@@ -1,5 +1,7 @@
+import { useEffect } from 'react'
 import { Outlet, createRootRoute, useMatches } from '@tanstack/react-router'
 import { SiteHeader } from '@/components/site-header'
+import { applyTheme, subscribe } from '@/lib/theme'
 import { site } from '@/site'
 
 export const Route = createRootRoute({
@@ -13,6 +15,13 @@ export const Route = createRootRoute({
 })
 
 function RootLayout() {
+  // Every document of the site, the bare preview pages included, follows the stored theme and
+  // the OS preference; the inline script in index.html already applied it before first paint.
+  useEffect(() => {
+    applyTheme()
+    return subscribe(() => {})
+  }, [])
+
   // Preview pages (embedded in iframes) and the fullscreen page have no header or footer.
   const bare = useMatches({
     select: (matches) =>

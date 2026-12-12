@@ -52,6 +52,17 @@ describe('ComponentsSidebar', () => {
     ])
   })
 
+  it('starts with Installation, Theming and Brand', async () => {
+    renderSidebar()
+    const nav = await screen.findByRole('navigation', { name: 'Components' })
+    const links = within(nav).getAllByRole('link').slice(0, 3)
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/docs/installation',
+      '/docs/theming',
+      '/docs/brand',
+    ])
+  })
+
   it('marks the current page', async () => {
     renderSidebar('/components/vitals-card')
     const link = await screen.findByRole('link', { name: 'Vitals Card' })
