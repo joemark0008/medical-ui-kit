@@ -1,5 +1,4 @@
 import type { ComponentProps, ReactNode } from 'react'
-import { Badge } from '@/components/ui/badge'
 import {
   Card,
   CardAction,
@@ -101,6 +100,10 @@ export interface VitalReading {
   range?: VitalRange
   /** Overrides the assessment entirely, e.g. from your own rules engine. */
   status?: VitalStatus
+  /** The reading before this one; shown as a signed change. */
+  previous?: number | BloodPressureValue
+  /** Recent numeric values, oldest first, drawn as a sparkline (not for blood pressure). */
+  history?: number[]
 }
 
 export interface VitalAssessment {
@@ -166,18 +169,171 @@ export function statusLabel({ status, flag }: VitalAssessment): string | null {
   return base
 }
 
-const statusClass: Record<VitalStatus, string> = {
-  unknown: 'border-l-border',
-  normal: 'border-l-medkit-normal',
-  abnormal: 'border-l-medkit-abnormal',
-  critical: 'border-l-medkit-critical',
+/**
+ * The span a reference range is drawn over: the critical bounds when given, otherwise the
+ * normal band padded by half its width. Returns null when the range has no normal bound.
+ */
+export function rangeDomain(range?: VitalRange): { min: number; max: number } | null {
+  if (!range) return null
+  const { low, high, criticalLow, criticalHigh } = range
+  if (low === undefined && high === undefined) return null
+  if (low !== undefined && high !== undefined) {
+    const pad = (high - low) / 2
+    return { min: criticalLow ?? low - pad, max: criticalHigh ?? high + pad }
+  }
+  if (low !== undefined) {
+    const pad = criticalLow !== undefined ? low - criticalLow : Math.max(low * 0.05, 1)
+    return { min: criticalLow ?? low - pad, max: low + pad }
+  }
+  const h = high as number
+  const pad = criticalHigh !== undefined ? criticalHigh - h : Math.max(h * 0.5, 1)
+  const max = criticalHigh ?? h + pad
+  return { min: h >= 0 ? Math.max(0, h - pad) : h - pad, max }
 }
 
-const badgeClass: Record<VitalStatus, string> = {
+/** Where `value` sits on the range bar, 0–100, clamped to the ends. */
+export function rangePosition(value: number, range?: VitalRange): number | null {
+  const domain = rangeDomain(range)
+  if (!domain || domain.max <= domain.min) return null
+  const pct = ((value - domain.min) / (domain.max - domain.min)) * 100
+  return Math.min(100, Math.max(0, pct))
+}
+
+export function formatRange(range?: VitalRange, fractionDigits = 0): string | null {
+  if (!range || (range.low === undefined && range.high === undefined)) return null
+  const f = (n: number) => formatVitalValue(n, fractionDigits)
+  if (range.low !== undefined && range.high !== undefined) return `${f(range.low)}–${f(range.high)}`
+  if (range.low !== undefined) return `≥ ${f(range.low)}`
+  return `≤ ${f(range.high as number)}`
+}
+
+export function formatDelta(
+  value: VitalReading['value'],
+  previous: VitalReading['previous'],
+  fractionDigits = 0,
+): string | null {
+  if (previous === undefined) return null
+  const one = (now: number, before: number) => {
+    const diff = now - before
+    const text = formatVitalValue(Math.abs(diff), fractionDigits)
+    if (Number(text) === 0) return '±0'
+    return `${diff > 0 ? '+' : '−'}${text}`
+  }
+  if (isBloodPressure(value)) {
+    if (!isBloodPressure(previous)) return null
+    return `${one(value.systolic, previous.systolic)}/${one(value.diastolic, previous.diastolic)}`
+  }
+  if (isBloodPressure(previous)) return null
+  return one(value, previous)
+}
+
+const markerClass: Record<VitalStatus, string> = {
+  unknown: 'bg-muted-foreground',
+  normal: 'bg-medkit-normal',
+  abnormal: 'bg-medkit-abnormal',
+  critical: 'bg-medkit-critical',
+}
+
+const wordClass: Record<VitalStatus, string> = {
   unknown: '',
-  normal: 'bg-medkit-normal-soft text-medkit-normal border-transparent',
-  abnormal: 'bg-medkit-abnormal-soft text-medkit-abnormal border-transparent',
-  critical: 'bg-medkit-critical-soft text-medkit-critical border-transparent',
+  normal: 'text-medkit-normal',
+  abnormal: 'text-medkit-abnormal',
+  critical: 'text-medkit-critical',
+}
+
+/** A reference-range bar: muted track, the normal band in green, a marker at the value. */
+export function RangeBar({
+  value,
+  range,
+  status,
+  label,
+  fractionDigits,
+  className,
+}: {
+  value: number
+  range?: VitalRange
+  status: VitalStatus
+  label: string
+  fractionDigits?: number
+  className?: string
+}) {
+  const domain = rangeDomain(range)
+  const position = rangePosition(value, range)
+  if (!domain || position === null) return null
+  const span = domain.max - domain.min
+  const bandStart = (((range?.low ?? domain.min) - domain.min) / span) * 100
+  const bandEnd = (((range?.high ?? domain.max) - domain.min) / span) * 100
+  const text = formatRange(range, fractionDigits)
+  return (
+    <div
+      data-slot="range-bar"
+      role="img"
+      aria-label={`${label} ${formatVitalValue(value, fractionDigits)}, reference ${text}`}
+      className={cn('bg-muted relative h-1.5 w-full rounded-full', className)}
+    >
+      <div
+        className="bg-medkit-normal/30 absolute inset-y-0 rounded-full"
+        style={{ left: `${bandStart}%`, width: `${Math.max(0, bandEnd - bandStart)}%` }}
+      />
+      <div
+        data-slot="range-marker"
+        className={cn(
+          'absolute top-1/2 h-3 w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full',
+          markerClass[status],
+        )}
+        style={{ left: `${position}%` }}
+      />
+    </div>
+  )
+}
+
+/** A tiny line of recent values; the last point takes the status colour. */
+export function Sparkline({
+  values,
+  status,
+  className,
+}: {
+  values: number[]
+  status: VitalStatus
+  className?: string
+}) {
+  if (values.length < 2) return null
+  const w = 48
+  const h = 16
+  const min = Math.min(...values)
+  const max = Math.max(...values)
+  const range = max - min || 1
+  const points = values.map((v, i) => [
+    (i / (values.length - 1)) * (w - 2) + 1,
+    h - 1 - ((v - min) / range) * (h - 2),
+  ])
+  const [lx, ly] = points[points.length - 1]
+  const stroke: Record<VitalStatus, string> = {
+    unknown: 'var(--color-muted-foreground)',
+    normal: 'var(--color-medkit-normal)',
+    abnormal: 'var(--color-medkit-abnormal)',
+    critical: 'var(--color-medkit-critical)',
+  }
+  return (
+    <svg
+      data-slot="sparkline"
+      viewBox={`0 0 ${w} ${h}`}
+      width={w}
+      height={h}
+      aria-hidden="true"
+      className={cn('text-muted-foreground/60 shrink-0', className)}
+    >
+      <polyline
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.25}
+        strokeLinejoin="round"
+        strokeLinecap="round"
+        points={points.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ')}
+      />
+      <circle cx={lx} cy={ly} r={1.75} fill={stroke[status]} />
+    </svg>
+  )
 }
 
 export interface VitalSignProps extends ComponentProps<'div'> {
@@ -188,46 +344,167 @@ export interface VitalSignProps extends ComponentProps<'div'> {
   timeZone?: string
 }
 
-/** One vital-sign tile: label, value with unit, status in words and colour, time taken. */
+/**
+ * One reading in the chart: label and status word, the value with unit and change, the
+ * reference-range bar, then the reference text and time. Renders `dt`/`dd`, so wrap it in a
+ * `dl`.
+ */
 export function VitalSign({ reading, definition, timeZone, className, ...props }: VitalSignProps) {
   const def = definition ?? vitalDefinitions[reading.kind as VitalKind]
   const label = reading.label ?? def?.label ?? reading.kind
   const unit = reading.unit ?? def?.unit ?? ''
+  const digits = def?.fractionDigits
   const assessment = assessReading(reading, def)
-  const text = statusLabel(assessment)
+  const word = statusLabel(assessment)
+  const value = reading.value
+  const delta = formatDelta(value, reading.previous, digits)
+  const bp = isBloodPressure(value)
+  const reference = bp
+    ? [
+        formatRange(reading.range ?? def?.systolic, digits),
+        formatRange(reading.range ?? def?.diastolic, digits),
+      ]
+        .filter(Boolean)
+        .join(' / ')
+    : formatRange(reading.range ?? def?.range, digits)
 
   return (
     <div
       data-slot="vital-sign"
       data-status={assessment.status}
       className={cn(
-        'bg-card flex flex-col gap-1 rounded-lg border border-l-[3px] p-3',
-        statusClass[assessment.status],
+        'bg-card flex flex-col gap-2 p-3 group-data-[size=sm]/card:p-2.5',
+        'data-[status=abnormal]:shadow-[inset_0_2px_0_var(--color-medkit-abnormal)]',
+        'data-[status=critical]:bg-medkit-critical-soft data-[status=critical]:shadow-[inset_0_2px_0_var(--color-medkit-critical)]',
         className,
       )}
       {...props}
     >
-      <dt className="text-muted-foreground text-xs font-medium">{label}</dt>
-      <dd className="flex items-baseline gap-1">
-        <span className="text-2xl leading-none font-semibold tabular-nums">
-          {formatVitalValue(reading.value, def?.fractionDigits)}
+      <div className="flex items-baseline justify-between gap-2">
+        <dt className="text-muted-foreground truncate text-xs font-medium">{label}</dt>
+        {word ? (
+          <dd
+            data-slot="vital-status"
+            className={cn('shrink-0 text-xs font-semibold', wordClass[assessment.status])}
+          >
+            {word}
+          </dd>
+        ) : null}
+      </div>
+      <dd className="flex items-baseline gap-1.5">
+        <span className="text-[26px] leading-none font-semibold tracking-tight tabular-nums group-data-[size=sm]/card:text-[22px]">
+          {formatVitalValue(reading.value, digits)}
         </span>
-        {unit ? <span className="text-muted-foreground text-sm">{unit}</span> : null}
+        {unit ? <span className="text-muted-foreground text-xs">{unit}</span> : null}
+        {delta ? (
+          <span
+            data-slot="vital-delta"
+            className="text-muted-foreground ml-auto text-xs tabular-nums"
+            title="Change from the previous reading"
+          >
+            <span className="sr-only">Change </span>
+            {delta}
+          </span>
+        ) : null}
+        {!bp && reading.history ? (
+          <Sparkline
+            values={reading.history}
+            status={assessment.status}
+            className={cn(!delta && 'ml-auto')}
+          />
+        ) : null}
       </dd>
-      {text || reading.takenAt ? (
-        <dd className="flex flex-wrap items-center gap-2 text-xs">
-          {text ? (
-            <Badge variant="outline" className={cn('font-semibold', badgeClass[assessment.status])}>
-              {text}
-            </Badge>
-          ) : null}
+      {isBloodPressure(value) ? (
+        <dd className="flex flex-col gap-1">
+          <RangeBar
+            value={value.systolic}
+            range={reading.range ?? def?.systolic}
+            status={assessment.status}
+            label={`${label} systolic`}
+            fractionDigits={digits}
+          />
+          <RangeBar
+            value={value.diastolic}
+            range={reading.range ?? def?.diastolic}
+            status={assessment.status}
+            label={`${label} diastolic`}
+            fractionDigits={digits}
+          />
+        </dd>
+      ) : (reading.range ?? def?.range) ? (
+        <dd>
+          <RangeBar
+            value={value}
+            range={reading.range ?? def?.range}
+            status={assessment.status}
+            label={label}
+            fractionDigits={digits}
+          />
+        </dd>
+      ) : null}
+      {reference || reading.takenAt ? (
+        <dd className="text-muted-foreground flex items-baseline justify-between gap-2 text-[11px] tabular-nums">
+          <span>{reference ? `Ref ${reference}` : null}</span>
           {reading.takenAt ? (
-            <span className="text-muted-foreground">
-              {formatDateTime(reading.takenAt, 'en-GB', timeZone)}
-            </span>
+            <span>{formatDateTime(reading.takenAt, 'en-GB', timeZone)}</span>
           ) : null}
         </dd>
       ) : null}
+    </div>
+  )
+}
+
+export interface VitalsSummary {
+  critical: number
+  abnormal: number
+  normal: number
+  unknown: number
+}
+
+export function summarizeVitals(
+  vitals: VitalReading[],
+  definitionFor: (kind: string) => VitalDefinition | undefined,
+): VitalsSummary {
+  const summary: VitalsSummary = { critical: 0, abnormal: 0, normal: 0, unknown: 0 }
+  for (const reading of vitals)
+    summary[assessReading(reading, definitionFor(reading.kind)).status]++
+  return summary
+}
+
+function SummaryLine({ summary }: { summary: VitalsSummary }) {
+  const parts: ReactNode[] = []
+  if (summary.critical)
+    parts.push(
+      <span key="c" className="text-medkit-critical font-semibold">
+        {summary.critical} critical
+      </span>,
+    )
+  if (summary.abnormal)
+    parts.push(
+      <span key="a" className="text-medkit-abnormal font-semibold">
+        {summary.abnormal} out of range
+      </span>,
+    )
+  if (parts.length === 0) {
+    if (summary.normal === 0) return null
+    parts.push(
+      <span key="n" className="text-medkit-normal font-semibold">
+        All within range
+      </span>,
+    )
+  }
+  return (
+    <div data-slot="vitals-summary" className="flex flex-wrap items-center gap-x-2 text-xs">
+      {parts.map((part, i) => (
+        <span key={i} className="flex items-center gap-2">
+          {i > 0 ? (
+            <span aria-hidden="true" className="text-muted-foreground">
+              ·
+            </span>
+          ) : null}
+          {part}
+        </span>
+      ))}
     </div>
   )
 }
@@ -246,6 +523,9 @@ export interface VitalsCardProps extends Omit<ComponentProps<typeof Card>, 'titl
   emptyMessage?: ReactNode
   timeZone?: string
 }
+
+const gridClass =
+  '@container/vitals -mr-px grid grid-cols-1 border-t @sm/vitals:grid-cols-2 @2xl/vitals:grid-cols-3 *:border-t *:border-r *:-mt-px'
 
 export function VitalsCard({
   vitals,
@@ -268,11 +548,13 @@ export function VitalsCard({
     return { ...merged, label: merged.label ?? kind, unit: merged.unit ?? '' }
   }
 
+  const summary = loading ? null : summarizeVitals(vitals, definitionFor)
+
   return (
     <Card
       data-slot="vitals-card"
       aria-busy={loading || undefined}
-      className={cn('gap-4', className)}
+      className={cn('gap-3 pb-0', className)}
       {...props}
     >
       <CardHeader>
@@ -280,19 +562,24 @@ export function VitalsCard({
         {takenAt ? (
           <CardDescription>Taken {formatDateTime(takenAt, 'en-GB', timeZone)}</CardDescription>
         ) : null}
+        {summary ? <SummaryLine summary={summary} /> : null}
         {actions ? <CardAction className="flex items-center gap-2">{actions}</CardAction> : null}
       </CardHeader>
-      <CardContent>
+      <CardContent className="@container/vitals px-0">
         {loading ? (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className={gridClass}>
             {Array.from({ length: loadingTiles }, (_, i) => (
-              <Skeleton key={i} className="h-20 rounded-lg" />
+              <div key={i} data-slot="vital-sign-skeleton" className="flex flex-col gap-2.5 p-3">
+                <Skeleton className="h-3 w-20" />
+                <Skeleton className="h-6 w-16" />
+                <Skeleton className="h-1.5 w-full rounded-full" />
+              </div>
             ))}
           </div>
         ) : vitals.length === 0 ? (
-          <p className="text-muted-foreground py-6 text-center text-sm">{emptyMessage}</p>
+          <p className="text-muted-foreground border-t py-8 text-center text-sm">{emptyMessage}</p>
         ) : (
-          <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <dl className={gridClass}>
             {vitals.map((reading, index) => (
               <VitalSign
                 key={`${reading.kind}-${index}`}

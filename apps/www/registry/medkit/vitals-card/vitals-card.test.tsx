@@ -3,7 +3,10 @@ import {
   VitalSign,
   VitalsCard,
   assessVital,
+  formatDelta,
   formatVitalValue,
+  rangeDomain,
+  rangePosition,
   type VitalReading,
 } from './vitals-card'
 
@@ -50,6 +53,41 @@ describe('formatVitalValue', () => {
   })
 })
 
+describe('range bar maths', () => {
+  it('spans the critical bounds when given, else pads the normal band', () => {
+    expect(rangeDomain({ low: 60, high: 100, criticalLow: 40, criticalHigh: 130 })).toEqual({
+      min: 40,
+      max: 130,
+    })
+    const bmi = rangeDomain({ low: 18.5, high: 24.9 })!
+    expect(bmi.min).toBeCloseTo(15.3)
+    expect(bmi.max).toBeCloseTo(28.1)
+    expect(rangeDomain({ low: 95, criticalLow: 90 })).toEqual({ min: 90, max: 100 })
+    expect(rangeDomain({ high: 3, criticalHigh: 7 })).toEqual({ min: 0, max: 7 })
+    expect(rangeDomain({})).toBeNull()
+    expect(rangeDomain()).toBeNull()
+  })
+  it('places the value on the bar and clamps at the ends', () => {
+    const range = { low: 60, high: 100, criticalLow: 40, criticalHigh: 130 }
+    expect(rangePosition(40, range)).toBe(0)
+    expect(rangePosition(85, range)).toBe(50)
+    expect(rangePosition(500, range)).toBe(100)
+    expect(rangePosition(72)).toBeNull()
+  })
+})
+
+describe('formatDelta', () => {
+  it('signs the change and handles blood pressure', () => {
+    expect(formatDelta(104, 92)).toBe('+12')
+    expect(formatDelta(36.6, 37, 1)).toBe('−0.4')
+    expect(formatDelta(72, 72)).toBe('±0')
+    expect(formatDelta({ systolic: 148, diastolic: 92 }, { systolic: 140, diastolic: 94 })).toBe(
+      '+8/−2',
+    )
+    expect(formatDelta(72, undefined)).toBeNull()
+  })
+})
+
 describe('VitalsCard', () => {
   it('renders each reading with label, value, unit, status and time', () => {
     render(<VitalsCard vitals={vitals} takenAt="2026-12-12T08:30:00Z" timeZone="UTC" />)
@@ -85,14 +123,52 @@ describe('VitalsCard', () => {
     )
     const hr = tile('Heart rate')
     expect(within(hr).getByText('High')).toHaveClass('text-medkit-abnormal')
-    expect(hr).toHaveClass('border-l-medkit-abnormal')
+    expect(hr).toHaveAttribute('data-status', 'abnormal')
+    expect(
+      within(hr).getByRole('img', { name: 'Heart rate 110, reference 60–100' }),
+    ).toBeInTheDocument()
+    expect(hr.querySelector('[data-slot="range-marker"]')).toHaveClass('bg-medkit-abnormal')
 
     const spo2 = tile('SpO₂')
     expect(within(spo2).getByText('Critical low')).toHaveClass('text-medkit-critical')
     expect(spo2).toHaveAttribute('data-status', 'critical')
 
     expect(within(tile('Temperature')).getByText('Low')).toBeInTheDocument()
-    expect(within(tile('Blood pressure')).getByText('Critical high')).toBeInTheDocument()
+    const bp = tile('Blood pressure')
+    expect(within(bp).getByText('Critical high')).toBeInTheDocument()
+    expect(within(bp).getAllByRole('img')).toHaveLength(2)
+    expect(within(bp).getByText('Ref 90–139 / 60–89')).toBeInTheDocument()
+
+    expect(screen.getByText('2 critical')).toBeInTheDocument()
+    expect(screen.getByText('2 out of range')).toBeInTheDocument()
+  })
+
+  it('shows the change from the previous reading and a sparkline', () => {
+    render(
+      <VitalsCard
+        vitals={[
+          { kind: 'heartRate', value: 104, previous: 92, history: [88, 90, 92, 104] },
+          {
+            kind: 'bloodPressure',
+            value: { systolic: 148, diastolic: 92 },
+            previous: { systolic: 140, diastolic: 94 },
+          },
+          { kind: 'weight', value: 64.5 },
+        ]}
+      />,
+    )
+    const hr = tile('Heart rate')
+    expect(within(hr).getByText('+12')).toBeInTheDocument()
+    expect(hr.querySelector('[data-slot="sparkline"]')).not.toBeNull()
+    expect(within(tile('Blood pressure')).getByText('+8/−2')).toBeInTheDocument()
+    const weight = tile('Weight')
+    expect(weight.querySelector('[data-slot="vital-delta"]')).toBeNull()
+    expect(weight.querySelector('[data-slot="range-bar"]')).toBeNull()
+  })
+
+  it('summarises a normal set', () => {
+    render(<VitalsCard vitals={vitals} />)
+    expect(screen.getByText('All within range')).toBeInTheDocument()
   })
 
   it('honours range, definitions and status overrides', () => {
@@ -114,6 +190,7 @@ describe('VitalsCard', () => {
     expect(within(custom).getByText('38')).toBeInTheDocument()
     expect(within(custom).getByText('mmHg')).toBeInTheDocument()
     expect(custom).toHaveAttribute('data-status', 'unknown')
+    expect(within(tile('Heart rate')).getByText('Ref ≤ 120')).toBeInTheDocument()
   })
 
   it('shows the empty message and loading placeholders', () => {
@@ -123,7 +200,7 @@ describe('VitalsCard', () => {
     const card = screen.getByText('Vital signs').closest('[data-slot="vitals-card"]')
     expect(card).toHaveAttribute('aria-busy', 'true')
     expect(screen.queryByText('No vitals recorded')).not.toBeInTheDocument()
-    expect(card!.querySelectorAll('[data-slot="skeleton"]')).toHaveLength(4)
+    expect(card!.querySelectorAll('[data-slot="vital-sign-skeleton"]')).toHaveLength(4)
   })
 
   it('renders a standalone tile', () => {

@@ -170,8 +170,8 @@ export const docsItems: DocsItem[] = [
     type: 'component',
     category: 'clinical',
     description:
-      'Latest vital signs as tiles with units, time taken and a Normal/Low/High/Critical assessment against overridable reference ranges.',
-    dependsOn: ['badge', 'card', 'skeleton', 'medkit-utils', 'medkit-theme'],
+      'Latest vital signs as a ruled chart: value, unit, change from the previous reading, a reference-range bar with the normal band, sparkline, and a Normal/Low/High/Critical word against overridable ranges.',
+    dependsOn: ['card', 'skeleton', 'medkit-utils', 'medkit-theme'],
     demo: VitalsCardDemo,
     demoSource: vitalsCardDemoSource,
     source: vitalsCardSource,
@@ -181,8 +181,8 @@ export const docsItems: DocsItem[] = [
   takenAt="2026-12-12T08:30:00Z"
   vitals={[
     { kind: 'bloodPressure', value: { systolic: 148, diastolic: 92 } },
-    { kind: 'heartRate', value: 104 },
-    { kind: 'spo2', value: 89 },
+    { kind: 'heartRate', value: 104, previous: 92, history: [78, 82, 88, 92, 104] },
+    { kind: 'spo2', value: 89, previous: 93 },
     { kind: 'temperature', value: 38.4 },
   ]}
   // paediatric or local ranges: override per card...
@@ -194,7 +194,7 @@ export const docsItems: DocsItem[] = [
         name: 'vitals',
         type: 'VitalReading[]',
         description:
-          'Readings: kind (built-in or custom), value (number or { systolic, diastolic }), optional label, unit, takenAt, range, status.',
+          'Readings: kind (built-in or custom), value (number or { systolic, diastolic }), optional label, unit, takenAt, range, status, previous (shown as a signed change) and history (numbers, oldest first, drawn as a sparkline).',
         required: true,
       },
       { name: 'title', type: 'ReactNode', description: 'Card title. Defaults to "Vital signs".' },
@@ -218,7 +218,7 @@ export const docsItems: DocsItem[] = [
       {
         name: 'loadingTiles',
         type: 'number',
-        description: 'Placeholder tiles while loading. Defaults to 6.',
+        description: 'Placeholder cells while loading. Defaults to 6.',
       },
       {
         name: 'emptyMessage',

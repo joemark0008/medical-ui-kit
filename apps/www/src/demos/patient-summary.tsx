@@ -62,10 +62,14 @@ export function PatientSummaryDemo() {
         size="sm"
         takenAt={takenAt}
         vitals={[
-          { kind: 'bloodPressure', value: { systolic: 148, diastolic: 92 } },
-          { kind: 'heartRate', value: 104 },
-          { kind: 'spo2', value: 89 },
-          { kind: 'temperature', value: 38.4 },
+          {
+            kind: 'bloodPressure',
+            value: { systolic: 148, diastolic: 92 },
+            previous: { systolic: 140, diastolic: 94 },
+          },
+          { kind: 'heartRate', value: 104, previous: 92, history: [78, 82, 88, 92, 104] },
+          { kind: 'spo2', value: 89, previous: 93, history: [97, 96, 95, 93, 89] },
+          { kind: 'temperature', value: 38.4, previous: 37.9 },
           { kind: 'respiratoryRate', value: 18 },
           { kind: 'painScore', value: 2 },
         ]}
