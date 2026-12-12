@@ -1,10 +1,11 @@
 # MedKit
 
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-ffdd00?logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/joemark0008)
+
 Medical UI components for React, built on [shadcn/ui](https://ui.shadcn.com) and installed the
 same way: the source is copied into your project, so you own it and can change it.
 
-> Status: early. `patient-banner`, `patient-table` and `vitals-card` are live; see the
-> [roadmap](#roadmap). Contributions welcome.
+> Status: early. Twenty-four items are live; see the [roadmap](ROADMAP.md). Contributions welcome.
 
 ## Install
 
@@ -64,22 +65,53 @@ import { PatientBanner, PatientTable, VitalsCard } from '@joemark0008/medkit'
 
 ## Components
 
-| Item             | Type      | Description                                                                                                 |
-| ---------------- | --------- | ----------------------------------------------------------------------------------------------------------- |
-| `medkit-theme`   | theme     | Clinical status colours: `medkit-normal`, `-abnormal`, `-critical`                                          |
-| `medkit-utils`   | lib       | Age, date and initials helpers                                                                              |
-| `allergy-list`   | component | Allergies and intolerances sorted by severity, prominent when dangerous; explicit NKA / not-assessed states |
-| `patient-banner` | component | Patient identity header with MRN, DOB/age and allergy badges                                                |
-| `patient-table`  | component | Sortable patient list with selection, an actions column, and default/plain/striped/grid looks plus dense    |
-| `vitals-card`    | component | Vital-sign tiles with Normal/Low/High/Critical assessment                                                   |
+| Item                     | Type      | Description                                                                                                                                                                                                                                                    |
+| ------------------------ | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `app-sidebar`            | component | App sidebar on the shadcn sidebar: grouped links with icons and counts, collapsible sections, brand and user menu; default/floating/inset looks                                                                                                                |
+| `app-sidebar-patient`    | component | Patient design of the app sidebar: identity and allergy line, chart sections with counts, back to the list                                                                                                                                                     |
+| `app-sidebar-rail`       | component | Rail design of the app sidebar: icon-only column with tooltips that never expands                                                                                                                                                                              |
+| `dashboard-shell`        | component | Page frame: sidebar, header with toggle, breadcrumbs, title and actions, content in main; default/inset/contained looks                                                                                                                                        |
+| `dashboard-shell-split`  | component | Split design of the shell: list pane beside a detail pane (worklist and chart)                                                                                                                                                                                 |
+| `dashboard-shell-topnav` | component | Top-nav design of the shell: horizontal navigation with brand, items and user, drawer on small screens                                                                                                                                                         |
+| `medkit-theme`           | theme     | Clinical status colours: `medkit-normal`, `-abnormal`, `-critical`                                                                                                                                                                                             |
+| `medkit-utils`           | lib       | Age, date, time and duration helpers; the shared `Patient`, `Medication`, `Order`, `ClinicalNoteRecord`, `Problem`, `LabResult`, `Immunization`, `Appointment`, `Encounter`, `Bed`, `Task` and `CareTeamMember` records, triage vocabulary and `matchPatients` |
+| `allergy-list`           | component | Allergies and intolerances sorted by severity, prominent when dangerous; explicit NKA / not-assessed states                                                                                                                                                    |
+| `appointment-card`       | component | One appointment: start/end and duration, status word (never inferred), modality icon + word, type, provider, patient line with triage badge; selectable, actions slot                                                                                          |
+| `bed-board`              | component | A unit's beds grouped by bay: status as icon + word, patient with sex and age, triage badge, length of stay, flags; counts; selectable tiles                                                                                                                   |
+| `care-team-card`         | component | The patient's care team: role, specialty, service, contact lines; Primary and On call in words; primary first; selectable                                                                                                                                      |
+| `clinical-note`          | component | One note as a document: author, time, Draft/Signed/Amended in words, SOAP or any sections with paragraphs kept; collapsible                                                                                                                                    |
+| `encounter-timeline`     | component | A patient's history as a vertical timeline grouped by day: kind icon + word, status word, "Needs attention" flag, tags; filter, cap, selectable rows                                                                                                           |
+| `immunization-list`      | component | Vaccination record grouped by vaccine with dose counts; given/due/overdue/refused/contraindicated/not-given in words, never computed from dates                                                                                                                |
+| `lab-result-table`       | component | Lab results by panel: value with unit, reference text, the record's flag in words, status, change; sortable, rows selectable                                                                                                                                   |
+| `lab-result-table-cards` | component | Cards design of the lab result table for phones and side panels: one card per test with the value, a reference bar and the flag word, same `LabResult` record                                                                                                  |
+| `medication-list`        | component | Current medications grouped by status (active, as needed, held, discontinued); high-alert and held in words                                                                                                                                                    |
+| `medication-list-table`  | component | Table design of the medication list for MAR-style screens: the same `Medication` record in columns, row groups per status with counts, sortable, selectable, hideable columns                                                                                  |
+| `order-list`             | component | Orders grouped by kind or status: priority (Urgent, STAT) and status in words, ordered by/at, due; STAT first; selectable rows                                                                                                                                 |
+| `patient-banner`         | component | Patient identity header with MRN, DOB/age and allergy badges                                                                                                                                                                                                   |
+| `patient-card`           | component | Compact patient summary: identity, safety flags in words (allergies, code status, precautions, alerts), facts                                                                                                                                                  |
+| `patient-search`         | component | Patient lookup box on the shadcn command primitive: consumer-owned query and results, rows with identity and MRN, matched text marked, keyboard picking, recent patients, states in words                                                                      |
+| `patient-table`          | component | Sortable patient list with selection, an actions column, and default/plain/striped/grid looks plus dense                                                                                                                                                       |
+| `patient-table-cards`    | component | Cards design of the patient table: the same list as a responsive card grid, same `Patient` record                                                                                                                                                              |
+| `problem-list`           | component | Conditions and diagnoses grouped by status (active, chronic, inactive, resolved); codes verbatim, severity in words                                                                                                                                            |
+| `stat-card`              | component | KPI tile: label, value with unit, delta with trend icon and word, tone in words, hint; clickable                                                                                                                                                               |
+| `task-list`              | component | Ward tasks grouped overdue / due now / later / done against a clock you control; priority and due in words; checkbox to mark done; selectable                                                                                                                  |
+| `triage-badge`           | component | Acuity badge: triage level as number + word (ESI default, any five-level scale), default/solid/outline looks                                                                                                                                                   |
+| `vitals-card`            | component | Vital-sign tiles with Normal/Low/High/Critical assessment                                                                                                                                                                                                      |
+| `vitals-chart`           | component | Trend of one vital over time: line, reference band, critical bounds, flagged readings in words; readings table for screen readers                                                                                                                              |
+
+## Looks and designs
+
+Every item takes `variant` (looks from an exported `cva` map, e.g. `patientTableVariants`) and
+`dense`. A different arrangement of the same data ships as its own item named
+`<component>-<design>` (e.g. `patient-table-cards`), built on the same record type from
+`medkit-utils`, so you can swap designs without reshaping your data.
 
 ## Roadmap
 
-- Patient: `patient-card`, `patient-search`
-- Clinical data: `medication-card`, `problem-list`,
-  `lab-result-table`
-- Workflow: `appointment-card`, `triage-badge`, `encounter-timeline`
-- Later: vitals charts, clinical forms, the shadcn directory listing.
+See [ROADMAP.md](ROADMAP.md). Phase 2 (the clinical core) is live. Phase 3, in order:
+`bed-board`, `task-list`, `care-team-card`, `order-list`, `clinical-note`, `vitals-chart`.
+Phase 5 adds building blocks for medical **websites** (clinic headers, heroes, services, doctor
+directories, opening hours, locations, appointment requests), not only web applications.
 
 ## Develop
 
@@ -130,6 +162,11 @@ One-time setup on npmjs.com (account `joemark0008`):
 
 - `docker-compose.yml`: live dev server with hot reload (what the public site runs today).
 - `apps/www/Dockerfile`: static production image (nginx) serving the site and `/r/*.json`.
+
+## Support
+
+MedKit is free and MIT licensed. If it saves you time, you can
+[buy me a coffee](https://buymeacoffee.com/joemark0008) to help keep it going.
 
 ## Disclaimer
 

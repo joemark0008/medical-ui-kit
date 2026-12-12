@@ -66,6 +66,13 @@ implementation; no shared base component until a third item needs the same thing
   only: structure, copy, semantics and behaviour are identical across variants and share the
   same tests. Density is a separate boolean `dense`, never a variant. Reference:
   `patient-table`; details in the `ui-design` skill.
+- A second **design** of a component (a different arrangement, sub-parts or interactions for
+  the same data) is its own item named `<component>-<design>` (e.g. `patient-table-cards`),
+  never a variant value and never a second file inside the base item. Designs share their
+  record types through the `medkit-utils` lib item (`Patient`, ...), declare `designOf` in
+  the docs manifest so the docs group them, and each carries its own `variant`/`dense`.
+  Use a `layout` prop inside one item only while the two arrangements still share most of
+  the code.
 - Theme tokens are declared once in `medkit-theme` (registry.json `cssVars`) and mirrored in
   `src/styles/app.css` for the docs site; both MUST change together.
 - Every item ships with: source, tests, a `registry.json` entry, a manifest entry in
@@ -102,4 +109,4 @@ This constitution supersedes other conventions in this repository. Amendments ar
 that updates this file, states the rationale and bumps the version below. Reviews verify
 compliance; deviations are recorded in the plan's Complexity Tracking table.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-12
+**Version**: 1.2.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-12

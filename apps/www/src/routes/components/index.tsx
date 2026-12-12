@@ -30,7 +30,9 @@ function ComponentsIndex() {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="font-semibold">{item.title}</h3>
-                      <Badge variant="outline">{item.type}</Badge>
+                      <Badge variant="outline">
+                        {item.designOf ? `${item.design ?? 'design'} design` : item.type}
+                      </Badge>
                     </div>
                     <p className="text-muted-foreground text-sm">{item.description}</p>
                     <code className="text-muted-foreground mt-auto font-mono text-xs">

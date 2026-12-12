@@ -1,0 +1,113 @@
+# MedKit roadmap
+
+What ships, in what order, and why. Each item follows the constitution
+(`.specify/memory/constitution.md`) and the `ui-design` skill: one folder under
+`apps/www/registry/medkit/`, tests next to it, a `registry.json` entry, a docs page with a demo,
+an npm export and a changeset, built through Spec Kit (`specs/NNN-<item>/`). Every item takes
+`variant` (exported `cva` map) and `dense`; a second design of the same data is its own
+`<component>-<design>` item on the shared record type in `medkit-utils`.
+
+Status words: **live** (on the docs site and in the registry), **building**, **queued**, **later**.
+
+## Phase 1 - foundation (live)
+
+| Item                  | Category | Status |
+| --------------------- | -------- | ------ |
+| `medkit-theme`        | theme    | live   |
+| `medkit-utils`        | lib      | live   |
+| `patient-banner`      | patient  | live   |
+| `patient-card`        | patient  | live   |
+| `patient-table`       | patient  | live   |
+| `patient-table-cards` | patient  | live   |
+| `allergy-list`        | patient  | live   |
+| `vitals-card`         | clinical | live   |
+
+## Phase 2 - the clinical core (live)
+
+Built in this order so each item landed on a shared record type the next ones reuse, small
+ones first.
+
+| #   | Item                     | Category | Serves                                                                                                                                                                             | Shared type (`medkit-utils`) | Status |
+| --- | ------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ------ |
+| 1   | `triage-badge`           | workflow | Acuity at a glance on ED boards and worklists: level 1-5 (ESI by default, any 5-level scale by label override), always level number + word, `default`/`solid`/`outline`.           | `TriageLevel`                | live   |
+| 2   | `medication-list`        | clinical | Current medications on the chart: name, dose, route, frequency, indication, prescriber, start/stop; status active/held/PRN/discontinued; high-alert in words; grouped by status.   | `Medication`                 | live   |
+| 3   | `problem-list`           | clinical | Conditions and diagnoses: name, optional code shown verbatim, onset, status active/chronic/resolved/inactive; sorted active first; explicit "no active problems".                  | `Problem`                    | live   |
+| 4   | `lab-result-table`       | clinical | Results by panel: test, value, unit, reference range, flag (low/high/critical) in words, collected at; abnormal rows readable without colour; sortable; row select.                | `LabResult`, `LabPanel`      | live   |
+| 5   | `appointment-card`       | workflow | One appointment: patient, provider, start/end, location, modality (in person/video/phone), type, status (scheduled ... no-show); actions slot; whole card selectable.              | `Appointment`                | live   |
+| 6   | `encounter-timeline`     | workflow | A patient's history as a vertical timeline grouped by day: visits, admissions, discharges, procedures, results, notes, medication changes; type icon + word; `max` with show more. | `Encounter`                  | live   |
+| 7   | `immunization-list`      | clinical | Vaccination record: vaccine, date, dose in series, site, lot, status given/due/overdue/refused; due and overdue explicit in words; grouped by vaccine.                             | `Immunization`               | live   |
+| 8   | `patient-search`         | patient  | Find a patient by name or MRN: controlled query, results as rows with identity and DOB, keyboard navigation (shadcn `command`), loading, "no patients match", recent patients.     | `Patient` (existing)         | live   |
+| 9   | `medication-list-table`  | clinical | Table design of the medication list for MAR-style screens: same `Medication[]`, columns for dose/route/frequency, sortable.                                                        | `Medication`                 | live   |
+| 10  | `lab-result-table-cards` | clinical | Cards design of lab results for phones and side panels: one card per test with value, range bar and flag word.                                                                     | `LabResult`                  | live   |
+
+## Phase 3 - workflow surfaces, documents and the first chart (build queue, in order)
+
+Scheduled 2026-12-12 after phase 2 shipped. Same rules: shared record types first, one commit
+per item, `variant` + `dense` on every item.
+
+| #   | Item             | Category | Serves                                                                                                                                                                                   | Shared type (`medkit-utils`)        | Status |
+| --- | ---------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- | ------ |
+| 1   | `bed-board`      | workflow | A unit's beds as a grid grouped by bay: bed label, status (occupied/empty/cleaning/blocked/reserved) as icon + word, patient identity, triage badge, length of stay; counts; selectable. | `Bed`                               | live   |
+| 2   | `task-list`      | workflow | Nursing and ward tasks: title, patient, kind, due time, priority (routine/urgent/stat) in words, assignee; grouped overdue/due/later/done; checkbox to complete; selectable.             | `Task`                              | live   |
+| 3   | `care-team-card` | workflow | The patient's care team: name, role, specialty, service, primary and on-call in words, contact lines; primary first; actions slot.                                                       | `CareTeamMember`                    | live   |
+| 4   | `order-list`     | clinical | Active orders: kind (medication/lab/imaging/procedure/diet/nursing/consult), name, detail, priority (routine/urgent/stat) and status in words, ordered by/at; grouped by kind.           | `Order`                             | live   |
+| 5   | `clinical-note`  | clinical | One note as a document: kind, author, time, status (draft/signed/amended) in words, cosigner; sections (SOAP or any headings) with preserved line breaks; collapsible.                   | `ClinicalNoteRecord`, `NoteSection` | live   |
+| 6   | `vitals-chart`   | clinical | Trend of one vital over time on the shadcn `chart` primitive: line with points, reference range band, critical bounds, flagged points in words in the tooltip; period and `now`.         | `VitalRange` (vitals-card)          | live   |
+
+## Phase 4 - later
+
+Not scheduled. Candidates: `growth-chart`, `fluid-balance`, `schedule-grid`, `discharge-summary`,
+forms (`intake-form`, `consent-form`, `vitals-entry` on shadcn `form` + `react-hook-form`), and
+listing in the shadcn registry directory.
+
+## App shell (live)
+
+Added 2026-12-12 on request: the frame the clinical components live in. Shared navigation and
+KPI records (`NavItem`, `NavGroup`, `AppBrand`, `AppUser`, `Crumb`, `Stat`) in `medkit-utils`;
+every item takes `variant` + `dense`; designs follow rule 11.
+
+| Item                     | Category | Serves                                                                                            | Status |
+| ------------------------ | -------- | ------------------------------------------------------------------------------------------------- | ------ |
+| `app-sidebar`            | shell    | Primary navigation on the shadcn sidebar: groups, counts, collapsible sections, brand, user menu. | live   |
+| `app-sidebar-rail`       | shell    | Rail design: icon-only column with tooltips, never expands.                                       | live   |
+| `app-sidebar-patient`    | shell    | Patient design for the chart: identity, allergy line, sections with counts, back to the list.     | live   |
+| `dashboard-shell`        | shell    | Page frame: sidebar, header with toggle, breadcrumbs, title, actions, content in main.            | live   |
+| `dashboard-shell-topnav` | shell    | Top-nav design: horizontal bar with brand, items and user; drawer on small screens.               | live   |
+| `dashboard-shell-split`  | shell    | Split design: list pane beside a detail pane (worklist and chart).                                | live   |
+| `stat-card`              | shell    | KPI tile: value with unit, delta with trend word, tone in words, hint; clickable.                 | live   |
+
+## Phase 5 - medical websites (later)
+
+MedKit is for medical **websites** as well as clinical web applications: the public site of a
+clinic, hospital, practice, lab or pharmacy, built with the same registry. These items are
+marketing and information blocks, not chart components, so they take no patient data. They
+live in a `site` category, keep the same rules (`variant` + `dense`, tokens only, tests, docs,
+npm export) and share site-level record types (`Practitioner`, `Location`, `Service`) in
+`medkit-utils`.
+
+Candidates, roughly in build order:
+
+| Item                  | Serves                                                                                                     |
+| --------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `site-header`         | Clinic header: logo, navigation, phone, "Book an appointment" call to action, emergency line               |
+| `clinic-hero`         | Landing hero: headline, supporting copy, primary/secondary calls to action, trust line (accreditations)    |
+| `service-grid`        | Services and specialties as cards with icon, summary and link; filterable by department                    |
+| `doctor-card`         | One practitioner: photo, name, credentials, specialty, languages, accepting-new-patients, book link        |
+| `doctor-directory`    | Searchable, filterable list of practitioners on `doctor-card` (specialty, location, language, gender)      |
+| `opening-hours`       | Weekly hours with "open now" state, holidays and emergency hours; readable by assistive technology         |
+| `location-card`       | Address, map link or embed, parking and transport notes, phone, hours per site; multi-site list            |
+| `appointment-request` | Appointment request form: reason, preferred time, new or returning, contact, consent (shadcn `form`)       |
+| `insurance-list`      | Accepted insurers and payment options, grouped, with a search                                              |
+| `testimonial-list`    | Patient reviews with rating in words, source and date; carousel and grid designs                           |
+| `faq-list`            | Questions and answers on shadcn `accordion`, grouped by topic, deep-linkable                               |
+| `health-article-card` | Article teaser for health information pages: title, summary, author, reviewed-by and date, reading time    |
+| `site-footer`         | Footer: contact, hours summary, legal links (privacy, accessibility, notice of privacy practices), socials |
+
+## Rules of the queue
+
+- One item per commit on `staging`, gates green (`lint`, `format:check`, `typecheck`, `test`,
+  `registry:build`, `packages/react` build) before the commit.
+- Record types for a new domain go into `medkit-utils` first so later designs share them.
+- Status words, vocabularies and default ranges live in small exported tables at the top of each
+  item, so a consumer can edit them after `shadcn add`.
+- Demo data is fictional. No clinical claims in copy; flags and ranges are presentation defaults.

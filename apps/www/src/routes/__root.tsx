@@ -1,5 +1,6 @@
 import { Outlet, createRootRoute, useMatches } from '@tanstack/react-router'
 import { SiteHeader } from '@/components/site-header'
+import { site } from '@/site'
 
 export const Route = createRootRoute({
   component: RootLayout,
@@ -30,7 +31,17 @@ function RootLayout() {
       <footer className="border-t">
         <div className="text-muted-foreground mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-6 text-xs sm:px-6">
           <span>MedKit is a UI library, not a medical device. All demo data is fictional.</span>
-          <span>MIT licensed</span>
+          <span className="flex items-center gap-3">
+            <span>MIT licensed</span>
+            <a
+              href={site.sponsor}
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-foreground underline-offset-4 transition-colors hover:underline"
+            >
+              Buy me a coffee
+            </a>
+          </span>
         </div>
       </footer>
     </div>

@@ -14,23 +14,22 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
-import { formatAge, formatDate, initials, toDate } from '@/lib/medkit'
+import {
+  formatAge,
+  formatDate,
+  initials,
+  patientStatusLabel,
+  toDate,
+  type Patient,
+  type PatientStatus,
+} from '@/lib/medkit'
 import { cn } from '@/lib/utils'
 
-export type PatientTableStatus = 'active' | 'inactive' | 'admitted' | 'deceased'
+export type PatientTableStatus = PatientStatus
 
-export interface PatientTablePatient {
+/** The shared `Patient` record from `@/lib/medkit`, with the id the rows need. */
+export interface PatientTablePatient extends Patient {
   id: string
-  name: string
-  mrn: string
-  /** ISO date string ("1990-04-12") or Date. */
-  dateOfBirth: string | Date
-  sex?: 'female' | 'male' | 'other' | 'unknown'
-  photoUrl?: string
-  /** Known allergies; an empty list means "none known". Omit when unknown. */
-  allergies?: string[]
-  lastVisit?: string | Date
-  status?: PatientTableStatus
 }
 
 export type PatientTableSortKey = 'name' | 'mrn' | 'dateOfBirth' | 'lastVisit'
@@ -97,13 +96,6 @@ export interface PatientTableProps
   onSortChange?: (sort: PatientTableSort) => void
   /** Reference date for ages; defaults to today. */
   now?: Date
-}
-
-const statusLabel: Record<PatientTableStatus, string> = {
-  active: 'Active',
-  inactive: 'Inactive',
-  admitted: 'Admitted',
-  deceased: 'Deceased',
 }
 
 const statusVariant: Record<PatientTableStatus, ComponentProps<typeof Badge>['variant']> = {
@@ -327,7 +319,7 @@ export function PatientTable({
                   <TableCell>
                     {patient.status ? (
                       <Badge variant={statusVariant[patient.status]}>
-                        {statusLabel[patient.status]}
+                        {patientStatusLabel[patient.status]}
                       </Badge>
                     ) : null}
                   </TableCell>

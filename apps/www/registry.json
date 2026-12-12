@@ -39,7 +39,7 @@
       "name": "medkit-utils",
       "type": "registry:lib",
       "title": "MedKit utilities",
-      "description": "Date, age and name helpers shared by MedKit components.",
+      "description": "Date, age, time and duration helpers, the Patient record shared by the patient items (with a matchPatients lookup for client-side lists), the Medication, Problem, LabResult and Immunization records shared by the clinical items (with the lab flag and status words, range text and an opt-in flag helper, and the immunization status words, grouping by vaccine and status summary), and the triage level vocabulary, the Appointment record (status and modality words) and the Encounter record (kind and status words, day grouping) shared by the workflow items, and the Bed, Task and CareTeamMember records shared by the workflow items.",
       "files": [
         {
           "path": "registry/medkit/lib/medkit.ts",
@@ -62,6 +62,27 @@
       "categories": ["patient"]
     },
     {
+      "name": "patient-card",
+      "type": "registry:component",
+      "title": "Patient Card",
+      "description": "Compact patient summary for lists, dashboards, search results and side panels: identity (avatar, name, sex, MRN, date of birth and age), flags in words (allergies, code status, isolation precautions, alerts), optional facts (PCP, payer, contact), a clickable card with an actions slot, default/plain/outline looks, dense and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/patient-card/patient-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
       "name": "patient-table",
       "type": "registry:component",
       "title": "Patient Table",
@@ -78,6 +99,21 @@
       "files": [
         {
           "path": "registry/medkit/patient-table/patient-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
+      "name": "patient-table-cards",
+      "type": "registry:component",
+      "title": "Patient Table (cards)",
+      "description": "Cards design of the patient table: the same patient list as a responsive grid of cards for touch screens, dashboards and narrow panels, with selection, actions, framed or plain looks and a dense mode.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["avatar", "badge", "skeleton", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/patient-table-cards/patient-table-cards.tsx",
           "type": "registry:component"
         }
       ],
@@ -117,6 +153,482 @@
         }
       ],
       "categories": ["patient"]
+    },
+    {
+      "name": "triage-badge",
+      "type": "registry:component",
+      "title": "Triage Badge",
+      "description": "Acuity badge for ED boards, triage queues and worklists: the triage level 1-5 as its number and word (ESI by default, any five-level scale by override), never colour alone; default/solid/outline looks and a dense size.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["badge", "@medkit/medkit-utils", "@medkit/medkit-theme"],
+      "files": [
+        {
+          "path": "registry/medkit/triage-badge/triage-badge.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
+      "name": "medication-list",
+      "type": "registry:component",
+      "title": "Medication List",
+      "description": "The current medications on a chart grouped by status (active, as needed, held, discontinued): name, dose, route, frequency, indication, prescriber and start/stop dates per row, \"High alert\" and \"Held\" in words; default/plain/outline looks, dense, a row cap and selectable rows.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/medication-list/medication-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "medication-list-table",
+      "type": "registry:component",
+      "title": "Medication List (table)",
+      "description": "Table design of the medication list for MAR-style screens, reconciliation and pharmacy review: the same Medication[] as medication-list in columns (Medication with \"High alert\" in words and the note, Dose, Route, Frequency, Indication, Prescriber, Started, Stopped, Status with \"Held\" in words), one row group per status with a heading row and count; sortable inside groups, selectable rows, an actions column, a columns prop to hide columns, explicit \"No current medications\" / \"Medications not reconciled\" states; default/plain/striped/grid looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "skeleton",
+        "table",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/medication-list-table/medication-list-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "problem-list",
+      "type": "registry:component",
+      "title": "Problem List",
+      "description": "A patient's conditions and diagnoses grouped by status (active, chronic, inactive, resolved) with a count per group: name, code verbatim with its system, onset (date or free text), severity in words; explicit \"No active problems\" and \"Problems not assessed\" states; default/plain/striped looks, dense, a row cap and selectable rows.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/problem-list/problem-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "lab-result-table",
+      "type": "registry:component",
+      "title": "Lab Result Table",
+      "description": "Laboratory results for a results-review screen, grouped by panel with the collected time, specimen and lab in the heading: test and code, value with unit (numeric right aligned, strings verbatim), reference text, the record's flag as a word (Low/High in the abnormal tone, Critical low/high in the critical tone with an icon), status word when not final, note, signed change; sortable inside each panel, selectable rows; default/plain/striped/grid looks and dense. Never computes a flag.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "skeleton",
+        "table",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/lab-result-table/lab-result-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "lab-result-table-cards",
+      "type": "registry:component",
+      "title": "Lab Result Table (cards)",
+      "description": "Cards design of the lab result table for phones, patient portals and side panels: the same LabResult[] as lab-result-table as a responsive grid of cards grouped by panel (heading with collected time, specimen and lab); each card shows the test and code, status word when not final, the value large with unit and signed change, the record's flag as a word (critical with icon and a tinted card), a decorative reference bar when the value and both bounds are numeric, the reference text and the note; selectable cards, an actions foot, default/plain looks and dense. Never computes a flag.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["badge", "skeleton", "@medkit/medkit-utils", "@medkit/medkit-theme"],
+      "files": [
+        {
+          "path": "registry/medkit/lab-result-table-cards/lab-result-table-cards.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "appointment-card",
+      "type": "registry:component",
+      "title": "Appointment Card",
+      "description": "One appointment for clinic schedules, patient portals, check-in desks and provider worklists: start, end time and duration, the schedule's status word (scheduled to no-show, never inferred from the clock), modality as an icon and word (in person, video, phone), type, reason, location, provider, and the patient as a compact identity line with an optional triage badge; hidePatient for portals; clickable as a whole with an actions slot; default/plain/outline looks, dense one-row form and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "skeleton",
+        "@medkit/triage-badge",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/appointment-card/appointment-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
+      "name": "encounter-timeline",
+      "type": "registry:component",
+      "title": "Encounter Timeline",
+      "description": "A patient's history as a vertical timeline grouped by calendar day in the display zone, newest first or oldest first: each event with its time, kind as an icon and word (visit, admission, discharge, procedure, result, note, medication, imaging, referral, other), title, clamped summary, location, clinician, the record's status word (cancelled muted), a \"Needs attention\" badge when flagged and tags; kind filter, an event cap with \"Show N more\", selectable rows; default/plain looks, dense one-line rows, loading and empty states.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/encounter-timeline/encounter-timeline.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
+      "name": "immunization-list",
+      "type": "registry:component",
+      "title": "Immunization List",
+      "description": "A patient's vaccination record grouped by vaccine with a dose count per heading (\"2 of 3\", \"2 doses\", \"None given\"), doses oldest first and pending ones last: each row with its dose label (\"Dose 2 of 3\" or free text), the date given or \"Due <date>\", the record's status word (Given, Due, Overdue in the abnormal tone with an icon, Refused, Contraindicated, Not given muted; never computed from dates), site, route, lot verbatim in mono, manufacturer, administered-by and note; a header summary (\"12 given \u00b7 1 due \u00b7 1 overdue\"), a flat newest-first mode, an entry cap with \"Show N more\", selectable rows; default/plain/striped looks, dense one-line rows, loading, and explicit \"No immunizations recorded\" and \"Immunization history not available\" states.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/immunization-list/immunization-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "patient-search",
+      "type": "registry:component",
+      "title": "Patient Search",
+      "description": "A controlled patient lookup box for the registration desk, the chart switcher and worklists, built on the shadcn command primitive: the consumer owns the query and the results (no filtering inside), the box owns the rows and the keyboard. Rows show avatar, name, sex and age, MRN in mono, date of birth and the record's status word, with the matched stretch of the name or MRN marked; arrow keys move, Enter or click picks. States in words: \"Type at least N characters\", loading placeholders, \"No patients match\", \"N more, refine your search\", and a \"Recent\" group on an empty query. default/plain/inline looks, dense one-line rows, custom row rendering.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["avatar", "badge", "command", "skeleton", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/patient-search/patient-search.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
+      "name": "bed-board",
+      "type": "registry:component",
+      "title": "Bed Board",
+      "description": "A unit's beds as a grid grouped by bay: bed label, status as icon and word (occupied, empty, cleaning, blocked, reserved), patient with sex and age, triage badge, length of stay and flags; counts in the header; default/plain/outline looks, dense, selectable tiles.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "card",
+        "skeleton",
+        "@medkit/triage-badge",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/bed-board/bed-board.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
+      "name": "task-list",
+      "type": "registry:component",
+      "title": "Task List",
+      "description": "Nursing and ward tasks grouped overdue / due now / later / done / cancelled against a clock you control: title, kind, patient and bed, due time, priority (Urgent, STAT) and assignee in words, a checkbox to mark done; default/plain/outline looks, dense, a row cap and selectable titles.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "checkbox",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/task-list/task-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
+      "name": "care-team-card",
+      "type": "registry:component",
+      "title": "Care Team Card",
+      "description": "The patient's care team: name, role and specialty, service, phone, pager and email, since when; Primary and On call as words, primary members first; default/plain/outline looks, dense, a cap and selectable names.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "card",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/care-team-card/care-team-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
+      "name": "order-list",
+      "type": "registry:component",
+      "title": "Order List",
+      "description": "A patient's orders grouped by kind or status: name and detail, priority (Urgent, STAT) and status (Active, Pending, Held, Completed, Cancelled) as words, ordered by/at and due time; STAT first in a group; default/plain/outline looks, dense, a row cap and selectable rows.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/order-list/order-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "clinical-note",
+      "type": "registry:component",
+      "title": "Clinical Note",
+      "description": "One note as a document: kind or title, author and role, time, status as a word (Draft, Signed, Amended) with signing lines, tags, and sections (SOAP via soapSections or any headings) with paragraphs kept; collapsible; default/plain/outline looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/clinical-note/clinical-note.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "vitals-chart",
+      "type": "registry:component",
+      "title": "Vitals Chart",
+      "description": "Trend of one vital over time on the shadcn chart primitive: line with a point per reading, the reference range as a band, critical bounds as dashed lines, flagged readings in the status colour with the word in the tooltip, header and an always-present readings table; default/plain/outline looks and dense.",
+      "dependencies": ["class-variance-authority", "recharts"],
+      "registryDependencies": [
+        "chart",
+        "skeleton",
+        "table",
+        "@medkit/vitals-card",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/vitals-chart/vitals-chart.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "app-sidebar",
+      "type": "registry:component",
+      "title": "App Sidebar",
+      "description": "The application's primary navigation on the shadcn sidebar: grouped links with icons and counts, one level of collapsible sections, the product at the top, the signed-in user with a menu at the bottom; default/floating/inset looks, dense, collapses to icons or off the canvas.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "sidebar",
+        "collapsible",
+        "dropdown-menu",
+        "avatar",
+        "tooltip",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/app-sidebar/app-sidebar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["shell"]
+    },
+    {
+      "name": "app-sidebar-rail",
+      "type": "registry:component",
+      "title": "App Sidebar (rail)",
+      "description": "Rail design of the app sidebar: a narrow column of icon-only items with tooltips that never expands, for monitor walls, kiosks and tablets; default/floating/plain looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "sidebar",
+        "dropdown-menu",
+        "avatar",
+        "tooltip",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/app-sidebar-rail/app-sidebar-rail.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["shell"]
+    },
+    {
+      "name": "app-sidebar-patient",
+      "type": "registry:component",
+      "title": "App Sidebar (patient)",
+      "description": "Patient design of the app sidebar for the chart: the patient's identity and an explicit allergy line at the top, the chart's sections with counts, a way back to the list and the signed-in user; same Patient record as the other patient items.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "sidebar",
+        "avatar",
+        "tooltip",
+        "@medkit/app-sidebar",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/app-sidebar-patient/app-sidebar-patient.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["shell"]
+    },
+    {
+      "name": "dashboard-shell",
+      "type": "registry:component",
+      "title": "Dashboard Shell",
+      "description": "The page frame of an application: your sidebar on the left, a header with the sidebar toggle, breadcrumbs, page title and actions, and the content in main; default/inset/contained looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["sidebar", "breadcrumb", "separator", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/dashboard-shell/dashboard-shell.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["shell"]
+    },
+    {
+      "name": "dashboard-shell-topnav",
+      "type": "registry:component",
+      "title": "Dashboard Shell (top nav)",
+      "description": "Top-nav design of the dashboard shell: a horizontal navigation bar with brand, items and the user instead of a sidebar, a drawer on small screens, optional breadcrumbs/title/actions row; default/inset/contained looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "sheet",
+        "dropdown-menu",
+        "avatar",
+        "button",
+        "@medkit/dashboard-shell",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/dashboard-shell-topnav/dashboard-shell-topnav.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["shell"]
+    },
+    {
+      "name": "dashboard-shell-split",
+      "type": "registry:component",
+      "title": "Dashboard Shell (split)",
+      "description": "Split design of the dashboard shell: sidebar, header, then a list pane beside a detail pane, the worklist-and-chart layout; the list stacks above the detail on narrow screens; default/inset/contained looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "sidebar",
+        "separator",
+        "@medkit/dashboard-shell",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/dashboard-shell-split/dashboard-shell-split.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["shell"]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:component",
+      "title": "Stat Card",
+      "description": "One KPI figure for a dashboard tile: label, value with unit, the change since a reference with a trend icon and word, a tone in words when it needs attention, a hint; clickable; default/plain/outline looks, dense, loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "card",
+        "badge",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/stat-card/stat-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["shell"]
     }
   ]
 }

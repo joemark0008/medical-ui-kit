@@ -79,9 +79,17 @@ export interface ComponentPreviewProps {
   source: string
   /** Source of the demo shown in the preview tab. */
   demoSource: string
+  /** Fixed frame height in px; the demo then scrolls inside the frame (full-page demos). */
+  height?: number
 }
 
-export function ComponentPreview({ name, title, source, demoSource }: ComponentPreviewProps) {
+export function ComponentPreview({
+  name,
+  title,
+  source,
+  demoSource,
+  height,
+}: ComponentPreviewProps) {
   const [viewport, setViewport] = useState<PreviewViewport>('desktop')
 
   return (
@@ -102,7 +110,13 @@ export function ComponentPreview({ name, title, source, demoSource }: ComponentP
         </div>
       </div>
       <TabsContent value="preview">
-        <PreviewFrame name={name} title={title} width={viewportWidth(viewport)} />
+        {height ? (
+          <div style={{ height }}>
+            <PreviewFrame name={name} title={title} width={viewportWidth(viewport)} fill />
+          </div>
+        ) : (
+          <PreviewFrame name={name} title={title} width={viewportWidth(viewport)} />
+        )}
       </TabsContent>
       <TabsContent value="demo">
         <CodeBlock language="tsx" code={demoSource} />

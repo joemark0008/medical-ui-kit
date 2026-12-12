@@ -2,15 +2,91 @@ import type { ComponentType } from 'react'
 import patientBannerSource from '@registry/medkit/patient-banner/patient-banner.tsx?raw'
 import patientBannerDemoSource from '@/demos/patient-banner.tsx?raw'
 import { PatientBannerDemo } from '@/demos/patient-banner'
+import { PatientCardDemo } from '@/demos/patient-card'
+import patientCardDemoSource from '@/demos/patient-card?raw'
+import patientCardSource from '@registry/medkit/patient-card/patient-card.tsx?raw'
 import patientTableSource from '@registry/medkit/patient-table/patient-table.tsx?raw'
 import patientTableDemoSource from '@/demos/patient-table.tsx?raw'
 import { PatientTableDemo } from '@/demos/patient-table'
+import patientTableCardsSource from '@registry/medkit/patient-table-cards/patient-table-cards.tsx?raw'
+import patientTableCardsDemoSource from '@/demos/patient-table-cards.tsx?raw'
+import { PatientTableCardsDemo } from '@/demos/patient-table-cards'
 import vitalsCardSource from '@registry/medkit/vitals-card/vitals-card.tsx?raw'
 import vitalsCardDemoSource from '@/demos/vitals-card.tsx?raw'
 import { VitalsCardDemo } from '@/demos/vitals-card'
+import { TriageBadgeDemo } from '@/demos/triage-badge'
+import triageBadgeDemoSource from '@/demos/triage-badge.tsx?raw'
+import triageBadgeSource from '@registry/medkit/triage-badge/triage-badge.tsx?raw'
 import { AllergyListDemo } from '@/demos/allergy-list'
+import { MedicationListDemo } from '@/demos/medication-list'
+import medicationListDemoSource from '@/demos/medication-list.tsx?raw'
+import medicationListSource from '@registry/medkit/medication-list/medication-list.tsx?raw'
+import { MedicationListTableDemo } from '@/demos/medication-list-table'
+import medicationListTableDemoSource from '@/demos/medication-list-table.tsx?raw'
+import medicationListTableSource from '@registry/medkit/medication-list-table/medication-list-table.tsx?raw'
 import allergyListDemoSource from '@/demos/allergy-list?raw'
+import { ProblemListDemo } from '@/demos/problem-list'
+import problemListDemoSource from '@/demos/problem-list.tsx?raw'
+import problemListSource from '@registry/medkit/problem-list/problem-list.tsx?raw'
 import allergyListSource from '@registry/medkit/allergy-list/allergy-list.tsx?raw'
+import { LabResultTableDemo } from '@/demos/lab-result-table'
+import labResultTableDemoSource from '@/demos/lab-result-table.tsx?raw'
+import labResultTableSource from '@registry/medkit/lab-result-table/lab-result-table.tsx?raw'
+import { LabResultTableCardsDemo } from '@/demos/lab-result-table-cards'
+import labResultTableCardsDemoSource from '@/demos/lab-result-table-cards.tsx?raw'
+import labResultTableCardsSource from '@registry/medkit/lab-result-table-cards/lab-result-table-cards.tsx?raw'
+import { AppointmentCardDemo } from '@/demos/appointment-card'
+import { BedBoardDemo } from '@/demos/bed-board'
+import { VitalsChartDemo } from '@/demos/vitals-chart'
+import vitalsChartDemoSource from '@/demos/vitals-chart.tsx?raw'
+import vitalsChartSource from '@registry/medkit/vitals-chart/vitals-chart.tsx?raw'
+import { ClinicalNoteDemo } from '@/demos/clinical-note'
+import clinicalNoteDemoSource from '@/demos/clinical-note.tsx?raw'
+import clinicalNoteSource from '@registry/medkit/clinical-note/clinical-note.tsx?raw'
+import { OrderListDemo } from '@/demos/order-list'
+import orderListDemoSource from '@/demos/order-list.tsx?raw'
+import orderListSource from '@registry/medkit/order-list/order-list.tsx?raw'
+import { CareTeamCardDemo } from '@/demos/care-team-card'
+import careTeamCardDemoSource from '@/demos/care-team-card.tsx?raw'
+import careTeamCardSource from '@registry/medkit/care-team-card/care-team-card.tsx?raw'
+import { TaskListDemo } from '@/demos/task-list'
+import taskListDemoSource from '@/demos/task-list.tsx?raw'
+import taskListSource from '@registry/medkit/task-list/task-list.tsx?raw'
+import bedBoardDemoSource from '@/demos/bed-board.tsx?raw'
+import bedBoardSource from '@registry/medkit/bed-board/bed-board.tsx?raw'
+import appointmentCardDemoSource from '@/demos/appointment-card.tsx?raw'
+import appointmentCardSource from '@registry/medkit/appointment-card/appointment-card.tsx?raw'
+import { EncounterTimelineDemo } from '@/demos/encounter-timeline'
+import encounterTimelineDemoSource from '@/demos/encounter-timeline.tsx?raw'
+import encounterTimelineSource from '@registry/medkit/encounter-timeline/encounter-timeline.tsx?raw'
+import { ImmunizationListDemo } from '@/demos/immunization-list'
+import { PatientSearchDemo } from '@/demos/patient-search'
+import patientSearchDemoSource from '@/demos/patient-search.tsx?raw'
+import patientSearchSource from '@registry/medkit/patient-search/patient-search.tsx?raw'
+import immunizationListDemoSource from '@/demos/immunization-list.tsx?raw'
+import immunizationListSource from '@registry/medkit/immunization-list/immunization-list.tsx?raw'
+
+import { AppSidebarDemo } from '@/demos/app-sidebar'
+import appSidebarDemoSource from '@/demos/app-sidebar.tsx?raw'
+import appSidebarSource from '@registry/medkit/app-sidebar/app-sidebar.tsx?raw'
+import { AppSidebarRailDemo } from '@/demos/app-sidebar-rail'
+import appSidebarRailDemoSource from '@/demos/app-sidebar-rail.tsx?raw'
+import appSidebarRailSource from '@registry/medkit/app-sidebar-rail/app-sidebar-rail.tsx?raw'
+import { AppSidebarPatientDemo } from '@/demos/app-sidebar-patient'
+import appSidebarPatientDemoSource from '@/demos/app-sidebar-patient.tsx?raw'
+import appSidebarPatientSource from '@registry/medkit/app-sidebar-patient/app-sidebar-patient.tsx?raw'
+import { DashboardShellDemo } from '@/demos/dashboard-shell'
+import dashboardShellDemoSource from '@/demos/dashboard-shell.tsx?raw'
+import dashboardShellSource from '@registry/medkit/dashboard-shell/dashboard-shell.tsx?raw'
+import { DashboardShellTopnavDemo } from '@/demos/dashboard-shell-topnav'
+import dashboardShellTopnavDemoSource from '@/demos/dashboard-shell-topnav.tsx?raw'
+import dashboardShellTopnavSource from '@registry/medkit/dashboard-shell-topnav/dashboard-shell-topnav.tsx?raw'
+import { DashboardShellSplitDemo } from '@/demos/dashboard-shell-split'
+import dashboardShellSplitDemoSource from '@/demos/dashboard-shell-split.tsx?raw'
+import dashboardShellSplitSource from '@registry/medkit/dashboard-shell-split/dashboard-shell-split.tsx?raw'
+import { StatCardDemo } from '@/demos/stat-card'
+import statCardDemoSource from '@/demos/stat-card.tsx?raw'
+import statCardSource from '@registry/medkit/stat-card/stat-card.tsx?raw'
 
 export interface DocsProp {
   name: string
@@ -26,6 +102,7 @@ export interface DocsCategory {
 
 /** Sidebar groups, in display order. Items name one of these by id. */
 export const docsCategories: DocsCategory[] = [
+  { id: 'shell', title: 'App shell' },
   { id: 'patient', title: 'Patient' },
   { id: 'clinical', title: 'Clinical data' },
   { id: 'workflow', title: 'Workflow' },
@@ -48,6 +125,15 @@ export interface DocsItem {
   source: string
   usage: string
   props: DocsProp[]
+  /**
+   * Fixed preview height in px for full-page demos (shells, sidebars): the frame no longer
+   * grows with the content and the preview page drops its padding.
+   */
+  previewHeight?: number
+  /** Name of the base item this item is an alternative design of. */
+  designOf?: string
+  /** Short label in the Designs switcher ("Table", "Cards"). */
+  design?: string
 }
 
 export const docsItems: DocsItem[] = [
@@ -78,7 +164,7 @@ export const docsItems: DocsItem[] = [
     props: [
       {
         name: 'patient',
-        type: 'PatientBannerPatient',
+        type: 'PatientBannerPatient (the shared Patient record)',
         description: 'Name, MRN, date of birth, optional sex, photo and allergies.',
         required: true,
       },
@@ -169,11 +255,213 @@ export const docsItems: DocsItem[] = [
     ],
   },
   {
+    name: 'patient-card',
+    exportName: 'PatientCard',
+    title: 'Patient Card',
+    type: 'component',
+    category: 'patient',
+    description:
+      'Compact patient summary for lists, dashboards, search results and side panels: identity, safety flags in words (allergies, code status, precautions, alerts) and a few facts. Clickable as a whole, with an actions slot.',
+    dependsOn: ['avatar', 'badge', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: PatientCardDemo,
+    demoSource: patientCardDemoSource,
+    source: patientCardSource,
+    usage: `import { PatientCard } from '@/components/patient-card'
+
+<PatientCard
+  patient={{
+    name: 'Maria Clara Santos',
+    mrn: 'MRN-00042',
+    dateOfBirth: '1990-04-12',
+    sex: 'female',
+    allergies: ['Penicillin', 'Latex'],
+    codeStatus: 'dnr',
+    precautions: ['airborne'],
+    alerts: ['Falls risk'],
+    primaryCareProvider: 'Dr. A. Reyes',
+  }}
+  onSelect={(patient) => openChart(patient)}
+  actions={<Button variant="outline" size="sm">Open</Button>}
+/>
+
+// in a long list: tighter, no facts
+<PatientCard patient={patient} variant="outline" dense onSelect={openChart} />`,
+    props: [
+      {
+        name: 'patient',
+        type: 'PatientCardPatient',
+        description:
+          'The shared Patient record plus codeStatus, precautions, alerts, primaryCareProvider, payer and contact.',
+        required: true,
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look of the card, from patientCardVariants. Default: framed card.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Tighter spacing, smaller avatar, no date of birth line and no facts.',
+      },
+      {
+        name: 'onSelect',
+        type: '(patient) => void',
+        description: 'Makes the whole card a button (click, Enter, Space).',
+      },
+      {
+        name: 'actions',
+        type: 'ReactNode',
+        description: 'Rendered at the end of the identity row; never triggers onSelect.',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder shapes instead of the patient.',
+      },
+      {
+        name: 'maxAllergies',
+        type: 'number',
+        description: 'Allergen names shown before "+N". Default 3.',
+      },
+      { name: 'now', type: 'Date', description: 'Reference date for the age. Defaults to today.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'patient-search',
+    exportName: 'PatientSearch',
+    title: 'Patient Search',
+    type: 'component',
+    category: 'patient',
+    description:
+      'A controlled patient lookup box for the registration desk, the chart switcher and worklists, built on the shadcn command primitive. You own the query and the results (a server search with MRN and phonetic matching, or matchPatients over a client-side list); the box never filters. Each row shows the avatar, name, sex and age, MRN, date of birth and the record\'s status word, with the matched stretch of the name or MRN marked. Arrow keys move through the rows, Enter or a click picks. States are words: "Type at least 2 characters", loading placeholders, "No patients match", "N more, refine your search", and recent patients under a "Recent" heading while the query is empty. It is not a dialog or popover: compose that yourself, as the demo does.',
+    dependsOn: ['avatar', 'badge', 'command', 'skeleton', 'medkit-utils'],
+    demo: PatientSearchDemo,
+    demoSource: patientSearchDemoSource,
+    source: patientSearchSource,
+    usage: `import { PatientSearch } from '@/components/patient-search'
+import { matchPatients } from '@/lib/medkit'
+
+const [query, setQuery] = useState('')
+const results = useSearch(query) // your server search, or matchPatients(directory, query)
+
+<PatientSearch
+  query={query}
+  onQueryChange={setQuery}
+  results={results.data ?? []}
+  loading={results.isLoading}
+  recent={recentPatients}
+  onSelect={(patient) => openChart(patient)}
+/>
+
+// inside your own dialog: no frame
+<DialogContent>
+  <DialogTitle className="sr-only">Switch patient</DialogTitle>
+  <PatientSearch variant="plain" query={query} onQueryChange={setQuery} results={results} onSelect={pick} />
+</DialogContent>
+
+// a page header: input only until something is typed, one-line rows
+<PatientSearch variant="inline" dense query={query} onQueryChange={setQuery} results={results} onSelect={pick} />`,
+    props: [
+      {
+        name: 'results',
+        type: 'Patient[]',
+        description:
+          'The matches you computed for the query, rendered as given: the box never filters, sorts or de-duplicates.',
+        required: true,
+      },
+      {
+        name: 'query / onQueryChange',
+        type: 'string / (query: string) => void',
+        description:
+          'Controlled query. Omit query to let the box keep its own, starting from defaultQuery; onQueryChange still fires.',
+      },
+      {
+        name: 'onSelect',
+        type: '(patient: Patient) => void',
+        description: 'Called with the picked patient on click or Enter.',
+      },
+      {
+        name: 'recent',
+        type: 'Patient[]',
+        description:
+          'Shown under a "Recent" heading while the query is empty (not in the inline look).',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description:
+          'Placeholder rows (loadingRows, default 3) and aria-busy; hides the hint and the empty message.',
+      },
+      {
+        name: 'minLength',
+        type: 'number',
+        description:
+          'Shortest trimmed query that shows results; below it the list says "Type at least N characters". Default 2; 0 disables.',
+      },
+      {
+        name: 'maxResults',
+        type: 'number',
+        description: 'Rows shown before "N more, refine your search". Default 8.',
+      },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description: 'Shown when a long-enough query has no results. Default "No patients match".',
+      },
+      {
+        name: 'label / placeholder',
+        type: 'string',
+        description:
+          'Accessible name of the input and list ("Search patients") and the input placeholder ("Search by name or MRN").',
+      },
+      {
+        name: 'highlight',
+        type: 'boolean',
+        description:
+          'Wrap the matched stretch of the name and MRN in a mark (literal, case-insensitive). Default true.',
+      },
+      {
+        name: 'renderResult',
+        type: '(patient: Patient) => ReactNode',
+        description:
+          'Replaces the row body; the row stays a selectable option. PatientSearchResult is the default body.',
+      },
+      {
+        name: 'now',
+        type: 'DateInput',
+        description: 'Reference date for the ages. Defaults to today.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'inline'",
+        description:
+          'Framed box (default), no frame for your own dialog or popover, or inline: the input alone until there is a query, then the list drops below it. Classes are exported as patientSearchVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'One line per row, no avatar, no date of birth.',
+      },
+      {
+        name: '...props',
+        type: 'ComponentProps<Command>',
+        description: 'Forwarded to the command root; className is merged.',
+      },
+    ],
+  },
+  {
     name: 'patient-table',
     exportName: 'PatientTable',
     title: 'Patient Table',
     type: 'component',
     category: 'patient',
+    design: 'Table',
     description:
       'Sortable patient list with identity, age, allergies, last visit and status; keyboard-accessible row selection, an optional actions column, and framed, plain, striped or grid looks with a dense mode.',
     dependsOn: ['avatar', 'badge', 'button', 'skeleton', 'table', 'medkit-utils'],
@@ -262,6 +550,85 @@ export const docsItems: DocsItem[] = [
     ],
   },
   {
+    name: 'patient-table-cards',
+    exportName: 'PatientTableCards',
+    title: 'Patient Table (cards)',
+    type: 'component',
+    category: 'patient',
+    designOf: 'patient-table',
+    design: 'Cards',
+    description:
+      'Cards design of the patient table: the same patient list as a responsive grid of cards for touch screens, dashboards and narrow panels. Same Patient record as the table, so you can swap one for the other.',
+    dependsOn: ['avatar', 'badge', 'skeleton', 'medkit-utils'],
+    demo: PatientTableCardsDemo,
+    demoSource: patientTableCardsDemoSource,
+    source: patientTableCardsSource,
+    usage: `import { PatientTableCards } from '@/components/patient-table-cards'
+
+<PatientTableCards
+  patients={patients}
+  selectedId={selectedId}
+  onSelect={(patient) => setSelectedId(patient.id)}
+  renderActions={(patient) => <Button size="sm" variant="outline">Open</Button>}
+/>
+
+// a dashboard: flat tiles, small
+<PatientTableCards patients={patients} variant="plain" dense />`,
+    props: [
+      {
+        name: 'patients',
+        type: 'PatientTableCardsPatient[]',
+        description:
+          'Cards to show: the shared Patient record (id, name, mrn, dateOfBirth, optional sex, photoUrl, allergies, lastVisit, status).',
+        required: true,
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain'",
+        description:
+          'Look of the cards: framed (default) or flat tiles. Classes are exported as patientTableCardsVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Smaller cards: no avatar or detail list, allergies inline.',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Shows placeholder cards and marks the list busy.',
+      },
+      {
+        name: 'loadingCards',
+        type: 'number',
+        description: 'Placeholder cards while loading. Defaults to 6.',
+      },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description: 'Shown when there are no patients. Defaults to "No patients".',
+      },
+      {
+        name: 'label',
+        type: 'string',
+        description: 'Accessible name of the list. Defaults to "Patients".',
+      },
+      { name: 'selectedId', type: 'string', description: 'Card marked as selected.' },
+      {
+        name: 'onSelect',
+        type: '(patient) => void',
+        description: 'Makes cards interactive: the name becomes a button covering the card.',
+      },
+      {
+        name: 'renderActions',
+        type: '(patient) => ReactNode',
+        description: 'Actions at the foot of each card; clicks inside do not select it.',
+      },
+      { name: 'now', type: 'Date', description: 'Reference date for ages. Defaults to today.' },
+      { name: '...props', type: "ComponentProps<'ul'>", description: 'Forwarded to the list.' },
+    ],
+  },
+  {
     name: 'vitals-card',
     exportName: 'VitalsCard',
     title: 'Vitals Card',
@@ -331,8 +698,1913 @@ export const docsItems: DocsItem[] = [
       { name: '...props', type: 'ComponentProps<Card>', description: 'Forwarded to the card.' },
     ],
   },
+  {
+    name: 'triage-badge',
+    exportName: 'TriageBadge',
+    title: 'Triage Badge',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'Acuity at a glance on ED boards, triage queues and worklists: the triage level as its number and word ("3 Urgent"), never colour alone. ESI words by default; any five-level scale by override. Levels 1-2 read as critical, 3 as abnormal, 4-5 as normal.',
+    dependsOn: ['badge', 'medkit-utils', 'medkit-theme'],
+    demo: TriageBadgeDemo,
+    demoSource: triageBadgeDemoSource,
+    source: triageBadgeSource,
+    usage: `import { TriageBadge } from '@/components/triage-badge'
+
+<TriageBadge level={3} />
+
+// a wall board: filled
+<TriageBadge level={1} variant="solid" />
+
+// a table cell under an "Acuity" header: small, word for screen readers only
+<TriageBadge level={4} dense showLabel={false} />
+
+// a local scale
+<TriageBadge
+  level={2}
+  scale={{ name: 'MTS', labels: { 1: 'Immediate', 2: 'Very urgent', 4: 'Standard' } }}
+/>`,
+    props: [
+      {
+        name: 'level',
+        type: 'TriageLevel (1 | 2 | 3 | 4 | 5)',
+        description:
+          'The triage level. Words and tone come from triageLevelLabel and triageLevelStatus in medkit-utils.',
+        required: true,
+      },
+      {
+        name: 'scale',
+        type: 'TriageScale',
+        description:
+          'Local words per level and a scale name for the tooltip. Missing words fall back to ESI; the name defaults to "ESI".',
+      },
+      {
+        name: 'showLabel',
+        type: 'boolean',
+        description:
+          'Show the word next to the number. When false it stays as hidden text for screen readers. Default true.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'solid' | 'outline'",
+        description:
+          'Look of the badge: soft tint (default), filled with the status colour, or border and text only. Classes are exported as triageBadgeVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller badge for table cells.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'span'>",
+        description: 'Forwarded to the root badge; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'medication-list',
+    exportName: 'MedicationList',
+    title: 'Medication List',
+    type: 'component',
+    category: 'clinical',
+    design: 'List',
+    description:
+      'The current medications on a chart, grouped by status (active, as needed, held, discontinued). Each row shows name, dose, route and frequency, then indication, prescriber and start/stop dates. "High alert" and "Held" are words, never colour alone.',
+    dependsOn: ['badge', 'button', 'card', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: MedicationListDemo,
+    demoSource: medicationListDemoSource,
+    source: medicationListSource,
+    usage: `import { MedicationList } from '@/components/medication-list'
+
+<MedicationList
+  medications={[
+    { name: 'Metformin', dose: '500 mg', route: 'PO', frequency: 'twice daily' },
+    { name: 'Insulin glargine', dose: '12 units', route: 'Subcut', frequency: 'at bedtime', highAlert: true },
+    { name: 'Warfarin', dose: '3 mg', route: 'PO', frequency: 'daily', status: 'held', note: 'Held before procedure' },
+  ]}
+  max={5}
+  onSelect={(medication) => openOrder(medication)}
+/>
+
+// inside a sheet: no frame, one line per order
+<MedicationList medications={medications} variant="plain" dense />`,
+    props: [
+      {
+        name: 'medications',
+        type: 'Medication[]',
+        description:
+          'The orders, from medkit-utils: name, dose, route, frequency, indication, prescriber, startDate, stopDate, status (active | prn | held | discontinued, default active), highAlert, note.',
+        required: true,
+      },
+      {
+        name: 'groupBy',
+        type: "'status' | 'none'",
+        description:
+          'status (default): one labelled group per status in medicationStatusOrder, empty groups hidden. none: the input order in one list.',
+      },
+      {
+        name: 'max',
+        type: 'number',
+        description:
+          'Show at most this many rows, counted across groups in display order, behind a "Show N more" control.',
+      },
+      {
+        name: 'onSelect',
+        type: '(medication: Medication) => void',
+        description: 'When given, each row is a button that reports its medication.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Card title and the accessible name of the region. Default "Medications".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder rows (loadingRows, default 3) and aria-busy.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame for sheets and sections, or ring only. Classes are exported as medicationListVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'One line per row (name, sig, status word) and tighter spacing.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'medication-list-table',
+    exportName: 'MedicationListTable',
+    title: 'Medication List (table)',
+    type: 'component',
+    category: 'clinical',
+    designOf: 'medication-list',
+    design: 'Table',
+    description:
+      'Table design of the medication list for MAR-style screens, reconciliation and pharmacy review. The same Medication record as the list, in columns: Medication (with "High alert" in words and the note), Dose, Route, Frequency, Indication, Prescriber, Started, Stopped and Status ("Held" in the abnormal tone with an icon, "Discontinued" muted). One row group per status with a heading row that counts it; sortable inside groups; selectable rows; an actions column; a columns prop to hide what the screen has no room for.',
+    dependsOn: ['badge', 'button', 'skeleton', 'table', 'medkit-utils', 'medkit-theme'],
+    demo: MedicationListTableDemo,
+    demoSource: medicationListTableDemoSource,
+    source: medicationListTableSource,
+    usage: `import { MedicationListTable } from '@/components/medication-list-table'
+
+<MedicationListTable
+  medications={[
+    { id: 'm1', name: 'Metformin', dose: '500 mg', route: 'PO', frequency: 'twice daily', indication: 'Type 2 diabetes', prescriber: 'Dr Reyes', startDate: '2025-11-03' },
+    { id: 'm2', name: 'Insulin glargine', dose: '12 units', route: 'Subcut', frequency: 'at bedtime', highAlert: true },
+    { id: 'm3', name: 'Warfarin', dose: '3 mg', route: 'PO', frequency: 'daily', status: 'held', note: 'Held before procedure' },
+  ]}
+  selectedId={selectedId}
+  onSelect={(medication) => setSelectedId(medication.id)}
+  defaultSort={{ key: 'name', direction: 'asc' }}
+  renderActions={(medication) => <Button size="sm" variant="outline">Open</Button>}
+/>
+
+// a side panel: no frame, one line per order, only the columns that fit
+<MedicationListTable medications={medications} variant="plain" dense columns={['dose', 'route', 'frequency']} />
+
+// an empty chart that has not been reconciled
+<MedicationListTable medications={[]} status="unknown" />`,
+    props: [
+      {
+        name: 'medications',
+        type: 'Medication[]',
+        description:
+          'The orders, from medkit-utils (the same record as medication-list): name, dose, route, frequency, indication, prescriber, startDate, stopDate, status (active | prn | held | discontinued, default active), highAlert, note. id is used for keys and selection.',
+        required: true,
+      },
+      {
+        name: 'groupBy',
+        type: "'status' | 'none'",
+        description:
+          'status (default): one row group per status in medicationStatusOrder, each with a heading row showing the word and the count ("Active (4)"); empty groups hidden. none: one list without heading rows.',
+      },
+      {
+        name: 'columns',
+        type: 'MedicationTableColumn[]',
+        description:
+          'Columns to show, rendered in the fixed order (medication, dose, route, frequency, indication, prescriber, startDate, stopDate, status). Medication and Status always show. Default: all, minus Indication when dense.',
+      },
+      {
+        name: 'status',
+        type: "'known' | 'none' | 'unknown'",
+        description:
+          'Describes an empty list: known (default) shows emptyMessage; none shows "No current medications"; unknown shows "Medications not reconciled" in the abnormal tone with an icon. Rows always win over it.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'striped' | 'grid'",
+        description:
+          'Look of the table: framed card (default), no frame for embedding, zebra rows, or a shaded header with column rules. Columns and behaviour are the same in all four. Classes are exported as medicationListTableVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description:
+          'One line per row: smaller type, tighter cells, no note, and the Indication column off unless columns names it. The High alert and status words stay.',
+      },
+      {
+        name: 'sortable',
+        type: 'boolean',
+        description:
+          'Client-side sorting on Medication, Started, Stopped and Status, inside each group; missing dates sort last; Status follows medicationStatusOrder. Defaults to true.',
+      },
+      {
+        name: 'defaultSort',
+        type: 'MedicationListTableSort',
+        description: 'Initial sort: { key: name | startDate | stopDate | status, direction }.',
+      },
+      {
+        name: 'onSortChange',
+        type: '(sort) => void',
+        description: 'Called when the user changes the sort.',
+      },
+      { name: 'selectedId', type: 'string', description: 'Row marked as selected.' },
+      {
+        name: 'onSelect',
+        type: '(medication: Medication) => void',
+        description:
+          'Makes medication rows interactive: click, Enter or Space. Heading rows never are.',
+      },
+      {
+        name: 'renderActions',
+        type: '(medication: Medication) => ReactNode',
+        description: 'Adds an Actions column; clicks and keys inside it do not select the row.',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Shows placeholder rows and marks the table busy.',
+      },
+      {
+        name: 'loadingRows',
+        type: 'number',
+        description: 'Placeholder rows while loading. Defaults to 5.',
+      },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description:
+          'Shown when there are no medications and status is known. Defaults to "No medications".',
+      },
+      { name: 'caption', type: 'ReactNode', description: 'Table caption.' },
+      {
+        name: 'now',
+        type: 'Date',
+        description:
+          'Accepted for parity with the other items; the table computes nothing from today.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the wrapper; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'problem-list',
+    exportName: 'ProblemList',
+    title: 'Problem List',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'A patient\'s conditions and diagnoses grouped by status (active, chronic, inactive, resolved) with a count per group. Each row shows the name, the code verbatim with its system ("ICD-10 E11.9"), the onset (a date or free text such as "childhood") and the severity in words. "No active problems" and "Problems not assessed" are explicit, distinct states.',
+    dependsOn: ['badge', 'button', 'card', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: ProblemListDemo,
+    demoSource: problemListDemoSource,
+    source: problemListSource,
+    usage: `import { ProblemList } from '@/components/problem-list'
+
+<ProblemList
+  problems={[
+    { name: 'Type 2 diabetes', code: { system: 'ICD-10', value: 'E11.9' }, onset: '2024-06-20', status: 'chronic' },
+    { name: 'Community-acquired pneumonia', onset: '2026-11-30', severity: 'severe' },
+    { name: 'Fractured left radius', onset: '2025-02-14', status: 'resolved' },
+  ]}
+  max={5}
+  onSelect={(problem) => openProblem(problem)}
+/>
+
+// assessed, nothing active
+<ProblemList problems={[]} status="none" recordedAt="2026-02-10" recordedBy="Dr Reyes" />
+
+// inside a sheet: no frame, one line per problem
+<ProblemList problems={problems} dense />`,
+    props: [
+      {
+        name: 'problems',
+        type: 'Problem[]',
+        description:
+          'The conditions, from medkit-utils: name, code { system, value }, onset (date or free text), status (active | chronic | inactive | resolved, default active), severity (mild | moderate | severe), recordedBy, note.',
+        required: true,
+      },
+      {
+        name: 'status',
+        type: "'known' | 'none' | 'unknown'",
+        description:
+          'none: "No active problems" (with recordedAt / recordedBy). unknown: "Problems not assessed". Defaults to known with entries and unknown without; never to none.',
+      },
+      {
+        name: 'groupBy',
+        type: "'status' | 'none'",
+        description:
+          'status (default): one labelled group per status in problemStatusOrder with a count, empty groups hidden. none: one list, still sorted by status then onset.',
+      },
+      {
+        name: 'max',
+        type: 'number',
+        description:
+          'Show at most this many rows, counted across groups in display order, behind a "Show N more" control.',
+      },
+      {
+        name: 'onSelect',
+        type: '(problem: Problem) => void',
+        description: 'When given, each row is a button that reports its problem.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Card title and the accessible name of the region. Default "Problems".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder rows (loadingRows, default 3) and aria-busy.',
+      },
+      {
+        name: 'recordedAt / recordedBy',
+        type: 'DateInput / string',
+        description: 'When and by whom "No active problems" was recorded (status none).',
+      },
+      {
+        name: 'now',
+        type: 'DateInput',
+        description: 'Reference date for the "N ago" after a dated onset. Defaults to today.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'striped'",
+        description:
+          'Framed card (default), no frame for sheets and sections, or zebra rows for long histories. Classes are exported as problemListVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description:
+          'One line per row (name, code, onset, severity word), no frame, tighter spacing.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'immunization-list',
+    exportName: 'ImmunizationList',
+    title: 'Immunization List',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'A patient\'s vaccination record for the chart summary, school and travel clinics and the patient portal. Doses are grouped by vaccine under a heading that counts them ("2 of 3", "2 doses", "None given"), oldest first with pending doses last; each row shows the dose label ("Dose 2 of 3", or free text such as "Booster"), the date given or "Due <date>", the record\'s status word (Given, Due, Overdue in the abnormal tone with an icon, Refused, Contraindicated and Not given muted), the site, route, lot verbatim in a monospace face, manufacturer, who gave it and the note. The header counts the statuses ("12 given · 1 due · 1 overdue"). The list never decides that a dose is overdue: the status is the record\'s own. "No immunizations recorded" and "Immunization history not available" are explicit, distinct states.',
+    dependsOn: ['badge', 'button', 'card', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: ImmunizationListDemo,
+    demoSource: immunizationListDemoSource,
+    source: immunizationListSource,
+    usage: `import { ImmunizationList } from '@/components/immunization-list'
+
+<ImmunizationList
+  immunizations={[
+    { vaccine: 'Hepatitis B', date: '2023-12-01', series: { dose: 1, of: 3 }, site: 'Left deltoid', route: 'IM', lot: 'HB-2311A' },
+    { vaccine: 'Hepatitis B', date: '2024-01-05', series: { dose: 2, of: 3 } },
+    { vaccine: 'MMR', status: 'overdue', dueDate: '2026-02-14', series: { dose: 2, of: 2 } },
+    { vaccine: 'Influenza', status: 'refused', date: '2026-10-05', doseLabel: '2026–27 season', note: 'Patient declined' },
+  ]}
+  max={6}
+  onSelect={(dose) => openDose(dose)}
+/>
+
+// reviewed, nothing recorded
+<ImmunizationList immunizations={[]} status="none" recordedAt="2026-02-10" recordedBy="Dr Reyes" />
+
+// a side panel: one flat list, newest first, one line per dose
+<ImmunizationList immunizations={record} groupBy="none" dense />`,
+    props: [
+      {
+        name: 'immunizations',
+        type: 'Immunization[]',
+        description:
+          'The doses, from medkit-utils: vaccine, date, dueDate, status (given | due | overdue | refused | contraindicated | not-given, default given), series { dose, of }, doseLabel, site, route, lot, manufacturer, administeredBy, note.',
+        required: true,
+      },
+      {
+        name: 'status',
+        type: "'known' | 'none' | 'unknown'",
+        description:
+          'none: "No immunizations recorded" (with recordedAt / recordedBy). unknown: "Immunization history not available". Defaults to known with entries and unknown without; never to none.',
+      },
+      {
+        name: 'groupBy',
+        type: "'vaccine' | 'none'",
+        description:
+          'vaccine (default): one labelled group per vaccine in order of first appearance, doses oldest first, pending last, with a dose count. none: one list, newest first, each row led by the vaccine name.',
+      },
+      {
+        name: 'max',
+        type: 'number',
+        description:
+          'Show at most this many rows, counted across groups in display order, behind a "Show N more" control.',
+      },
+      {
+        name: 'onSelect',
+        type: '(immunization: Immunization) => void',
+        description: 'When given, each row is a button that reports its dose.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Card title and the accessible name of the region. Default "Immunizations".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder rows (loadingRows, default 3) and aria-busy.',
+      },
+      {
+        name: 'recordedAt / recordedBy',
+        type: 'DateInput / string',
+        description: 'When and by whom "No immunizations recorded" was recorded (status none).',
+      },
+      {
+        name: 'now',
+        type: 'DateInput',
+        description:
+          'Reference date for the "N ago" after a given date. Defaults to today. Never turns a due dose into an overdue one.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'striped'",
+        description:
+          'Framed card (default), no frame for sheets and sections, or zebra rows for long records. Classes are exported as immunizationListVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description:
+          'One line per row (dose label, date, status word with icon), no frame, tighter spacing.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'lab-result-table',
+    exportName: 'LabResultTable',
+    title: 'Lab Result Table',
+    type: 'component',
+    category: 'clinical',
+    design: 'Table',
+    description:
+      'Laboratory results for a results-review screen, grouped by panel with the collected time, specimen and lab in the heading row. Each row shows the test and its code, the value with unit (numbers right aligned, strings such as "See note" verbatim), the reference text, the record\'s flag as a word (Low/High in the abnormal tone, Critical low/high in the critical tone with an icon and a spoken "Critical result"), a status word when not final, the note and the signed change from the previous result. The table never computes a flag: flagLabResult in medkit-utils is there for consumers with validated ranges.',
+    dependsOn: ['badge', 'button', 'skeleton', 'table', 'medkit-utils', 'medkit-theme'],
+    demo: LabResultTableDemo,
+    demoSource: labResultTableDemoSource,
+    source: labResultTableSource,
+    usage: `import { LabResultTable } from '@/components/lab-result-table'
+
+<LabResultTable
+  results={[
+    { id: 'k', test: 'Potassium', code: 'K', value: 6.4, unit: 'mmol/L', range: { low: 3.5, high: 5.1 }, flag: 'critical-high', previous: 4.9, collectedAt: '2026-12-12T08:35:00Z', panel: 'Basic metabolic panel', specimen: 'Serum' },
+    { id: 'glu', test: 'Glucose', value: 48, unit: 'mg/dL', range: { text: '70–99 fasting' }, flag: 'critical-low', collectedAt: '2026-12-12T08:35:00Z', panel: 'Basic metabolic panel' },
+    { id: 'film', test: 'Blood film', value: 'See note', flag: 'abnormal', note: 'Occasional atypical lymphocytes', panel: 'Complete blood count' },
+  ]}
+  selectedId={selectedId}
+  onSelect={(result) => setSelectedId(result.id)}
+  defaultSort={{ key: 'test', direction: 'asc' }}
+  timeZone="Asia/Manila"
+/>
+
+// a long report: zebra rows, one line each
+<LabResultTable results={results} variant="striped" dense />
+
+// your own validated ranges: fill the flag before rendering (opt-in)
+import { flagLabResult } from '@/lib/medkit'
+const flagged = results.map((r) => ({ ...r, flag: r.flag ?? flagLabResult(r.value, r.range) }))`,
+    props: [
+      {
+        name: 'results',
+        type: 'LabResult[]',
+        description:
+          'Rows to show, from medkit-utils: id, test, code, value (number | string), unit, range { low, high, text }, flag (normal | low | high | critical-low | critical-high | abnormal), status (final | preliminary | corrected | cancelled), collectedAt, resultedAt, previous, note, panel, specimen, lab.',
+        required: true,
+      },
+      {
+        name: 'groupBy',
+        type: "'panel' | 'none'",
+        description:
+          'panel (default): a heading row per panel in order of first appearance, results without a panel under "Other results". none: one list without headings.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'striped' | 'grid'",
+        description:
+          'Look of the table: framed card (default), no frame for embedding, zebra rows, or a shaded header with column rules. Columns and behaviour are the same in all four. Classes are exported as labResultTableVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description:
+          'One line per row: smaller type, tighter cells, no note or resulted time. The flag, status and change words stay. Combines with any variant.',
+      },
+      {
+        name: 'sortable',
+        type: 'boolean',
+        description:
+          'Client-side sorting on Test, Value and Collected, inside each panel; strings and missing times sort last. Defaults to true.',
+      },
+      {
+        name: 'defaultSort',
+        type: 'LabResultTableSort',
+        description: 'Initial sort: { key: test | value | collectedAt, direction }.',
+      },
+      {
+        name: 'onSortChange',
+        type: '(sort) => void',
+        description: 'Called when the user changes the sort.',
+      },
+      { name: 'selectedId', type: 'string', description: 'Row marked as selected.' },
+      {
+        name: 'onSelect',
+        type: '(result: LabResult) => void',
+        description:
+          'Makes result rows interactive: click, Enter or Space. Heading rows never are.',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Shows placeholder rows and marks the table busy.',
+      },
+      {
+        name: 'loadingRows',
+        type: 'number',
+        description: 'Placeholder rows while loading. Defaults to 5.',
+      },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description: 'Shown when there are no results. Defaults to "No results".',
+      },
+      { name: 'caption', type: 'ReactNode', description: 'Table caption.' },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "IANA zone for the collected and resulted times. Defaults to the viewer's.",
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the wrapper (the native results attribute is not).',
+      },
+    ],
+  },
+  {
+    name: 'lab-result-table-cards',
+    exportName: 'LabResultTableCards',
+    title: 'Lab Result Table (cards)',
+    type: 'component',
+    category: 'clinical',
+    designOf: 'lab-result-table',
+    design: 'Cards',
+    description:
+      'Cards design of the lab result table for phones, patient portals and side panels: the same LabResult record as the table, one card per test in a responsive grid (one column on phones, two from the small breakpoint, three from the large one) grouped under a heading per panel with the collected time, specimen and lab. Each card shows the test and code, a status word when not final, the value large with its unit and the signed change, the record\'s flag as a word (Low/High in the abnormal tone, Critical low/high in the critical tone with an icon, a spoken "Critical result" and a tinted card), a small reference bar with the normal band and a marker at the value when the value and both bounds are numbers (decorative: the words carry the meaning), the reference text and the note. No sorting: cards keep input order. The cards never compute a flag.',
+    dependsOn: ['badge', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: LabResultTableCardsDemo,
+    demoSource: labResultTableCardsDemoSource,
+    source: labResultTableCardsSource,
+    usage: `import { LabResultTableCards } from '@/components/lab-result-table-cards'
+
+<LabResultTableCards
+  results={[
+    { id: 'k', test: 'Potassium', code: 'K', value: 6.4, unit: 'mmol/L', range: { low: 3.5, high: 5.1 }, flag: 'critical-high', previous: 4.9, collectedAt: '2026-12-12T08:35:00Z', panel: 'Basic metabolic panel', specimen: 'Serum' },
+    { id: 'glu', test: 'Glucose', value: 48, unit: 'mg/dL', range: { text: '70–99 fasting' }, flag: 'critical-low', collectedAt: '2026-12-12T08:35:00Z', panel: 'Basic metabolic panel' },
+    { id: 'film', test: 'Blood film', value: 'See note', flag: 'abnormal', note: 'Occasional atypical lymphocytes', panel: 'Complete blood count' },
+  ]}
+  selectedId={selectedId}
+  onSelect={(result) => setSelectedId(result.id)}
+  renderActions={(result) => <Button size="sm" variant="outline">Trend</Button>}
+  timeZone="Asia/Manila"
+/>
+
+// a side panel: flat tiles, one grid, small cards
+<LabResultTableCards results={results} variant="plain" dense groupBy="none" />`,
+    props: [
+      {
+        name: 'results',
+        type: 'LabResult[]',
+        description:
+          'Cards to show, from medkit-utils (the same record as lab-result-table): id, test, code, value (number | string), unit, range { low, high, text }, flag, status, collectedAt, previous, note, panel, specimen, lab. Input order is kept.',
+        required: true,
+      },
+      {
+        name: 'groupBy',
+        type: "'panel' | 'none'",
+        description:
+          'panel (default): a section with a heading per panel in order of first appearance, results without a panel last under "Other results". none: one grid without headings.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain'",
+        description:
+          'Look of the cards: framed (default) or flat tiles with a hairline. Content and behaviour are the same in both. Classes are exported as labResultTableCardsVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description:
+          'Smaller cards: the value and the flag on one line, no reference bar, no note. The reference text, change, status and critical words stay.',
+      },
+      { name: 'selectedId', type: 'string', description: 'Card marked as selected.' },
+      {
+        name: 'onSelect',
+        type: '(result: LabResult) => void',
+        description:
+          'Makes cards interactive: the test name becomes a button that covers the card (click, Enter, Space). Headings never select.',
+      },
+      {
+        name: 'renderActions',
+        type: '(result: LabResult) => ReactNode',
+        description: 'Actions at the foot of each card. Clicks inside never select the card.',
+      },
+      {
+        name: 'label',
+        type: 'string',
+        description:
+          'Accessible name of the grid; grouped grids add the panel name ("Lab results: Complete blood count"). Defaults to "Lab results".',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Shows placeholder cards and marks the root busy.',
+      },
+      {
+        name: 'loadingCards',
+        type: 'number',
+        description: 'Placeholder cards while loading. Defaults to 6.',
+      },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description: 'Shown when there are no results. Defaults to "No results".',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description:
+          "IANA zone for the collected time in panel headings. Defaults to the viewer's.",
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description:
+          'Forwarded to the root (the native results attribute is not); className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'appointment-card',
+    exportName: 'AppointmentCard',
+    title: 'Appointment Card',
+    type: 'component',
+    category: 'workflow',
+    description:
+      "One appointment for clinic schedules, patient portals, check-in desks and provider worklists: the start, the end time and duration, the schedule's status as a word (Scheduled, Confirmed, Checked in, In progress, Completed, Cancelled, No-show; never inferred from the clock), the modality as an icon and word, the type, reason, location and provider, and the patient as a compact identity line (initials, name, MRN, age, sex) with the triage badge when the record carries an acuity. hidePatient for patient-facing screens. Clickable as a whole, with an actions slot for Check in, Reschedule or Join.",
+    dependsOn: [
+      'avatar',
+      'badge',
+      'button',
+      'skeleton',
+      'triage-badge',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: AppointmentCardDemo,
+    demoSource: appointmentCardDemoSource,
+    source: appointmentCardSource,
+    usage: `import { AppointmentCard } from '@/components/appointment-card'
+
+<AppointmentCard
+  appointment={{
+    id: 'a3',
+    start: '2026-12-12T01:00:00Z',
+    end: '2026-12-12T01:15:00Z',
+    status: 'checked-in',
+    modality: 'in-person',
+    type: 'Urgent visit',
+    reason: 'Abdominal pain since last night',
+    location: 'Cardiology clinic, room 4',
+    provider: { name: 'L. Villanueva', role: 'Nurse practitioner' },
+    patient: { name: 'Gabriela Silang', mrn: 'MRN-00088', dateOfBirth: '1963-03-19', sex: 'female', triageLevel: 3 },
+  }}
+  timeZone="Asia/Manila"
+  onSelect={(appointment) => openAppointment(appointment)}
+  actions={<Button variant="outline" size="sm">Start</Button>}
+/>
+
+// a schedule list: one row each
+<AppointmentCard appointment={appointment} variant="outline" dense onSelect={openAppointment} />
+
+// a patient portal: the patient is implicit, the join link rides in actions
+<AppointmentCard
+  appointment={{ start, end, status: 'confirmed', modality: 'video', type: 'Results review', provider }}
+  hidePatient
+  actions={<Button size="sm" asChild><a href={joinUrl}>Join video visit</a></Button>}
+/>`,
+    props: [
+      {
+        name: 'appointment',
+        type: 'Appointment',
+        description:
+          'The shared Appointment record from medkit-utils: id, start, end, status (defaults to scheduled), modality (in-person | video | phone), type, reason, location, provider { name, role }, patient (the shared Patient plus triageLevel), note.',
+        required: true,
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look of the card, from appointmentCardVariants. Default: framed card.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description:
+          'One row: start and end time of day, the patient name (or the type when hidden), the modality icon with its word for screen readers, the status word and the actions. No facts, MRN, age or sex.',
+      },
+      {
+        name: 'hidePatient',
+        type: 'boolean',
+        description:
+          'Leaves the patient line out and names the card by its type, for patient-facing screens.',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "IANA zone for the start and end times. Defaults to the viewer's.",
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description:
+          "Reference date for the patient's age only; never used to judge the status. Defaults to today.",
+      },
+      {
+        name: 'onSelect',
+        type: '(appointment) => void',
+        description: 'Makes the whole card a button (click, Enter, Space).',
+      },
+      {
+        name: 'actions',
+        type: 'ReactNode',
+        description: 'Rendered at the end of the header row; never triggers onSelect.',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder shapes instead of the appointment; actions stay.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'encounter-timeline',
+    exportName: 'EncounterTimeline',
+    title: 'Encounter Timeline',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'A patient\'s history as a vertical timeline for the chart overview and the encounter history screen. Events are grouped by calendar day in the display zone with a sticky day heading ("12 Dec 2026"), newest first by default; each row shows the time of day, the kind as a marker icon with its word (Visit, Admission, Discharge, Procedure, Result, Note, Medication, Imaging, Referral, Other), the title, a summary clamped to two lines, the location, the clinician, the record\'s status word (Planned, In progress, Completed, Cancelled muted), a "Needs attention" badge when the record is flagged (never inferred) and tags. Rows are selectable, a kind filter and an event cap with "Show N more" shorten long histories, and the kind words and icons are exported so a screen can build its own filter.',
+    dependsOn: ['badge', 'button', 'card', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: EncounterTimelineDemo,
+    demoSource: encounterTimelineDemoSource,
+    source: encounterTimelineSource,
+    usage: `import { EncounterTimeline } from '@/components/encounter-timeline'
+
+<EncounterTimeline
+  encounters={[
+    { kind: 'visit', at: '2026-12-08T01:30:00Z', title: 'Outpatient visit · Cardiology', clinician: { name: 'Dr. A. Reyes', role: 'Cardiologist' }, status: 'completed' },
+    { kind: 'result', at: '2026-12-08T06:15:00Z', title: 'Troponin I', flagged: true },
+    { kind: 'admission', at: '2026-12-09T00:05:00Z', title: 'Admitted · Cardiac ward', location: 'Ward 4B, bed 12' },
+  ]}
+  timeZone="Asia/Manila"
+  onSelect={(encounter) => openEncounter(encounter)}
+/>
+
+// chart overview: the latest four events, the rest behind "Show N more"
+<EncounterTimeline encounters={history} max={4} title="Recent history" />
+
+// a side panel: no frame, one line per event, only results and imaging
+<EncounterTimeline encounters={history} variant="plain" dense filter={['result', 'imaging']} />`,
+    props: [
+      {
+        name: 'encounters',
+        type: 'Encounter[]',
+        description:
+          'The events, from medkit-utils: kind (visit | admission | discharge | procedure | result | note | medication | imaging | referral | other), at, title, summary, location, clinician { name, role }, status (planned | in-progress | completed | cancelled), flagged, tags.',
+        required: true,
+      },
+      {
+        name: 'order',
+        type: "'desc' | 'asc'",
+        description:
+          'desc (default): newest day first and newest event first within a day. asc: oldest first. Reported as data-order on the root.',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description:
+          "IANA zone for the day grouping and the times of day. Defaults to the viewer's.",
+      },
+      {
+        name: 'filter',
+        type: 'EncounterKind[]',
+        description:
+          'Show only these kinds; omit for all. An empty list shows nothing and reads "No encounters match the filter". Build the control from encounterKinds, encounterKindLabel and encounterKindIcon.',
+      },
+      {
+        name: 'max',
+        type: 'number',
+        description:
+          'Show at most this many events, counted across days in display order, behind a "Show N more" control.',
+      },
+      {
+        name: 'onSelect',
+        type: '(encounter: Encounter) => void',
+        description: 'When given, each row is a button that reports its encounter.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Card title and the accessible name of the region. Default "History".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description: 'Shown when there are no encounters at all. Default "No encounters recorded".',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder rows (loadingRows, default 3) and aria-busy.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain'",
+        description:
+          'Framed card (default) or no frame for sheets and page sections. Classes are exported as encounterTimelineVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description:
+          'One line per event (time, kind icon with its hidden word, title, flag badge and status word) and smaller day headings.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'bed-board',
+    exportName: 'BedBoard',
+    title: 'Bed Board',
+    type: 'component',
+    category: 'workflow',
+    description:
+      "A unit's beds as a grid grouped by bay. Each tile shows the bed label, its status as an icon and a word (occupied, empty, cleaning, blocked, reserved), the patient with sex and age, a triage badge, the length of stay and flags. The header counts beds per status; tiles can be selectable.",
+    dependsOn: ['badge', 'card', 'skeleton', 'triage-badge', 'medkit-utils', 'medkit-theme'],
+    demo: BedBoardDemo,
+    demoSource: bedBoardDemoSource,
+    source: bedBoardSource,
+    usage: `import { BedBoard } from '@/components/bed-board'
+
+<BedBoard
+  title="Ward 3 West"
+  beds={[
+    {
+      label: 'A1',
+      bay: 'Bay A',
+      patient: { name: 'Maria Clara Santos', mrn: 'MRN-00042', dateOfBirth: '1990-04-12', sex: 'female' },
+      triageLevel: 2,
+      admittedAt: '2026-12-09T08:10:00Z',
+      flags: ['Isolation'],
+    },
+    { label: 'A2', bay: 'Bay A' },
+    { label: 'B1', bay: 'Bay B', status: 'cleaning' },
+  ]}
+  onSelect={(bed) => openBed(bed)}
+/>
+
+// a wall board: no frame, small tiles
+<BedBoard beds={beds} variant="plain" dense />`,
+    props: [
+      {
+        name: 'beds',
+        type: 'Bed[]',
+        description:
+          'The beds, from medkit-utils: label, bay, status (occupied | empty | cleaning | blocked | reserved; defaults from the patient), patient (Patient), triageLevel, admittedAt, flags, note.',
+        required: true,
+      },
+      {
+        name: 'bays',
+        type: 'string[]',
+        description:
+          'Bay order. Bays not listed follow in first-seen order; beds without a bay are listed last under the title.',
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description:
+          'Reference time for lengths of stay and ages. Defaults to now; fix it in tests.',
+      },
+      {
+        name: 'onSelect',
+        type: '(bed: Bed) => void',
+        description: 'When given, each tile is a button that reports its bed.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Board title and the accessible name of the region. Default "Beds".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder tiles (loadingTiles, default 6) and aria-busy.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame for a page that is the board, or ring only. Classes are exported as bedBoardVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Smaller tiles with a one-line patient; MRN, flags and notes are dropped.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'task-list',
+    exportName: 'TaskList',
+    title: 'Task List',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'Nursing and ward tasks grouped by when they are due: overdue, due now, later, done, cancelled. Each row shows the title, kind, patient and bed, the due time, the priority as a word (Urgent, STAT) and the assignee, with a checkbox to mark it done. "Overdue" and "Due now" come from the due time and a clock you control.',
+    dependsOn: ['badge', 'button', 'card', 'checkbox', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: TaskListDemo,
+    demoSource: taskListDemoSource,
+    source: taskListSource,
+    usage: `import { TaskList } from '@/components/task-list'
+
+<TaskList
+  tasks={[
+    { id: 't1', title: 'Blood cultures', kind: 'lab', patient, bed: 'A1', due: '2026-12-12T11:15:00Z', priority: 'urgent' },
+    { id: 't2', title: 'Observations', kind: 'vitals', patient, bed: 'A1', due: '2026-12-12T12:45:00Z' },
+    { id: 't3', title: 'Handover note', status: 'done', completedBy: 'RN Reyes' },
+  ]}
+  onToggle={(task, done) => markTask(task, done)}
+  onSelect={(task) => openTask(task)}
+/>
+
+// a worklist in a side panel: no frame, one line per task, two hours count as "Due now"
+<TaskList tasks={tasks} variant="plain" dense dueWindowMinutes={120} />`,
+    props: [
+      {
+        name: 'tasks',
+        type: 'Task[]',
+        description:
+          'The tasks, from medkit-utils: title, kind, patient (Patient), bed, due, priority (routine | urgent | stat), status (pending | done | cancelled), assignee, note, completedAt, completedBy.',
+        required: true,
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description:
+          'The clock the groups and due words are computed against. Defaults to now; fix it in tests.',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "Time zone for the due times. Defaults to the browser's.",
+      },
+      {
+        name: 'dueWindowMinutes',
+        type: 'number',
+        description: 'How far ahead a task counts as "Due now". Default 60.',
+      },
+      {
+        name: 'groupBy',
+        type: "'bucket' | 'none'",
+        description:
+          'bucket (default): overdue, due now, later, done, cancelled, pending ones sorted by due time. none: the input order in one list.',
+      },
+      {
+        name: 'max',
+        type: 'number',
+        description: 'Show at most this many rows behind a "Show N more" control.',
+      },
+      {
+        name: 'onToggle',
+        type: '(task: Task, done: boolean) => void',
+        description:
+          'When given, each row has a checkbox labelled "Mark <title> done" that reports the new state. Cancelled tasks are disabled.',
+      },
+      {
+        name: 'onSelect',
+        type: '(task: Task) => void',
+        description: 'When given, each title is a button that reports its task.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Card title and the accessible name of the region. Default "Tasks".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder rows (loadingRows, default 3) and aria-busy.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame, or ring only. Classes are exported as taskListVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'One line per task; notes and assignee are dropped.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'care-team-card',
+    exportName: 'CareTeamCard',
+    title: 'Care Team Card',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'The patient\'s care team: each member with name, role and specialty, service, phone, pager and email, and when they joined; "Primary" and "On call" as words. Primary members are listed first.',
+    dependsOn: ['avatar', 'badge', 'button', 'card', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: CareTeamCardDemo,
+    demoSource: careTeamCardDemoSource,
+    source: careTeamCardSource,
+    usage: `import { CareTeamCard } from '@/components/care-team-card'
+
+<CareTeamCard
+  members={[
+    { name: 'Dr Rosa Reyes', role: 'Attending physician', specialty: 'Cardiology', contact: { pager: '4471' } },
+    { name: 'Nurse Ana Bonifacio', role: 'Primary nurse', primary: true, onCall: true, contact: { phone: '+63 917 555 0100' } },
+  ]}
+  onSelect={(member) => openProfile(member)}
+/>
+
+// in a side panel: no frame, one line per member
+<CareTeamCard members={team} variant="plain" dense />`,
+    props: [
+      {
+        name: 'members',
+        type: 'CareTeamMember[]',
+        description:
+          'The team, from medkit-utils: name, role, specialty, service, primary, onCall, contact { phone, pager, email }, since, photoUrl.',
+        required: true,
+      },
+      {
+        name: 'sort',
+        type: "'primary' | 'none'",
+        description: 'primary (default): primary members first. none: the input order.',
+      },
+      {
+        name: 'max',
+        type: 'number',
+        description: 'Show at most this many members behind a "Show N more" control.',
+      },
+      {
+        name: 'onSelect',
+        type: '(member: CareTeamMember) => void',
+        description: 'When given, each name is a button that reports its member.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Card title and the accessible name of the region. Default "Care team".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder rows (loadingRows, default 3) and aria-busy.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame, or ring only. Classes are exported as careTeamCardVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'One line per member with a smaller avatar; contact lines are dropped.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'order-list',
+    exportName: 'OrderList',
+    title: 'Order List',
+    type: 'component',
+    category: 'clinical',
+    description:
+      "A patient's orders grouped by kind (medication, lab, imaging, procedure, diet, nursing, consult) or by status. Each row shows the name and detail, the priority as a word (Urgent, STAT), the status word (Active, Pending, Held, Completed, Cancelled), who ordered it and when, and the due time. STAT orders sort first in their group.",
+    dependsOn: ['badge', 'button', 'card', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: OrderListDemo,
+    demoSource: orderListDemoSource,
+    source: orderListSource,
+    usage: `import { OrderList } from '@/components/order-list'
+
+<OrderList
+  orders={[
+    { kind: 'medication', name: 'Insulin glargine 12 units', detail: 'Subcut at bedtime', priority: 'stat', status: 'active', orderedBy: 'Dr Reyes' },
+    { kind: 'lab', name: 'Troponin', priority: 'urgent', status: 'active', dueAt: '2026-12-12T14:10:00Z' },
+    { kind: 'imaging', name: 'Chest X-ray PA', status: 'completed' },
+  ]}
+  onSelect={(order) => openOrder(order)}
+/>
+
+// grouped by status, one line per order
+<OrderList orders={orders} groupBy="status" variant="plain" dense />`,
+    props: [
+      {
+        name: 'orders',
+        type: 'Order[]',
+        description:
+          'The orders, from medkit-utils: kind, name, detail, priority (routine | urgent | stat), status (active | pending | held | completed | cancelled, default pending), orderedBy, orderedAt, dueAt, note.',
+        required: true,
+      },
+      {
+        name: 'groupBy',
+        type: "'kind' | 'status' | 'none'",
+        description:
+          'kind (default): one group per kind in orderKinds order, the kind word hidden on rows. status: one per status. none: the input order in one list. STAT, then urgent, sort first inside a group.',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "Time zone for the ordered and due times. Defaults to the browser's.",
+      },
+      {
+        name: 'max',
+        type: 'number',
+        description: 'Show at most this many rows behind a "Show N more" control.',
+      },
+      {
+        name: 'onSelect',
+        type: '(order: Order) => void',
+        description: 'When given, each row is a button that reports its order.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Card title and the accessible name of the region. Default "Orders".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder rows (loadingRows, default 3) and aria-busy.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame, or ring only. Classes are exported as orderListVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'One line per order; the ordered-by line and notes are dropped.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'clinical-note',
+    exportName: 'ClinicalNote',
+    title: 'Clinical Note',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'One note as a document: title or kind (progress, admission, discharge, consult, procedure, nursing), author and role, time, the status as a word (Draft, Signed, Amended) with signing and cosigning lines, tags, and the sections (SOAP or any headings) with paragraphs and line breaks kept. Optionally collapsible.',
+    dependsOn: ['badge', 'button', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: ClinicalNoteDemo,
+    demoSource: clinicalNoteDemoSource,
+    source: clinicalNoteSource,
+    usage: `import { ClinicalNote } from '@/components/clinical-note'
+import { soapSections } from '@/lib/medkit'
+
+<ClinicalNote
+  note={{
+    kind: 'progress',
+    author: 'Dr Rosa Reyes',
+    authorRole: 'Attending physician',
+    authoredAt: '2026-12-12T08:30:00Z',
+    status: 'signed',
+    signedAt: '2026-12-12T09:05:00Z',
+    sections: soapSections({
+      subjective: 'Feels better. Slept through the night.',
+      objective: 'Afebrile, HR 72, BP 118/76.',
+      assessment: 'Improving.',
+      plan: 'Continue current treatment.\\nReview tomorrow.',
+    }),
+  }}
+/>
+
+// in a note list: no frame, compact, collapsed until opened
+<ClinicalNote note={note} variant="plain" dense collapsible defaultCollapsed />`,
+    props: [
+      {
+        name: 'note',
+        type: 'ClinicalNoteRecord',
+        description:
+          'The note, from medkit-utils: title, kind, author, authorRole, authoredAt, status (draft | signed | amended; nothing shown when omitted), signedAt, cosigner, cosignedAt, amendedAt, tags, sections [{ heading, body }]. soapSections() builds the four SOAP sections.',
+        required: true,
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "Time zone for the times. Defaults to the browser's.",
+      },
+      {
+        name: 'collapsible',
+        type: 'boolean',
+        description:
+          'Adds a "Show note" / "Show less" control that hides the sections; the header stays.',
+      },
+      {
+        name: 'defaultCollapsed',
+        type: 'boolean',
+        description: 'Start collapsed (with collapsible).',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      { name: 'loading', type: 'boolean', description: 'Placeholder shapes and aria-busy.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame for sheets and print, or ring only. Classes are exported as clinicalNoteVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Tighter spacing and smaller text; signing lines and tags are dropped.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'article'>",
+        description: 'Forwarded to the root article; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'vitals-chart',
+    exportName: 'VitalsChart',
+    title: 'Vitals Chart',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'The trend of one vital over time on the shadcn chart primitive: a line with a point per reading, the reference range as a band, the critical bounds as dashed lines, and flagged readings in the status colour with the word (Low, High, Critical high) in the tooltip, the header and a readings table that screen readers always get. Labels, units and ranges come from the vitals-card definitions or your own.',
+    dependsOn: ['chart', 'skeleton', 'table', 'vitals-card', 'medkit-utils', 'medkit-theme'],
+    demo: VitalsChartDemo,
+    demoSource: vitalsChartDemoSource,
+    source: vitalsChartSource,
+    usage: `import { VitalsChart } from '@/components/vitals-chart'
+
+<VitalsChart
+  kind="heartRate"
+  points={[
+    { at: '2026-12-12T08:00:00Z', value: 72 },
+    { at: '2026-12-12T12:00:00Z', value: 88 },
+    { at: '2026-12-12T16:00:00Z', value: 104 },
+  ]}
+/>
+
+// a custom vital with its own reference range, and the readings table shown
+<VitalsChart
+  kind="lactate"
+  label="Lactate"
+  unit="mmol/L"
+  range={{ high: 2, criticalHigh: 4 }}
+  fractionDigits={1}
+  points={lactate}
+  showTable
+/>
+
+// a dashboard tile: no frame, shorter plot
+<VitalsChart kind="spo2" points={spo2} variant="plain" dense />`,
+    props: [
+      {
+        name: 'kind',
+        type: 'VitalKind | string',
+        description:
+          'A built-in kind (label, unit, range and digits from vitalDefinitions in vitals-card) or any string for a custom vital with label, unit and range.',
+        required: true,
+      },
+      {
+        name: 'points',
+        type: 'VitalPoint[]',
+        description:
+          'Readings { at, value, status? } in any order; sorted by time. Blood pressure is two charts (systolic and diastolic).',
+        required: true,
+      },
+      { name: 'label', type: 'string', description: "Vital name; defaults to the definition's." },
+      {
+        name: 'unit',
+        type: 'string',
+        description: "Unit shown after values; defaults to the definition's.",
+      },
+      {
+        name: 'range',
+        type: 'VitalRange',
+        description:
+          "Reference range { low, high, criticalLow, criticalHigh }; the band and bounds are drawn from it. Defaults to the definition's.",
+      },
+      {
+        name: 'fractionDigits',
+        type: 'number',
+        description: 'Decimal places for values and ticks.',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "Time zone for the axis and the table. Defaults to the browser's.",
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading and accessible name of the figure. Defaults to the label.',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'showTable',
+        type: 'boolean',
+        description:
+          'Show the readings table under the plot. It is always present for screen readers.',
+      },
+      { name: 'loading', type: 'boolean', description: 'Placeholder shapes and aria-busy.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame for a tile that is already framed, or ring only. Classes are exported as vitalsChartVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Shorter plot and a one-line header.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'figure'>",
+        description: 'Forwarded to the root figure; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'app-sidebar',
+    exportName: 'AppSidebar',
+    title: 'App Sidebar',
+    type: 'component',
+    category: 'shell',
+    design: 'Sections',
+    previewHeight: 560,
+    description:
+      "The application's primary navigation on the shadcn sidebar: grouped links with icons and counts, one level of collapsible sections, the product at the top and the signed-in user with a menu at the bottom. Collapses to icons on a desktop and opens as a drawer on a phone. Needs a SidebarProvider; the dashboard shells provide one.",
+    dependsOn: ['sidebar', 'collapsible', 'dropdown-menu', 'avatar', 'tooltip', 'medkit-utils'],
+    demo: AppSidebarDemo,
+    demoSource: appSidebarDemoSource,
+    source: appSidebarSource,
+    usage: `import { AppSidebar } from '@/components/app-sidebar'
+import { SidebarInset, SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
+
+<SidebarProvider>
+  <AppSidebar
+    brand={{ name: 'MedKit Clinic', tagline: 'Ward 3', icon: Stethoscope }}
+    groups={[
+      {
+        label: 'Clinical',
+        items: [
+          { id: 'patients', label: 'Patients', href: '/patients', icon: Users, badge: 28 },
+          { id: 'results', label: 'Results', icon: FlaskConical, items: [
+            { id: 'labs', label: 'Labs', href: '/results/labs' },
+          ] },
+        ],
+      },
+    ]}
+    user={{ name: 'Dr. A. Reyes', role: 'Attending' }}
+    userMenu={[{ id: 'signout', label: 'Sign out' }]}
+    activeId="patients"
+    onNavigate={(item, event) => { event.preventDefault(); navigate(item.href) }}
+  />
+  <SidebarInset>
+    <SidebarTrigger />
+    …
+  </SidebarInset>
+</SidebarProvider>
+
+// floating card, small rows
+<AppSidebar variant="floating" dense … />`,
+    props: [
+      {
+        name: 'brand',
+        type: 'AppBrand',
+        description: 'Name, tagline, icon and optional href shown at the top.',
+        required: true,
+      },
+      {
+        name: 'groups',
+        type: 'NavGroup[]',
+        description:
+          'Groups of NavItems: id, label, href, icon, badge, items (one level), disabled.',
+        required: true,
+      },
+      {
+        name: 'user',
+        type: 'AppUser',
+        description: 'Signed-in person in the footer, with a menu of userMenu items.',
+      },
+      { name: 'userMenu', type: 'NavItem[]', description: 'Items of the user menu.' },
+      {
+        name: 'activeId',
+        type: 'string',
+        description: 'Id of the current item: marked aria-current and highlighted.',
+      },
+      {
+        name: 'onNavigate',
+        type: '(item, event) => void',
+        description:
+          'Called on activation of any item; links keep their href, so call preventDefault for a router.',
+      },
+      {
+        name: 'collapsible',
+        type: "'icon' | 'offcanvas' | 'none'",
+        description: 'How it collapses. Default: icon.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'floating' | 'inset'",
+        description: 'Look, from appSidebarVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller type and shorter rows.' },
+      {
+        name: '...props',
+        type: 'ComponentProps<typeof Sidebar>',
+        description: 'Forwarded to the shadcn Sidebar (side, className).',
+      },
+    ],
+  },
+  {
+    name: 'app-sidebar-rail',
+    exportName: 'AppSidebarRail',
+    title: 'App Sidebar (rail)',
+    type: 'component',
+    category: 'shell',
+    designOf: 'app-sidebar',
+    design: 'Rail',
+    previewHeight: 560,
+    description:
+      'Rail design of the app sidebar: a narrow column of icon-only items that never expands, for monitor walls, kiosks and tablets. Labels live in tooltips and accessible names; groups are separated by rules; sub-items are not shown.',
+    dependsOn: ['sidebar', 'dropdown-menu', 'avatar', 'tooltip', 'medkit-utils'],
+    demo: AppSidebarRailDemo,
+    demoSource: appSidebarRailDemoSource,
+    source: appSidebarRailSource,
+    usage: `import { AppSidebarRail } from '@/components/app-sidebar-rail'
+
+<SidebarProvider>
+  <AppSidebarRail brand={brand} groups={groups} user={user} activeId="patients" onNavigate={go} />
+  <SidebarInset>…</SidebarInset>
+</SidebarProvider>
+
+// a floating rail
+<AppSidebarRail variant="floating" … />`,
+    props: [
+      {
+        name: 'brand',
+        type: 'AppBrand',
+        description: 'Icon tile at the top, named by brand.name.',
+        required: true,
+      },
+      {
+        name: 'groups',
+        type: 'NavGroup[]',
+        description: 'Top-level items of each group; sub-items are ignored.',
+        required: true,
+      },
+      {
+        name: 'user',
+        type: 'AppUser',
+        description: 'Avatar at the bottom with a menu of userMenu items.',
+      },
+      { name: 'userMenu', type: 'NavItem[]', description: 'Items of the user menu.' },
+      {
+        name: 'activeId',
+        type: 'string',
+        description: 'Id of the current item: marked aria-current and highlighted.',
+      },
+      {
+        name: 'onNavigate',
+        type: '(item, event) => void',
+        description:
+          'Called on activation of any item; links keep their href, so call preventDefault for a router.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'floating' | 'plain'",
+        description: 'Look, from appSidebarRailVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller buttons.' },
+      {
+        name: '...props',
+        type: 'ComponentProps<typeof Sidebar>',
+        description: 'Forwarded to the shadcn Sidebar.',
+      },
+    ],
+  },
+  {
+    name: 'app-sidebar-patient',
+    exportName: 'AppSidebarPatient',
+    title: 'App Sidebar (patient)',
+    type: 'component',
+    category: 'shell',
+    designOf: 'app-sidebar',
+    design: 'Patient',
+    previewHeight: 560,
+    description:
+      "Patient design of the app sidebar for the chart: the patient at the top (avatar, name, MRN, age, sex and an explicit allergy line), the chart's sections with counts, a way back to the list and the signed-in user. Same Patient record as the other patient items.",
+    dependsOn: ['sidebar', 'avatar', 'tooltip', 'app-sidebar', 'medkit-utils', 'medkit-theme'],
+    demo: AppSidebarPatientDemo,
+    demoSource: appSidebarPatientDemoSource,
+    source: appSidebarPatientSource,
+    usage: `import { AppSidebarPatient } from '@/components/app-sidebar-patient'
+
+<SidebarProvider>
+  <AppSidebarPatient
+    patient={patient}
+    sections={[
+      { id: 'summary', label: 'Summary', href: '/chart/' + patient.id, icon: ClipboardList },
+      { id: 'meds', label: 'Medications', href: '/chart/' + patient.id + '/meds', icon: Pill, badge: 6 },
+    ]}
+    activeId="summary"
+    backHref="/patients"
+    user={user}
+  />
+  <SidebarInset>…</SidebarInset>
+</SidebarProvider>`,
+    props: [
+      {
+        name: 'patient',
+        type: 'Patient',
+        description: 'The shared Patient record: name, mrn, dateOfBirth, sex, photoUrl, allergies.',
+        required: true,
+      },
+      { name: 'sections', type: 'NavItem[]', description: 'Chart sections; badge is the count.' },
+      {
+        name: 'sectionsLabel',
+        type: 'string',
+        description: 'Heading of the sections. Default: Chart.',
+      },
+      {
+        name: 'activeId',
+        type: 'string',
+        description: 'Id of the current item: marked aria-current and highlighted.',
+      },
+      {
+        name: 'onNavigate',
+        type: '(item, event) => void',
+        description:
+          'Called on activation of any item; links keep their href, so call preventDefault for a router.',
+      },
+      {
+        name: 'onBack',
+        type: '(event) => void',
+        description: 'Back control handler; a button when no backHref.',
+      },
+      { name: 'backHref', type: 'string', description: 'Makes the back control a link.' },
+      { name: 'backLabel', type: 'string', description: 'Default: Back to patients.' },
+      {
+        name: 'user',
+        type: 'AppUser',
+        description: 'Signed-in person with a menu of userMenu items.',
+      },
+      { name: 'now', type: 'Date', description: 'Reference date for the age. Defaults to today.' },
+      {
+        name: 'collapsible',
+        type: "'icon' | 'offcanvas' | 'none'",
+        description: 'How it collapses. Default: icon.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'floating' | 'inset'",
+        description: 'Look, from appSidebarPatientVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller type and shorter rows.' },
+    ],
+  },
+  {
+    name: 'dashboard-shell',
+    exportName: 'DashboardShell',
+    title: 'Dashboard Shell',
+    type: 'component',
+    category: 'shell',
+    design: 'Sidebar',
+    previewHeight: 560,
+    description:
+      'The page frame of an application: your sidebar on the left, a header with the sidebar toggle, breadcrumbs, the page title and page actions, and the content in main. Provides the SidebarProvider.',
+    dependsOn: ['sidebar', 'breadcrumb', 'separator', 'medkit-utils'],
+    demo: DashboardShellDemo,
+    demoSource: dashboardShellDemoSource,
+    source: dashboardShellSource,
+    usage: `import { DashboardShell } from '@/components/dashboard-shell'
+import { AppSidebar } from '@/components/app-sidebar'
+
+<DashboardShell
+  sidebar={<AppSidebar brand={brand} groups={groups} user={user} activeId="patients" />}
+  crumbs={[{ label: 'Ward 3', href: '/ward-3' }, { label: 'Today' }]}
+  title="Ward dashboard"
+  actions={<Button size="sm">New patient</Button>}
+>
+  <StatCard stat={census} />
+  <PatientTable patients={patients} />
+</DashboardShell>
+
+// content in a rounded panel, pair with an inset sidebar
+<DashboardShell variant="inset" sidebar={<AppSidebar variant="inset" … />}>…</DashboardShell>`,
+    props: [
+      { name: 'sidebar', type: 'ReactNode', description: 'An AppSidebar or any shadcn Sidebar.' },
+      {
+        name: 'crumbs',
+        type: 'Crumb[]',
+        description: 'Breadcrumb trail; the last one is the current page.',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Page heading (h1) in the header.' },
+      { name: 'actions', type: 'ReactNode', description: 'Page actions at the end of the header.' },
+      { name: 'children', type: 'ReactNode', description: 'Page content, inside main.' },
+      {
+        name: 'defaultOpen',
+        type: 'boolean',
+        description: 'Whether the sidebar starts open. Default: true.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'inset' | 'contained'",
+        description: 'Look, from dashboardShellVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Shorter header and tighter padding.' },
+      {
+        name: '...props',
+        type: 'ComponentProps<typeof SidebarProvider>',
+        description: 'Forwarded to the provider (open, onOpenChange, className).',
+      },
+    ],
+  },
+  {
+    name: 'dashboard-shell-topnav',
+    exportName: 'DashboardShellTopnav',
+    title: 'Dashboard Shell (top nav)',
+    type: 'component',
+    category: 'shell',
+    designOf: 'dashboard-shell',
+    design: 'Top nav',
+    previewHeight: 560,
+    description:
+      'Top-nav design of the dashboard shell: a horizontal navigation bar with brand, items and the user instead of a sidebar, for small applications and portals. Items move into a drawer on small screens; optional breadcrumbs, title and actions row; content in main.',
+    dependsOn: ['sheet', 'dropdown-menu', 'avatar', 'button', 'dashboard-shell', 'medkit-utils'],
+    demo: DashboardShellTopnavDemo,
+    demoSource: dashboardShellTopnavDemoSource,
+    source: dashboardShellTopnavSource,
+    usage: `import { DashboardShellTopnav } from '@/components/dashboard-shell-topnav'
+
+<DashboardShellTopnav
+  brand={{ name: 'MedKit Clinic', href: '/', icon: Stethoscope }}
+  items={[
+    { id: 'patients', label: 'Patients', href: '/patients', icon: Users },
+    { id: 'schedule', label: 'Schedule', href: '/schedule', icon: CalendarDays },
+  ]}
+  user={user}
+  activeId="patients"
+  crumbs={[{ label: 'Ward 3', href: '/ward-3' }, { label: 'Today' }]}
+  title="Ward dashboard"
+>
+  …
+</DashboardShellTopnav>`,
+    props: [
+      {
+        name: 'brand',
+        type: 'AppBrand',
+        description: 'Brand at the start of the bar; a link when it has an href.',
+        required: true,
+      },
+      { name: 'items', type: 'NavItem[]', description: 'Navigation items (flat).', required: true },
+      { name: 'user', type: 'AppUser', description: 'User menu at the end of the bar.' },
+      { name: 'userMenu', type: 'NavItem[]', description: 'Items of the user menu.' },
+      {
+        name: 'activeId',
+        type: 'string',
+        description: 'Id of the current item: marked aria-current and highlighted.',
+      },
+      {
+        name: 'onNavigate',
+        type: '(item, event) => void',
+        description:
+          'Called on activation of any item; links keep their href, so call preventDefault for a router.',
+      },
+      { name: 'crumbs', type: 'Crumb[]', description: 'Breadcrumb trail in the page row.' },
+      { name: 'title', type: 'ReactNode', description: 'Page heading (h1) in the page row.' },
+      { name: 'actions', type: 'ReactNode', description: 'Page actions in the page row.' },
+      { name: 'children', type: 'ReactNode', description: 'Page content, inside main.' },
+      {
+        name: 'variant',
+        type: "'default' | 'inset' | 'contained'",
+        description: 'Look, from dashboardShellTopnavVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Shorter bars and tighter padding.' },
+    ],
+  },
+  {
+    name: 'dashboard-shell-split',
+    exportName: 'DashboardShellSplit',
+    title: 'Dashboard Shell (split)',
+    type: 'component',
+    category: 'shell',
+    designOf: 'dashboard-shell',
+    design: 'Split',
+    previewHeight: 560,
+    description:
+      'Split design of the dashboard shell: sidebar, header, then a list pane beside a detail pane, the worklist-and-chart layout. The list stacks above the detail on narrow screens.',
+    dependsOn: ['sidebar', 'separator', 'dashboard-shell', 'medkit-utils'],
+    demo: DashboardShellSplitDemo,
+    demoSource: dashboardShellSplitDemoSource,
+    source: dashboardShellSplitSource,
+    usage: `import { DashboardShellSplit } from '@/components/dashboard-shell-split'
+
+<DashboardShellSplit
+  sidebar={<AppSidebarRail brand={brand} groups={groups} activeId="patients" />}
+  crumbs={[{ label: 'Ward 3', href: '/ward-3' }, { label: 'Worklist' }]}
+  listTitle="Patients on the ward"
+  list={<ul>{patients.map((p) => <li key={p.id}><PatientCard patient={p} variant="plain" dense onSelect={open} /></li>)}</ul>}
+>
+  {selected ? <PatientBanner patient={selected} /> : undefined}
+</DashboardShellSplit>`,
+    props: [
+      { name: 'list', type: 'ReactNode', description: 'Content of the list pane.', required: true },
+      {
+        name: 'listTitle',
+        type: 'string',
+        description: 'Names and heads the list pane.',
+        required: true,
+      },
+      { name: 'listActions', type: 'ReactNode', description: 'Controls in the list pane heading.' },
+      {
+        name: 'children',
+        type: 'ReactNode',
+        description: 'The detail; emptyDetail shows when absent.',
+      },
+      {
+        name: 'emptyDetail',
+        type: 'ReactNode',
+        description: 'Placeholder text. Default: Select an item to see its details.',
+      },
+      {
+        name: 'sidebar',
+        type: 'ReactNode',
+        description: 'An AppSidebar, a rail, or any shadcn Sidebar.',
+      },
+      { name: 'crumbs', type: 'Crumb[]', description: 'Breadcrumb trail in the header.' },
+      { name: 'title', type: 'ReactNode', description: 'Page heading in the header.' },
+      { name: 'actions', type: 'ReactNode', description: 'Page actions at the end of the header.' },
+      {
+        name: 'variant',
+        type: "'default' | 'inset' | 'contained'",
+        description: 'Look, from dashboardShellSplitVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Shorter header and tighter padding.' },
+    ],
+  },
+  {
+    name: 'stat-card',
+    exportName: 'StatCard',
+    title: 'Stat Card',
+    type: 'component',
+    category: 'shell',
+    description:
+      'One KPI figure for a dashboard tile: label, value with unit, the change since a reference with a trend icon and word, a tone in words when the figure needs attention, and a hint. The whole tile is a button when onSelect is given.',
+    dependsOn: ['card', 'badge', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: StatCardDemo,
+    demoSource: statCardDemoSource,
+    source: statCardSource,
+    usage: `import { StatCard } from '@/components/stat-card'
+
+<StatCard
+  stat={{
+    label: 'Beds free',
+    value: 4,
+    delta: -2,
+    deltaLabel: 'since 08:00',
+    tone: 'abnormal',
+    hint: 'Of 28',
+  }}
+  onSelect={() => navigate('/beds')}
+/>
+
+// a string value, and "down" as the good direction
+<StatCard stat={{ label: 'Mean ED wait', value: '42 min', delta: -6, deltaLabel: 'vs last week', tone: 'normal' }} />`,
+    props: [
+      {
+        name: 'stat',
+        type: 'Stat',
+        description:
+          'label, value (number or string), unit, delta, deltaLabel, trend, tone (neutral | normal | abnormal | critical), hint.',
+        required: true,
+      },
+      {
+        name: 'onSelect',
+        type: '(stat) => void',
+        description: 'Makes the tile a button (click, Enter, Space).',
+      },
+      { name: 'loading', type: 'boolean', description: 'Placeholders instead of the figure.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from statCardVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter padding and a smaller figure.' },
+      {
+        name: '...props',
+        type: 'ComponentProps<typeof Card>',
+        description: 'Forwarded to the root card.',
+      },
+    ],
+  },
 ]
 
 export function findDocsItem(name: string): DocsItem | undefined {
   return docsItems.find((item) => item.name === name)
+}
+
+/** The base item and all its designs, base first; just the item itself when it has none. */
+export function designFamily(name: string): DocsItem[] {
+  const root = findDocsItem(name)?.designOf ?? name
+  return docsItems.filter((item) => item.name === root || item.designOf === root)
+}
+
+/** Alternative designs of a base item. */
+export function designsOf(name: string): DocsItem[] {
+  return docsItems.filter((item) => item.designOf === name)
 }

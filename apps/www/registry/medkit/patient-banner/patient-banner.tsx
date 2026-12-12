@@ -1,23 +1,14 @@
 import type * as React from 'react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
-import { formatAge, formatDate, initials } from '@/lib/medkit'
+import { formatAge, formatDate, initials, type Patient } from '@/lib/medkit'
 import { cn } from '@/lib/utils'
 
-export type PatientSex = 'female' | 'male' | 'other' | 'unknown'
-
-export interface PatientBannerPatient {
-  /** Full display name. */
-  name: string
-  /** Medical record number, shown verbatim. */
-  mrn: string
-  /** ISO date string ("1990-04-12") or Date. */
-  dateOfBirth: string | Date
-  sex?: PatientSex
-  photoUrl?: string
-  /** Known allergies; an empty list renders "No known allergies". Omit to hide the row. */
-  allergies?: string[]
-}
+/**
+ * The shared `Patient` record from `@/lib/medkit`. The banner reads name, mrn, dateOfBirth,
+ * sex, photoUrl and allergies (an empty list renders "No known allergies"; omit to hide the row).
+ */
+export type PatientBannerPatient = Patient
 
 export interface PatientBannerProps extends React.ComponentProps<'section'> {
   patient: PatientBannerPatient

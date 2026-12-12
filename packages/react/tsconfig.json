@@ -22,6 +22,8 @@
     "../../apps/www/registry",
     "../../apps/www/src/components/ui",
     "../../apps/www/src/lib/medkit.ts",
+    "../../apps/www/src/components/triage-badge.ts",
+    "../../apps/www/src/components/vitals-card.ts",
     "../../apps/www/src/lib/utils.ts"
   ],
   "exclude": ["../../apps/www/registry/**/*.test.*"]

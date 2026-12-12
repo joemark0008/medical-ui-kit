@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { ExternalLink } from 'lucide-react'
+import { Coffee, ExternalLink } from 'lucide-react'
 import { Logo } from '@/components/logo'
 import { Button } from '@/components/ui/button'
 import { site } from '@/site'
@@ -31,7 +31,13 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-1">
+          <Button asChild variant="ghost" size="sm" aria-label="Buy me a coffee">
+            <a href={site.sponsor} target="_blank" rel="noreferrer">
+              <Coffee aria-hidden="true" data-icon="inline-start" />
+              <span className="hidden sm:inline">Buy me a coffee</span>
+            </a>
+          </Button>
           <Button asChild variant="ghost" size="sm" aria-label="GitHub repository">
             <a href={site.github} target="_blank" rel="noreferrer">
               <span className="hidden sm:inline">GitHub</span>
