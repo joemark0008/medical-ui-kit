@@ -5,7 +5,8 @@
   "description": "@medkit: medical UI components for React, built on shadcn/ui and distributed as a shadcn registry",
   "license": "MIT",
   "workspaces": [
-    "apps/*"
+    "apps/*",
+    "packages/*"
   ],
   "engines": {
     "node": ">=22.0.0"
@@ -18,9 +19,14 @@
     "format:check": "prettier --check .",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
-    "registry:build": "npm run registry:build -w apps/www"
+    "registry:build": "npm run registry:build -w apps/www",
+    "build:package": "npm run build -w packages/react",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "npm run build -w packages/react && changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.2.0",
     "@eslint/js": "^10.0.1",
     "eslint": "^10.0.0",
     "eslint-config-prettier": "^10.1.8",

@@ -1,0 +1,71 @@
+{
+  "name": "@medkit/react",
+  "version": "0.1.0",
+  "description": "Medical UI components for React, built on shadcn/ui: patient banner, patient table, vitals card.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./theme.css": "./dist/theme.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsdown && npm run build:css",
+    "build:css": "tailwindcss -i src/styles.css -o dist/styles.css --minify && tailwindcss -i src/theme.css -o dist/theme.css",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.2.6",
+    "lucide-react": "^1.0.0",
+    "radix-ui": "^1.8.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "shadcn": "4.24.1",
+    "tailwindcss": "^4.1.0",
+    "tsdown": "^0.23.0",
+    "tw-animate-css": "^1.3.0",
+    "typescript": "~6.0.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joemark0008/-medical-ui-kit.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://medical-ui-kit.joemarkgimeno.com",
+  "keywords": [
+    "react",
+    "shadcn",
+    "medical",
+    "clinical",
+    "ehr",
+    "ui",
+    "components",
+    "tailwind"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

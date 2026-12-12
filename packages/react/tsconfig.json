@@ -1,0 +1,28 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "isolatedModules": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "paths": {
+      "@/*": ["../../apps/www/src/*"],
+      "@registry/*": ["../../apps/www/registry/*"]
+    }
+  },
+  "include": [
+    "src",
+    "../../apps/www/registry",
+    "../../apps/www/src/components/ui",
+    "../../apps/www/src/lib/medkit.ts",
+    "../../apps/www/src/lib/utils.ts"
+  ],
+  "exclude": ["../../apps/www/registry/**/*.test.*"]
+}

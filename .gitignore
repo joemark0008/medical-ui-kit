@@ -9,6 +9,7 @@ coverage/
 # generated
 apps/www/src/routeTree.gen.ts
 apps/www/public/r/
+packages/react/dist/
 
 # editors
 .idea/

@@ -1,0 +1,3 @@
+/* Default MedKit tokens for light (:root) and dark (.dark). Optional: skip it when your project
+   already defines the shadcn tokens and has the medkit-theme registry item. */
+@import '../../../apps/www/src/styles/tokens.css';

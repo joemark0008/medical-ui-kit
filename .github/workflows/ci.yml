@@ -22,5 +22,11 @@ jobs:
       - run: npm run build
       - name: Registry output exists
         run: test -f apps/www/public/r/patient-banner.json
+      - name: npm package builds and packs
+        run: |
+          test -f packages/react/dist/index.js
+          test -f packages/react/dist/index.d.ts
+          test -f packages/react/dist/styles.css
+          npm pack --dry-run -w packages/react
       - name: Docker image builds
         run: docker build -f apps/www/Dockerfile -t medkit-www:ci .

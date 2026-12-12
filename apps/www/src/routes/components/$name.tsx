@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from '@tanstack/react-router'
+import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { CodeBlock } from '@/components/code-block'
 import { ComponentPreview } from '@/components/component-preview'
 import { Badge } from '@/components/ui/badge'
@@ -46,6 +46,15 @@ function ComponentPage() {
             ))}
           </p>
         ) : null}
+        <p className="text-muted-foreground text-sm">
+          Or from npm:{' '}
+          <code className="font-mono">
+            import {'{ '}
+            {item.exportName}
+            {' }'} from '{site.npmPackage}'
+          </code>
+          . See <Link to="/docs/installation">Installation</Link>.
+        </p>
       </section>
 
       <section className="flex flex-col gap-3">

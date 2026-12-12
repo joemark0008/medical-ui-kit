@@ -1,0 +1,87 @@
+/* MedKit default tokens (DESIGN.md). Shared by the docs site and @medkit/react/theme.css. */
+/* Tokens follow DESIGN.md (repository root). Hex values are kept as written there. */
+:root {
+  --background: #f7f6f3;
+  --foreground: #16211f;
+  --card: #ffffff;
+  --card-foreground: #16211f;
+  --popover: #ffffff;
+  --popover-foreground: #16211f;
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --primary-active: #0b5e58;
+  --secondary: #eef1f0;
+  --secondary-foreground: #16211f;
+  --muted: #eef1f0;
+  --muted-foreground: #5c6b68;
+  --accent: #e6f2ef;
+  --accent-foreground: #0b5e58;
+  --destructive: #c53030;
+  --border: #dfe3e0;
+  --input: #dfe3e0;
+  --ring: #0f766e;
+  --chart-1: #0f766e;
+  --chart-2: #1a7f4b;
+  --chart-3: #b7791f;
+  --chart-4: #c53030;
+  --chart-5: #5c6b68;
+  --sidebar: #f7f6f3;
+  --sidebar-foreground: #16211f;
+  --sidebar-primary: #0f766e;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e6f2ef;
+  --sidebar-accent-foreground: #0b5e58;
+  --sidebar-border: #dfe3e0;
+  --sidebar-ring: #0f766e;
+
+  /* medkit-theme (kept in sync with registry.json) */
+  --medkit-normal: #1a7f4b;
+  --medkit-abnormal: #b7791f;
+  --medkit-critical: #c53030;
+  --medkit-normal-soft: #e3f3ea;
+  --medkit-abnormal-soft: #fbf0d9;
+  --medkit-critical-soft: #fde8e8;
+}
+
+/* Derived from the brand's dark surfaces; not a separately designed theme. */
+.dark {
+  --background: #101615;
+  --foreground: #eef2f0;
+  --card: #17201e;
+  --card-foreground: #eef2f0;
+  --popover: #17201e;
+  --popover-foreground: #eef2f0;
+  --primary: #2bb5a8;
+  --primary-foreground: #06201d;
+  --primary-active: #5fd0c4;
+  --secondary: #1f2a28;
+  --secondary-foreground: #eef2f0;
+  --muted: #1f2a28;
+  --muted-foreground: #9aa9a5;
+  --accent: #163b36;
+  --accent-foreground: #a7e8dc;
+  --destructive: #f26b6b;
+  --border: #243230;
+  --input: #243230;
+  --ring: #2bb5a8;
+  --chart-1: #2bb5a8;
+  --chart-2: #3fbf78;
+  --chart-3: #e2a93b;
+  --chart-4: #f26b6b;
+  --chart-5: #9aa9a5;
+  --sidebar: #101615;
+  --sidebar-foreground: #eef2f0;
+  --sidebar-primary: #2bb5a8;
+  --sidebar-primary-foreground: #06201d;
+  --sidebar-accent: #163b36;
+  --sidebar-accent-foreground: #a7e8dc;
+  --sidebar-border: #243230;
+  --sidebar-ring: #2bb5a8;
+
+  --medkit-normal: #3fbf78;
+  --medkit-abnormal: #e2a93b;
+  --medkit-critical: #f26b6b;
+  --medkit-normal-soft: #12301f;
+  --medkit-abnormal-soft: #33290f;
+  --medkit-critical-soft: #3a1818;
+}

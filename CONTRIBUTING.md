@@ -23,6 +23,11 @@ Thanks for helping. Issues and pull requests are welcome.
    `npm run build`.
 4. Open a PR; CI must be green.
 
+## Changes to the npm package
+
+`packages/react` bundles the registry sources, so adding an item means adding one export line
+to `packages/react/src/index.ts` and running `npx changeset` to describe the release note.
+
 ## Code style
 
 Prettier and ESLint are configured at the root (`npm run format`, `npm run lint`). TypeScript is

@@ -32,6 +32,8 @@ export const docsCategories: DocsCategory[] = [
 export interface DocsItem {
   /** Registry item name, as in registry.json. */
   name: string
+  /** Named export in @medkit/react and in the installed file. */
+  exportName: string
   title: string
   type: 'component' | 'lib' | 'theme'
   category: DocsCategory['id']
@@ -48,6 +50,7 @@ export interface DocsItem {
 export const docsItems: DocsItem[] = [
   {
     name: 'patient-banner',
+    exportName: 'PatientBanner',
     title: 'Patient Banner',
     type: 'component',
     category: 'patient',
@@ -87,6 +90,7 @@ export const docsItems: DocsItem[] = [
   },
   {
     name: 'patient-table',
+    exportName: 'PatientTable',
     title: 'Patient Table',
     type: 'component',
     category: 'patient',
@@ -161,6 +165,7 @@ export const docsItems: DocsItem[] = [
   },
   {
     name: 'vitals-card',
+    exportName: 'VitalsCard',
     title: 'Vitals Card',
     type: 'component',
     category: 'clinical',

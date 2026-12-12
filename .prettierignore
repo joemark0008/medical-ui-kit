@@ -6,3 +6,4 @@ apps/www/public/r
 package-lock.json
 .specify
 .claude/skills
+packages/react/dist

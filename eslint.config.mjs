@@ -15,6 +15,7 @@ export default tseslint.config(
       'apps/www/public/**',
       '.specify/**',
       '.claude/skills/**',
+      'packages/react/dist/**',
     ],
   },
   eslint.configs.recommended,

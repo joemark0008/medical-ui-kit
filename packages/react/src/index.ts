@@ -1,0 +1,6 @@
+// @medkit/react: the registry items, bundled. Each line mirrors an item in apps/www/registry.json.
+
+export * from '@registry/medkit/lib/medkit'
+export * from '@registry/medkit/patient-banner/patient-banner'
+export * from '@registry/medkit/patient-table/patient-table'
+export * from '@registry/medkit/vitals-card/vitals-card'

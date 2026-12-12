@@ -63,7 +63,8 @@ implementation; no shared base component until a third item needs the same thing
 - Theme tokens are declared once in `medkit-theme` (registry.json `cssVars`) and mirrored in
   `src/styles/app.css` for the docs site; both MUST change together.
 - Every item ships with: source, tests, a `registry.json` entry, a manifest entry in
-  `src/docs/registry.tsx` (description, dependencies, usage, props) and a demo in `src/demos/`.
+  `src/docs/registry.tsx` (description, dependencies, usage, props), a demo in `src/demos/`,
+  an export in `packages/react/src/index.ts` and a changeset.
 
 ## Code Quality Constraints
 

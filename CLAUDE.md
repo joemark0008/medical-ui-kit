@@ -20,6 +20,10 @@ deployment on this server (Coolify, subdomain `medical-ui-kit.joemarkgimeno.com`
   don't edit the copied files). Where the `shadcn` skill says `npx shadcn@latest`, run the
   pinned `npx shadcn@4.24.1` instead; its `info --json` preamble needs Node, so on this host run
   it inside the container.
+- `packages/react` (`@medkit/react`) bundles the same registry sources for npm with tsdown and
+  the Tailwind CLI (`npm run build -w packages/react`). A new item needs an export line in
+  `packages/react/src/index.ts` and a changeset (`npx changeset`). Publishing runs in the
+  `Release` GitHub workflow via npm trusted publishing; never publish from this server.
 - Every registry item ships with tests next to it (`*.test.ts[x]`, Vitest + Testing Library),
   a `registry.json` entry, and a docs page (manifest entry + demo).
 - Demo data is fictional. No real patient data, ever, anywhere in the repo.

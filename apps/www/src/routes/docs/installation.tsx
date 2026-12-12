@@ -71,6 +71,44 @@ function Installation() {
           code={`npx shadcn@latest add ${site.registryUrl.replace('{name}', 'patient-banner')}`}
         />
       </Step>
+
+      <section className="flex flex-col gap-4 border-t pt-10">
+        <div className="flex flex-col gap-2">
+          <p className="type-eyebrow">Alternative</p>
+          <h2 className="type-title">As an npm package</h2>
+          <p className="text-muted-foreground text-sm">
+            Prefer a dependency over owning the source? The same components ship as{' '}
+            <a
+              href={site.npmUrl}
+              className="text-primary font-medium underline-offset-4 hover:underline"
+            >
+              {site.npmPackage}
+            </a>
+            , bundled from the registry sources on every release. React 19 is a peer dependency.
+          </p>
+        </div>
+        <CodeBlock language="sh" code={`npm install ${site.npmPackage}`} />
+        <p className="text-sm">
+          Import the component styles once in your global CSS. They carry no reset and resolve
+          colours through the shadcn tokens. <code className="font-mono">theme.css</code> is
+          optional: skip it when your project already has a shadcn theme, and add the{' '}
+          <code className="font-mono">medkit-theme</code> item instead.
+        </p>
+        <CodeBlock
+          language="css"
+          code={`@import '${site.npmPackage}/styles.css'; /* component utilities */
+@import '${site.npmPackage}/theme.css'; /* optional default tokens */`}
+        />
+        <CodeBlock
+          language="tsx"
+          code={`import { PatientBanner, PatientTable, VitalsCard } from '${site.npmPackage}'`}
+        />
+        <p className="text-muted-foreground text-sm">
+          The package brings its own copies of the shadcn primitives it needs, so it does not share
+          your project's Button or Card. Use the registry when you want the components to match your
+          own primitives or to edit them.
+        </p>
+      </section>
     </article>
   )
 }

@@ -44,6 +44,24 @@ same way: the source is copied into your project, so you own it and can change i
 
 Docs and live demos: https://medical-ui-kit.joemarkgimeno.com
 
+### Or as an npm package
+
+The same components ship as [`@medkit/react`](packages/react) for projects that prefer a
+dependency over owning the source:
+
+```sh
+npm install @medkit/react
+```
+
+```css
+@import '@medkit/react/styles.css'; /* component utilities */
+@import '@medkit/react/theme.css'; /* optional default tokens */
+```
+
+```tsx
+import { PatientBanner, PatientTable, VitalsCard } from '@medkit/react'
+```
+
 ## Components
 
 | Item             | Type      | Description                                                        |
@@ -60,8 +78,7 @@ Docs and live demos: https://medical-ui-kit.joemarkgimeno.com
 - Clinical data: `allergy-list`, `medication-card`, `problem-list`,
   `lab-result-table`
 - Workflow: `appointment-card`, `triage-badge`, `encounter-timeline`
-- Later: an npm package (`@medkit/react`) built from the same sources, vitals charts, clinical
-  forms.
+- Later: vitals charts, clinical forms, the shadcn directory listing.
 
 ## Develop
 
@@ -83,10 +100,30 @@ apps/www/registry/medkit/       shipped sources, one folder per item, tests next
 apps/www/src/                   docs site (TanStack Router, Tailwind 4)
 apps/www/src/docs/registry.tsx  docs manifest: one entry per item (demo, props, install)
 apps/www/src/demos/             live examples shown on the docs pages
+packages/react/                 @medkit/react: the same sources bundled for npm (tsdown + Tailwind CLI)
+.changeset/                     release notes; `npx changeset` with every package change
 ```
 
 Rules for contributors are in [CONTRIBUTING.md](CONTRIBUTING.md) and
 [`.specify/memory/constitution.md`](.specify/memory/constitution.md).
+
+## Release (npm)
+
+`@medkit/react` is versioned with [Changesets](.changeset/README.md). Every push to `main`
+runs the `Release` workflow: pending changesets become a "Version Packages" pull request, and
+merging that PR publishes to npm through trusted publishing (OIDC). No npm token is stored
+anywhere.
+
+One-time setup on npmjs.com (account `joemark0008`):
+
+1. Create the `medkit` organization (Add Organization, free plan) so the `@medkit` scope is
+   yours.
+2. Publish the first version from your own machine, because a trusted publisher is configured
+   on an existing package: `npm login`, then `npm run build -w packages/react` and
+   `npm publish -w packages/react`.
+3. On the package page, Settings → Trusted Publisher → GitHub Actions: organization or user
+   `joemark0008`, repository `-medical-ui-kit`, workflow filename `release.yml`. Every later
+   release is then automatic.
 
 ## Deploy
 
