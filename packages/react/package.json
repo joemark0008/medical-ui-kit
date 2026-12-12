@@ -14,6 +14,7 @@
     },
     "./styles.css": "./dist/styles.css",
     "./theme.css": "./dist/theme.css",
+    "./themes/*.css": "./dist/themes/*.css",
     "./package.json": "./package.json"
   },
   "files": [
@@ -22,7 +23,7 @@
   ],
   "scripts": {
     "build": "tsdown && npm run build:css",
-    "build:css": "tailwindcss -i src/styles.css -o dist/styles.css --minify && tailwindcss -i src/theme.css -o dist/theme.css",
+    "build:css": "tailwindcss -i src/styles.css -o dist/styles.css --minify && tailwindcss -i src/theme.css -o dist/theme.css && node ../../scripts/build-presets.mjs --npm dist/themes",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "prepack": "npm run build"
   },

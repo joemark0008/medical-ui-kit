@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#0f766e" />
     <script>
       // Apply the stored theme before the first paint, so a dark reader never sees a light
-      // flash. Mirrors src/lib/theme.ts (readPreference + applyTheme); keep the two in step.
+      // flash. Mirrors src/lib/theme.ts (readPreference, readPreset, applyTheme); keep them in step.
       ;(function () {
         try {
           var stored = localStorage.getItem('medkit-theme')
@@ -16,6 +16,11 @@
             (stored !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
           document.documentElement.classList.toggle('dark', dark)
           document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+          // A previewed palette preset; an unknown name matches no CSS and is cleared on mount.
+          var preset = localStorage.getItem('medkit-preset')
+          if (preset && preset !== 'teal' && /^[a-z-]+$/.test(preset)) {
+            document.documentElement.setAttribute('data-preset', preset)
+          }
         } catch (error) {
           /* storage blocked: the app applies the theme after it mounts */
         }

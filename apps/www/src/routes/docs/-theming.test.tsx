@@ -42,6 +42,7 @@ describe('Theming page', () => {
       'Fonts',
       'Radius scale',
       'Dark mode',
+      'Presets',
       'The npm stylesheet and the registry',
       'Token reference',
     ])
@@ -64,6 +65,14 @@ describe('Theming page', () => {
     const primary = screen.getByRole('cell', { name: '--primary' }).closest('tr')!
     expect(primary).toHaveTextContent('#0f766e')
     expect(primary).toHaveTextContent('#2bb5a8')
+  })
+
+  it('shows one card per preset', async () => {
+    await renderPage()
+    const names = screen
+      .getAllByRole('region')
+      .map((region) => region.getAttribute('aria-labelledby'))
+    expect(names).toEqual(['preset-teal', 'preset-navy', 'preset-warm', 'preset-slate'])
   })
 
   it('links to Installation and Brand', async () => {

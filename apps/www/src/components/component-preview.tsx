@@ -77,6 +77,8 @@ export interface ComponentPreviewProps {
   title: string
   /** Source of the registry item itself. */
   source: string
+  /** Language of `source` for highlighting; `tsx` unless the item is a stylesheet. */
+  sourceLanguage?: string
   /** Source of the demo shown in the preview tab. */
   demoSource: string
   /** Fixed frame height in px; the demo then scrolls inside the frame (full-page demos). */
@@ -87,6 +89,7 @@ export function ComponentPreview({
   name,
   title,
   source,
+  sourceLanguage = 'tsx',
   demoSource,
   height,
 }: ComponentPreviewProps) {
@@ -122,7 +125,7 @@ export function ComponentPreview({
         <CodeBlock language="tsx" code={demoSource} />
       </TabsContent>
       <TabsContent value="source">
-        <CodeBlock language="tsx" code={source} />
+        <CodeBlock language={sourceLanguage} code={source} />
       </TabsContent>
     </Tabs>
   )

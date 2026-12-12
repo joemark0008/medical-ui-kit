@@ -7,10 +7,14 @@
  * the same storage key: a change in one document reaches the others through the `storage`
  * event, so no messaging between frames is needed.
  */
+import { DEFAULT_PRESET, isPresetName, type PresetName } from '@/lib/presets'
+
 export type ThemePreference = 'light' | 'dark' | 'system'
 export type ResolvedTheme = 'light' | 'dark'
 
 export const THEME_STORAGE_KEY = 'medkit-theme'
+/** The palette preset previewed on the site; absent or unknown means the house palette. */
+export const PRESET_STORAGE_KEY = 'medkit-preset'
 const DARK_QUERY = '(prefers-color-scheme: dark)'
 
 const preferences: readonly ThemePreference[] = ['light', 'dark', 'system']
@@ -19,8 +23,9 @@ export function isThemePreference(value: unknown): value is ThemePreference {
   return typeof value === 'string' && (preferences as readonly string[]).includes(value)
 }
 
-/** The choice made in this document when storage refused to keep it (private mode, quota). */
+/** Choices made in this document when storage refused to keep them (private mode, quota). */
 let unstored: ThemePreference | null = null
+let unstoredPreset: PresetName | null = null
 
 /** The stored preference; anything missing, unknown or unreadable counts as `system`. */
 export function readPreference(): ThemePreference {
@@ -30,6 +35,17 @@ export function readPreference(): ThemePreference {
     return isThemePreference(stored) ? stored : 'system'
   } catch {
     return 'system'
+  }
+}
+
+/** The stored preset; anything missing, unknown or unreadable counts as the default. */
+export function readPreset(): PresetName {
+  if (unstoredPreset) return unstoredPreset
+  try {
+    const stored = window.localStorage.getItem(PRESET_STORAGE_KEY)
+    return isPresetName(stored) ? stored : DEFAULT_PRESET
+  } catch {
+    return DEFAULT_PRESET
   }
 }
 
@@ -52,6 +68,9 @@ export function applyTheme(): ResolvedTheme {
   const root = document.documentElement
   root.classList.toggle('dark', resolved === 'dark')
   root.style.colorScheme = resolved
+  const preset = readPreset()
+  if (preset === DEFAULT_PRESET) delete root.dataset.preset
+  else root.dataset.preset = preset
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
   const canvas = getComputedStyle(root).getPropertyValue('--background').trim()
   if (meta && canvas) meta.content = canvas
@@ -76,6 +95,18 @@ export function setPreference(preference: ThemePreference) {
   notify()
 }
 
+/** Store the preset (storage failures are ignored), apply it and tell subscribers. */
+export function setPreset(preset: PresetName) {
+  try {
+    window.localStorage.setItem(PRESET_STORAGE_KEY, preset)
+    unstoredPreset = null
+  } catch {
+    unstoredPreset = preset
+  }
+  applyTheme()
+  notify()
+}
+
 /**
  * Follow changes made in this document, in other documents of the site (storage event) and in
  * the OS preference (media query); each re-applies the appearance before the listener runs.
@@ -84,8 +115,11 @@ export function subscribe(listener: () => void): () => void {
   listeners.add(listener)
 
   function onStorage(event: StorageEvent) {
-    if (event.key !== null && event.key !== THEME_STORAGE_KEY) return
+    if (event.key !== null && event.key !== THEME_STORAGE_KEY && event.key !== PRESET_STORAGE_KEY) {
+      return
+    }
     unstored = null
+    unstoredPreset = null
     applyTheme()
     listener()
   }

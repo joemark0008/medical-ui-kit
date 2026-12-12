@@ -14,6 +14,10 @@ Status words: **live** (on the docs site and in the registry), **building**, **q
 | Item                  | Category | Status |
 | --------------------- | -------- | ------ |
 | `medkit-theme`        | theme    | live   |
+| `theme-teal`          | theme    | live   |
+| `theme-navy`          | theme    | live   |
+| `theme-warm`          | theme    | live   |
+| `theme-slate`         | theme    | live   |
 | `medkit-utils`        | lib      | live   |
 | `patient-banner`      | patient  | live   |
 | `patient-card`        | patient  | live   |

@@ -1,11 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
+  PRESET_STORAGE_KEY,
   THEME_STORAGE_KEY,
   applyTheme,
   getResolvedTheme,
   readPreference,
+  readPreset,
   resolveTheme,
   setPreference,
+  setPreset,
   subscribe,
 } from './theme'
 
@@ -37,6 +40,7 @@ function stubSystemDark(initial: boolean) {
 beforeEach(() => {
   window.localStorage.clear()
   document.documentElement.classList.remove('dark')
+  delete document.documentElement.dataset.preset
 })
 
 afterEach(() => {
@@ -143,5 +147,39 @@ describe('subscribe', () => {
     system.set(true)
     window.dispatchEvent(new StorageEvent('storage', { key: THEME_STORAGE_KEY, newValue: 'dark' }))
     expect(listener).not.toHaveBeenCalled()
+  })
+})
+
+describe('presets', () => {
+  it('defaults to teal and ignores unknown values', () => {
+    expect(readPreset()).toBe('teal')
+    window.localStorage.setItem(PRESET_STORAGE_KEY, 'neon')
+    expect(readPreset()).toBe('teal')
+    applyTheme()
+    expect(document.documentElement.dataset.preset).toBeUndefined()
+  })
+
+  it('setPreset stores, marks the document and notifies', () => {
+    stubSystemDark(false)
+    const listener = vi.fn()
+    const stop = subscribe(listener)
+    setPreset('navy')
+    expect(window.localStorage.getItem(PRESET_STORAGE_KEY)).toBe('navy')
+    expect(document.documentElement.dataset.preset).toBe('navy')
+    expect(listener).toHaveBeenCalledTimes(1)
+    setPreset('teal')
+    expect(document.documentElement.dataset.preset).toBeUndefined()
+    stop()
+  })
+
+  it('follows a preset change from another document', () => {
+    stubSystemDark(false)
+    const stop = subscribe(() => {})
+    window.localStorage.setItem(PRESET_STORAGE_KEY, 'slate')
+    window.dispatchEvent(
+      new StorageEvent('storage', { key: PRESET_STORAGE_KEY, newValue: 'slate' }),
+    )
+    expect(document.documentElement.dataset.preset).toBe('slate')
+    stop()
   })
 })

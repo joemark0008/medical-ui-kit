@@ -13,7 +13,7 @@
     "typecheck": "tsr generate && tsc --noEmit -p tsconfig.json",
     "test": "tsr generate && vitest run",
     "test:watch": "vitest",
-    "registry:build": "shadcn build",
+    "registry:build": "node ../../scripts/build-presets.mjs --site src/styles/presets.css && shadcn build",
     "routes:generate": "tsr generate"
   },
   "dependencies": {

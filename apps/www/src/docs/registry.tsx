@@ -87,6 +87,16 @@ import dashboardShellSplitSource from '@registry/medkit/dashboard-shell-split/da
 import { StatCardDemo } from '@/demos/stat-card'
 import statCardDemoSource from '@/demos/stat-card.tsx?raw'
 import statCardSource from '@registry/medkit/stat-card/stat-card.tsx?raw'
+import { ThemeTealDemo } from '@/demos/theme-teal'
+import themeTealDemoSource from '@/demos/theme-teal.tsx?raw'
+import { ThemeNavyDemo } from '@/demos/theme-navy'
+import themeNavyDemoSource from '@/demos/theme-navy.tsx?raw'
+import { ThemeWarmDemo } from '@/demos/theme-warm'
+import themeWarmDemoSource from '@/demos/theme-warm.tsx?raw'
+import { ThemeSlateDemo } from '@/demos/theme-slate'
+import themeSlateDemoSource from '@/demos/theme-slate.tsx?raw'
+import { presetCss } from '@/lib/preset-css'
+import { findPreset, type PresetName } from '@/lib/presets'
 
 export interface DocsProp {
   name: string
@@ -107,6 +117,7 @@ export const docsCategories: DocsCategory[] = [
   { id: 'clinical', title: 'Clinical data' },
   { id: 'workflow', title: 'Workflow' },
   { id: 'foundation', title: 'Foundation' },
+  { id: 'theme', title: 'Themes' },
 ]
 
 export interface DocsItem {
@@ -2593,6 +2604,39 @@ import { AppSidebar } from '@/components/app-sidebar'
     ],
   },
 ]
+
+/** A palette preset's docs entry: the card as demo, the npm stylesheet as source. */
+function themeItem(
+  name: PresetName,
+  demo: ComponentType,
+  demoSource: string,
+  dependsOn: string[] = ['medkit-theme'],
+): DocsItem {
+  const preset = findPreset(name)
+  return {
+    name: `theme-${name}`,
+    exportName: `themes/${name}.css`,
+    title: preset.title,
+    type: 'theme',
+    category: 'theme',
+    description: preset.description,
+    dependsOn,
+    demo,
+    demoSource,
+    source: presetCss(name, preset, 'npm'),
+    usage: `/* app.css: after styles.css, instead of theme.css */
+@import '@joemark0008/medkit/styles.css';
+@import '@joemark0008/medkit/themes/${name}.css';`,
+    props: [],
+  }
+}
+
+docsItems.push(
+  themeItem('teal', ThemeTealDemo, themeTealDemoSource),
+  themeItem('navy', ThemeNavyDemo, themeNavyDemoSource),
+  themeItem('warm', ThemeWarmDemo, themeWarmDemoSource),
+  themeItem('slate', ThemeSlateDemo, themeSlateDemoSource),
+)
 
 export function findDocsItem(name: string): DocsItem | undefined {
   return docsItems.find((item) => item.name === name)

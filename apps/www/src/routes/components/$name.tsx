@@ -52,6 +52,7 @@ function ComponentPage() {
         name={item.name}
         title={item.title}
         source={item.source}
+        sourceLanguage={item.type === 'theme' ? 'css' : 'tsx'}
         demoSource={item.demoSource}
         height={item.previewHeight}
       />
@@ -69,20 +70,32 @@ function ComponentPage() {
             ))}
           </p>
         ) : null}
-        <p className="text-muted-foreground text-sm">
-          Or from npm:{' '}
-          <code className="font-mono">
-            import {'{ '}
-            {item.exportName}
-            {' }'} from '{site.npmPackage}'
-          </code>
-          . See <Link to="/docs/installation">Installation</Link>.
-        </p>
+        {item.type === 'theme' ? (
+          <p className="text-muted-foreground text-sm">
+            Or from npm:{' '}
+            <code className="font-mono">
+              {site.npmPackage}/{item.exportName}
+            </code>
+            . Status colours are not part of a theme; they stay those of{' '}
+            <code className="font-mono">medkit-theme</code>. See{' '}
+            <Link to="/docs/theming">Theming</Link>.
+          </p>
+        ) : (
+          <p className="text-muted-foreground text-sm">
+            Or from npm:{' '}
+            <code className="font-mono">
+              import {'{ '}
+              {item.exportName}
+              {' }'} from '{site.npmPackage}'
+            </code>
+            . See <Link to="/docs/installation">Installation</Link>.
+          </p>
+        )}
       </section>
 
       <section className="flex flex-col gap-3">
         <h2 className="type-eyebrow">Usage</h2>
-        <CodeBlock language="tsx" code={item.usage} />
+        <CodeBlock language={item.type === 'theme' ? 'css' : 'tsx'} code={item.usage} />
       </section>
 
       {item.props.length > 0 ? (

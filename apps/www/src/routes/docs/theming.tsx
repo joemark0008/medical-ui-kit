@@ -1,5 +1,6 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { CodeBlock } from '@/components/code-block'
+import { PresetCard } from '@/components/preset-card'
 import {
   Table,
   TableBody,
@@ -8,6 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { presets } from '@/lib/presets'
 import { colorTokens, type TokenRow } from '@/lib/tokens'
 import { site } from '@/site'
 
@@ -196,6 +198,24 @@ function Theming() {
           is a starting point.
         </p>
         <CodeBlock language="js" code={darkScriptSnippet} />
+      </Section>
+
+      <Section id="presets" title="Presets">
+        <p className="text-sm">
+          A preset is a whole base palette, light and dark, as one registry item: install it and
+          every component follows. Presets never touch the status colours. Preview any of them on
+          this site, previews and fullscreen pages included; the choice is kept until you pick
+          Default again, here or in the header's Theme menu.
+        </p>
+        <div className="grid gap-4">
+          {presets.map((preset) => (
+            <PresetCard key={preset.name} preset={preset.name} />
+          ))}
+        </div>
+        <p className="text-muted-foreground text-sm">
+          From npm, import <Code>{site.npmPackage}/themes/&lt;name&gt;.css</Code> instead of{' '}
+          <Code>theme.css</Code>.
+        </p>
       </Section>
 
       <Section id="npm" title="The npm stylesheet and the registry">

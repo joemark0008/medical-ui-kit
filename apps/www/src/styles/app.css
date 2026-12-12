@@ -10,6 +10,8 @@
 
 @import './tokens.css';
 @import './theme.css';
+/* Generated from registry.json by scripts/build-presets.mjs (registry:build); not committed. */
+@import './presets.css';
 
 /* Type scale from DESIGN.md. */
 @utility type-display {

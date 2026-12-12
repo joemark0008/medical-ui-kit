@@ -187,7 +187,7 @@ function Brand() {
             >
               <div
                 className={cn('flex h-20 items-end p-3 text-2xl font-semibold', role.text)}
-                style={{ backgroundColor: `var(--${role.token})` }}
+                style={{ backgroundColor: role.hex }}
               >
                 Aa
               </div>

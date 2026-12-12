@@ -21,6 +21,7 @@ React 19 is a peer dependency.
 /* your global CSS */
 @import '@joemark0008/medkit/styles.css'; /* component utilities, no reset */
 @import '@joemark0008/medkit/theme.css'; /* optional: default light/dark tokens */
+/* or a preset instead of theme.css: themes/teal.css, navy.css, warm.css, slate.css */
 ```
 
 `styles.css` resolves colours through the shadcn CSS variables (`--background`, `--primary`,

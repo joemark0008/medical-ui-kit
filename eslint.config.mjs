@@ -34,6 +34,11 @@ export default tseslint.config(
     },
   },
   {
+    // Build scripts run under Node.
+    files: ['scripts/**/*.{js,mjs}'],
+    languageOptions: { globals: globals.node },
+  },
+  {
     files: ['apps/www/**/*.{ts,tsx}'],
     languageOptions: { globals: globals.browser },
     plugins: { 'react-hooks': reactHooks },
