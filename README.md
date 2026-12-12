@@ -64,18 +64,19 @@ import { PatientBanner, PatientTable, VitalsCard } from '@joemark0008/medkit'
 
 ## Components
 
-| Item             | Type      | Description                                                        |
-| ---------------- | --------- | ------------------------------------------------------------------ |
-| `medkit-theme`   | theme     | Clinical status colours: `medkit-normal`, `-abnormal`, `-critical` |
-| `medkit-utils`   | lib       | Age, date and initials helpers                                     |
-| `patient-banner` | component | Patient identity header with MRN, DOB/age and allergy badges       |
-| `patient-table`  | component | Sortable patient list with selection and an actions column         |
-| `vitals-card`    | component | Vital-sign tiles with Normal/Low/High/Critical assessment          |
+| Item             | Type      | Description                                                                                                 |
+| ---------------- | --------- | ----------------------------------------------------------------------------------------------------------- |
+| `medkit-theme`   | theme     | Clinical status colours: `medkit-normal`, `-abnormal`, `-critical`                                          |
+| `medkit-utils`   | lib       | Age, date and initials helpers                                                                              |
+| `allergy-list`   | component | Allergies and intolerances sorted by severity, prominent when dangerous; explicit NKA / not-assessed states |
+| `patient-banner` | component | Patient identity header with MRN, DOB/age and allergy badges                                                |
+| `patient-table`  | component | Sortable patient list with selection and an actions column                                                  |
+| `vitals-card`    | component | Vital-sign tiles with Normal/Low/High/Critical assessment                                                   |
 
 ## Roadmap
 
 - Patient: `patient-card`, `patient-search`
-- Clinical data: `allergy-list`, `medication-card`, `problem-list`,
+- Clinical data: `medication-card`, `problem-list`,
   `lab-result-table`
 - Workflow: `appointment-card`, `triage-badge`, `encounter-timeline`
 - Later: vitals charts, clinical forms, the shadcn directory listing.

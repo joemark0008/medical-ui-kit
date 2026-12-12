@@ -95,6 +95,27 @@
         }
       ],
       "categories": ["clinical"]
+    },
+    {
+      "name": "allergy-list",
+      "type": "registry:component",
+      "title": "Allergy List",
+      "description": "A patient's allergies and intolerances sorted by severity, with life-threatening and severe entries made prominent in words and colour, and explicit \"no known allergies\" and \"not assessed\" states.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/allergy-list/allergy-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
     }
   ]
 }

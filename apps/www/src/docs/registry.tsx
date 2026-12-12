@@ -8,6 +8,9 @@ import { PatientTableDemo } from '@/demos/patient-table'
 import vitalsCardSource from '@registry/medkit/vitals-card/vitals-card.tsx?raw'
 import vitalsCardDemoSource from '@/demos/vitals-card.tsx?raw'
 import { VitalsCardDemo } from '@/demos/vitals-card'
+import { AllergyListDemo } from '@/demos/allergy-list'
+import allergyListDemoSource from '@/demos/allergy-list?raw'
+import allergyListSource from '@registry/medkit/allergy-list/allergy-list.tsx?raw'
 
 export interface DocsProp {
   name: string
@@ -85,6 +88,83 @@ export const docsItems: DocsItem[] = [
         name: '...props',
         type: "ComponentProps<'section'>",
         description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'allergy-list',
+    exportName: 'AllergyList',
+    title: 'Allergy List',
+    type: 'component',
+    category: 'patient',
+    description:
+      'A patient\'s allergies and intolerances sorted by severity. Life-threatening and severe entries are prominent in words and colour; "no known allergies" and "not assessed" are explicit, distinct states.',
+    dependsOn: ['badge', 'button', 'card', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: AllergyListDemo,
+    demoSource: allergyListDemoSource,
+    source: allergyListSource,
+    usage: `import { AllergyList } from '@/components/allergy-list'
+
+<AllergyList
+  allergies={[
+    { allergen: 'Penicillin', category: 'drug', severity: 'life-threatening', reactions: ['Anaphylaxis'] },
+    { allergen: 'Lactose', category: 'food', type: 'intolerance', severity: 'mild', reactions: ['Bloating'] },
+  ]}
+  onSelect={(entry) => openAllergy(entry)}
+/>
+
+// in a banner: one line each, three shown
+<AllergyList allergies={allergies} dense max={3} />
+
+// asked and none
+<AllergyList allergies={[]} status="none" recordedAt="2026-02-10" recordedBy="Dr. A. Reyes" />`,
+    props: [
+      {
+        name: 'allergies',
+        type: 'AllergyEntry[]',
+        description:
+          'Entries: allergen, category (drug | food | environmental | other), type (allergy | intolerance), severity (mild | moderate | severe | life-threatening), reactions, onset, note, verification (confirmed | unconfirmed | refuted), recordedAt, recordedBy, id.',
+        required: true,
+      },
+      {
+        name: 'status',
+        type: "'known' | 'none' | 'unknown'",
+        description:
+          'Defaults to known with entries, otherwise unknown ("not assessed"). Pass none for "no known allergies".',
+      },
+      {
+        name: 'sort',
+        type: "'severity' | 'none'",
+        description: 'Defaults to severity (highest first, refuted last).',
+      },
+      { name: 'dense', type: 'boolean', description: 'One line per entry, no card; for banners.' },
+      { name: 'max', type: 'number', description: 'Entries shown before a "Show N more" control.' },
+      {
+        name: 'onSelect',
+        type: '(entry: AllergyEntry) => void',
+        description: 'Makes rows buttons that report the entry.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Defaults to "Allergies"; omitted in dense mode unless given.',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      { name: 'loading', type: 'boolean', description: 'Placeholder rows and a busy marker.' },
+      {
+        name: 'loadingRows',
+        type: 'number',
+        description: 'Placeholder rows while loading. Defaults to 3.',
+      },
+      {
+        name: 'recordedAt / recordedBy',
+        type: 'string | Date / string',
+        description: 'Shown with the "no known allergies" statement.',
+      },
+      {
+        name: '...props',
+        type: 'ComponentProps<Card>',
+        description: 'Forwarded to the card (or the wrapper in dense mode).',
       },
     ],
   },
