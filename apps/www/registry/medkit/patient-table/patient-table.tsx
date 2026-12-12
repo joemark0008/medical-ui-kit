@@ -167,7 +167,7 @@ export function PatientTable({
     <div
       data-slot="patient-table"
       aria-busy={loading || undefined}
-      className={cn('overflow-hidden rounded-xl border', className)}
+      className={cn('bg-card overflow-hidden rounded-xl border', className)}
       {...props}
     >
       <Table>

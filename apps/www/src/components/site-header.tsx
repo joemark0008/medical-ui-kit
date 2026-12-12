@@ -13,18 +13,18 @@ const nav = [
 export function SiteHeader() {
   return (
     <header className="bg-background/90 sticky top-0 z-40 border-b backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4 sm:px-6">
+      <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4 sm:gap-6 sm:px-6">
         <Link to="/" className="flex items-center gap-2.5 font-semibold tracking-tight">
           <Logo />
           <span>{site.name}</span>
           <span className="type-eyebrow hidden sm:inline">registry</span>
         </Link>
-        <nav aria-label="Main" className="flex items-center gap-1 text-sm">
+        <nav aria-label="Main" className="flex min-w-0 items-center gap-0.5 text-sm sm:gap-1">
           {nav.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className="text-muted-foreground hover:text-foreground hover:bg-accent rounded-lg px-2.5 py-1.5 transition-colors"
+              className="text-muted-foreground hover:text-foreground hover:bg-accent rounded-lg px-2 py-1.5 whitespace-nowrap transition-colors sm:px-2.5"
               activeProps={{ className: 'text-foreground bg-accent' }}
             >
               {item.label}
@@ -32,9 +32,9 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="ml-auto">
-          <Button asChild variant="ghost" size="sm">
+          <Button asChild variant="ghost" size="sm" aria-label="GitHub repository">
             <a href={site.github} target="_blank" rel="noreferrer">
-              GitHub
+              <span className="hidden sm:inline">GitHub</span>
               <ExternalLink aria-hidden="true" data-icon="inline-end" />
             </a>
           </Button>
