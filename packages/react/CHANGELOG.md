@@ -1,5 +1,15 @@
 # @joemark0008/medkit
 
+## 0.2.0
+
+### Minor Changes
+
+- [`96a4cbe`](https://github.com/joemark0008/medical-ui-kit/commit/96a4cbe7b05d0b6892bcc224d277381510fa8f58) Thanks [@joemark0008](https://github.com/joemark0008)! - New `AllergyList`: a patient's allergies and intolerances sorted by severity, with
+  life-threatening and severe entries made prominent in words and colour, explicit "no known
+  allergies" and "not assessed" states, a dense banner mode, `max` with "Show N more", and
+  `onSelect`. Also exports `AllergyItem`, `sortAllergies`, `summarizeAllergies` and the
+  vocabulary tables.
+
 ## 0.1.0
 
 ### Minor Changes
