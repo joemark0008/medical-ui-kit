@@ -31,7 +31,12 @@
       "type": "registry:lib",
       "title": "MedKit utilities",
       "description": "Date, age and name helpers shared by MedKit components.",
-      "files": [{ "path": "registry/medkit/lib/medkit.ts", "type": "registry:lib" }]
+      "files": [
+        {
+          "path": "registry/medkit/lib/medkit.ts",
+          "type": "registry:lib"
+        }
+      ]
     },
     {
       "name": "patient-banner",
@@ -42,6 +47,27 @@
       "files": [
         {
           "path": "registry/medkit/patient-banner/patient-banner.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
+      "name": "patient-table",
+      "type": "registry:component",
+      "title": "Patient Table",
+      "description": "Sortable patient list with identity, age, allergies, last visit and status; keyboard-accessible row selection and an optional actions column.",
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "skeleton",
+        "table",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/patient-table/patient-table.tsx",
           "type": "registry:component"
         }
       ],

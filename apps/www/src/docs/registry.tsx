@@ -2,6 +2,9 @@ import type { ComponentType } from 'react'
 import patientBannerSource from '@registry/medkit/patient-banner/patient-banner.tsx?raw'
 import patientBannerDemoSource from '@/demos/patient-banner.tsx?raw'
 import { PatientBannerDemo } from '@/demos/patient-banner'
+import patientTableSource from '@registry/medkit/patient-table/patient-table.tsx?raw'
+import patientTableDemoSource from '@/demos/patient-table.tsx?raw'
+import { PatientTableDemo } from '@/demos/patient-table'
 
 export interface DocsProp {
   name: string
@@ -77,6 +80,80 @@ export const docsItems: DocsItem[] = [
         type: "ComponentProps<'section'>",
         description: 'Forwarded to the root section.',
       },
+    ],
+  },
+  {
+    name: 'patient-table',
+    title: 'Patient Table',
+    type: 'component',
+    category: 'patient',
+    description:
+      'Sortable patient list with identity, age, allergies, last visit and status; keyboard-accessible row selection and an optional actions column.',
+    dependsOn: ['avatar', 'badge', 'button', 'skeleton', 'table', 'medkit-utils'],
+    demo: PatientTableDemo,
+    demoSource: patientTableDemoSource,
+    source: patientTableSource,
+    usage: `import { PatientTable } from '@/components/patient-table'
+
+<PatientTable
+  patients={patients}
+  selectedId={selectedId}
+  onSelect={(patient) => setSelectedId(patient.id)}
+  defaultSort={{ key: 'name', direction: 'asc' }}
+  renderActions={(patient) => <Button size="sm" variant="outline">Open</Button>}
+/>`,
+    props: [
+      {
+        name: 'patients',
+        type: 'PatientTablePatient[]',
+        description:
+          'Rows to show: id, name, mrn, dateOfBirth, optional sex, photoUrl, allergies, lastVisit, status.',
+        required: true,
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Shows placeholder rows and marks the table busy.',
+      },
+      {
+        name: 'loadingRows',
+        type: 'number',
+        description: 'Placeholder rows while loading. Defaults to 5.',
+      },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description: 'Shown when there are no patients. Defaults to "No patients".',
+      },
+      { name: 'caption', type: 'ReactNode', description: 'Table caption.' },
+      { name: 'selectedId', type: 'string', description: 'Row marked as selected.' },
+      {
+        name: 'onSelect',
+        type: '(patient) => void',
+        description: 'Makes rows interactive: click, Enter or Space.',
+      },
+      {
+        name: 'renderActions',
+        type: '(patient) => ReactNode',
+        description: 'Adds an actions column; clicks inside do not select the row.',
+      },
+      {
+        name: 'sortable',
+        type: 'boolean',
+        description: 'Client-side sorting on Patient, MRN, Age and Last visit. Defaults to true.',
+      },
+      {
+        name: 'defaultSort',
+        type: 'PatientTableSort',
+        description: 'Initial sort: { key, direction }.',
+      },
+      {
+        name: 'onSortChange',
+        type: '(sort) => void',
+        description: 'Called when the user changes the sort.',
+      },
+      { name: 'now', type: 'Date', description: 'Reference date for ages. Defaults to today.' },
+      { name: '...props', type: "ComponentProps<'div'>", description: 'Forwarded to the wrapper.' },
     ],
   },
 ]

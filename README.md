@@ -3,7 +3,7 @@
 Medical UI components for React, built on [shadcn/ui](https://ui.shadcn.com) and installed the
 same way: the source is copied into your project, so you own it and can change it.
 
-> Status: early. The first component, `patient-banner`, is live; see the
+> Status: early. `patient-banner` and `patient-table` are live; see the
 > [roadmap](#roadmap). Contributions welcome.
 
 ## Install
@@ -51,6 +51,7 @@ Docs and live demos: https://medical-ui-kit.joemarkgimeno.com
 | `medkit-theme`   | theme     | Clinical status colours: `medkit-normal`, `-abnormal`, `-critical` |
 | `medkit-utils`   | lib       | Age, date and initials helpers                                     |
 | `patient-banner` | component | Patient identity header with MRN, DOB/age and allergy badges       |
+| `patient-table`  | component | Sortable patient list with selection and an actions column         |
 
 ## Roadmap
 

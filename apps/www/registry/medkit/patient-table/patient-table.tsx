@@ -1,0 +1,299 @@
+import { useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react'
+import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
+import { formatAge, formatDate, initials, toDate } from '@/lib/medkit'
+import { cn } from '@/lib/utils'
+
+export type PatientTableStatus = 'active' | 'inactive' | 'admitted' | 'deceased'
+
+export interface PatientTablePatient {
+  id: string
+  name: string
+  mrn: string
+  /** ISO date string ("1990-04-12") or Date. */
+  dateOfBirth: string | Date
+  sex?: 'female' | 'male' | 'other' | 'unknown'
+  photoUrl?: string
+  /** Known allergies; an empty list means "none known". Omit when unknown. */
+  allergies?: string[]
+  lastVisit?: string | Date
+  status?: PatientTableStatus
+}
+
+export type PatientTableSortKey = 'name' | 'mrn' | 'dateOfBirth' | 'lastVisit'
+
+export interface PatientTableSort {
+  key: PatientTableSortKey
+  direction: 'asc' | 'desc'
+}
+
+export interface PatientTableProps extends Omit<ComponentProps<'div'>, 'onSelect'> {
+  patients: PatientTablePatient[]
+  /** Show placeholder rows instead of data. */
+  loading?: boolean
+  /** Number of placeholder rows while loading. */
+  loadingRows?: number
+  /** Shown when there are no patients and not loading. */
+  emptyMessage?: ReactNode
+  caption?: ReactNode
+  /** Row marked as selected. */
+  selectedId?: string
+  /** Makes rows interactive (click, Enter, Space). */
+  onSelect?: (patient: PatientTablePatient) => void
+  /** Adds an Actions column; clicks inside it do not select the row. */
+  renderActions?: (patient: PatientTablePatient) => ReactNode
+  /** Client-side sorting on column headers. */
+  sortable?: boolean
+  defaultSort?: PatientTableSort
+  onSortChange?: (sort: PatientTableSort) => void
+  /** Reference date for ages; defaults to today. */
+  now?: Date
+}
+
+const statusLabel: Record<PatientTableStatus, string> = {
+  active: 'Active',
+  inactive: 'Inactive',
+  admitted: 'Admitted',
+  deceased: 'Deceased',
+}
+
+const statusVariant: Record<PatientTableStatus, ComponentProps<typeof Badge>['variant']> = {
+  active: 'secondary',
+  inactive: 'outline',
+  admitted: 'default',
+  deceased: 'outline',
+}
+
+const MAX_ALLERGY_BADGES = 2
+
+function compare(a: PatientTablePatient, b: PatientTablePatient, sort: PatientTableSort) {
+  const dir = sort.direction === 'asc' ? 1 : -1
+  switch (sort.key) {
+    case 'name':
+    case 'mrn':
+      return a[sort.key].localeCompare(b[sort.key], undefined, { numeric: true }) * dir
+    case 'dateOfBirth':
+      return (toDate(a.dateOfBirth).getTime() - toDate(b.dateOfBirth).getTime()) * dir
+    case 'lastVisit': {
+      // Patients without a visit go last in both directions.
+      if (!a.lastVisit && !b.lastVisit) return 0
+      if (!a.lastVisit) return 1
+      if (!b.lastVisit) return -1
+      return (toDate(a.lastVisit).getTime() - toDate(b.lastVisit).getTime()) * dir
+    }
+  }
+}
+
+export function sortPatients(patients: PatientTablePatient[], sort?: PatientTableSort) {
+  if (!sort) return patients
+  return [...patients].sort((a, b) => compare(a, b, sort))
+}
+
+export function PatientTable({
+  patients,
+  loading = false,
+  loadingRows = 5,
+  emptyMessage = 'No patients',
+  caption,
+  selectedId,
+  onSelect,
+  renderActions,
+  sortable = true,
+  defaultSort,
+  onSortChange,
+  now,
+  className,
+  ...props
+}: PatientTableProps) {
+  const [sort, setSort] = useState<PatientTableSort | undefined>(defaultSort)
+  const rows = sortable ? sortPatients(patients, sort) : patients
+  const columnCount = 6 + (renderActions ? 1 : 0)
+
+  function toggleSort(key: PatientTableSortKey) {
+    const next: PatientTableSort =
+      sort?.key === key
+        ? { key, direction: sort.direction === 'asc' ? 'desc' : 'asc' }
+        : { key, direction: 'asc' }
+    setSort(next)
+    onSortChange?.(next)
+  }
+
+  function header(label: string, key?: PatientTableSortKey, className?: string) {
+    if (!key || !sortable) return <TableHead className={className}>{label}</TableHead>
+    const active = sort?.key === key
+    const ariaSort = active ? (sort.direction === 'asc' ? 'ascending' : 'descending') : 'none'
+    const Icon = active ? (sort.direction === 'asc' ? ArrowUp : ArrowDown) : ArrowUpDown
+    return (
+      <TableHead aria-sort={ariaSort} className={className}>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="-ml-3 h-8"
+          onClick={() => toggleSort(key)}
+        >
+          {label}
+          <Icon aria-hidden="true" className="text-muted-foreground" />
+        </Button>
+      </TableHead>
+    )
+  }
+
+  function rowKeyDown(event: KeyboardEvent<HTMLTableRowElement>, patient: PatientTablePatient) {
+    if (event.target !== event.currentTarget) return
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      onSelect?.(patient)
+    }
+  }
+
+  return (
+    <div
+      data-slot="patient-table"
+      aria-busy={loading || undefined}
+      className={cn('overflow-hidden rounded-xl border', className)}
+      {...props}
+    >
+      <Table>
+        {caption ? <TableCaption>{caption}</TableCaption> : null}
+        <TableHeader>
+          <TableRow>
+            {header('Patient', 'name')}
+            {header('MRN', 'mrn')}
+            {header('Age', 'dateOfBirth')}
+            <TableHead>Allergies</TableHead>
+            {header('Last visit', 'lastVisit')}
+            <TableHead>Status</TableHead>
+            {renderActions ? (
+              <TableHead className="text-right">
+                <span className="sr-only">Actions</span>
+              </TableHead>
+            ) : null}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {loading ? (
+            Array.from({ length: loadingRows }, (_, i) => (
+              <TableRow key={i}>
+                {Array.from({ length: columnCount }, (_, j) => (
+                  <TableCell key={j}>
+                    <Skeleton className="h-4 w-full max-w-32" />
+                  </TableCell>
+                ))}
+              </TableRow>
+            ))
+          ) : rows.length === 0 ? (
+            <TableRow>
+              <TableCell colSpan={columnCount} className="text-muted-foreground h-24 text-center">
+                {emptyMessage}
+              </TableCell>
+            </TableRow>
+          ) : (
+            rows.map((patient) => {
+              const selected = selectedId !== undefined && patient.id === selectedId
+              const allergies = patient.allergies
+              return (
+                <TableRow
+                  key={patient.id}
+                  data-state={selected ? 'selected' : undefined}
+                  aria-selected={onSelect ? selected : undefined}
+                  tabIndex={onSelect ? 0 : undefined}
+                  onClick={onSelect ? () => onSelect(patient) : undefined}
+                  onKeyDown={onSelect ? (event) => rowKeyDown(event, patient) : undefined}
+                  className={cn(
+                    onSelect && 'focus-visible:bg-muted/50 cursor-pointer outline-none',
+                  )}
+                >
+                  <TableCell>
+                    <div className="flex items-center gap-3">
+                      <Avatar className="size-8">
+                        <AvatarImage src={patient.photoUrl} alt="" />
+                        <AvatarFallback className="text-xs">
+                          {initials(patient.name)}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="min-w-0">
+                        <div className="truncate font-medium">{patient.name}</div>
+                        {patient.sex ? (
+                          <div className="text-muted-foreground text-xs capitalize">
+                            {patient.sex}
+                          </div>
+                        ) : null}
+                      </div>
+                    </div>
+                  </TableCell>
+                  <TableCell className="font-mono">{patient.mrn}</TableCell>
+                  <TableCell>
+                    <div>{formatAge(patient.dateOfBirth, now)}</div>
+                    <div className="text-muted-foreground text-xs">
+                      {formatDate(patient.dateOfBirth)}
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    {allergies === undefined ? (
+                      <span className="text-muted-foreground" aria-label="Allergies unknown">
+                        —
+                      </span>
+                    ) : allergies.length === 0 ? (
+                      <span className="text-muted-foreground">None known</span>
+                    ) : (
+                      <ul className="flex flex-wrap gap-1" aria-label="Allergies">
+                        {allergies.slice(0, MAX_ALLERGY_BADGES).map((allergy) => (
+                          <li key={allergy}>
+                            <Badge variant="destructive">{allergy}</Badge>
+                          </li>
+                        ))}
+                        {allergies.length > MAX_ALLERGY_BADGES ? (
+                          <li>
+                            <Badge variant="outline">
+                              +{allergies.length - MAX_ALLERGY_BADGES}
+                            </Badge>
+                          </li>
+                        ) : null}
+                      </ul>
+                    )}
+                  </TableCell>
+                  <TableCell>
+                    {patient.lastVisit ? (
+                      formatDate(patient.lastVisit)
+                    ) : (
+                      <span className="text-muted-foreground">—</span>
+                    )}
+                  </TableCell>
+                  <TableCell>
+                    {patient.status ? (
+                      <Badge variant={statusVariant[patient.status]}>
+                        {statusLabel[patient.status]}
+                      </Badge>
+                    ) : null}
+                  </TableCell>
+                  {renderActions ? (
+                    <TableCell
+                      className="text-right"
+                      onClick={(event) => event.stopPropagation()}
+                      onKeyDown={(event) => event.stopPropagation()}
+                    >
+                      {renderActions(patient)}
+                    </TableCell>
+                  ) : null}
+                </TableRow>
+              )
+            })
+          )}
+        </TableBody>
+      </Table>
+    </div>
+  )
+}
