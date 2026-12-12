@@ -10,7 +10,10 @@ description: >-
 # UI design for MedKit items
 
 The constitution (`.specify/memory/constitution.md`) wins on any conflict. This skill answers
-"how should it look and behave".
+"how should it look and behave" for MedKit specifically. The official `shadcn` skill
+(`.claude/skills/shadcn/`) holds the general shadcn/ui rules (composition, styling, forms, icons,
+CLI, registry authoring): follow both; where its commands say `npx shadcn@latest`, use the pinned
+`npx shadcn@4.23.0`.
 
 ## Workflow for a new item
 
@@ -47,6 +50,9 @@ The constitution (`.specify/memory/constitution.md`) wins on any conflict. This 
    accept a `now` prop so tests and snapshots are stable.
 8. **Fictional data** in demos and tests: Filipino and generic names are fine, but never
    anything copied from a real record.
+9. **shadcn conventions** from the `shadcn` skill apply: `gap-*` not `space-*`, `size-*` for
+   equal dimensions, `data-icon` on icons inside `Button`, `Skeleton` for loading, `Badge` for
+   status, full `Card` composition (`CardHeader`/`CardTitle`/`CardAction`/`CardContent`).
 
 ## Review checklist
 

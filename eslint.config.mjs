@@ -14,6 +14,7 @@ export default tseslint.config(
       'apps/www/src/routeTree.gen.ts',
       'apps/www/public/**',
       '.specify/**',
+      '.claude/skills/**',
     ],
   },
   eslint.configs.recommended,

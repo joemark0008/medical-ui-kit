@@ -14,6 +14,12 @@ deployment on this server (Coolify, subdomain `medical-ui-kit.joemarkgimeno.com`
   - Stock shadcn primitives the registry depends on live in `src/components/ui/`; add them with
     the `shadcn` MCP server (`.mcp.json`) or `npx shadcn@4.23.0 add <name>` in `apps/www`. Never
     hand-write imitations. Keep the MCP and CLI versions identical.
+- Skills: `ui-design` (house rules for registry items) and the official `shadcn` skill
+  (component rules, CLI, registry authoring), installed with `npx skills add shadcn/ui` and
+  tracked in `skills-lock.json` (`npx skills install` restores, `npx skills update` upgrades;
+  don't edit the copied files). Where the `shadcn` skill says `npx shadcn@latest`, run the
+  pinned `npx shadcn@4.23.0` instead; its `info --json` preamble needs Node, so on this host run
+  it inside the container.
 - Every registry item ships with tests next to it (`*.test.ts[x]`, Vitest + Testing Library),
   a `registry.json` entry, and a docs page (manifest entry + demo).
 - Demo data is fictional. No real patient data, ever, anywhere in the repo.

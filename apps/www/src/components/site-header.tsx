@@ -31,7 +31,7 @@ export function SiteHeader() {
           <Button asChild variant="ghost" size="sm">
             <a href={site.github} target="_blank" rel="noreferrer">
               GitHub
-              <ExternalLink aria-hidden="true" />
+              <ExternalLink aria-hidden="true" data-icon="inline-end" />
             </a>
           </Button>
         </div>

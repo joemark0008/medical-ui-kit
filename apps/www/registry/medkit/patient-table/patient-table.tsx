@@ -145,7 +145,7 @@ export function PatientTable({
           onClick={() => toggleSort(key)}
         >
           {label}
-          <Icon aria-hidden="true" className="text-muted-foreground" />
+          <Icon aria-hidden="true" data-icon="inline-end" className="text-muted-foreground" />
         </Button>
       </TableHead>
     )
