@@ -10,11 +10,25 @@ export interface DocsProp {
   required?: boolean
 }
 
+export interface DocsCategory {
+  id: string
+  title: string
+}
+
+/** Sidebar groups, in display order. Items name one of these by id. */
+export const docsCategories: DocsCategory[] = [
+  { id: 'patient', title: 'Patient' },
+  { id: 'clinical', title: 'Clinical data' },
+  { id: 'workflow', title: 'Workflow' },
+  { id: 'foundation', title: 'Foundation' },
+]
+
 export interface DocsItem {
   /** Registry item name, as in registry.json. */
   name: string
   title: string
   type: 'component' | 'lib' | 'theme'
+  category: DocsCategory['id']
   description: string
   /** Human-readable names of what `shadcn add` pulls in alongside it. */
   dependsOn: string[]
@@ -30,6 +44,7 @@ export const docsItems: DocsItem[] = [
     name: 'patient-banner',
     title: 'Patient Banner',
     type: 'component',
+    category: 'patient',
     description:
       'Patient identity header: photo, name, sex, MRN, date of birth with age, and allergy badges.',
     dependsOn: ['avatar', 'badge', 'medkit-utils'],

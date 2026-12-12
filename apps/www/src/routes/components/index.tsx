@@ -9,9 +9,11 @@ function ComponentsIndex() {
     <div className="space-y-6">
       <header className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight">Components</h1>
-        <p className="text-muted-foreground">Every item in the {`@medkit`} registry.</p>
+        <p className="text-muted-foreground">
+          Every item in the {`@medkit`} registry. Pick one from the sidebar or the list below.
+        </p>
       </header>
-      <ul className="grid gap-4 sm:grid-cols-2">
+      <ul className="grid gap-4 lg:grid-cols-2">
         {docsItems.map((item) => (
           <li key={item.name}>
             <Link
