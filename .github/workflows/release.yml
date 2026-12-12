@@ -27,11 +27,12 @@ jobs:
         run: npm install -g npm@latest
       - run: npm ci
       - run: npm run build -w packages/react
+      # v2 reads the CHANGESETS_OUTPUT file that changesets CLI 3 writes, so it sees what
+      # `npm run release` published and pushes the tag and GitHub release; v1 only parsed
+      # "New tag:" lines, which CLI 3.2 no longer prints.
       - name: Version or publish
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
-          title: 'Version Packages'
-          commit: 'Version Packages'
-          publish: npm run release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          pr-title: 'Version Packages'
+          commit-message: 'Version Packages'
+          publish-script: npm run release
