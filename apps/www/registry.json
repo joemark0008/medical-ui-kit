@@ -941,6 +941,27 @@
         }
       ],
       "categories": ["shell"]
+    },
+    {
+      "name": "site-header",
+      "type": "registry:component",
+      "title": "Site Header",
+      "description": "A clinic site's top bar: brand (logo or icon and name), main navigation with one level of dropdown sub-items, the phone as a call link, an emergency line in words, a \"Book an appointment\" call to action, the current page marked, sticky, an actions slot; below md everything moves into a drawer behind an \"Open menu\" button; default/muted/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "navigation-menu",
+        "sheet",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/site-header/site-header.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
     }
   ]
 }
