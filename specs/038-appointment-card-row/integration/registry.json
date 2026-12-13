@@ -1,0 +1,22 @@
+{
+  "name": "appointment-card-row",
+  "type": "registry:component",
+  "title": "Appointment Card (row)",
+  "description": "Row design of the appointment card for dense worklists: the same Appointment record as one ticket-like row, a bold time column on the left (start, end, duration) and the patient with triage badge, type, modality, location, provider and reason on one line that wraps on narrow containers; the schedule's status word and actions at the end. Clickable as a whole, hidePatient, default/plain/outline looks, dense and loading.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "badge",
+    "skeleton",
+    "@medkit/appointment-card",
+    "@medkit/triage-badge",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/appointment-card-row/appointment-card-row.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["workflow"]
+}

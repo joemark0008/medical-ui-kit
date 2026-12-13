@@ -1,0 +1,21 @@
+{
+  "name": "problem-list-table",
+  "type": "registry:component",
+  "title": "Problem List (table)",
+  "description": "Table design of the problem list for admission, handover and coding review: the same Problem[] as problem-list in columns (Problem with severity in words, Code with its system verbatim, Status, Onset as a date or free text with \"N ago\", Recorded / note), one row group per status with a heading row and count, newest onset first inside a group; Code and Recorded / note fold under the name on narrow containers; selectable rows, an actions column, explicit \"No active problems\" / \"Problems not assessed\" states; default/plain/grid looks, dense and loading.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "skeleton",
+    "table",
+    "@medkit/problem-list",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/problem-list-table/problem-list-table.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["clinical"]
+}

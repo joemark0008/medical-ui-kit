@@ -529,6 +529,27 @@
       "categories": ["patient"]
     },
     {
+      "name": "allergy-list-table",
+      "type": "registry:component",
+      "title": "Allergy List (table)",
+      "description": "Table design of the allergy list for reconciliation screens: the same AllergyEntry[] as allergy-list in columns (Allergen with the note, Type, Reaction, Severity in words, Recorded/onset, Status as the verification word), sorted like the list with highest severity first and refuted last; life-threatening rows tinted, severe rows edged; Type and Recorded fold under the allergen on narrow containers; selectable rows, an actions column, explicit \"No known allergies\" / \"Allergy status not assessed\" states; default/plain/striped looks, dense and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "skeleton",
+        "table",
+        "@medkit/allergy-list",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/allergy-list-table/allergy-list-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
       "name": "triage-badge",
       "type": "registry:component",
       "title": "Triage Badge",
@@ -538,6 +559,25 @@
       "files": [
         {
           "path": "registry/medkit/triage-badge/triage-badge.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
+      "name": "triage-badge-scale",
+      "type": "registry:component",
+      "title": "Triage Badge (scale)",
+      "description": "Scale design of the triage badge: the same level and scale props drawn as the whole five-level scale. The current level's segment is filled in its tone and carries its number, the other levels stay muted, and the word follows (\"3 Urgent\"); one image named \"Triage level 3 of 5, Urgent\" for assistive technology, the scale name in the tooltip. ESI words by default, any five-level scale by override; default/soft/outline looks, dense, hidden-label mode for table cells.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "@medkit/triage-badge",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/triage-badge-scale/triage-badge-scale.tsx",
           "type": "registry:component"
         }
       ],
@@ -610,6 +650,27 @@
       "categories": ["clinical"]
     },
     {
+      "name": "problem-list-table",
+      "type": "registry:component",
+      "title": "Problem List (table)",
+      "description": "Table design of the problem list for admission, handover and coding review: the same Problem[] as problem-list in columns (Problem with severity in words, Code with its system verbatim, Status, Onset as a date or free text with \"N ago\", Recorded / note), one row group per status with a heading row and count, newest onset first inside a group; Code and Recorded / note fold under the name on narrow containers; selectable rows, an actions column, explicit \"No active problems\" / \"Problems not assessed\" states; default/plain/grid looks, dense and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "skeleton",
+        "table",
+        "@medkit/problem-list",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/problem-list-table/problem-list-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
       "name": "lab-result-table",
       "type": "registry:component",
       "title": "Lab Result Table",
@@ -670,6 +731,28 @@
       "categories": ["workflow"]
     },
     {
+      "name": "appointment-card-row",
+      "type": "registry:component",
+      "title": "Appointment Card (row)",
+      "description": "Row design of the appointment card for dense worklists: the same Appointment record as one ticket-like row, a bold time column on the left (start, end, duration) and the patient with triage badge, type, modality, location, provider and reason on one line that wraps on narrow containers; the schedule's status word and actions at the end. Clickable as a whole, hidePatient, default/plain/outline looks, dense and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "skeleton",
+        "@medkit/appointment-card",
+        "@medkit/triage-badge",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/appointment-card-row/appointment-card-row.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
       "name": "encounter-timeline",
       "type": "registry:component",
       "title": "Encounter Timeline",
@@ -692,6 +775,30 @@
       "categories": ["workflow"]
     },
     {
+      "name": "encounter-timeline-table",
+      "type": "registry:component",
+      "title": "Encounter Timeline (table)",
+      "description": "Table design of the encounter timeline: the same Encounter record as a compact ruled table for audit-heavy review. One row per event with the time, the kind (icon and word), the title with summary and tags, the clinician and location, and the record's status in words plus a \"Needs attention\" flag; grouped under a row header per day, newest or oldest first, undated events last. Kind filter, \"Show N more\" cap, selectable titles; default/plain/striped looks, dense rows, loading and empty states.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "skeleton",
+        "table",
+        "@medkit/encounter-timeline",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/encounter-timeline-table/encounter-timeline-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
       "name": "immunization-list",
       "type": "registry:component",
       "title": "Immunization List",
@@ -708,6 +815,30 @@
       "files": [
         {
           "path": "registry/medkit/immunization-list/immunization-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "immunization-list-grid",
+      "type": "registry:component",
+      "title": "Immunization List (grid)",
+      "description": "Grid design of the immunization list: the same Immunization record laid out like a printed vaccination card. One row per vaccine with its dose count, one column per dose (Dose 1, Dose 2, ...) plus a Booster column; each cell holds the date given (with lot), or the record's own word (Due, Overdue in the abnormal tone with an icon, Refused, Contraindicated, Not given) with its date, never computed from dates. Selectable doses, default/plain/ledger looks, dense, loading and explicit \"No immunizations recorded\" and \"Immunization history not available\" states.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "skeleton",
+        "table",
+        "@medkit/immunization-list",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/immunization-list-grid/immunization-list-grid.tsx",
           "type": "registry:component"
         }
       ],
@@ -751,6 +882,31 @@
       "categories": ["workflow"]
     },
     {
+      "name": "bed-board-table",
+      "type": "registry:component",
+      "title": "Bed Board (table)",
+      "description": "Table design of the bed board for a nurse station on desktop: the same Bed records as one row per bed under bay row headers with their own counts. Bed, status as an icon and a word, patient with sex, age and MRN, triage badge, length of stay, flags and note; selectable bed labels; default/plain/striped looks, dense and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "skeleton",
+        "table",
+        "@medkit/bed-board",
+        "@medkit/triage-badge",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/bed-board-table/bed-board-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
       "name": "task-list",
       "type": "registry:component",
       "title": "Task List",
@@ -768,6 +924,30 @@
       "files": [
         {
           "path": "registry/medkit/task-list/task-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
+      "name": "task-list-board",
+      "type": "registry:component",
+      "title": "Task List (board)",
+      "description": "Board design of the task list: the same Task records, clock and actions with the groups (overdue, due now, later, done, cancelled) as columns side by side and each task as a small card with title, kind, patient and bed, priority and due time in words, assignee and a done checkbox. Columns stack on narrow containers and scroll sideways on wide ones; a per-column cap, default/plain/outline looks, dense and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "checkbox",
+        "skeleton",
+        "@medkit/task-list",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/task-list-board/task-list-board.tsx",
           "type": "registry:component"
         }
       ],
@@ -797,6 +977,28 @@
       "categories": ["workflow"]
     },
     {
+      "name": "care-team-card-list",
+      "type": "registry:component",
+      "title": "Care Team Card (list)",
+      "description": "List design of the care team card for side panels: the same CareTeamMember records as a compact avatar list, each row with name, role and service, Primary and On call in words, an inline call link and a page button (or the pager number); primary members first, a cap behind Show N more, selectable names; default/plain/muted looks, dense, empty and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "skeleton",
+        "@medkit/care-team-card",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/care-team-card-list/care-team-card-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
       "name": "order-list",
       "type": "registry:component",
       "title": "Order List",
@@ -813,6 +1015,28 @@
       "files": [
         {
           "path": "registry/medkit/order-list/order-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "order-list-table",
+      "type": "registry:component",
+      "title": "Order List (table)",
+      "description": "Table design of the order list for order review on rounds and pharmacy verification: the same Order[] as order-list in columns (Order with detail and note, Kind, Priority in words with STAT and Urgent badges, Status in words with Held flagged, Ordered at/by, Due), grouped by status (default), by kind or not at all with a heading row and count, STAT first in each group; Kind and Ordered fold under the name on narrow containers; selectable rows, an actions column; default/plain/striped looks, dense and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "skeleton",
+        "table",
+        "@medkit/order-list",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/order-list-table/order-list-table.tsx",
           "type": "registry:component"
         }
       ],
@@ -1463,6 +1687,27 @@
       "categories": ["patient"]
     },
     {
+      "name": "emergency-contact-card-list",
+      "type": "registry:component",
+      "title": "Emergency Contact Card (list)",
+      "description": "List design of the emergency contact card for side panels and handover sheets: the same EmergencyContact records as one ruled row per contact, name and relationship, the call link prominent with the number in full, \"Call first\" in words on the primary (listed first), alternate phone and language under the name; selectable names, default/plain/muted looks, dense, empty and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "skeleton",
+        "@medkit/emergency-contact-card",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/emergency-contact-card-list/emergency-contact-card-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
       "name": "insurance-card",
       "type": "registry:component",
       "title": "Insurance Card",
@@ -1745,6 +1990,26 @@
       "files": [
         {
           "path": "registry/medkit/queue-board/queue-board.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
+      "name": "queue-board-list",
+      "type": "registry:component",
+      "title": "Queue Board (list)",
+      "description": "List design of the queue board for a reception desk monitor rather than a wall: the same QueueTicket records as a compact table of stations with the ticket now being served, its status and priority lane in words (a polite live region), then the waiting tickets in issue order with position and lane, the waiting count by the title, finished tickets on request; idle stations and empty queues in words; numbers only, never names; default/plain/outline looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "table",
+        "@medkit/queue-board",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/queue-board-list/queue-board-list.tsx",
           "type": "registry:component"
         }
       ],

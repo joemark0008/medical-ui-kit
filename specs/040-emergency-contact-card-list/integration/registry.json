@@ -1,0 +1,21 @@
+{
+  "name": "emergency-contact-card-list",
+  "type": "registry:component",
+  "title": "Emergency Contact Card (list)",
+  "description": "List design of the emergency contact card for side panels and handover sheets: the same EmergencyContact records as one ruled row per contact, name and relationship, the call link prominent with the number in full, \"Call first\" in words on the primary (listed first), alternate phone and language under the name; selectable names, default/plain/muted looks, dense, empty and loading.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "button",
+    "skeleton",
+    "@medkit/emergency-contact-card",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/emergency-contact-card-list/emergency-contact-card-list.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["patient"]
+}

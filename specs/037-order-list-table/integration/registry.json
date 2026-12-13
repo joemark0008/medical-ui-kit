@@ -1,0 +1,22 @@
+{
+  "name": "order-list-table",
+  "type": "registry:component",
+  "title": "Order List (table)",
+  "description": "Table design of the order list for order review on rounds and pharmacy verification: the same Order[] as order-list in columns (Order with detail and note, Kind, Priority in words with STAT and Urgent badges, Status in words with Held flagged, Ordered at/by, Due), grouped by status (default), by kind or not at all with a heading row and count, STAT first in each group; Kind and Ordered fold under the name on narrow containers; selectable rows, an actions column; default/plain/striped looks, dense and loading.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "badge",
+    "skeleton",
+    "table",
+    "@medkit/order-list",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/order-list-table/order-list-table.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["clinical"]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "queue-board-list",
+  "type": "registry:component",
+  "title": "Queue Board (list)",
+  "description": "List design of the queue board for a reception desk monitor rather than a wall: the same QueueTicket records as a compact table of stations with the ticket now being served, its status and priority lane in words (a polite live region), then the waiting tickets in issue order with position and lane, the waiting count by the title, finished tickets on request; idle stations and empty queues in words; numbers only, never names; default/plain/outline looks and dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "table",
+    "@medkit/queue-board",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/queue-board-list/queue-board-list.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["workflow"]
+}

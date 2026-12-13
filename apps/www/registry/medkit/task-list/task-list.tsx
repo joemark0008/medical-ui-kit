@@ -38,7 +38,8 @@ export const taskPriorityTone: Record<TaskPriority, 'critical' | 'abnormal' | nu
   routine: null,
 }
 
-const priorityClass: Record<'critical' | 'abnormal', string> = {
+/** Badge classes for the toned priorities (shared with the board design). */
+export const taskPriorityClass: Record<'critical' | 'abnormal', string> = {
   critical: 'border-medkit-critical/40 bg-medkit-critical-soft text-medkit-critical',
   abnormal: 'border-medkit-abnormal/40 bg-medkit-abnormal-soft text-medkit-abnormal',
 }
@@ -155,7 +156,7 @@ export function TaskItem({
         <Badge
           variant="outline"
           data-slot="task-priority"
-          className={cn('h-5 gap-1 px-1.5 text-[11px] font-semibold', priorityClass[tone])}
+          className={cn('h-5 gap-1 px-1.5 text-[11px] font-semibold', taskPriorityClass[tone])}
         >
           {priority === 'stat' ? <Siren aria-hidden="true" /> : null}
           {taskPriorityLabel[priority]}

@@ -1,0 +1,24 @@
+{
+  "name": "encounter-timeline-table",
+  "type": "registry:component",
+  "title": "Encounter Timeline (table)",
+  "description": "Table design of the encounter timeline: the same Encounter record as a compact ruled table for audit-heavy review. One row per event with the time, the kind (icon and word), the title with summary and tags, the clinician and location, and the record's status in words plus a \"Needs attention\" flag; grouped under a row header per day, newest or oldest first, undated events last. Kind filter, \"Show N more\" cap, selectable titles; default/plain/striped looks, dense rows, loading and empty states.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "card",
+    "skeleton",
+    "table",
+    "@medkit/encounter-timeline",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/encounter-timeline-table/encounter-timeline-table.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["clinical"]
+}

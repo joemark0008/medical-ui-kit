@@ -1,0 +1,21 @@
+{
+  "name": "allergy-list-table",
+  "type": "registry:component",
+  "title": "Allergy List (table)",
+  "description": "Table design of the allergy list for reconciliation screens: the same AllergyEntry[] as allergy-list in columns (Allergen with the note, Type, Reaction, Severity in words, Recorded/onset, Status as the verification word), sorted like the list with highest severity first and refuted last; life-threatening rows tinted, severe rows edged; Type and Recorded fold under the allergen on narrow containers; selectable rows, an actions column, explicit \"No known allergies\" / \"Allergy status not assessed\" states; default/plain/striped looks, dense and loading.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "skeleton",
+    "table",
+    "@medkit/allergy-list",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/allergy-list-table/allergy-list-table.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["patient"]
+}

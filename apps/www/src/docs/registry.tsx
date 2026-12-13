@@ -223,6 +223,42 @@ import auditLogTableDemoSource from '@/demos/audit-log-table.tsx?raw'
 import auditLogTableSource from '@registry/medkit/audit-log-table/audit-log-table.tsx?raw'
 import { presetCss } from '@/lib/preset-css'
 import { findPreset, type PresetName } from '@/lib/presets'
+import { AppointmentCardRowDemo } from '@/demos/appointment-card-row'
+import appointmentCardRowDemoSource from '@/demos/appointment-card-row.tsx?raw'
+import appointmentCardRowSource from '@registry/medkit/appointment-card-row/appointment-card-row.tsx?raw'
+import { CareTeamCardListDemo } from '@/demos/care-team-card-list'
+import careTeamCardListDemoSource from '@/demos/care-team-card-list.tsx?raw'
+import careTeamCardListSource from '@registry/medkit/care-team-card-list/care-team-card-list.tsx?raw'
+import { EmergencyContactCardListDemo } from '@/demos/emergency-contact-card-list'
+import emergencyContactCardListDemoSource from '@/demos/emergency-contact-card-list.tsx?raw'
+import emergencyContactCardListSource from '@registry/medkit/emergency-contact-card-list/emergency-contact-card-list.tsx?raw'
+import { AllergyListTableDemo } from '@/demos/allergy-list-table'
+import allergyListTableDemoSource from '@/demos/allergy-list-table.tsx?raw'
+import allergyListTableSource from '@registry/medkit/allergy-list-table/allergy-list-table.tsx?raw'
+import { ProblemListTableDemo } from '@/demos/problem-list-table'
+import problemListTableDemoSource from '@/demos/problem-list-table.tsx?raw'
+import problemListTableSource from '@registry/medkit/problem-list-table/problem-list-table.tsx?raw'
+import { OrderListTableDemo } from '@/demos/order-list-table'
+import orderListTableDemoSource from '@/demos/order-list-table.tsx?raw'
+import orderListTableSource from '@registry/medkit/order-list-table/order-list-table.tsx?raw'
+import { ImmunizationListGridDemo } from '@/demos/immunization-list-grid'
+import immunizationListGridDemoSource from '@/demos/immunization-list-grid.tsx?raw'
+import immunizationListGridSource from '@registry/medkit/immunization-list-grid/immunization-list-grid.tsx?raw'
+import { TriageBadgeScaleDemo } from '@/demos/triage-badge-scale'
+import triageBadgeScaleDemoSource from '@/demos/triage-badge-scale.tsx?raw'
+import triageBadgeScaleSource from '@registry/medkit/triage-badge-scale/triage-badge-scale.tsx?raw'
+import { EncounterTimelineTableDemo } from '@/demos/encounter-timeline-table'
+import encounterTimelineTableDemoSource from '@/demos/encounter-timeline-table.tsx?raw'
+import encounterTimelineTableSource from '@registry/medkit/encounter-timeline-table/encounter-timeline-table.tsx?raw'
+import { TaskListBoardDemo } from '@/demos/task-list-board'
+import taskListBoardDemoSource from '@/demos/task-list-board.tsx?raw'
+import taskListBoardSource from '@registry/medkit/task-list-board/task-list-board.tsx?raw'
+import { BedBoardTableDemo } from '@/demos/bed-board-table'
+import bedBoardTableDemoSource from '@/demos/bed-board-table.tsx?raw'
+import bedBoardTableSource from '@registry/medkit/bed-board-table/bed-board-table.tsx?raw'
+import { QueueBoardListDemo } from '@/demos/queue-board-list'
+import queueBoardListDemoSource from '@/demos/queue-board-list.tsx?raw'
+import queueBoardListSource from '@registry/medkit/queue-board-list/queue-board-list.tsx?raw'
 
 export interface DocsProp {
   name: string
@@ -378,6 +414,7 @@ export const docsItems: DocsItem[] = [
     name: 'allergy-list',
     exportName: 'AllergyList',
     title: 'Allergy List',
+    design: 'List',
     type: 'component',
     category: 'patient',
     description:
@@ -448,6 +485,91 @@ export const docsItems: DocsItem[] = [
         name: '...props',
         type: 'ComponentProps<Card>',
         description: 'Forwarded to the card (or the wrapper in dense mode).',
+      },
+    ],
+  },
+  {
+    name: 'allergy-list-table',
+    exportName: 'AllergyListTable',
+    title: 'Allergy List (table)',
+    type: 'component',
+    category: 'patient',
+    designOf: 'allergy-list',
+    design: 'Table',
+    description:
+      'Table design of the allergy list for reconciliation screens. The same AllergyEntry record as the list, one row per entry in the same order (highest severity first, refuted last): Allergen (with the note), Type ("Drug allergy", "Food intolerance"), Reaction, Severity in words, Recorded (onset and who recorded it, when) and Status (Confirmed, Unconfirmed, Refuted). Life-threatening rows are tinted in the critical tone and severe rows edged in the abnormal tone; refuted entries are struck through and muted. On a narrow container Type and Recorded fold under the allergen. "No known allergies" and "Allergy status not assessed" stay explicit, distinct states.',
+    dependsOn: ['skeleton', 'table', 'allergy-list', 'medkit-utils', 'medkit-theme'],
+    demo: AllergyListTableDemo,
+    demoSource: allergyListTableDemoSource,
+    source: allergyListTableSource,
+    usage: `import { AllergyListTable } from '@/components/allergy-list-table'
+
+  <AllergyListTable
+    allergies={[
+      { id: 'a1', allergen: 'Penicillin', category: 'drug', severity: 'life-threatening', reactions: ['Anaphylaxis'], verification: 'confirmed', onset: '2019-03-02' },
+      { id: 'a2', allergen: 'Lactose', category: 'food', type: 'intolerance', severity: 'mild', verification: 'unconfirmed' },
+    ]}
+    selectedId={selectedId}
+    onSelect={(entry) => setSelectedId(entry.id)}
+    renderActions={(entry) => <Button size="sm" variant="outline">Review</Button>}
+  />
+
+  // asked, nothing known
+  <AllergyListTable allergies={[]} status="none" recordedBy="Dr Reyes" />`,
+    props: [
+      {
+        name: 'allergies',
+        type: 'AllergyEntry[]',
+        description:
+          'The same record as allergy-list: allergen, category, type, severity, reactions, onset, note, verification, recordedAt, recordedBy. id is used for keys and selection.',
+        required: true,
+      },
+      {
+        name: 'status',
+        type: "'known' | 'none' | 'unknown'",
+        description:
+          'known when there are entries, otherwise unknown ("Allergy status not assessed"). none shows "No known allergies" with recordedAt/recordedBy.',
+      },
+      {
+        name: 'sort',
+        type: "'severity' | 'none'",
+        description:
+          'severity (default): highest first, refuted last, as in the list. none: input order.',
+      },
+      { name: 'selectedId', type: 'string', description: 'Row marked as selected.' },
+      {
+        name: 'onSelect',
+        type: '(entry: AllergyEntry) => void',
+        description: 'Makes rows interactive: click, Enter or Space.',
+      },
+      {
+        name: 'renderActions',
+        type: '(entry: AllergyEntry) => ReactNode',
+        description: 'Adds an Actions column; clicks and keys inside it do not select the row.',
+      },
+      { name: 'caption', type: 'ReactNode', description: 'Table caption.' },
+      {
+        name: 'recordedAt / recordedBy',
+        type: 'string | Date / string',
+        description: 'When and by whom "No known allergies" was recorded.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'striped'",
+        description:
+          'Look: framed (default), no frame for embedding, or zebra rows. Classes are exported as allergyListTableVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Smaller type, tighter cells, no note, Recorded on one line.',
+      },
+      { name: 'loading', type: 'boolean', description: 'Placeholder rows and aria-busy.' },
+      { name: 'loadingRows', type: 'number', description: 'Placeholder rows. Defaults to 4.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root; className is merged.',
       },
     ],
   },
@@ -1062,6 +1184,7 @@ const results = useSearch(query) // your server search, or matchPatients(directo
     name: 'triage-badge',
     exportName: 'TriageBadge',
     title: 'Triage Badge',
+    design: 'Badge',
     type: 'component',
     category: 'workflow',
     description:
@@ -1116,6 +1239,67 @@ const results = useSearch(query) // your server search, or matchPatients(directo
         name: '...props',
         type: "ComponentProps<'span'>",
         description: 'Forwarded to the root badge; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'triage-badge-scale',
+    exportName: 'TriageBadgeScale',
+    title: 'Triage Badge (scale)',
+    designOf: 'triage-badge',
+    design: 'Scale',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'The triage level shown on the whole five-level scale: the current segment filled in its tone with its number, the other levels muted, the word alongside. One image named "Triage level 3 of 5, Urgent" for assistive technology. ESI words by default; any five-level scale by override.',
+    dependsOn: ['triage-badge', 'medkit-utils', 'medkit-theme'],
+    demo: TriageBadgeScaleDemo,
+    demoSource: triageBadgeScaleDemoSource,
+    source: triageBadgeScaleSource,
+    usage: `import { TriageBadgeScale } from '@/components/triage-badge-scale'
+
+  <TriageBadgeScale level={3} />
+
+  // a worklist cell under an "Acuity" header
+  <TriageBadgeScale level={2} dense showLabel={false} />
+
+  // a local scale
+  <TriageBadgeScale
+    level={2}
+    variant="soft"
+    scale={{ name: 'MTS', labels: { 1: 'Immediate', 2: 'Very urgent', 4: 'Standard' } }}
+  />`,
+    props: [
+      {
+        name: 'level',
+        type: 'TriageLevel (1 | 2 | 3 | 4 | 5)',
+        description:
+          'The triage level. Words and tone come from triageLevelLabel and triageLevelStatus in medkit-utils.',
+        required: true,
+      },
+      {
+        name: 'scale',
+        type: 'TriageScale',
+        description:
+          'Local words per level and a scale name for the tooltip. Missing words fall back to ESI; the name defaults to "ESI".',
+      },
+      {
+        name: 'showLabel',
+        type: 'boolean',
+        description:
+          'Show the word after the scale. When false the accessible name still states it. Default true.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'soft' | 'outline'",
+        description:
+          'Joined segments with the current one filled (default), tinted with a coloured rule, or separate outlined steps. Classes are exported as triageBadgeScaleVariants and triageBadgeScaleSegmentVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller segments for table cells.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'span'>",
+        description: 'Forwarded to the root span (role img); className is merged.',
       },
     ],
   },
@@ -1333,6 +1517,7 @@ const results = useSearch(query) // your server search, or matchPatients(directo
     name: 'problem-list',
     exportName: 'ProblemList',
     title: 'Problem List',
+    design: 'List',
     type: 'component',
     category: 'clinical',
     description:
@@ -1430,9 +1615,101 @@ const results = useSearch(query) // your server search, or matchPatients(directo
     ],
   },
   {
+    name: 'problem-list-table',
+    exportName: 'ProblemListTable',
+    title: 'Problem List (table)',
+    type: 'component',
+    category: 'clinical',
+    designOf: 'problem-list',
+    design: 'Table',
+    description:
+      'Table design of the problem list for admission, handover and coding review. The same Problem record as the list in columns: Problem (with the severity in words, "Severe" in the abnormal tone), Code (the system and value verbatim, "ICD-10 E11.9"), Status, Onset (a date with "N ago", or free text such as "childhood") and Recorded / note. One row group per status (active, chronic, inactive, resolved) with a heading row that names and counts it; newest onset first inside a group. On a narrow container Code and Recorded / note fold under the name. "No active problems" and "Problems not assessed" stay explicit, distinct states.',
+    dependsOn: ['skeleton', 'table', 'problem-list', 'medkit-utils', 'medkit-theme'],
+    demo: ProblemListTableDemo,
+    demoSource: problemListTableDemoSource,
+    source: problemListTableSource,
+    usage: `import { ProblemListTable } from '@/components/problem-list-table'
+
+  <ProblemListTable
+    problems={[
+      { id: 'p1', name: 'Type 2 diabetes mellitus', code: { system: 'ICD-10', value: 'E11.9' }, onset: '2018-05-10', status: 'chronic', recordedBy: 'Dr Reyes' },
+      { id: 'p2', name: 'Acute kidney injury', onset: '2026-12-01', severity: 'severe', note: 'Creatinine trending down' },
+      { id: 'p3', name: 'Asthma', onset: 'childhood', status: 'chronic' },
+    ]}
+    selectedId={selectedId}
+    onSelect={(problem) => setSelectedId(problem.id)}
+  />
+
+  // assessed, nothing active
+  <ProblemListTable problems={[]} status="none" recordedBy="Dr Reyes" />`,
+    props: [
+      {
+        name: 'problems',
+        type: 'Problem[]',
+        description:
+          'The same record as problem-list, from medkit-utils: name, code { system, value }, onset (date or free text), status (active | chronic | inactive | resolved, default active), severity, recordedBy, note. id is used for keys and selection.',
+        required: true,
+      },
+      {
+        name: 'groupBy',
+        type: "'status' | 'none'",
+        description:
+          'status (default): one row group per status in problemStatusOrder, each with a heading row showing the word and the count ("Chronic (2)"). none: one list without heading rows.',
+      },
+      {
+        name: 'status',
+        type: "'known' | 'none' | 'unknown'",
+        description:
+          'known when there are problems, otherwise unknown ("Problems not assessed"). none shows "No active problems" with recordedAt/recordedBy.',
+      },
+      { name: 'selectedId', type: 'string', description: 'Row marked as selected.' },
+      {
+        name: 'onSelect',
+        type: '(problem: Problem) => void',
+        description:
+          'Makes problem rows interactive: click, Enter or Space. Heading rows never are.',
+      },
+      {
+        name: 'renderActions',
+        type: '(problem: Problem) => ReactNode',
+        description: 'Adds an Actions column; clicks and keys inside it do not select the row.',
+      },
+      { name: 'caption', type: 'ReactNode', description: 'Table caption.' },
+      {
+        name: 'recordedAt / recordedBy',
+        type: 'DateInput / string',
+        description: 'When and by whom "No active problems" was recorded.',
+      },
+      {
+        name: 'now',
+        type: 'DateInput',
+        description: 'Reference date for "N ago". Defaults to today.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'grid'",
+        description:
+          'Look: framed (default), no frame for embedding, or a shaded header with column rules. Classes are exported as problemListTableVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Smaller type, tighter cells, no note and no "N ago".',
+      },
+      { name: 'loading', type: 'boolean', description: 'Placeholder rows and aria-busy.' },
+      { name: 'loadingRows', type: 'number', description: 'Placeholder rows. Defaults to 4.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root; className is merged.',
+      },
+    ],
+  },
+  {
     name: 'immunization-list',
     exportName: 'ImmunizationList',
     title: 'Immunization List',
+    design: 'List',
     type: 'component',
     category: 'clinical',
     description:
@@ -1523,6 +1800,101 @@ const results = useSearch(query) // your server search, or matchPatients(directo
         type: 'boolean',
         description:
           'One line per row (dose label, date, status word with icon), no frame, tighter spacing.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'immunization-list-grid',
+    exportName: 'ImmunizationListGrid',
+    title: 'Immunization List (grid)',
+    designOf: 'immunization-list',
+    design: 'Grid',
+    type: 'component',
+    category: 'clinical',
+    description:
+      "The vaccination record laid out like a printed vaccination card: one row per vaccine, one column per dose plus Booster. Each cell holds the date given, or the record's own word (Due, Overdue, Refused, Contraindicated, Not given) with its date, so gaps in a series stand out. Never computes that a dose is overdue.",
+    dependsOn: [
+      'badge',
+      'button',
+      'card',
+      'skeleton',
+      'table',
+      'immunization-list',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: ImmunizationListGridDemo,
+    demoSource: immunizationListGridDemoSource,
+    source: immunizationListGridSource,
+    usage: `import { ImmunizationListGrid } from '@/components/immunization-list-grid'
+
+  <ImmunizationListGrid
+    variant="ledger"
+    title="Vaccination record"
+    immunizations={[
+      { vaccine: 'Hepatitis B', date: '2023-12-01', series: { dose: 1, of: 3 }, lot: 'HB-2311A' },
+      { vaccine: 'Hepatitis B', date: '2024-01-05', series: { dose: 2, of: 3 } },
+      { vaccine: 'MMR', status: 'overdue', dueDate: '2026-02-14', series: { dose: 2, of: 2 } },
+      { vaccine: 'Tdap', status: 'due', dueDate: '2027-01-15', doseLabel: 'Booster' },
+    ]}
+    onSelect={(dose) => openDose(dose)}
+  />`,
+    props: [
+      {
+        name: 'immunizations',
+        type: 'Immunization[] (the shared record)',
+        description:
+          'The doses. series.dose picks the column; a "Booster" doseLabel goes to the Booster column; other doses fill the first free column of their vaccine.',
+        required: true,
+      },
+      {
+        name: 'status',
+        type: "'known' | 'none' | 'unknown'",
+        description:
+          'none: "No immunizations recorded" (with recordedAt / recordedBy). unknown: "Immunization history not available". Defaults to known with entries, unknown without.',
+      },
+      {
+        name: 'minColumns',
+        type: 'number',
+        description: 'Show at least this many Dose columns (a blank card). Default 1.',
+      },
+      {
+        name: 'onSelect',
+        type: '(immunization: Immunization) => void',
+        description:
+          'When given, each dose in a cell is a button named "<vaccine>, <column>: <status>".',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Card title and the name of the region and table. Default "Immunizations".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder rows (loadingRows, default 3) and aria-busy.',
+      },
+      {
+        name: 'recordedAt / recordedBy',
+        type: 'DateInput / string',
+        description: 'When and by whom "No immunizations recorded" was recorded (status none).',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'ledger'",
+        description:
+          'Framed card with ruled rows, no frame, or every cell ruled like a printed card. Classes are exported as immunizationListGridVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Tighter cells, no frame; lot and note move to the cell tooltip.',
       },
       {
         name: '...props',
@@ -1748,6 +2120,7 @@ const flagged = results.map((r) => ({ ...r, flag: r.flag ?? flagLabResult(r.valu
     name: 'appointment-card',
     exportName: 'AppointmentCard',
     title: 'Appointment Card',
+    design: 'Card',
     type: 'component',
     category: 'workflow',
     description:
@@ -1852,9 +2225,89 @@ const flagged = results.map((r) => ({ ...r, flag: r.flag ?? flagLabResult(r.valu
     ],
   },
   {
+    name: 'appointment-card-row',
+    exportName: 'AppointmentCardRow',
+    title: 'Appointment Card (row)',
+    designOf: 'appointment-card',
+    design: 'Row',
+    type: 'component',
+    category: 'workflow',
+    description:
+      "The appointment as one ticket-like row for dense worklists: a bold time column (start, end, duration) on the left, the patient, type, modality, location, provider and reason on one line to the right that wraps on narrow containers, and the schedule's status word and actions at the end.",
+    dependsOn: [
+      'badge',
+      'skeleton',
+      'appointment-card',
+      'triage-badge',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: AppointmentCardRowDemo,
+    demoSource: appointmentCardRowDemoSource,
+    source: appointmentCardRowSource,
+    usage: `import { AppointmentCardRow } from '@/components/appointment-card-row'
+
+  {appointments.map((appointment) => (
+    <AppointmentCardRow
+      key={appointment.id}
+      appointment={appointment}
+      variant="plain"
+      timeZone="Asia/Manila"
+      onSelect={openAppointment}
+      actions={<Button variant="outline" size="sm">Check in</Button>}
+    />
+  ))}`,
+    props: [
+      {
+        name: 'appointment',
+        type: 'Appointment (the shared record)',
+        description:
+          'Start, end, status, modality, type, reason, location, provider, patient (with triageLevel) and note.',
+        required: true,
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Framed ticket with a tinted time stub, a plain ruled row, or border only.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Tighter padding and a smaller time; leaves out the reason and note.',
+      },
+      {
+        name: 'hidePatient',
+        type: 'boolean',
+        description: 'Leaves the patient out and names the row by its type.',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "IANA zone for the times. Defaults to the viewer's.",
+      },
+      {
+        name: 'onSelect',
+        type: '(appointment: Appointment) => void',
+        description: 'Makes the whole row a button (click, Enter, Space).',
+      },
+      {
+        name: 'actions',
+        type: 'ReactNode',
+        description: 'Rendered at the end of the row; clicks inside do not select the row.',
+      },
+      { name: 'loading', type: 'boolean', description: 'Show placeholder shapes.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
     name: 'encounter-timeline',
     exportName: 'EncounterTimeline',
     title: 'Encounter Timeline',
+    design: 'Timeline',
     type: 'component',
     category: 'workflow',
     description:
@@ -1953,9 +2406,115 @@ const flagged = results.map((r) => ({ ...r, flag: r.flag ?? flagLabResult(r.valu
     ],
   },
   {
+    name: 'encounter-timeline-table',
+    exportName: 'EncounterTimelineTable',
+    title: 'Encounter Timeline (table)',
+    designOf: 'encounter-timeline',
+    design: 'Table',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'The encounter history as a compact ruled table for audit-heavy review: one row per event with the time, the kind (icon and word), the title, the clinician and location and the status in words, grouped under a row header per day, newest or oldest first. The "Needs attention" flag and the statuses are the record\'s own.',
+    dependsOn: [
+      'badge',
+      'button',
+      'card',
+      'skeleton',
+      'table',
+      'encounter-timeline',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: EncounterTimelineTableDemo,
+    demoSource: encounterTimelineTableDemoSource,
+    source: encounterTimelineTableSource,
+    usage: `import { EncounterTimelineTable } from '@/components/encounter-timeline-table'
+
+  <EncounterTimelineTable
+    title="Audit trail"
+    timeZone="Asia/Manila"
+    encounters={[
+      { kind: 'visit', at: '2026-12-08T01:30:00Z', title: 'Outpatient visit · Cardiology', clinician: { name: 'Dr. A. Reyes', role: 'Cardiologist' }, status: 'completed' },
+      { kind: 'result', at: '2026-12-08T06:15:00Z', title: 'Troponin I', flagged: true },
+    ]}
+    onSelect={(encounter) => openEncounter(encounter)}
+  />
+
+  // oldest first, one tight line per event, zebra rows
+  <EncounterTimelineTable encounters={history} order="asc" variant="striped" dense max={20} />`,
+    props: [
+      {
+        name: 'encounters',
+        type: 'Encounter[] (the shared record)',
+        description:
+          'Events from medkit-utils: kind, at, title, summary, location, clinician { name, role }, status, flagged, tags.',
+        required: true,
+      },
+      {
+        name: 'order',
+        type: "'desc' | 'asc'",
+        description: 'desc (default): newest day and event first. asc: oldest first.',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "IANA zone for the day grouping and times. Defaults to the viewer's.",
+      },
+      {
+        name: 'filter',
+        type: 'EncounterKind[]',
+        description: 'Show only these kinds; omit for all.',
+      },
+      {
+        name: 'max',
+        type: 'number',
+        description: 'Show at most this many events across days behind a "Show N more" control.',
+      },
+      {
+        name: 'onSelect',
+        type: '(encounter: Encounter) => void',
+        description: 'When given, each event title is a button that reports the encounter.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Card title and the name of the region and table. Default "History".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description: 'Shown for an empty record. Default "No encounters recorded".',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder rows (loadingRows, default 3) and aria-busy.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'striped'",
+        description:
+          'Framed card, no frame, or zebra event rows. Classes are exported as encounterTimelineTableVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description:
+          'Tighter rows; summary and tags drop out (summary stays as the title tooltip).',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
     name: 'bed-board',
     exportName: 'BedBoard',
     title: 'Bed Board',
+    design: 'Grid',
     type: 'component',
     category: 'workflow',
     description:
@@ -2040,9 +2599,97 @@ const flagged = results.map((r) => ({ ...r, flag: r.flag ?? flagLabResult(r.valu
     ],
   },
   {
+    name: 'bed-board-table',
+    exportName: 'BedBoardTable',
+    title: 'Bed Board (table)',
+    designOf: 'bed-board',
+    design: 'Table',
+    type: 'component',
+    category: 'workflow',
+    description:
+      "The bed board as a table for a nurse station on desktop: one row per bed under bay row headers with each bay's counts. Bed, status as an icon and a word, the patient with sex, age and MRN, triage, length of stay, flags and note.",
+    dependsOn: [
+      'badge',
+      'button',
+      'card',
+      'skeleton',
+      'table',
+      'bed-board',
+      'triage-badge',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: BedBoardTableDemo,
+    demoSource: bedBoardTableDemoSource,
+    source: bedBoardTableSource,
+    usage: `import { BedBoardTable } from '@/components/bed-board-table'
+
+  <BedBoardTable
+    title="Ward 3 West"
+    beds={beds}
+    bays={['Bay A', 'Bay B', 'Side rooms']}
+    onSelect={(bed) => openBed(bed)}
+  />
+
+  // a full-screen station list: zebra rows, tighter
+  <BedBoardTable beds={beds} variant="striped" dense />`,
+    props: [
+      {
+        name: 'beds',
+        type: 'Bed[]',
+        description:
+          'The same records as Bed Board, from medkit-utils: label, bay, status, patient, triageLevel, admittedAt, flags, note.',
+        required: true,
+      },
+      {
+        name: 'bays',
+        type: 'readonly string[]',
+        description: 'Bay order; bays not listed follow in first-seen order.',
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description: 'Reference time for ages and lengths of stay. Fix it in tests.',
+      },
+      {
+        name: 'onSelect',
+        type: '(bed: Bed) => void',
+        description: 'When given, each bed label is a button named "Bed <label>".',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Card title and the name of the region and table. Default "Beds".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder rows (loadingTiles, default 6) and aria-busy.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'striped'",
+        description:
+          'Framed card (default), no frame, or no frame with zebra rows. Classes are exported as bedBoardTableVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Tighter rows, the patient on one line without the MRN.',
+      },
+      {
+        name: '...props',
+        type: 'ComponentProps<typeof Card>',
+        description: 'Forwarded to the root card.',
+      },
+    ],
+  },
+  {
     name: 'task-list',
     exportName: 'TaskList',
     title: 'Task List',
+    design: 'List',
     type: 'component',
     category: 'workflow',
     description:
@@ -2141,9 +2788,114 @@ const flagged = results.map((r) => ({ ...r, flag: r.flag ?? flagLabResult(r.valu
     ],
   },
   {
+    name: 'task-list-board',
+    exportName: 'TaskListBoard',
+    title: 'Task List (board)',
+    designOf: 'task-list',
+    design: 'Board',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'The task list as a board: overdue, due now and later (then done and cancelled when they hold tasks) as columns side by side, each task a small card with the title, kind, patient and bed, the priority and due time in words, the assignee and a done checkbox. Columns stack on a narrow container and scroll sideways on a wide one.',
+    dependsOn: [
+      'badge',
+      'button',
+      'card',
+      'checkbox',
+      'skeleton',
+      'task-list',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: TaskListBoardDemo,
+    demoSource: taskListBoardDemoSource,
+    source: taskListBoardSource,
+    usage: `import { TaskListBoard } from '@/components/task-list-board'
+
+  <TaskListBoard
+    tasks={tasks}
+    title="Ward 3 West · day shift"
+    onToggle={(task, done) => markTask(task, done)}
+    onSelect={(task) => openTask(task)}
+  />
+
+  // a station screen: no frame, small cards, three per column
+  <TaskListBoard tasks={tasks} variant="plain" dense max={3} />`,
+    props: [
+      {
+        name: 'tasks',
+        type: 'Task[]',
+        description:
+          'The same records as Task List, from medkit-utils: title, kind, patient, bed, due, priority, status, assignee, note, completedAt, completedBy.',
+        required: true,
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description: 'The clock the columns and due words are computed against. Fix it in tests.',
+      },
+      { name: 'timeZone', type: 'string', description: 'Time zone for the due times.' },
+      {
+        name: 'dueWindowMinutes',
+        type: 'number',
+        description: 'How far ahead a task counts as "Due now". Default 60.',
+      },
+      {
+        name: 'groupBy',
+        type: "'bucket' | 'none'",
+        description:
+          'bucket (default): one column per group; overdue, due now and later always shown. none: one "All tasks" column in input order.',
+      },
+      {
+        name: 'max',
+        type: 'number',
+        description: 'Show at most this many cards per column behind a "Show N more" control.',
+      },
+      {
+        name: 'onToggle',
+        type: '(task: Task, done: boolean) => void',
+        description:
+          'When given, each card has a checkbox labelled "Mark <title> done". Cancelled tasks are disabled.',
+      },
+      {
+        name: 'onSelect',
+        type: '(task: Task) => void',
+        description: 'When given, each title is a button that reports its task.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Card title and the accessible name of the region. Default "Tasks".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholder columns (loadingRows cards each, default 3) and aria-busy.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame, or ring only. Classes are exported as taskListBoardVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Smaller cards: title, patient and the due words only.',
+      },
+      {
+        name: '...props',
+        type: 'ComponentProps<typeof Card>',
+        description: 'Forwarded to the root card.',
+      },
+    ],
+  },
+  {
     name: 'care-team-card',
     exportName: 'CareTeamCard',
     title: 'Care Team Card',
+    design: 'Card',
     type: 'component',
     category: 'workflow',
     description:
@@ -2217,9 +2969,81 @@ const flagged = results.map((r) => ({ ...r, flag: r.flag ?? flagLabResult(r.valu
     ],
   },
   {
+    name: 'care-team-card-list',
+    exportName: 'CareTeamCardList',
+    title: 'Care Team Card (list)',
+    designOf: 'care-team-card',
+    design: 'List',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'The care team as a compact avatar list for side panels: name, role and service, Primary and On call in words, and an inline call link and page action on each row.',
+    dependsOn: ['avatar', 'button', 'skeleton', 'care-team-card', 'medkit-utils', 'medkit-theme'],
+    demo: CareTeamCardListDemo,
+    demoSource: careTeamCardListDemoSource,
+    source: careTeamCardListSource,
+    usage: `import { CareTeamCardList } from '@/components/care-team-card-list'
+
+  <CareTeamCardList
+    members={[
+      { name: 'Dr. Ana Reyes', role: 'Attending physician', specialty: 'Cardiology', primary: true, contact: { phone: '0917 555 0101' } },
+      { name: 'Jose Bautista, RN', role: 'Primary nurse', onCall: true, contact: { pager: '4471' } },
+    ]}
+    variant="plain"
+    max={4}
+    onPage={(member) => sendPage(member)}
+  />`,
+    props: [
+      {
+        name: 'members',
+        type: 'CareTeamMember[] (the shared record)',
+        description:
+          'Name, role, specialty, service, primary, onCall, contact (phone, pager), photo.',
+        required: true,
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'muted'",
+        description: 'Framed panel, a plain list, or a quiet muted band.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller avatars and tighter rows.' },
+      {
+        name: 'sort',
+        type: "'primary' | 'none'",
+        description: 'Primary members first (default), or the input order.',
+      },
+      { name: 'max', type: 'number', description: 'Show at most this many behind "Show N more".' },
+      {
+        name: 'onSelect',
+        type: '(member: CareTeamMember) => void',
+        description: 'Makes each name a button that reports the member.',
+      },
+      {
+        name: 'onPage',
+        type: '(member: CareTeamMember) => void',
+        description:
+          'Members with a pager get a Page button that reports them; without it the pager number shows as text.',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Heading. Defaults to "Care team".' },
+      {
+        name: 'actions',
+        type: 'ReactNode',
+        description: 'Rendered at the end of the heading row.',
+      },
+      { name: 'loading', type: 'boolean', description: 'Show placeholder rows.' },
+      { name: 'loadingRows', type: 'number', description: 'Placeholder rows. Default 3.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
     name: 'order-list',
     exportName: 'OrderList',
     title: 'Order List',
+    design: 'List',
     type: 'component',
     category: 'clinical',
     description:
@@ -2296,6 +3120,85 @@ const flagged = results.map((r) => ({ ...r, flag: r.flag ?? flagLabResult(r.valu
         name: '...props',
         type: "ComponentProps<'div'>",
         description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'order-list-table',
+    exportName: 'OrderListTable',
+    title: 'Order List (table)',
+    type: 'component',
+    category: 'clinical',
+    designOf: 'order-list',
+    design: 'Table',
+    description:
+      'Table design of the order list for order review on rounds, at handover and in pharmacy verification. The same Order record as the list in columns: Order (name, detail and note), Kind (with its icon), Priority as a word (STAT in the critical tone, Urgent in the abnormal tone, Routine muted), Status as a word (Active, Pending, Held with an icon, Completed, Cancelled struck through), Ordered (when and by whom) and Due. Grouped by status by default, by kind or not at all, each group under a heading row that names and counts it, STAT first. On a narrow container Kind and Ordered fold under the name.',
+    dependsOn: ['badge', 'skeleton', 'table', 'order-list', 'medkit-utils', 'medkit-theme'],
+    demo: OrderListTableDemo,
+    demoSource: orderListTableDemoSource,
+    source: orderListTableSource,
+    usage: `import { OrderListTable } from '@/components/order-list-table'
+
+  <OrderListTable
+    orders={[
+      { id: 'o1', kind: 'imaging', name: 'Chest X-ray PA', priority: 'stat', status: 'active', orderedBy: 'Dr Santos' },
+      { id: 'o2', kind: 'lab', name: 'CBC with differential', status: 'active', dueAt: '2026-12-13T06:00:00+08:00' },
+      { id: 'o3', kind: 'medication', name: 'Enoxaparin 40 mg SC', detail: 'Daily', status: 'held' },
+    ]}
+    timeZone="Asia/Manila"
+    selectedId={selectedId}
+    onSelect={(order) => setSelectedId(order.id)}
+    renderActions={(order) => <Button size="sm" variant="outline">Verify</Button>}
+  />`,
+    props: [
+      {
+        name: 'orders',
+        type: 'Order[]',
+        description:
+          'The same record as order-list, from medkit-utils: kind, name, detail, priority (routine | urgent | stat, default routine), status (active | pending | held | completed | cancelled, default pending), orderedBy, orderedAt, dueAt, note. id is used for keys and selection.',
+        required: true,
+      },
+      {
+        name: 'groupBy',
+        type: "'status' | 'kind' | 'none'",
+        description:
+          'status (default): a heading row per status in orderStatusOrder with the count ("Held (1)"). kind: one per kind. none: the input order without heading rows. STAT first inside a group.',
+      },
+      { name: 'timeZone', type: 'string', description: 'Time zone for the ordered and due times.' },
+      { name: 'selectedId', type: 'string', description: 'Row marked as selected.' },
+      {
+        name: 'onSelect',
+        type: '(order: Order) => void',
+        description: 'Makes order rows interactive: click, Enter or Space. Heading rows never are.',
+      },
+      {
+        name: 'renderActions',
+        type: '(order: Order) => ReactNode',
+        description: 'Adds an Actions column; clicks and keys inside it do not select the row.',
+      },
+      { name: 'caption', type: 'ReactNode', description: 'Table caption.' },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description: 'Shown when there are no orders. Defaults to "No orders".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'striped'",
+        description:
+          'Look: framed (default), no frame for embedding, or zebra rows. Classes are exported as orderListTableVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Smaller type, tighter cells, no detail or note, Ordered on one line.',
+      },
+      { name: 'loading', type: 'boolean', description: 'Placeholder rows and aria-busy.' },
+      { name: 'loadingRows', type: 'number', description: 'Placeholder rows. Defaults to 4.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'div'>",
+        description: 'Forwarded to the root; className is merged.',
       },
     ],
   },
@@ -4828,6 +5731,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'emergency-contact-card',
     exportName: 'EmergencyContactCard',
     title: 'Emergency Contact Card',
+    design: 'Card',
     type: 'component',
     category: 'patient',
     description:
@@ -4888,6 +5792,73 @@ import { AppSidebar } from '@/components/app-sidebar'
         name: '...props',
         type: 'ComponentProps<typeof Card>',
         description: 'Forwarded to the card.',
+      },
+    ],
+  },
+  {
+    name: 'emergency-contact-card-list',
+    exportName: 'EmergencyContactCardList',
+    title: 'Emergency Contact Card (list)',
+    designOf: 'emergency-contact-card',
+    design: 'List',
+    type: 'component',
+    category: 'patient',
+    description:
+      'The emergency contacts as one ruled row each: name and relationship, the call link prominent with the number in full, "Call first" in words on the primary, alternate phone and language under the name.',
+    dependsOn: ['button', 'skeleton', 'emergency-contact-card', 'medkit-utils', 'medkit-theme'],
+    demo: EmergencyContactCardListDemo,
+    demoSource: emergencyContactCardListDemoSource,
+    source: emergencyContactCardListSource,
+    usage: `import { EmergencyContactCardList } from '@/components/emergency-contact-card-list'
+
+  <EmergencyContactCardList
+    contacts={[
+      { name: 'Rosa Santos', relationship: 'Mother', phone: '0917 555 0133', primary: true },
+      { name: 'Pedro Santos', relationship: 'Brother', phone: '0917 555 0144' },
+    ]}
+    variant="plain"
+    dense
+  />`,
+    props: [
+      {
+        name: 'contacts',
+        type: 'EmergencyContact[] (the shared record)',
+        description:
+          'Name, relationship, phone, alternatePhone, language and primary. Email, address and note stay on the card design.',
+        required: true,
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'muted'",
+        description: 'Framed panel, a plain list, or a quiet muted band.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter rows and a smaller call button.' },
+      {
+        name: 'sort',
+        type: "'primary' | 'none'",
+        description: 'The primary contact first (default), or the input order.',
+      },
+      {
+        name: 'onSelect',
+        type: '(contact: EmergencyContact) => void',
+        description: 'Makes each name a button that reports the contact.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading. Defaults to "Emergency contacts".',
+      },
+      {
+        name: 'actions',
+        type: 'ReactNode',
+        description: 'Rendered at the end of the heading row.',
+      },
+      { name: 'loading', type: 'boolean', description: 'Show placeholder rows.' },
+      { name: 'loadingRows', type: 'number', description: 'Placeholder rows. Default 2.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
       },
     ],
   },
@@ -5779,6 +6750,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'queue-board',
     exportName: 'QueueBoard',
     title: 'Queue Board',
+    design: 'Display',
     type: 'component',
     category: 'workflow',
     description:
@@ -5818,6 +6790,72 @@ import { AppSidebar } from '@/components/app-sidebar'
         description: 'Look, from queueBoardVariants.',
       },
       { name: 'dense', type: 'boolean', description: 'Smaller numbers and tighter spacing.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'queue-board-list',
+    exportName: 'QueueBoardList',
+    title: 'Queue Board (list)',
+    designOf: 'queue-board',
+    design: 'List',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'The queue board for a reception desk monitor: a compact table of stations with the ticket now being served, its status and lane in words (announced politely), then the waiting tickets in order with their position and lane. Numbers only, never names. Takes QueueTicket records.',
+    dependsOn: ['table', 'queue-board', 'medkit-utils', 'medkit-theme'],
+    demo: QueueBoardListDemo,
+    demoSource: queueBoardListDemoSource,
+    source: queueBoardListSource,
+    usage: `import { QueueBoardList } from '@/components/queue-board-list'
+
+  <QueueBoardList
+    title="Pharmacy"
+    stations={['Window 1', 'Window 2']}
+    tickets={[
+      { id: 't1', number: 'A-041', status: 'called', station: 'Window 1' },
+      { id: 't2', number: 'S-012', status: 'in-progress', station: 'Window 2', lane: 'Senior' },
+      { id: 't3', number: 'A-042', status: 'waiting', issuedAt: '2026-12-14T09:01:00Z' },
+    ]}
+  />
+
+  // a side panel next to the desk's own work
+  <QueueBoardList tickets={tickets} variant="outline" dense showDone />`,
+    props: [
+      {
+        name: 'tickets',
+        type: 'QueueTicket[]',
+        description:
+          'The same records as Queue Board, from medkit-utils: number, status (waiting | called | in-progress | done | skipped), station, issuedAt, calledAt, lane.',
+        required: true,
+      },
+      {
+        name: 'stations',
+        type: 'string[]',
+        description:
+          'Stations to list, in order; an idle one reads "No ticket is being called". Defaults to the stations of the called tickets.',
+      },
+      {
+        name: 'showDone',
+        type: 'boolean',
+        description: 'Also list the done and skipped tickets.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading and region name. Default "Queue".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame, or border only. Classes are exported as queueBoardListVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter rows and a smaller heading.' },
       {
         name: '...props',
         type: "ComponentProps<'section'>",

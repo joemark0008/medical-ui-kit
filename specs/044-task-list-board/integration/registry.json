@@ -1,0 +1,24 @@
+{
+  "name": "task-list-board",
+  "type": "registry:component",
+  "title": "Task List (board)",
+  "description": "Board design of the task list: the same Task records, clock and actions with the groups (overdue, due now, later, done, cancelled) as columns side by side and each task as a small card with title, kind, patient and bed, priority and due time in words, assignee and a done checkbox. Columns stack on narrow containers and scroll sideways on wide ones; a per-column cap, default/plain/outline looks, dense and loading.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "card",
+    "checkbox",
+    "skeleton",
+    "@medkit/task-list",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/task-list-board/task-list-board.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["workflow"]
+}
