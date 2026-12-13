@@ -1067,6 +1067,27 @@
         }
       ],
       "categories": ["site"]
+    },
+    {
+      "name": "location-card",
+      "type": "registry:component",
+      "title": "Location Card",
+      "description": "One site of the organisation: name with the main-location word, address, directions link, phone, fax and email links, today's hours with the open state, parking, transport and accessibility notes, services as badges and an optional map embed; clickable with an actions slot; LocationList renders every site with the main one first; default/plain/outline looks, dense, horizontal layout, loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "skeleton",
+        "@medkit/opening-hours",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/location-card/location-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
     }
   ]
 }
