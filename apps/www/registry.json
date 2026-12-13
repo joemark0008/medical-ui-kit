@@ -1113,6 +1113,21 @@
         }
       ],
       "categories": ["site"]
+    },
+    {
+      "name": "insurance-list",
+      "type": "registry:component",
+      "title": "Insurance List",
+      "description": "Accepted insurers and payment options for a clinic website: insurers grouped by scheme (HMO, Government, \u2026) with plans as badges or \"All plans\", notes and links, a live search with a results line, a payment options list, a note line; default/muted/plain looks and a dense mode; \"No insurers listed\" when empty.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["badge", "input", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/insurance-list/insurance-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
     }
   ]
 }
