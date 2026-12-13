@@ -80,7 +80,7 @@ every item takes `variant` + `dense`; designs follow rule 11.
 | `dashboard-shell-split`  | shell    | Split design: list pane beside a detail pane (worklist and chart).                                | live   |
 | `stat-card`              | shell    | KPI tile: value with unit, delta with trend word, tone in words, hint; clickable.                 | live   |
 
-## Phase 5 - medical websites (later)
+## Phase 5 - medical websites (shipped 2026-12-13, spec 026)
 
 MedKit is for medical **websites** as well as clinical web applications: the public site of a
 clinic, hospital, practice, lab or pharmacy, built with the same registry. These items are
@@ -89,7 +89,7 @@ live in a `site` category, keep the same rules (`variant` + `dense`, tokens only
 npm export) and share site-level record types (`Practitioner`, `Location`, `Service`) in
 `medkit-utils`.
 
-Candidates, roughly in build order:
+All thirteen are on `staging` (spec `026-site-blocks`), each with tests, demo, docs page, npm export and changeset. The records they share live in `medkit-utils` (`SiteBrand`, `Address`, `OpeningHours`, `Location`, `Service`, `Practitioner`, `Insurer`, `Testimonial`, `FaqEntry`, `HealthArticle`, `Accreditation`, `AppointmentRequest`).
 
 | Item                  | Serves                                                                                                     |
 | --------------------- | ---------------------------------------------------------------------------------------------------------- |
