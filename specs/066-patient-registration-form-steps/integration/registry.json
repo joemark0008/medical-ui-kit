@@ -1,0 +1,24 @@
+{
+  "name": "patient-registration-form-steps",
+  "type": "registry:component",
+  "title": "Patient Registration Form (steps)",
+  "description": "Step-by-step design of the patient registration form: the same PatientRegistration, validation rules and onSubmit with one section per step (identity, contact, address, emergency contact, insurance, care, consents) under a step indicator whose current step carries aria-current=\"step\" and whose states are in words; Back and Next, each step validated before moving on with focus on the first problem and the next step's heading focused; reached steps reopen from the indicator; a review step lists the record (address as one block) with Edit per section before saving; optional record number; saving, saved and failed states in words; default/plain/outline looks and dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "button",
+    "checkbox",
+    "field",
+    "input",
+    "radio-group",
+    "@medkit/patient-registration-form",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/patient-registration-form-steps/patient-registration-form-steps.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["patient"]
+}

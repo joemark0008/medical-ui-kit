@@ -1,0 +1,26 @@
+{
+  "name": "appointment-request-steps",
+  "type": "registry:component",
+  "title": "Appointment Request (steps)",
+  "description": "Mobile-first step-by-step design of the appointment request: the same AppointmentRequest, validation rules and onSubmit in four steps, who (name, phone, optional email, new or returning), when (optional location, doctor, date not in the past, time), why (reason with a counter, optional service and note) and a review with the consent; a bar indicator whose current step carries aria-current=\"step\" and whose states are in words; Back and Next full width on a phone, each step validated before moving on with focus on the first problem; Edit per step on the review; emergency line; sending, sent and failed states in words; default/plain/outline looks and dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "button",
+    "checkbox",
+    "field",
+    "input",
+    "radio-group",
+    "select",
+    "textarea",
+    "@medkit/appointment-request",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/appointment-request-steps/appointment-request-steps.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["site"]
+}

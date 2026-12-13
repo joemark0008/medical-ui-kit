@@ -132,12 +132,20 @@ export interface AppointmentRequestProps
   maxReasonLength?: number
 }
 
-type Values = Omit<AppointmentRequestRecord, 'consent'> & { consent: boolean }
-type Errors = Partial<Record<keyof Values, string>>
+/** The form's working values: the request with consent possibly unticked. */
+export type AppointmentRequestDraft = Omit<AppointmentRequestRecord, 'consent'> & {
+  consent: boolean
+}
+export type AppointmentRequestErrors = Partial<Record<keyof AppointmentRequestDraft, string>>
+type Values = AppointmentRequestDraft
+type Errors = AppointmentRequestErrors
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-function initialValues(initial?: Partial<AppointmentRequestRecord>): Values {
+/** The empty draft with `initial` filled in. */
+export function initialAppointmentRequestDraft(
+  initial?: Partial<AppointmentRequestRecord>,
+): Values {
   return {
     name: '',
     phone: '',
@@ -156,7 +164,7 @@ function initialValues(initial?: Partial<AppointmentRequestRecord>): Values {
 }
 
 /** `YYYY-MM-DD` of `now` in local time, for the date check. */
-function dayOf(now: Date): string {
+export function appointmentRequestDay(now: Date): string {
   const pad = (n: number) => String(n).padStart(2, '0')
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
 }
@@ -173,14 +181,19 @@ export function validateAppointmentRequest(
   if (options.maxReasonLength && values.reason.length > options.maxReasonLength) {
     errors.reason = appointmentRequestError.reason
   }
-  if (values.preferredDate && options.now && values.preferredDate < dayOf(options.now)) {
+  if (
+    values.preferredDate &&
+    options.now &&
+    values.preferredDate < appointmentRequestDay(options.now)
+  ) {
     errors.preferredDate = appointmentRequestError.preferredDate
   }
   if (!values.consent) errors.consent = appointmentRequestError.consent
   return errors
 }
 
-const fieldOrder: (keyof Values)[] = [
+/** Fields that can fail validation, in the order focus visits them. */
+export const appointmentRequestFieldOrder: (keyof Values)[] = [
   'name',
   'phone',
   'email',
@@ -188,6 +201,26 @@ const fieldOrder: (keyof Values)[] = [
   'preferredDate',
   'consent',
 ]
+
+/** The submitted request of a valid draft: text trimmed, empty optional fields left out. */
+export function appointmentRequestRecord(
+  values: AppointmentRequestDraft,
+): AppointmentRequestRecord {
+  return {
+    name: values.name.trim(),
+    phone: values.phone.trim(),
+    email: values.email?.trim() || undefined,
+    patientType: values.patientType,
+    reason: values.reason.trim(),
+    serviceId: values.serviceId || undefined,
+    practitionerId: values.practitionerId || undefined,
+    locationId: values.locationId || undefined,
+    preferredDate: values.preferredDate || undefined,
+    preferredTime: values.preferredTime,
+    note: values.note?.trim() || undefined,
+    consent: true,
+  }
+}
 
 /**
  * Appointment request form for a public site: contact, new or returning, reason, optional
@@ -214,7 +247,7 @@ export function AppointmentRequestForm({
   const look: AppointmentRequestVariant = variant ?? 'default'
   const isDense = dense ?? false
   const id = useId()
-  const [values, setValues] = useState<Values>(() => initialValues(initial))
+  const [values, setValues] = useState<Values>(() => initialAppointmentRequestDraft(initial))
   const [errors, setErrors] = useState<Errors>({})
   const [status, setStatus] = useState<AppointmentRequestStatus>('idle')
   const refs = useRef<Partial<Record<keyof Values, HTMLElement | null>>>({})
@@ -230,25 +263,12 @@ export function AppointmentRequestForm({
     event.preventDefault()
     const found = validateAppointmentRequest(values, { now, maxReasonLength })
     setErrors(found)
-    const first = fieldOrder.find((key) => found[key])
+    const first = appointmentRequestFieldOrder.find((key) => found[key])
     if (first) {
       refs.current[first]?.focus()
       return
     }
-    const request: AppointmentRequestRecord = {
-      name: values.name.trim(),
-      phone: values.phone.trim(),
-      email: values.email?.trim() || undefined,
-      patientType: values.patientType,
-      reason: values.reason.trim(),
-      serviceId: values.serviceId || undefined,
-      practitionerId: values.practitionerId || undefined,
-      locationId: values.locationId || undefined,
-      preferredDate: values.preferredDate || undefined,
-      preferredTime: values.preferredTime,
-      note: values.note?.trim() || undefined,
-      consent: true,
-    }
+    const request = appointmentRequestRecord(values)
     setStatus('submitting')
     try {
       await onSubmit(request)
@@ -259,7 +279,7 @@ export function AppointmentRequestForm({
   }
 
   function reset() {
-    setValues(initialValues(initial))
+    setValues(initialAppointmentRequestDraft(initial))
     setErrors({})
     setStatus('idle')
   }
@@ -450,7 +470,7 @@ export function AppointmentRequestForm({
         {services.length + practitioners.length + locations.length > 0 ? (
           <div className={short}>
             {services.length > 0 ? (
-              <ChoiceField
+              <AppointmentRequestChoiceField
                 id={fieldId('serviceId')}
                 label={appointmentRequestLabel.service}
                 value={values.serviceId ?? ''}
@@ -459,7 +479,7 @@ export function AppointmentRequestForm({
               />
             ) : null}
             {practitioners.length > 0 ? (
-              <ChoiceField
+              <AppointmentRequestChoiceField
                 id={fieldId('practitionerId')}
                 label={appointmentRequestLabel.practitioner}
                 value={values.practitionerId ?? ''}
@@ -468,7 +488,7 @@ export function AppointmentRequestForm({
               />
             ) : null}
             {locations.length > 0 ? (
-              <ChoiceField
+              <AppointmentRequestChoiceField
                 id={fieldId('locationId')}
                 label={appointmentRequestLabel.location}
                 value={values.locationId ?? ''}
@@ -491,7 +511,7 @@ export function AppointmentRequestForm({
               id={fieldId('preferredDate')}
               name="preferredDate"
               type="date"
-              min={now ? dayOf(now) : undefined}
+              min={now ? appointmentRequestDay(now) : undefined}
               value={values.preferredDate ?? ''}
               onChange={(event) => set('preferredDate', event.target.value)}
               ref={(el) => {
@@ -501,7 +521,7 @@ export function AppointmentRequestForm({
             />
             <FieldError id={errorId('preferredDate')}>{errors.preferredDate}</FieldError>
           </Field>
-          <ChoiceField
+          <AppointmentRequestChoiceField
             id={fieldId('preferredTime')}
             label={appointmentRequestLabel.preferredTime}
             value={values.preferredTime ?? ''}
@@ -572,7 +592,7 @@ export function AppointmentRequestForm({
   )
 }
 
-interface ChoiceFieldProps {
+export interface AppointmentRequestChoiceFieldProps {
   id: string
   label: string
   value: string
@@ -583,7 +603,13 @@ interface ChoiceFieldProps {
 const NONE = '__none__'
 
 /** An optional single choice with a "No preference" entry that clears it. */
-function ChoiceField({ id, label, value, onChange, options }: ChoiceFieldProps) {
+export function AppointmentRequestChoiceField({
+  id,
+  label,
+  value,
+  onChange,
+  options,
+}: AppointmentRequestChoiceFieldProps) {
   return (
     <Field>
       <FieldLabel htmlFor={id}>

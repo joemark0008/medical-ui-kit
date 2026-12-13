@@ -143,18 +143,21 @@ export interface IntakeFormProps
   now?: Date
 }
 
-type Values = {
+/** The form's working values: every field present, text as strings, sex possibly unset. */
+export type IntakeFormDraft = {
   [K in keyof IntakeFormValues]-?: IntakeFormValues[K] extends boolean | undefined
     ? boolean
     : IntakeFormValues[K] extends PatientSex | undefined
       ? PatientSex | ''
       : string
 }
+type Values = IntakeFormDraft
 export type IntakeFormErrors = Partial<Record<keyof IntakeFormValues, string>>
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-function initialValues(initial?: Partial<IntakeFormValues>): Values {
+/** The empty draft with `initial` filled in. */
+export function initialIntakeFormDraft(initial?: Partial<IntakeFormValues>): Values {
   return {
     name: '',
     dateOfBirth: '',
@@ -186,7 +189,7 @@ function stripUndefined<T extends object>(value?: T): Partial<T> {
 }
 
 /** `YYYY-MM-DD` of `now` in local time, for the date check. */
-function dayOf(now: Date): string {
+export function intakeFormDay(now: Date): string {
   const pad = (n: number) => String(n).padStart(2, '0')
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
 }
@@ -204,7 +207,7 @@ export function validateIntakeForm(
   if (sections.includes('about')) {
     if (!values.name.trim()) errors.name = intakeFormError.name
     if (!values.dateOfBirth) errors.dateOfBirth = intakeFormError.dateOfBirth
-    else if (options.now && values.dateOfBirth > dayOf(options.now)) {
+    else if (options.now && values.dateOfBirth > intakeFormDay(options.now)) {
       errors.dateOfBirth = intakeFormError.dateOfBirthFuture
     }
   }
@@ -232,7 +235,8 @@ export function validateIntakeForm(
   return errors
 }
 
-const fieldOrder: (keyof IntakeFormValues)[] = [
+/** Fields that can fail validation, in the order focus visits them. */
+export const intakeFormFieldOrder: (keyof IntakeFormValues)[] = [
   'name',
   'dateOfBirth',
   'phone',
@@ -246,6 +250,32 @@ const fieldOrder: (keyof IntakeFormValues)[] = [
 
 function trimmed(value: string): string | undefined {
   return value.trim() || undefined
+}
+
+/** The submitted record of a valid draft: text trimmed, empty optional fields left out. */
+export function intakeFormRecord(values: IntakeFormDraft): IntakeFormValues {
+  return {
+    name: values.name.trim(),
+    dateOfBirth: values.dateOfBirth,
+    sex: values.sex || undefined,
+    phone: values.phone.trim(),
+    email: trimmed(values.email),
+    address: trimmed(values.address),
+    emergencyContactName: values.emergencyContactName.trim(),
+    emergencyContactRelationship: trimmed(values.emergencyContactRelationship),
+    emergencyContactPhone: values.emergencyContactPhone.trim(),
+    payer: trimmed(values.payer),
+    memberId: trimmed(values.memberId),
+    reasonForVisit: values.reasonForVisit.trim(),
+    allergies: values.noKnownAllergies ? undefined : trimmed(values.allergies),
+    medications: trimmed(values.medications),
+    conditions: trimmed(values.conditions),
+    noKnownAllergies: values.noKnownAllergies,
+    preferredLanguage: trimmed(values.preferredLanguage),
+    interpreterNeeded: values.interpreterNeeded,
+    consentToTreat: true,
+    privacyAcknowledged: true,
+  }
 }
 
 /**
@@ -269,7 +299,7 @@ export function IntakeForm({
   const look: IntakeFormVariant = variant ?? 'default'
   const isDense = dense ?? false
   const id = useId()
-  const [values, setValues] = useState<Values>(() => initialValues(initial))
+  const [values, setValues] = useState<Values>(() => initialIntakeFormDraft(initial))
   const [errors, setErrors] = useState<IntakeFormErrors>({})
   const [status, setStatus] = useState<IntakeFormStatus>('idle')
   const refs = useRef<Partial<Record<keyof IntakeFormValues, HTMLElement | null>>>({})
@@ -285,33 +315,12 @@ export function IntakeForm({
     event.preventDefault()
     const found = validateIntakeForm(values, { now, sections })
     setErrors(found)
-    const first = fieldOrder.find((key) => found[key])
+    const first = intakeFormFieldOrder.find((key) => found[key])
     if (first) {
       refs.current[first]?.focus()
       return
     }
-    const record: IntakeFormValues = {
-      name: values.name.trim(),
-      dateOfBirth: values.dateOfBirth,
-      sex: values.sex || undefined,
-      phone: values.phone.trim(),
-      email: trimmed(values.email),
-      address: trimmed(values.address),
-      emergencyContactName: values.emergencyContactName.trim(),
-      emergencyContactRelationship: trimmed(values.emergencyContactRelationship),
-      emergencyContactPhone: values.emergencyContactPhone.trim(),
-      payer: trimmed(values.payer),
-      memberId: trimmed(values.memberId),
-      reasonForVisit: values.reasonForVisit.trim(),
-      allergies: values.noKnownAllergies ? undefined : trimmed(values.allergies),
-      medications: trimmed(values.medications),
-      conditions: trimmed(values.conditions),
-      noKnownAllergies: values.noKnownAllergies,
-      preferredLanguage: trimmed(values.preferredLanguage),
-      interpreterNeeded: values.interpreterNeeded,
-      consentToTreat: true,
-      privacyAcknowledged: true,
-    }
+    const record = intakeFormRecord(values)
     setStatus('submitting')
     try {
       await onSubmit(record)
@@ -322,7 +331,7 @@ export function IntakeForm({
   }
 
   function reset() {
-    setValues(initialValues(initial))
+    setValues(initialIntakeFormDraft(initial))
     setErrors({})
     setStatus('idle')
   }
@@ -441,7 +450,7 @@ export function IntakeForm({
               required: true,
               type: 'date',
               autoComplete: 'bday',
-              max: now ? dayOf(now) : undefined,
+              max: now ? intakeFormDay(now) : undefined,
             })}
           </div>
           <FieldSet>

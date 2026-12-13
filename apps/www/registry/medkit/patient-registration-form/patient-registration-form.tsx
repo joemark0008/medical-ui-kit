@@ -187,7 +187,8 @@ type TextKey =
   | 'primaryClinician'
   | 'preferredLanguage'
 
-type Values = Record<TextKey, string> & {
+/** The form's working values: every field present, text as strings, choices possibly unset. */
+export type PatientRegistrationFormDraft = Record<TextKey, string> & {
   sex: PatientSex | ''
   preferredContact: ContactMethod | ''
   interpreterNeeded: boolean
@@ -195,12 +196,17 @@ type Values = Record<TextKey, string> & {
   reminderConsent: boolean
 }
 
+type Values = PatientRegistrationFormDraft
+
 export type PatientRegistrationFormField = keyof Values
 export type PatientRegistrationFormErrors = Partial<Record<PatientRegistrationFormField, string>>
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-function initialValues(initial?: Partial<PatientRegistration>): Values {
+/** The empty draft with `initial` filled in. */
+export function initialPatientRegistrationFormDraft(
+  initial?: Partial<PatientRegistration>,
+): Values {
   const { address, ...rest } = initial ?? {}
   const given = Object.fromEntries(
     Object.entries(rest).filter(([, v]) => v !== undefined),
@@ -239,7 +245,7 @@ function initialValues(initial?: Partial<PatientRegistration>): Values {
 }
 
 /** `YYYY-MM-DD` of `now` in local time, for the date check. */
-function dayOf(now: Date): string {
+export function patientRegistrationFormDay(now: Date): string {
   const pad = (n: number) => String(n).padStart(2, '0')
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
 }
@@ -258,7 +264,7 @@ export function validatePatientRegistrationForm(
     if (!values.familyName.trim()) errors.familyName = patientRegistrationFormError.familyName
     if (!values.givenName.trim()) errors.givenName = patientRegistrationFormError.givenName
     if (!values.dateOfBirth) errors.dateOfBirth = patientRegistrationFormError.dateOfBirth
-    else if (options.now && values.dateOfBirth > dayOf(options.now)) {
+    else if (options.now && values.dateOfBirth > patientRegistrationFormDay(options.now)) {
       errors.dateOfBirth = patientRegistrationFormError.dateOfBirthFuture
     }
     if (!values.sex) errors.sex = patientRegistrationFormError.sex
@@ -283,7 +289,8 @@ export function validatePatientRegistrationForm(
   return errors
 }
 
-const fieldOrder: PatientRegistrationFormField[] = [
+/** Fields that can fail validation, in the order focus visits them. */
+export const patientRegistrationFormFieldOrder: PatientRegistrationFormField[] = [
   'familyName',
   'givenName',
   'dateOfBirth',
@@ -315,6 +322,39 @@ export function addressOf(
   return { line1, city, ...rest }
 }
 
+/** The submitted record of a valid draft: text trimmed, empty optional fields left out. */
+export function patientRegistrationFormRecord(
+  values: PatientRegistrationFormDraft,
+  options: { mrnField?: boolean; sections?: PatientRegistrationSection[] } = {},
+): PatientRegistration {
+  const { mrnField = false, sections = patientRegistrationSections } = options
+  return {
+    familyName: values.familyName.trim(),
+    givenName: values.givenName.trim(),
+    middleName: trimmed(values.middleName),
+    dateOfBirth: values.dateOfBirth,
+    sex: values.sex || 'unknown',
+    mrn: mrnField ? trimmed(values.mrn) : undefined,
+    nationalId: trimmed(values.nationalId),
+    phone: values.phone.trim(),
+    email: trimmed(values.email),
+    preferredContact: values.preferredContact || undefined,
+    address: sections.includes('address') ? addressOf(values) : undefined,
+    emergencyContactName: values.emergencyContactName.trim(),
+    emergencyContactRelationship: trimmed(values.emergencyContactRelationship),
+    emergencyContactPhone: values.emergencyContactPhone.trim(),
+    payer: trimmed(values.payer),
+    memberId: trimmed(values.memberId),
+    groupNumber: trimmed(values.groupNumber),
+    policyHolderName: trimmed(values.policyHolderName),
+    primaryClinician: trimmed(values.primaryClinician),
+    preferredLanguage: trimmed(values.preferredLanguage),
+    interpreterNeeded: values.interpreterNeeded,
+    privacyAcknowledged: values.privacyAcknowledged,
+    reminderConsent: values.reminderConsent,
+  }
+}
+
 /**
  * Front-desk patient registration: identity, contact and address, emergency contact,
  * insurance, care preferences and consents. Validates on submit, moves focus to the first
@@ -337,7 +377,7 @@ export function PatientRegistrationForm({
   const look: PatientRegistrationFormVariant = variant ?? 'default'
   const isDense = dense ?? false
   const id = useId()
-  const [values, setValues] = useState<Values>(() => initialValues(initial))
+  const [values, setValues] = useState<Values>(() => initialPatientRegistrationFormDraft(initial))
   const [errors, setErrors] = useState<PatientRegistrationFormErrors>({})
   const [status, setStatus] = useState<PatientRegistrationFormStatus>('idle')
   const refs = useRef<Partial<Record<PatientRegistrationFormField, HTMLElement | null>>>({})
@@ -353,36 +393,12 @@ export function PatientRegistrationForm({
     event.preventDefault()
     const found = validatePatientRegistrationForm(values, { now, sections })
     setErrors(found)
-    const first = fieldOrder.find((key) => found[key])
+    const first = patientRegistrationFormFieldOrder.find((key) => found[key])
     if (first) {
       refs.current[first]?.focus()
       return
     }
-    const record: PatientRegistration = {
-      familyName: values.familyName.trim(),
-      givenName: values.givenName.trim(),
-      middleName: trimmed(values.middleName),
-      dateOfBirth: values.dateOfBirth,
-      sex: values.sex || 'unknown',
-      mrn: mrnField ? trimmed(values.mrn) : undefined,
-      nationalId: trimmed(values.nationalId),
-      phone: values.phone.trim(),
-      email: trimmed(values.email),
-      preferredContact: values.preferredContact || undefined,
-      address: sections.includes('address') ? addressOf(values) : undefined,
-      emergencyContactName: values.emergencyContactName.trim(),
-      emergencyContactRelationship: trimmed(values.emergencyContactRelationship),
-      emergencyContactPhone: values.emergencyContactPhone.trim(),
-      payer: trimmed(values.payer),
-      memberId: trimmed(values.memberId),
-      groupNumber: trimmed(values.groupNumber),
-      policyHolderName: trimmed(values.policyHolderName),
-      primaryClinician: trimmed(values.primaryClinician),
-      preferredLanguage: trimmed(values.preferredLanguage),
-      interpreterNeeded: values.interpreterNeeded,
-      privacyAcknowledged: values.privacyAcknowledged,
-      reminderConsent: values.reminderConsent,
-    }
+    const record = patientRegistrationFormRecord(values, { mrnField, sections })
     setStatus('submitting')
     try {
       await onSubmit(record)
@@ -393,7 +409,7 @@ export function PatientRegistrationForm({
   }
 
   function reset() {
-    setValues(initialValues(initial))
+    setValues(initialPatientRegistrationFormDraft(initial))
     setErrors({})
     setStatus('idle')
   }
@@ -523,7 +539,7 @@ export function PatientRegistrationForm({
               required: true,
               type: 'date',
               autoComplete: 'bday',
-              max: now ? dayOf(now) : undefined,
+              max: now ? patientRegistrationFormDay(now) : undefined,
             })}
           </div>
           <FieldSet data-invalid={Boolean(errors.sex)}>

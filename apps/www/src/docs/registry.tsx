@@ -313,6 +313,15 @@ import fluidBalanceChartSource from '@registry/medkit/fluid-balance-chart/fluid-
 import { VitalsChartCompactDemo } from '@/demos/vitals-chart-compact'
 import vitalsChartCompactDemoSource from '@/demos/vitals-chart-compact.tsx?raw'
 import vitalsChartCompactSource from '@registry/medkit/vitals-chart-compact/vitals-chart-compact.tsx?raw'
+import { IntakeFormStepsDemo } from '@/demos/intake-form-steps'
+import intakeFormStepsDemoSource from '@/demos/intake-form-steps.tsx?raw'
+import intakeFormStepsSource from '@registry/medkit/intake-form-steps/intake-form-steps.tsx?raw'
+import { PatientRegistrationFormStepsDemo } from '@/demos/patient-registration-form-steps'
+import patientRegistrationFormStepsDemoSource from '@/demos/patient-registration-form-steps.tsx?raw'
+import patientRegistrationFormStepsSource from '@registry/medkit/patient-registration-form-steps/patient-registration-form-steps.tsx?raw'
+import { AppointmentRequestStepsDemo } from '@/demos/appointment-request-steps'
+import appointmentRequestStepsDemoSource from '@/demos/appointment-request-steps.tsx?raw'
+import appointmentRequestStepsSource from '@registry/medkit/appointment-request-steps/appointment-request-steps.tsx?raw'
 
 export interface DocsProp {
   name: string
@@ -5412,6 +5421,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'appointment-request',
     exportName: 'AppointmentRequestForm',
     title: 'Appointment Request',
+    design: 'Single page',
     type: 'component',
     category: 'site',
     description:
@@ -5508,6 +5518,124 @@ import { AppSidebar } from '@/components/app-sidebar'
         description: 'Short fields two to a row, tighter spacing.',
       },
       { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'appointment-request-steps',
+    exportName: 'AppointmentRequestSteps',
+    title: 'Appointment Request (steps)',
+    designOf: 'appointment-request',
+    design: 'Steps',
+    type: 'component',
+    category: 'site',
+    description:
+      'The appointment request as a mobile-first wizard: who, when and why, then a review with the consent. Each step is validated before moving on (focus on the first problem); the review has Edit per step. Same AppointmentRequest, rules and onSubmit as Appointment Request.',
+    dependsOn: [
+      'button',
+      'checkbox',
+      'field',
+      'input',
+      'radio-group',
+      'select',
+      'textarea',
+      'appointment-request',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: AppointmentRequestStepsDemo,
+    demoSource: appointmentRequestStepsDemoSource,
+    source: appointmentRequestStepsSource,
+    usage: `import { AppointmentRequestSteps } from '@/components/appointment-request-steps'
+
+  <AppointmentRequestSteps
+    services={[{ id: 'fm', name: 'Family medicine' }]}
+    practitioners={[{ id: 'd1', name: 'Dr. Ana Reyes', specialties: ['Family medicine'] }]}
+    emergencyPhone="+63 900 911 0000"
+    privacyHref="/privacy"
+    now={new Date()}
+    onSubmit={async (request) => {
+      await fetch('/api/appointment-requests', { method: 'POST', body: JSON.stringify(request) })
+    }}
+  />`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(request: AppointmentRequest) => void | Promise<void>',
+        description:
+          'Called from the review step with the validated request (the same as Appointment Request). Return a promise to show the sending and sent states; a rejection shows the failure line.',
+        required: true,
+      },
+      {
+        name: 'services',
+        type: 'Service[]',
+        description: 'Offered on the Why step; omitted when empty.',
+      },
+      {
+        name: 'practitioners',
+        type: 'Practitioner[]',
+        description: 'Offered on the When step; omitted when empty.',
+      },
+      {
+        name: 'locations',
+        type: 'Location[]',
+        description: 'Offered on the When step; omitted when empty.',
+      },
+      {
+        name: 'initial',
+        type: 'Partial<AppointmentRequest>',
+        description: 'Pre-filled values (a chosen doctor from a profile page, for instance).',
+      },
+      {
+        name: 'onStepChange',
+        type: "(step: 'who' | 'when' | 'why' | 'review') => void",
+        description: 'Called with the step shown after every move.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "Request an appointment".',
+      },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Words of the send button on the review step.',
+      },
+      {
+        name: 'privacyHref',
+        type: 'string',
+        description: 'Link target of "privacy notice" in the consent.',
+      },
+      {
+        name: 'emergencyPhone',
+        type: 'string',
+        description: 'Number shown in the "For emergencies call" line.',
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description: 'Reference date: preferred dates before it are refused.',
+      },
+      {
+        name: 'maxReasonLength',
+        type: 'number',
+        description: 'Longest reason accepted. Default 500.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame, or border only. Classes are exported as appointmentRequestStepsVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Short fields two to a row and tighter spacing.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'form'>",
+        description: 'Forwarded to the root form.',
+      },
     ],
   },
   {
@@ -6947,6 +7075,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'intake-form',
     exportName: 'IntakeForm',
     title: 'Intake Form',
+    design: 'Single page',
     type: 'component',
     category: 'workflow',
     description:
@@ -7015,6 +7144,94 @@ import { AppSidebar } from '@/components/app-sidebar'
         description: 'Short fields two to a row, tighter spacing.',
       },
       { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'intake-form-steps',
+    exportName: 'IntakeFormSteps',
+    title: 'Intake Form (steps)',
+    designOf: 'intake-form',
+    design: 'Steps',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'The intake form as a wizard: one section per step under a step indicator, Back and Next with each step validated before moving on (focus on the first problem), and a review of every answer with Edit links before sending. Same IntakeFormValues, rules and onSubmit as Intake Form.',
+    dependsOn: [
+      'button',
+      'checkbox',
+      'field',
+      'input',
+      'radio-group',
+      'textarea',
+      'intake-form',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: IntakeFormStepsDemo,
+    demoSource: intakeFormStepsDemoSource,
+    source: intakeFormStepsSource,
+    usage: `import { IntakeFormSteps } from '@/components/intake-form-steps'
+
+  <IntakeFormSteps
+    privacyHref="/privacy"
+    now={new Date()}
+    onStepChange={(step) => console.log('Now on', step)}
+    onSubmit={async (values) => {
+      await fetch('/api/intake', { method: 'POST', body: JSON.stringify(values) })
+    }}
+  />`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(values: IntakeFormValues) => void | Promise<void>',
+        description:
+          'Called from the review step with the validated values (the same record as Intake Form). Return a promise to show the sending and sent states; a rejection shows the failure line.',
+        required: true,
+      },
+      { name: 'initial', type: 'Partial<IntakeFormValues>', description: 'Pre-filled values.' },
+      {
+        name: 'sections',
+        type: 'IntakeFormSection[]',
+        description:
+          'Sections asked, one per step, in this order; the review step comes last. Defaults to all six.',
+      },
+      {
+        name: 'onStepChange',
+        type: "(step: IntakeFormSection | 'review') => void",
+        description: 'Called with the step shown after every move.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "New patient intake".',
+      },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Words of the send button on the review step.',
+      },
+      { name: 'privacyHref', type: 'string', description: 'Link target of "privacy notice".' },
+      {
+        name: 'now',
+        type: 'Date',
+        description: 'Reference date: a date of birth after it is refused.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame, or border only. Classes are exported as intakeFormStepsVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Short fields two to a row and tighter spacing.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'form'>",
+        description: 'Forwarded to the root form.',
+      },
     ],
   },
   {
@@ -7118,6 +7335,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'patient-registration-form',
     exportName: 'PatientRegistrationForm',
     title: 'Patient Registration Form',
+    design: 'Single page',
     type: 'component',
     category: 'patient',
     description:
@@ -7182,6 +7400,95 @@ import { AppSidebar } from '@/components/app-sidebar'
         description: 'Short fields two to a row, tighter spacing.',
       },
       { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'patient-registration-form-steps',
+    exportName: 'PatientRegistrationFormSteps',
+    title: 'Patient Registration Form (steps)',
+    designOf: 'patient-registration-form',
+    design: 'Steps',
+    type: 'component',
+    category: 'patient',
+    description:
+      'Patient registration as a wizard: one section per step under a step indicator, Back and Next with each step validated before moving on (focus on the first problem), and a review of the record with Edit links before saving. Same PatientRegistration, rules and onSubmit as Patient Registration Form.',
+    dependsOn: [
+      'button',
+      'checkbox',
+      'field',
+      'input',
+      'radio-group',
+      'patient-registration-form',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: PatientRegistrationFormStepsDemo,
+    demoSource: patientRegistrationFormStepsDemoSource,
+    source: patientRegistrationFormStepsSource,
+    usage: `import { PatientRegistrationFormSteps } from '@/components/patient-registration-form-steps'
+
+  <PatientRegistrationFormSteps
+    mrnField
+    privacyHref="/privacy"
+    now={new Date()}
+    onSubmit={async (registration) => {
+      await fetch('/api/patients', { method: 'POST', body: JSON.stringify(registration) })
+    }}
+  />`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(values: PatientRegistration) => void | Promise<void>',
+        description:
+          'Called from the review step with the validated record (the same as Patient Registration Form). Return a promise to show the saving and saved states; a rejection shows the failure line.',
+        required: true,
+      },
+      { name: 'initial', type: 'Partial<PatientRegistration>', description: 'Pre-filled values.' },
+      {
+        name: 'sections',
+        type: 'PatientRegistrationSection[]',
+        description:
+          'Sections asked, one per step, in this order; the review step comes last. Defaults to all seven.',
+      },
+      {
+        name: 'mrnField',
+        type: 'boolean',
+        description:
+          'Adds an optional "Record number" field to Identity for registrars who assign it by hand.',
+      },
+      {
+        name: 'onStepChange',
+        type: "(step: PatientRegistrationSection | 'review') => void",
+        description: 'Called with the step shown after every move.',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Heading; defaults to "Register patient".' },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Words of the save button on the review step.',
+      },
+      { name: 'privacyHref', type: 'string', description: 'Link target of "privacy notice".' },
+      {
+        name: 'now',
+        type: 'Date',
+        description: 'Reference date: a date of birth after it is refused.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame, or border only. Classes are exported as patientRegistrationFormStepsVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Short fields two to a row and tighter spacing.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'form'>",
+        description: 'Forwarded to the root form.',
+      },
     ],
   },
   {
