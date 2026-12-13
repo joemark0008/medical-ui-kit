@@ -70,6 +70,11 @@ export default tseslint.config(
     },
   },
   {
+    // Stock shadcn files are copied, not written here: keep them as the CLI emits them.
+    files: ['apps/www/src/components/ui/**/*.tsx'],
+    rules: { 'react-hooks/set-state-in-effect': 'off' },
+  },
+  {
     files: ['**/*.{js,mjs,cjs}'],
     ...tseslint.configs.disableTypeChecked,
   },
