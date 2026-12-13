@@ -395,6 +395,27 @@
       "categories": ["patient"]
     },
     {
+      "name": "patient-card-wristband",
+      "type": "registry:component",
+      "title": "Patient Card (wristband)",
+      "description": "Wristband design of the patient card for positive identification at the bedside, in worklists and on labels: the same PatientCardPatient as a horizontal ID band, name large, MRN, date of birth with age and sex on one line, and the safety flags (code status, allergies, isolation, alerts) as coloured end segments with a heading and the value in words, from patient-card's flag rules; segments move under the identity on narrow containers; a slot for your own barcode, actions, clickable, default/plain looks, dense and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "skeleton",
+        "@medkit/patient-card",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/patient-card-wristband/patient-card-wristband.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
       "name": "patient-table",
       "type": "registry:component",
       "title": "Patient Table",

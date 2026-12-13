@@ -5,6 +5,9 @@ import { PatientBannerDemo } from '@/demos/patient-banner'
 import { PatientCardDemo } from '@/demos/patient-card'
 import patientCardDemoSource from '@/demos/patient-card?raw'
 import patientCardSource from '@registry/medkit/patient-card/patient-card.tsx?raw'
+import { PatientCardWristbandDemo } from '@/demos/patient-card-wristband'
+import patientCardWristbandDemoSource from '@/demos/patient-card-wristband.tsx?raw'
+import patientCardWristbandSource from '@registry/medkit/patient-card-wristband/patient-card-wristband.tsx?raw'
 import patientTableSource from '@registry/medkit/patient-table/patient-table.tsx?raw'
 import patientTableDemoSource from '@/demos/patient-table.tsx?raw'
 import { PatientTableDemo } from '@/demos/patient-table'
@@ -394,6 +397,7 @@ export const docsItems: DocsItem[] = [
     title: 'Patient Card',
     type: 'component',
     category: 'patient',
+    design: 'Card',
     description:
       'Compact patient summary for lists, dashboards, search results and side panels: identity, safety flags in words (allergies, code status, precautions, alerts) and a few facts. Clickable as a whole, with an actions slot.',
     dependsOn: ['avatar', 'badge', 'skeleton', 'medkit-utils', 'medkit-theme'],
@@ -459,6 +463,82 @@ export const docsItems: DocsItem[] = [
         description: 'Allergen names shown before "+N". Default 3.',
       },
       { name: 'now', type: 'Date', description: 'Reference date for the age. Defaults to today.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'patient-card-wristband',
+    exportName: 'PatientCardWristband',
+    title: 'Patient Card (wristband)',
+    type: 'component',
+    category: 'patient',
+    designOf: 'patient-card',
+    design: 'Wristband',
+    description:
+      'Wristband design of the patient card for positive identification at the bedside, in worklists and on label previews: the same PatientCardPatient record laid out like a hospital ID band. The name large, then MRN, date of birth with age, sex, and the neutral facts (Full code, No known allergies) on one line; the safety flags as coloured end segments, each with an icon, a one-word heading and the value (CODE DNR, ALLERGY Penicillin +2, ISOLATION Airborne, ALERT Falls risk), critical or abnormal in words and colour, in the same order and vocabulary as the card. On a narrow container the segments move under the identity. It draws no barcode: pass your own scannable one in barcode. Clickable as a whole with an actions slot.',
+    dependsOn: ['avatar', 'skeleton', 'patient-card', 'medkit-utils', 'medkit-theme'],
+    demo: PatientCardWristbandDemo,
+    demoSource: patientCardWristbandDemoSource,
+    source: patientCardWristbandSource,
+    usage: `import { PatientCardWristband } from '@/components/patient-card-wristband'
+
+<PatientCardWristband
+  patient={{
+    name: 'Maria Clara Santos',
+    mrn: 'MRN-00042',
+    dateOfBirth: '1990-04-12',
+    sex: 'female',
+    allergies: ['Penicillin', 'Latex'],
+    codeStatus: 'dnr',
+    precautions: ['airborne'],
+    alerts: ['Falls risk'],
+  }}
+  barcode={<YourBarcode value="MRN-00042" />}
+  actions={<Button variant="ghost" size="icon-sm" aria-label="Print label"><Printer /></Button>}
+  onSelect={(patient) => openChart(patient)}
+/>`,
+    props: [
+      {
+        name: 'patient',
+        type: 'PatientCardPatient',
+        description:
+          'The same record as patient-card: name, mrn, dateOfBirth, sex, photoUrl (shown when given), allergies, codeStatus, precautions, alerts.',
+        required: true,
+      },
+      {
+        name: 'barcode',
+        type: 'ReactNode',
+        description:
+          'Your own scannable barcode or QR code, shown beside the identity on wide bands. The band never draws one.',
+      },
+      {
+        name: 'actions',
+        type: 'ReactNode',
+        description: 'Rendered after the identity; clicks inside it do not select the band.',
+      },
+      {
+        name: 'onSelect',
+        type: '(patient) => void',
+        description: 'Makes the whole band a button (click, Enter, Space).',
+      },
+      {
+        name: 'maxAllergies',
+        type: 'number',
+        description: 'Allergen names in the allergy segment before "+N". Defaults to 3.',
+      },
+      { name: 'now', type: 'Date', description: 'Reference date for the age. Defaults to today.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain'",
+        description:
+          'Look: a framed band (default) or no frame (plain). Classes are exported as patientCardWristbandVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing and a smaller name.' },
+      { name: 'loading', type: 'boolean', description: 'Placeholder shapes; marks the band busy.' },
       {
         name: '...props',
         type: "ComponentProps<'section'>",

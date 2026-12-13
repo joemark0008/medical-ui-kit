@@ -53,6 +53,14 @@ export const codeStatusLabel: Record<PatientCardCodeStatus, string> = {
   comfort: 'Comfort care',
 }
 
+/** Short forms for tight spaces (the wristband design's segments). */
+export const precautionShortLabel: Record<PatientCardPrecaution, string> = {
+  contact: 'Contact',
+  droplet: 'Droplet',
+  airborne: 'Airborne',
+  protective: 'Protective',
+}
+
 export const precautionLabel: Record<PatientCardPrecaution, string> = {
   contact: 'Contact precautions',
   droplet: 'Droplet precautions',
@@ -100,10 +108,10 @@ export interface PatientCardProps
   maxAllergies?: number
 }
 
-type FlagTone = 'critical' | 'abnormal' | 'neutral'
+export type PatientCardFlagTone = 'critical' | 'abnormal' | 'neutral'
 
 /** Status colours from medkit-theme; every flag also carries its kind and value as text. */
-const flagTone: Record<FlagTone, string> = {
+const flagTone: Record<PatientCardFlagTone, string> = {
   critical: 'border-medkit-critical/40 bg-medkit-critical-soft text-medkit-critical',
   abnormal: 'border-medkit-abnormal/40 bg-medkit-abnormal-soft text-medkit-abnormal',
   neutral: 'text-muted-foreground',
@@ -265,26 +273,34 @@ export function PatientCard({
   )
 }
 
-interface FlagSpec {
+/** One safety flag as both designs show it. */
+export interface PatientCardFlag {
   id: string
   /** The flag's kind, read before the value by assistive technology. */
   kind: string
   /** Shown before the value when the value alone would not name the kind. */
   prefix?: string
   value: string
-  tone: FlagTone
+  /** The value in as few words as possible ("Airborne"), for tight spaces. */
+  short: string
+  tone: PatientCardFlagTone
   icon: typeof ShieldAlert
   title?: string
 }
 
-function patientFlags(patient: PatientCardPatient, maxAllergies: number): FlagSpec[] {
-  const flags: FlagSpec[] = []
+/**
+ * The patient's safety flags in display order: code status, allergies, precautions, alerts.
+ * Full code and "No known allergies" come back as `neutral`.
+ */
+export function patientFlags(patient: PatientCardPatient, maxAllergies = 3): PatientCardFlag[] {
+  const flags: PatientCardFlag[] = []
 
   if (patient.codeStatus) {
     flags.push({
       id: 'code',
       kind: 'Code status',
       value: codeStatusLabel[patient.codeStatus],
+      short: codeStatusLabel[patient.codeStatus],
       tone: patient.codeStatus === 'full' ? 'neutral' : 'critical',
       icon: HeartPulse,
     })
@@ -296,6 +312,7 @@ function patientFlags(patient: PatientCardPatient, maxAllergies: number): FlagSp
         id: 'allergies',
         kind: 'Allergies',
         value: 'No known allergies',
+        short: 'NKA',
         tone: 'neutral',
         icon: ShieldCheck,
       })
@@ -307,6 +324,7 @@ function patientFlags(patient: PatientCardPatient, maxAllergies: number): FlagSp
         kind: 'Allergies',
         prefix: 'Allergies',
         value: more > 0 ? `${shown.join(', ')} +${more}` : shown.join(', '),
+        short: more > 0 ? `${shown.join(', ')} +${more}` : shown.join(', '),
         tone: 'abnormal',
         icon: ShieldAlert,
         title: patient.allergies.join(', '),
@@ -319,6 +337,7 @@ function patientFlags(patient: PatientCardPatient, maxAllergies: number): FlagSp
       id: `precaution-${precaution}`,
       kind: 'Precautions',
       value: precautionLabel[precaution],
+      short: precautionShortLabel[precaution],
       tone: 'abnormal',
       icon: Biohazard,
     })
@@ -330,6 +349,7 @@ function patientFlags(patient: PatientCardPatient, maxAllergies: number): FlagSp
       kind: 'Alert',
       prefix: 'Alert',
       value: alert,
+      short: alert,
       tone: 'abnormal',
       icon: TriangleAlert,
       title: alert,
@@ -356,7 +376,7 @@ function Flag({
   icon: Icon,
   title,
   dense,
-}: FlagSpec & { dense: boolean }) {
+}: PatientCardFlag & { dense: boolean }) {
   // Hidden kind for assistive technology only when the visible text does not already name it.
   const hiddenKind = prefix ? undefined : kind
   return (
