@@ -113,7 +113,8 @@ export interface ConsentFormProps
   submitLabel?: ReactNode
 }
 
-type Values = {
+/** The form's working values (strings as typed); shared with the other consent-form designs. */
+export type ConsentFormDraft = {
   decision: ConsentDecision
   acknowledged: string[]
   signatureName: string
@@ -123,6 +124,7 @@ type Values = {
   signedAt: string
   note: string
 }
+type Values = ConsentFormDraft
 type ErrorKey = keyof Values | `statement.${string}`
 export type ConsentFormErrors = Partial<Record<ErrorKey, string>>
 
@@ -132,7 +134,11 @@ function dayOf(now: Date): string {
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
 }
 
-function initialValues(initial: Partial<ConsentFormValues> | undefined, now: Date): Values {
+/** The starting draft from `initial`, with the date defaulting to the day of `now`. */
+export function initialConsentFormDraft(
+  initial: Partial<ConsentFormValues> | undefined,
+  now: Date,
+): Values {
   return {
     decision: initial?.decision ?? 'consent',
     acknowledged: initial?.acknowledged ?? [],
@@ -193,7 +199,9 @@ export function ConsentForm({
   const look: ConsentFormVariant = variant ?? 'default'
   const isDense = dense ?? false
   const id = useId()
-  const [values, setValues] = useState<Values>(() => initialValues(initial, now ?? new Date()))
+  const [values, setValues] = useState<Values>(() =>
+    initialConsentFormDraft(initial, now ?? new Date()),
+  )
   const [errors, setErrors] = useState<ConsentFormErrors>({})
   const [status, setStatus] = useState<ConsentFormStatus>('idle')
   const refs = useRef<Partial<Record<ErrorKey, HTMLElement | null>>>({})
@@ -265,7 +273,7 @@ export function ConsentForm({
   }
 
   function reset() {
-    setValues(initialValues(initial, now ?? new Date()))
+    setValues(initialConsentFormDraft(initial, now ?? new Date()))
     setErrors({})
     setStatus('idle')
   }

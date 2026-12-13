@@ -337,6 +337,18 @@ import accountSetupFormSplitSource from '@registry/medkit/account-setup-form-spl
 import { TwoFactorSetupWizardDemo } from '@/demos/two-factor-setup-wizard'
 import twoFactorSetupWizardDemoSource from '@/demos/two-factor-setup-wizard.tsx?raw'
 import twoFactorSetupWizardSource from '@registry/medkit/two-factor-setup-wizard/two-factor-setup-wizard.tsx?raw'
+import { ConsentFormDocumentDemo } from '@/demos/consent-form-document'
+import consentFormDocumentDemoSource from '@/demos/consent-form-document.tsx?raw'
+import consentFormDocumentSource from '@registry/medkit/consent-form-document/consent-form-document.tsx?raw'
+import { QuestionnaireStepperDemo } from '@/demos/questionnaire-stepper'
+import questionnaireStepperDemoSource from '@/demos/questionnaire-stepper.tsx?raw'
+import questionnaireStepperSource from '@registry/medkit/questionnaire-stepper/questionnaire-stepper.tsx?raw'
+import { ReferralFormCompactDemo } from '@/demos/referral-form-compact'
+import referralFormCompactDemoSource from '@/demos/referral-form-compact.tsx?raw'
+import referralFormCompactSource from '@registry/medkit/referral-form-compact/referral-form-compact.tsx?raw'
+import { PrescriptionFormSigDemo } from '@/demos/prescription-form-sig'
+import prescriptionFormSigDemoSource from '@/demos/prescription-form-sig.tsx?raw'
+import prescriptionFormSigSource from '@registry/medkit/prescription-form-sig/prescription-form-sig.tsx?raw'
 
 export interface DocsProp {
   name: string
@@ -7253,6 +7265,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'consent-form',
     exportName: 'ConsentForm',
     title: 'Consent Form',
+    design: 'Form',
     type: 'component',
     category: 'workflow',
     description:
@@ -7343,6 +7356,108 @@ import { AppSidebar } from '@/components/app-sidebar'
         type: 'boolean',
         description: 'Signer fields two to a row, tighter spacing.',
       },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'consent-form-document',
+    exportName: 'ConsentFormDocument',
+    title: 'Consent Form (document)',
+    designOf: 'consent-form',
+    design: 'Document',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'The consent form laid out like a printed document: a title block, the procedure and clinician, the description as body text, each statement as a numbered paragraph with its own acknowledgement box, the decision, and the signature block with name and date on lines at the end. Same values, validation and onSubmit as the form design; prints without its buttons.',
+    dependsOn: [
+      'button',
+      'checkbox',
+      'field',
+      'input',
+      'radio-group',
+      'separator',
+      'textarea',
+      'consent-form',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: ConsentFormDocumentDemo,
+    demoSource: consentFormDocumentDemoSource,
+    source: consentFormDocumentSource,
+    usage: `import { ConsentFormDocument } from '@/components/consent-form-document'
+
+  <ConsentFormDocument
+    printable
+    title="Consent to procedure"
+    procedure="Removal of a skin lesion"
+    clinician="Dr. Ana Reyes"
+    description="This consent covers the procedure named above and the local anaesthetic used for it."
+    statements={[
+      { id: 'explained', text: 'The procedure, its benefits and risks have been explained to me.' },
+      { id: 'photos', text: 'Photographs may be used for teaching.', required: false },
+    ]}
+    showWitness
+    onSubmit={async (values) => {
+      await fetch('/api/consents', { method: 'POST', body: JSON.stringify(values) })
+    }}
+  />`,
+    props: [
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Document title, for instance "Consent to procedure".',
+        required: true,
+      },
+      {
+        name: 'onSubmit',
+        type: '(values: ConsentFormValues) => void | Promise<void>',
+        description:
+          'Receives the same record as ConsentForm; a promise drives the saving and saved states, a rejection the failed one.',
+        required: true,
+      },
+      {
+        name: 'statements',
+        type: 'ConsentStatement[]',
+        description:
+          'Numbered paragraphs, each with an acknowledgement box; required ones (the default) must be ticked to consent.',
+        required: true,
+      },
+      { name: 'procedure', type: 'string', description: 'Shown in the title block.' },
+      { name: 'clinician', type: 'string', description: 'Shown in the title block.' },
+      {
+        name: 'description',
+        type: 'ReactNode',
+        description: 'Body text of the document; a string becomes a paragraph.',
+      },
+      {
+        name: 'allowDecline',
+        type: 'boolean',
+        description: 'Offer "I decline" besides "I consent" (default true).',
+      },
+      { name: 'showWitness', type: 'boolean', description: 'Add a witness line.' },
+      { name: 'showInterpreter', type: 'boolean', description: 'Add an interpreter line.' },
+      { name: 'initial', type: 'Partial<ConsentFormValues>', description: 'Pre-filled values.' },
+      {
+        name: 'now',
+        type: 'Date',
+        description: 'Default of the date line; defaults to the day of rendering.',
+      },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Button text; defaults to "Sign and submit" or "Record decision".',
+      },
+      {
+        name: 'printable',
+        type: 'boolean',
+        description: 'Adds a Print button that calls window.print(); buttons hide on paper.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'outline' | 'plain'",
+        description: 'Paper sheet, border only or no frame, from consentFormDocumentVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing and smaller body text.' },
       { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
     ],
   },
@@ -8589,6 +8704,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'questionnaire',
     exportName: 'QuestionnaireForm',
     title: 'Questionnaire',
+    design: 'Form',
     type: 'component',
     category: 'clinical',
     description:
@@ -8646,9 +8762,80 @@ import { AppSidebar } from '@/components/app-sidebar'
     ],
   },
   {
+    name: 'questionnaire-stepper',
+    exportName: 'QuestionnaireStepper',
+    title: 'Questionnaire (stepper)',
+    designOf: 'questionnaire',
+    design: 'Stepper',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'The questionnaire one question at a time, for a phone or a waiting-room kiosk: large answer choices, "Question 3 of 9" with a progress bar, Back and Next, and the score out of the maximum with its band in words at the end, scored the same way as the form design. Same Questionnaire record and callbacks.',
+    dependsOn: [
+      'button',
+      'field',
+      'progress',
+      'radio-group',
+      'questionnaire',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: QuestionnaireStepperDemo,
+    demoSource: questionnaireStepperDemoSource,
+    source: questionnaireStepperSource,
+    usage: `import { QuestionnaireStepper } from '@/components/questionnaire-stepper'
+
+  <QuestionnaireStepper
+    questionnaire={checkIn}
+    onSubmit={async (response) => {
+      await fetch('/api/questionnaires', { method: 'POST', body: JSON.stringify(response) })
+    }}
+  />`,
+    props: [
+      {
+        name: 'questionnaire',
+        type: 'Questionnaire',
+        description:
+          'The questions, shared or per-question answer choices, score bands and source, from the application.',
+        required: true,
+      },
+      {
+        name: 'onSubmit',
+        type: '(response: QuestionnaireResponse) => void | Promise<void>',
+        description:
+          'Receives the answers with score and band, like QuestionnaireForm; a promise drives the sending and sent states.',
+        required: true,
+      },
+      { name: 'initial', type: 'Record<string, number>', description: 'Answers already given.' },
+      {
+        name: 'showScore',
+        type: 'boolean',
+        description: 'Show the running score and the final score with its band. Default true.',
+      },
+      { name: 'now', type: 'Date', description: 'Stamped on the response as answeredAt.' },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Text of the button on the last question; defaults to "Submit answers".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'outline' | 'plain'",
+        description: 'Card, border only or no frame, from questionnaireStepperVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Smaller choices, one column, tighter spacing.',
+      },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
     name: 'referral-form',
     exportName: 'ReferralForm',
     title: 'Referral Form',
+    design: 'Form',
     type: 'component',
     category: 'workflow',
     description:
@@ -8707,9 +8894,79 @@ import { AppSidebar } from '@/components/app-sidebar'
     ],
   },
   {
+    name: 'referral-form-compact',
+    exportName: 'ReferralFormCompact',
+    title: 'Referral Form (compact)',
+    designOf: 'referral-form',
+    design: 'Compact',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'The referral form packed for a side sheet: labels left of their inputs on wide containers and above them on narrow ones, the priority as a segmented Routine / Urgent / STAT toggle, and the send button in a footer row. Same values, validation and onSubmit as the form design.',
+    dependsOn: [
+      'button',
+      'checkbox',
+      'field',
+      'input',
+      'select',
+      'separator',
+      'textarea',
+      'toggle-group',
+      'referral-form',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: ReferralFormCompactDemo,
+    demoSource: referralFormCompactDemoSource,
+    source: referralFormCompactSource,
+    usage: `import { ReferralFormCompact } from '@/components/referral-form-compact'
+
+  <Sheet>
+    <SheetContent>
+      <ReferralFormCompact
+        specialties={['Cardiology', 'Dermatology', 'Neurology']}
+        onSubmit={async (values) => {
+          await fetch('/api/referrals', { method: 'POST', body: JSON.stringify(values) })
+        }}
+      />
+    </SheetContent>
+  </Sheet>`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(values: ReferralValues) => void | Promise<void>',
+        description:
+          'Receives the same record as ReferralForm; a promise drives the sending and sent states.',
+        required: true,
+      },
+      { name: 'initial', type: 'Partial<ReferralValues>', description: 'Pre-filled values.' },
+      {
+        name: 'specialties',
+        type: 'string[]',
+        description: 'Specialties to choose from; without them the specialty is typed.',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Heading; defaults to "Referral".' },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Button text; defaults to "Send referral".',
+      },
+      { name: 'now', type: 'Date', description: 'A see-by date before it is refused.' },
+      {
+        name: 'variant',
+        type: "'default' | 'card' | 'muted'",
+        description:
+          'No frame (for a sheet), card or muted panel, from referralFormCompactVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter rows and shorter text areas.' },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
     name: 'prescription-form',
     exportName: 'PrescriptionForm',
     title: 'Prescription Form',
+    design: 'Form',
     type: 'component',
     category: 'clinical',
     description:
@@ -8770,6 +9027,74 @@ import { AppSidebar } from '@/components/app-sidebar'
         type: 'boolean',
         description: 'Short fields two to a row, tighter spacing.',
       },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'prescription-form-sig',
+    exportName: 'PrescriptionFormSig',
+    title: 'Prescription Form (sig)',
+    designOf: 'prescription-form',
+    design: 'Sig',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'The prescription written as one sentence: "Take [1] [tablet] [by mouth] [twice daily] for [7] days, dispense [14], refills [0]", with the directions read back live in plain language. Same values, validation and onSubmit as the form design; no drug data and no interaction checks.',
+    dependsOn: [
+      'button',
+      'checkbox',
+      'field',
+      'input',
+      'select',
+      'separator',
+      'textarea',
+      'prescription-form',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: PrescriptionFormSigDemo,
+    demoSource: prescriptionFormSigDemoSource,
+    source: prescriptionFormSigSource,
+    usage: `import { PrescriptionFormSig } from '@/components/prescription-form-sig'
+
+  <PrescriptionFormSig
+    maxRefills={5}
+    onSubmit={async (values) => {
+      await fetch('/api/prescriptions', { method: 'POST', body: JSON.stringify(values) })
+    }}
+  />`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(values: PrescriptionValues) => void | Promise<void>',
+        description:
+          'Receives the same record as PrescriptionForm, the dose amount and unit joined ("1 tablet"); a promise drives the sending and sent states.',
+        required: true,
+      },
+      {
+        name: 'initial',
+        type: 'Partial<PrescriptionValues>',
+        description: 'Pre-filled values; a dose like "500 mg" splits into amount and unit.',
+      },
+      {
+        name: 'routes',
+        type: 'string[]',
+        description:
+          'Routes offered; defaults to prescriptionRoutes. Each reads in the preview through prescriptionRoutePhrase.',
+      },
+      { name: 'maxRefills', type: 'number', description: 'Highest number of refills; default 11.' },
+      { name: 'title', type: 'ReactNode', description: 'Heading; defaults to "Prescription".' },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Button text; defaults to "Sign and send".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'outline' | 'plain'",
+        description: 'Card, border only or no frame, from prescriptionFormSigVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing and smaller text.' },
       { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
     ],
   },

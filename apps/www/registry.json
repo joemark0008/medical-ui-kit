@@ -2023,6 +2023,32 @@
       "categories": ["workflow"]
     },
     {
+      "name": "consent-form-document",
+      "type": "registry:component",
+      "title": "Consent Form (document)",
+      "description": "Document design of the consent form: the same props, ConsentFormValues, validation and onSubmit as consent-form, laid out like a printed consent. A centred title block, the procedure and clinician as facts, the description as body text, each statement as a numbered paragraph with its own \"I acknowledge paragraph n\" box (optional ones marked in words), the consent-or-decline choice and a signature block at the end with the typed name and date on lines, relationship, witness, interpreter and a note. Problems named in words with focus on the first; saved and failed in words; optional Print button; buttons hidden on paper; paper/outline/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "radio-group",
+        "separator",
+        "textarea",
+        "@medkit/consent-form",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/consent-form-document/consent-form-document.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
       "name": "patient-registration-form",
       "type": "registry:component",
       "title": "Patient Registration Form",
@@ -2412,6 +2438,29 @@
       "categories": ["clinical"]
     },
     {
+      "name": "questionnaire-stepper",
+      "type": "registry:component",
+      "title": "Questionnaire (stepper)",
+      "description": "Stepper design of the questionnaire: the same Questionnaire record, initial answers, showScore and onSubmit as questionnaire, asked one question at a time for a phone or a kiosk. Title, instructions and source; \"Question 3 of 9\" with a labelled progress bar and the running score; the question as a heading that takes focus on each step; large answer choices as choice cards, two by two on wide containers; Back and Next (Enter advances), an unanswered required question stops Next with \"Choose one answer.\", optional ones can be skipped; the last step submits the same QuestionnaireResponse, and the thank-you screen shows the score out of the maximum and the band in words, scored with scoreQuestionnaire. Failed send in words; default/outline/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "field",
+        "progress",
+        "radio-group",
+        "@medkit/questionnaire",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/questionnaire-stepper/questionnaire-stepper.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
       "name": "referral-form",
       "type": "registry:component",
       "title": "Referral Form",
@@ -2437,6 +2486,33 @@
       "categories": ["workflow"]
     },
     {
+      "name": "referral-form-compact",
+      "type": "registry:component",
+      "title": "Referral Form (compact)",
+      "description": "Compact design of the referral form for a side sheet or a narrow panel: the same props, ReferralValues, validation and onSubmit as referral-form (validateReferralForm, referralFormRecord). Labels sit left of their inputs in a two-column grid on wide containers and above them on narrow ones; specialty as a select or text, clinician or clinic, the priority as a segmented Routine / Urgent / STAT toggle group in words that always keeps one chosen, see-by date, reason, clinical summary and question, and the patient-informed confirmation; the base messages in words with focus on the first problem, sending and failed states, send button in a footer row. Default (no frame), card and muted looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "select",
+        "separator",
+        "textarea",
+        "toggle-group",
+        "@medkit/referral-form",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/referral-form-compact/referral-form-compact.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
       "name": "prescription-form",
       "type": "registry:component",
       "title": "Prescription Form",
@@ -2455,6 +2531,32 @@
       "files": [
         {
           "path": "registry/medkit/prescription-form/prescription-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "prescription-form-sig",
+      "type": "registry:component",
+      "title": "Prescription Form (sig)",
+      "description": "Sig-builder design of the prescription form: the same props, PrescriptionValues, validation and onSubmit as prescription-form (validatePrescriptionForm, prescriptionFormRecord). The medication on its own line, then the directions as one sentence of inline blanks, \"Take [1] [tablet] [by mouth] [twice daily] [as needed] for [7] days, dispense [14], refills [0]\", each blank labelled for screen readers, the dose amount and unit joined into one dose string; the directions read back live in plain language (prescriptionPlainSig, route phrases editable); instructions, indication and generic substitution below. Base messages in words with focus on the first problem, sending and failed states. No drug data, no interaction checks. Default/outline/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "select",
+        "separator",
+        "textarea",
+        "@medkit/prescription-form",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/prescription-form-sig/prescription-form-sig.tsx",
           "type": "registry:component"
         }
       ],
