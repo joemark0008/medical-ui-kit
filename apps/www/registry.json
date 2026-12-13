@@ -962,6 +962,21 @@
         }
       ],
       "categories": ["site"]
+    },
+    {
+      "name": "clinic-hero",
+      "type": "registry:component",
+      "title": "Clinic Hero",
+      "description": "The landing section of a clinic site: eyebrow, headline (h1, or h2 with headingLevel), supporting copy, primary and secondary call-to-action links, facts as a description list, an image or any media, a trust line of accreditations as logos or names, start or centre alignment; default/muted/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["button", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/clinic-hero/clinic-hero.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
     }
   ]
 }
