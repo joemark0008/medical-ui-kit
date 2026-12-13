@@ -1316,6 +1316,30 @@
         }
       ],
       "categories": ["workflow"]
+    },
+    {
+      "name": "consent-form",
+      "type": "registry:component",
+      "title": "Consent Form",
+      "description": "Consent form: title, procedure and clinician, a description of what the consent covers in the application's words, statements to acknowledge as checkboxes, a consent-or-decline choice, and a typed signature with the date, relationship to the patient, optional witness and interpreter and a note; required statements must be ticked to consent while declining needs only the signature and changes the button to Record decision; validates on submit, marks problems with messages and moves focus to the first, disables the button while saving and reports recorded (with a way to start again) or failed in words; default/plain/outline looks, dense two-column signer fields.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "radio-group",
+        "textarea",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/consent-form/consent-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
     }
   ]
 }
