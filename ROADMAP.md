@@ -121,6 +121,13 @@ All thirteen are on `staging` (spec `026-site-blocks`), each with tests, demo, d
 | `health-article-card` | Article teaser for health information pages: title, summary, author, reviewed-by and date, reading time    |
 | `site-footer`         | Footer: contact, hours summary, legal links (privacy, accessibility, notice of privacy practices), socials |
 
+## Starters (shipped 2026-12-13, spec 029)
+
+Four standalone starter apps in `templates/` (`clinic-dashboard`, `hospital-webapp`,
+`clinic-site`, `hospital-site`), kept in step with the registry by `scripts/sync-templates.mjs`.
+Possible follow-ups, unscheduled: live demo deployments, a `create-medkit` CLI, prerendering for
+the sites.
+
 ## Rules of the queue
 
 - One item per commit on `staging`, gates green (`lint`, `format:check`, `typecheck`, `test`,

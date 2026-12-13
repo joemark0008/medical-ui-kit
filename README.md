@@ -136,6 +136,22 @@ See [ROADMAP.md](ROADMAP.md). Phase 2 (the clinical core) is live. Phase 3, in o
 Phase 5 adds building blocks for medical **websites** (clinic headers, heroes, services, doctor
 directories, opening hours, locations, appointment requests), not only web applications.
 
+## Starters
+
+Four complete apps to copy and make your own, in [`templates/`](templates/): `clinic-dashboard`
+(outpatient web app), `hospital-webapp` (inpatient web app), `clinic-site` (practice website)
+and `hospital-site` (hospital website). Each is a standalone Vite + React + TanStack Router
+project with every page wired to fictional data and the MedKit component code inside
+`src/components`. Copy one and run it:
+
+```sh
+npx degit joemark0008/medical-ui-kit/templates/clinic-dashboard my-app
+cd my-app && npm install && npm run dev
+```
+
+`npm run templates:sync` keeps the copied components identical to the registry sources; CI
+fails when they drift. Details: https://medical-ui-kit.joemarkgimeno.com/docs/starters
+
 ## Develop
 
 Requires Node 22 (or Docker). From the repository root:
