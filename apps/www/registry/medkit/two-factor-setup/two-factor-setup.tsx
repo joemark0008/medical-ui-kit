@@ -78,7 +78,7 @@ const stepLabel: Record<Exclude<TwoFactorSetupStep, 'done'>, string> = {
   recovery: twoFactorSetupLabel.stepRecovery,
 }
 
-export interface TwoFactorSetupProps
+export interface TwoFactorSetupFormProps
   extends
     Omit<ComponentProps<'section'>, 'title' | 'onCopy'>,
     VariantProps<typeof twoFactorSetupVariants> {
@@ -110,7 +110,7 @@ async function copyText(text: string, onCopy?: (text: string) => void): Promise<
  * and the key for manual entry, with copy), verify a code from the app, and save the
  * recovery codes, shown once, with copy and download. The application generates every value.
  */
-export function TwoFactorSetup({
+export function TwoFactorSetupForm({
   setup,
   onVerify,
   onDone,
@@ -121,7 +121,7 @@ export function TwoFactorSetup({
   dense,
   className,
   ...props
-}: TwoFactorSetupProps) {
+}: TwoFactorSetupFormProps) {
   const look: TwoFactorSetupVariant = variant ?? 'default'
   const isDense = dense ?? false
   const id = useId()

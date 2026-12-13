@@ -9,7 +9,13 @@
   "title": "OTP Form",
   "description": "Verification code form on the shadcn input-otp primitive: one slot per digit (6 by default), the masked destination of the code (\"m•••@example.com\", \"••• 1234\"), auto-submit on the last digit or a Verify button, a resend button that counts down before it is enabled and restarts after each resend, \"Use another method\" link, and the incomplete, wrong-code (code cleared, focus back), resent and verified states in words; default/plain/outline looks, dense size.",
   "dependencies": ["class-variance-authority", "input-otp"],
-  "registryDependencies": ["button", "field", "input-otp", "@medkit/medkit-utils", "@medkit/medkit-theme"],
+  "registryDependencies": [
+    "button",
+    "field",
+    "input-otp",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
   "files": [
     {
       "path": "registry/medkit/otp-form/otp-form.tsx",

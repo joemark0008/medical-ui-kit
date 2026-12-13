@@ -35,7 +35,7 @@ import twoFactorSetupSource from '@registry/medkit/two-factor-setup/two-factor-s
 
   {
     name: 'two-factor-setup',
-    exportName: 'TwoFactorSetup',
+    exportName: 'TwoFactorSetupForm',
     title: 'Two-Factor Setup',
     type: 'component',
     category: 'account',
@@ -45,9 +45,9 @@ import twoFactorSetupSource from '@registry/medkit/two-factor-setup/two-factor-s
     demo: TwoFactorSetupDemo,
     demoSource: twoFactorSetupDemoSource,
     source: twoFactorSetupSource,
-    usage: `import { TwoFactorSetup } from '@/components/two-factor-setup'
+    usage: `import { TwoFactorSetupForm } from '@/components/two-factor-setup'
 
-<TwoFactorSetup
+<TwoFactorSetupForm
   setup={{
     secret: enrolment.secret,
     qrCodeUrl: enrolment.qrCodeDataUrl,

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import {
-  TwoFactorSetup,
+  TwoFactorSetupForm,
   type TwoFactorSetupVariant,
 } from '@registry/medkit/two-factor-setup/two-factor-setup'
 import { Button } from '@/components/ui/button'
@@ -75,7 +75,13 @@ export function TwoFactorSetupDemo() {
         <span className="text-muted-foreground text-sm">The code is 123456.</span>
       </div>
       <div className="max-w-xl">
-        <TwoFactorSetup key={run} variant={variant} dense={dense} setup={setup} onVerify={verify} />
+        <TwoFactorSetupForm
+          key={run}
+          variant={variant}
+          dense={dense}
+          setup={setup}
+          onVerify={verify}
+        />
       </div>
     </div>
   )

@@ -1,7 +1,7 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { vi } from 'vitest'
-import { TwoFactorSetup, twoFactorSetupVariants } from './two-factor-setup'
+import { TwoFactorSetupForm, twoFactorSetupVariants } from './two-factor-setup'
 
 // input-otp tracks the caret with document.elementFromPoint, which jsdom lacks.
 beforeAll(() => {
@@ -16,9 +16,9 @@ const setup = {
   recoveryCodes: ['a1b2-c3d4', 'e5f6-g7h8', 'i9j0-k1l2', 'm3n4-o5p6'],
 }
 
-describe('TwoFactorSetup', () => {
+describe('TwoFactorSetupForm', () => {
   it('is a region with ordered steps, the QR code, the account and the key', () => {
-    render(<TwoFactorSetup setup={setup} onVerify={() => {}} />)
+    render(<TwoFactorSetupForm setup={setup} onVerify={() => {}} />)
     const region = screen.getByRole('region', { name: 'Turn on two-step sign-in' })
     expect(region).toHaveAttribute('data-slot', 'two-factor-setup')
     const steps = within(screen.getByRole('list', { name: 'Steps' })).getAllByRole('listitem')
@@ -41,7 +41,7 @@ describe('TwoFactorSetup', () => {
     // userEvent installs a clipboard stub on navigator; watch it.
     const writeText = vi.spyOn(navigator.clipboard, 'writeText')
     const onVerify = vi.fn(() => Promise.resolve())
-    render(<TwoFactorSetup setup={{ ...setup, qrCodeUrl: undefined }} onVerify={onVerify} />)
+    render(<TwoFactorSetupForm setup={{ ...setup, qrCodeUrl: undefined }} onVerify={onVerify} />)
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Copy key' }))
     expect(writeText).toHaveBeenCalledWith('JBSW Y3DP EHPK 3PXP')
@@ -60,7 +60,7 @@ describe('TwoFactorSetup', () => {
   it('says a wrong code is wrong and clears it', async () => {
     const user = userEvent.setup({ delay: null })
     const onVerify = vi.fn(() => Promise.reject(new Error('wrong')))
-    render(<TwoFactorSetup setup={setup} onVerify={onVerify} codeLength={4} />)
+    render(<TwoFactorSetupForm setup={setup} onVerify={onVerify} codeLength={4} />)
     await user.click(screen.getByRole('button', { name: 'Continue' }))
     await user.type(screen.getByLabelText('Code from the app'), '0000')
     await user.click(screen.getByRole('button', { name: 'Verify' }))
@@ -77,7 +77,7 @@ describe('TwoFactorSetup', () => {
     const onDone = vi.fn()
     vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('blocked'))
     render(
-      <TwoFactorSetup
+      <TwoFactorSetupForm
         setup={setup}
         onVerify={() => {}}
         onCopy={onCopy}
@@ -112,7 +112,7 @@ describe('TwoFactorSetup', () => {
   }, 15000)
 
   it('takes the looks and density', () => {
-    render(<TwoFactorSetup setup={setup} onVerify={() => {}} variant="plain" dense />)
+    render(<TwoFactorSetupForm setup={setup} onVerify={() => {}} variant="plain" dense />)
     const region = screen.getByRole('region')
     expect(region).toHaveAttribute('data-variant', 'plain')
     expect(region).toHaveAttribute('data-dense', 'true')
