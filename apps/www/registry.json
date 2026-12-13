@@ -1443,6 +1443,27 @@
         }
       ],
       "categories": ["account"]
+    },
+    {
+      "name": "forgot-password-form",
+      "type": "registry:component",
+      "title": "Forgot Password Form",
+      "description": "Forgot-password form: an email field validated on submit with focus back to it, a busy state while sending, then a neutral sent state (\"If an account exists for that address, we sent a link\") that never says whether the account exists, with a way to use a different address; failure in words and a \"Back to sign in\" link; default/plain/outline looks, dense spacing.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/forgot-password-form/forgot-password-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
     }
   ]
 }

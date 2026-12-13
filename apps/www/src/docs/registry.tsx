@@ -170,6 +170,9 @@ import loginFormSource from '@registry/medkit/login-form/login-form.tsx?raw'
 import { LoginFormSplitDemo } from '@/demos/login-form-split'
 import loginFormSplitDemoSource from '@/demos/login-form-split.tsx?raw'
 import loginFormSplitSource from '@registry/medkit/login-form-split/login-form-split.tsx?raw'
+import { ForgotPasswordFormDemo } from '@/demos/forgot-password-form'
+import forgotPasswordFormDemoSource from '@/demos/forgot-password-form.tsx?raw'
+import forgotPasswordFormSource from '@registry/medkit/forgot-password-form/forgot-password-form.tsx?raw'
 import { presetCss } from '@/lib/preset-css'
 import { findPreset, type PresetName } from '@/lib/presets'
 
@@ -4754,6 +4757,63 @@ import { AppSidebar } from '@/components/app-sidebar'
       },
       { name: 'dense', type: 'boolean', description: 'Less padding and a smaller tagline.' },
       { name: '...props', type: "ComponentProps<'div'>", description: 'Forwarded to the root.' },
+    ],
+  },
+  {
+    name: 'forgot-password-form',
+    exportName: 'ForgotPasswordForm',
+    title: 'Forgot Password Form',
+    type: 'component',
+    category: 'account',
+    description:
+      'Forgot-password form: email in, a neutral "if an account exists we sent a link" out that never reveals whether the account exists, a way to try another address, failure in words and a back-to-sign-in link.',
+    dependsOn: ['button', 'field', 'input', 'medkit-utils', 'medkit-theme'],
+    demo: ForgotPasswordFormDemo,
+    demoSource: forgotPasswordFormDemoSource,
+    source: forgotPasswordFormSource,
+    usage: `import { ForgotPasswordForm } from '@/components/forgot-password-form'
+
+<ForgotPasswordForm
+  hrefs={{ signIn: '/sign-in' }}
+  onSubmit={(email) => fetch('/api/auth/forgot', { method: 'POST', body: JSON.stringify({ email }) })}
+/>`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(email: string) => void | Promise<void>',
+        description:
+          'Receives the email; a promise drives the sending and sent states, a rejection the failed one.',
+        required: true,
+      },
+      { name: 'brand', type: 'AppBrand', description: 'Icon and name at the top.' },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "Reset your password".',
+      },
+      {
+        name: 'intro',
+        type: 'ReactNode | null',
+        description: 'Line under the title; null hides it.',
+      },
+      { name: 'initial', type: '{ email?: string }', description: 'Pre-filled email.' },
+      {
+        name: 'hrefs',
+        type: '{ signIn?: string }',
+        description: 'Target of "Back to sign in"; hidden when absent.',
+      },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Button text; defaults to "Send reset link".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from forgotPasswordFormVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing.' },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
     ],
   },
 ]
