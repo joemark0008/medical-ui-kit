@@ -67,6 +67,41 @@ describe('StatCard', () => {
     }
   })
 
+  it('draws a meter against capacity, with the capacity in words', () => {
+    render(<StatCard stat={{ label: 'Patients on the ward', value: 24, unit: 'beds', max: 28 }} />)
+    const meter = screen.getByRole('meter', { name: 'Patients on the ward' })
+    expect(meter).toHaveAttribute('aria-valuenow', '24')
+    expect(meter).toHaveAttribute('aria-valuemax', '28')
+    expect(meter).toHaveAttribute('aria-valuetext', '24 of 28 beds')
+    expect(screen.getByText('of 28 beds')).toBeInTheDocument()
+  })
+
+  it('marks the target on the meter in words and in the tone colour', () => {
+    render(
+      <StatCard
+        stat={{ label: 'Mean ED wait', value: 42, unit: 'min', target: 30, tone: 'critical' }}
+      />,
+    )
+    const meter = screen.getByRole('meter', { name: 'Mean ED wait' })
+    expect(meter).toHaveAttribute('aria-valuetext', '42 min; target 30 min')
+    expect(screen.getByText('Target 30 min')).toBeInTheDocument()
+    expect(meter.firstElementChild).toHaveClass('bg-medkit-critical')
+    expect(screen.getByRole('region', { name: 'Mean ED wait' }).className).toContain(
+      'inset_0_2px_0_var(--color-medkit-critical)',
+    )
+  })
+
+  it('draws no meter for a text value or without capacity and target', () => {
+    render(
+      <>
+        <StatCard stat={wait} />
+        <StatCard stat={{ ...results, target: 2000 }} />
+        <StatCard stat={{ ...results, label: 'Other' }} />
+      </>,
+    )
+    expect(screen.getAllByRole('meter')).toHaveLength(1)
+  })
+
   it('is a button with onSelect, operable by keyboard', async () => {
     const user = userEvent.setup()
     const onSelect = vi.fn()

@@ -90,6 +90,9 @@ import dashboardShellSplitSource from '@registry/medkit/dashboard-shell-split/da
 import { StatCardDemo } from '@/demos/stat-card'
 import statCardDemoSource from '@/demos/stat-card.tsx?raw'
 import statCardSource from '@registry/medkit/stat-card/stat-card.tsx?raw'
+import { StatCardStripDemo } from '@/demos/stat-card-strip'
+import statCardStripDemoSource from '@/demos/stat-card-strip.tsx?raw'
+import statCardStripSource from '@registry/medkit/stat-card-strip/stat-card-strip.tsx?raw'
 import { ThemeTealDemo } from '@/demos/theme-teal'
 import themeTealDemoSource from '@/demos/theme-teal.tsx?raw'
 import { ThemeNavyDemo } from '@/demos/theme-navy'
@@ -767,7 +770,7 @@ const results = useSearch(query) // your server search, or matchPatients(directo
     category: 'clinical',
     design: 'Tiles',
     description:
-      'Latest vital signs as a ruled chart: value, unit, change from the previous reading, a reference-range bar with the normal band, sparkline, and a Normal/Low/High/Critical word against overridable ranges.',
+      'Latest vital signs as a ruled chart: value, unit, change from the previous reading, a reference-range bar with the normal band and its limits printed under it (Sys/Dia bars for blood pressure), sparkline, and a Normal/Low/High/Critical word against overridable ranges.',
     dependsOn: ['card', 'skeleton', 'medkit-utils', 'medkit-theme'],
     demo: VitalsCardDemo,
     demoSource: vitalsCardDemoSource,
@@ -839,7 +842,7 @@ const results = useSearch(query) // your server search, or matchPatients(directo
     designOf: 'vitals-card',
     design: 'List',
     description:
-      'List design of the vitals card for patient sidebars, chart side panels and handover lists: the same VitalReading[] as the tile card, one compact row per vital. Each row shows the label and the time taken, the value with its unit, a reference-range bar with the normal band (two stacked bars for blood pressure), the signed change, a sparkline when history is given, and the status as a word (Normal, Low, High, Critical low/high) from the same assessment and overridable ranges as vitals-card, so both designs always agree. Out-of-range rows get an edge in the status tone and critical rows a soft critical surface; the word carries the meaning. On a narrow container a row wraps into three short lines. Same props as VitalsCard, so the designs swap by name.',
+      'List design of the vitals card for patient sidebars, chart side panels and handover lists: the same VitalReading[] as the tile card, one compact row per vital. Each row shows the label and the time taken, the value with its unit, a reference-range bar with the normal band and its limits printed under it (Sys and Dia bars for blood pressure), the signed change, a sparkline when history is given, and the status as a word (Normal, Low, High, Critical low/high) from the same assessment and overridable ranges as vitals-card, so both designs always agree. Out-of-range rows get an edge in the status tone and critical rows a soft critical surface; the word carries the meaning. On a narrow container a row wraps into three short lines. Same props as VitalsCard, so the designs swap by name.',
     dependsOn: ['card', 'skeleton', 'vitals-card', 'medkit-utils', 'medkit-theme'],
     demo: VitalsCardListDemo,
     demoSource: vitalsCardListDemoSource,
@@ -2760,34 +2763,29 @@ import { AppSidebar } from '@/components/app-sidebar'
     title: 'Stat Card',
     type: 'component',
     category: 'shell',
+    design: 'Tile',
     description:
-      'One KPI figure for a dashboard tile: label, value with unit, the change since a reference with a trend icon and word, a tone in words when the figure needs attention, and a hint. The whole tile is a button when onSelect is given.',
-    dependsOn: ['card', 'badge', 'skeleton', 'medkit-utils', 'medkit-theme'],
+      'One KPI figure for a dashboard tile, read against what it should be: the label and the tone as a word (Normal, Attention, Critical) on top, the figure large with its unit, the change as a chip with a trend icon and its period, and a meter that fills to the value against a capacity (24 of 28 beds) or marks a target (42 min against 30) with both in words underneath, and a hint. Tiles that need attention get a rule along the top edge in the tone colour. The whole tile is a button when onSelect is given.',
+    dependsOn: ['card', 'skeleton', 'medkit-utils', 'medkit-theme'],
     demo: StatCardDemo,
     demoSource: statCardDemoSource,
     source: statCardSource,
     usage: `import { StatCard } from '@/components/stat-card'
 
-<StatCard
-  stat={{
-    label: 'Beds free',
-    value: 4,
-    delta: -2,
-    deltaLabel: 'since 08:00',
-    tone: 'abnormal',
-    hint: 'Of 28',
-  }}
-  onSelect={() => navigate('/beds')}
-/>
+// against a capacity: the meter fills to 24 of 28
+<StatCard stat={{ label: 'Patients on the ward', value: 24, unit: 'beds', max: 28, delta: 2, deltaLabel: 'since 08:00' }} />
 
-// a string value, and "down" as the good direction
-<StatCard stat={{ label: 'Mean ED wait', value: '42 min', delta: -6, deltaLabel: 'vs last week', tone: 'normal' }} />`,
+// against a target: a tick and "Target 30 min" on the meter
+<StatCard
+  stat={{ label: 'Mean ED wait', value: 42, unit: 'min', target: 30, delta: 6, deltaLabel: 'vs last week', tone: 'critical' }}
+  onSelect={() => navigate('/ed')}
+/>`,
     props: [
       {
         name: 'stat',
         type: 'Stat',
         description:
-          'label, value (number or string), unit, delta, deltaLabel, trend, tone (neutral | normal | abnormal | critical), hint.',
+          'label, value (number or string), unit, delta, deltaLabel, trend, tone (neutral | normal | abnormal | critical), hint, max (capacity: draws a meter from 0 to max) and target (a labelled tick on the meter). The meter needs a numeric value.',
         required: true,
       },
       {
@@ -2802,6 +2800,80 @@ import { AppSidebar } from '@/components/app-sidebar'
         description: 'Look, from statCardVariants.',
       },
       { name: 'dense', type: 'boolean', description: 'Tighter padding and a smaller figure.' },
+      {
+        name: '...props',
+        type: 'ComponentProps<typeof Card>',
+        description: 'Forwarded to the root card.',
+      },
+    ],
+  },
+  {
+    name: 'stat-card-strip',
+    exportName: 'StatCardStrip',
+    title: 'Stat Card (strip)',
+    type: 'component',
+    category: 'shell',
+    designOf: 'stat-card',
+    design: 'Strip',
+    description:
+      "Strip design of the stat card for the top of ward and ED dashboards: several Stat figures in one card divided by hairline rules instead of separate tiles. One row on wide containers, three columns from medium, two on narrow ones. Each cell has the tile's content, built from the same parts: label and tone word, the figure, the change chip, the meter against capacity or target, and the hint. Cells can be selected (the label is a button covering the cell) and the selected one is marked.",
+    dependsOn: ['card', 'skeleton', 'stat-card', 'medkit-utils', 'medkit-theme'],
+    demo: StatCardStripDemo,
+    demoSource: statCardStripDemoSource,
+    source: statCardStripSource,
+    usage: `import { StatCardStrip } from '@/components/stat-card-strip'
+
+<StatCardStrip
+  title="Ward 4B"
+  stats={[
+    { id: 'census', label: 'Patients on the ward', value: 24, unit: 'beds', max: 28, delta: 2, deltaLabel: 'since 08:00' },
+    { id: 'free', label: 'Beds free', value: 4, delta: -2, tone: 'abnormal' },
+    { id: 'wait', label: 'Mean ED wait', value: 42, unit: 'min', target: 30, tone: 'critical' },
+  ]}
+  selectedId={selectedId}
+  onSelect={(stat) => setSelectedId(stat.id)}
+/>`,
+    props: [
+      {
+        name: 'stats',
+        type: 'Stat[]',
+        description: 'Figures, the same record as stat-card. Input order is kept.',
+        required: true,
+      },
+      { name: 'title', type: 'ReactNode', description: 'Optional heading above the cells.' },
+      {
+        name: 'label',
+        type: 'string',
+        description: 'Accessible name of the list. Defaults to "Key figures".',
+      },
+      {
+        name: 'onSelect',
+        type: '(stat) => void',
+        description: 'Makes cells selectable: the label becomes a button that covers the cell.',
+      },
+      {
+        name: 'selectedId',
+        type: 'string',
+        description: 'Cell marked as current, matched on id (or label when there is no id).',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain'",
+        description:
+          'Look: a framed card (default) or no card chrome (plain). Classes are exported as statCardStripVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter cells and a smaller figure.' },
+      { name: 'loading', type: 'boolean', description: 'Placeholder cells; marks the strip busy.' },
+      {
+        name: 'loadingStats',
+        type: 'number',
+        description: 'Placeholder cells while loading. Defaults to 4.',
+      },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description: 'Shown with no stats. Defaults to "No figures to show".',
+      },
       {
         name: '...props',
         type: 'ComponentProps<typeof Card>',

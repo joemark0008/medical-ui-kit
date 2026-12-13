@@ -1,7 +1,6 @@
 import type { ComponentProps, KeyboardEvent } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { Minus, TrendingDown, TrendingUp } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
 import {
   Card,
   CardAction,
@@ -14,6 +13,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import {
   formatStatDelta,
   formatStatValue,
+  statMeter,
   statToneLabel,
   statTrendLabel,
   trendOf,
@@ -24,9 +24,9 @@ import {
 import { cn } from '@/lib/utils'
 
 /**
- * Stat Card: one KPI figure for a dashboard tile. Label, value with unit, the change since a
- * reference with a trend icon and word, a tone in words when the figure needs attention, and
- * an optional hint. The whole tile is a button when `onSelect` is given.
+ * Stat Card: one KPI figure for a dashboard tile. Label and tone word, the figure with its
+ * unit, the change as a chip with its period, a meter against capacity (`max`) or `target`,
+ * and an optional hint. The whole tile is a button when `onSelect` is given.
  */
 
 /**
@@ -63,25 +63,121 @@ export interface StatCardProps
   loading?: boolean
 }
 
-/** Tone treatments from medkit-theme; the tone is always also a word in the badge. */
-const toneBadge: Record<StatTone, string> = {
+/** Tone colours from medkit-theme; the tone is always also a word. */
+const toneText: Record<StatTone, string> = {
   neutral: '',
-  normal: 'border-medkit-normal/40 bg-medkit-normal-soft text-medkit-normal',
-  abnormal: 'border-medkit-abnormal/40 bg-medkit-abnormal-soft text-medkit-abnormal',
-  critical: 'border-medkit-critical/40 bg-medkit-critical-soft text-medkit-critical',
+  normal: 'text-medkit-normal',
+  abnormal: 'text-medkit-abnormal',
+  critical: 'text-medkit-critical',
 }
 
+const toneFill: Record<StatTone, string> = {
+  neutral: 'bg-primary',
+  normal: 'bg-medkit-normal',
+  abnormal: 'bg-medkit-abnormal',
+  critical: 'bg-medkit-critical',
+}
+
+/** A rule along the top edge, as on the vitals tiles, for figures that need attention. */
 const toneRule: Record<StatTone, string> = {
   neutral: '',
   normal: '',
-  abnormal: 'shadow-[inset_3px_0_0_var(--color-medkit-abnormal)]',
-  critical: 'shadow-[inset_3px_0_0_var(--color-medkit-critical)]',
+  abnormal: 'shadow-[inset_0_2px_0_var(--color-medkit-abnormal)]',
+  critical: 'shadow-[inset_0_2px_0_var(--color-medkit-critical)]',
 }
 
 const trendIcon: Record<StatTrend, typeof TrendingUp> = {
   up: TrendingUp,
   down: TrendingDown,
   flat: Minus,
+}
+
+/** The tone as a dot and a word ("Critical"); nothing for `neutral`. */
+export function StatToneWord({ tone, className }: { tone: StatTone; className?: string }) {
+  if (tone === 'neutral') return null
+  return (
+    <span
+      data-slot="stat-tone"
+      className={cn(
+        'inline-flex items-center gap-1.5 text-xs font-semibold',
+        toneText[tone],
+        className,
+      )}
+    >
+      <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-current" />
+      {statToneLabel[tone]}
+    </span>
+  )
+}
+
+/** The change as a small chip with a trend icon, followed by its period ("since 08:00"). */
+export function StatDelta({ stat, className }: { stat: Stat; className?: string }) {
+  const trend = stat.trend ?? trendOf(stat.delta)
+  if (stat.delta === undefined || !trend) return null
+  const Icon = trendIcon[trend]
+  return (
+    <p
+      data-slot="stat-delta"
+      className={cn('text-muted-foreground flex flex-wrap items-center gap-1.5 text-xs', className)}
+    >
+      <span className="bg-muted text-foreground inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-medium tabular-nums">
+        <Icon aria-hidden="true" className="size-3.5 shrink-0" />
+        <span className="sr-only">{statTrendLabel[trend]}, </span>
+        <span>{formatStatDelta(stat.delta, stat.unit)}</span>
+      </span>
+      {stat.deltaLabel ? <span>{stat.deltaLabel}</span> : null}
+    </p>
+  )
+}
+
+/**
+ * The figure against its capacity (`max`) or `target`: a bar filled to the value in the tone
+ * colour, a tick at the target, and the target and capacity in words underneath. Nothing
+ * when the stat has neither or its value is not a number.
+ */
+export function StatMeter({ stat, className }: { stat: Stat; className?: string }) {
+  const scale = statMeter(stat)
+  if (!scale) return null
+  const tone: StatTone = stat.tone ?? 'neutral'
+  const pct = (n: number) => `${Math.min(100, Math.max(0, (n / scale.max) * 100))}%`
+  const capacity = stat.max !== undefined && stat.max > 0
+  const unit = stat.unit ? ` ${stat.unit}` : ''
+  return (
+    <div data-slot="stat-meter" className={cn('flex flex-col gap-1', className)}>
+      <div
+        role="meter"
+        aria-label={stat.label}
+        aria-valuemin={scale.min}
+        aria-valuemax={scale.max}
+        aria-valuenow={scale.value}
+        aria-valuetext={scale.text}
+        className="bg-muted relative h-1.5 w-full rounded-full"
+      >
+        <div
+          className={cn('absolute inset-y-0 left-0 rounded-full', toneFill[tone])}
+          style={{ width: pct(scale.value) }}
+        />
+        {scale.target !== undefined ? (
+          <div
+            data-slot="stat-target"
+            className="bg-foreground absolute -inset-y-1 w-0.5 -translate-x-1/2 rounded-full"
+            style={{ left: pct(scale.target) }}
+          />
+        ) : null}
+      </div>
+      <div
+        aria-hidden="true"
+        className="text-muted-foreground flex justify-between gap-2 text-[11px] tabular-nums"
+      >
+        <span>
+          {scale.target !== undefined
+            ? `Target ${formatStatValue(scale.target)}${capacity ? '' : unit}`
+            : null}
+        </span>
+        <span>{capacity ? `of ${formatStatValue(scale.max)}${unit}` : null}</span>
+      </div>
+    </div>
+  )
 }
 
 export function StatCard({
@@ -96,8 +192,6 @@ export function StatCard({
   const look: StatCardVariant = variant ?? 'default'
   const isDense = dense ?? false
   const tone: StatTone = stat.tone ?? 'neutral'
-  const trend = stat.trend ?? trendOf(stat.delta)
-  const TrendIcon = trend ? trendIcon[trend] : null
   const interactive = Boolean(onSelect) && !loading
 
   function keyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -130,46 +224,44 @@ export function StatCard({
       {...props}
     >
       <CardHeader>
-        <CardDescription>{stat.label}</CardDescription>
+        <CardDescription className="text-xs font-medium tracking-wide uppercase">
+          {stat.label}
+        </CardDescription>
         {tone !== 'neutral' ? (
           <CardAction>
-            <Badge variant="outline" className={toneBadge[tone]}>
-              {statToneLabel[tone]}
-            </Badge>
+            <StatToneWord tone={tone} />
           </CardAction>
         ) : null}
-        <CardTitle className={cn('font-semibold tabular-nums', isDense ? 'text-xl' : 'text-2xl')}>
+        <CardTitle
+          className={cn(
+            'pt-1 font-semibold tracking-tight tabular-nums',
+            isDense ? 'text-2xl' : 'text-3xl',
+          )}
+        >
           {loading ? (
-            <Skeleton className="h-7 w-20" />
+            <Skeleton className="h-8 w-20" />
           ) : (
             <>
               {formatStatValue(stat.value)}
               {stat.unit ? (
-                <span className="text-muted-foreground ml-1 text-sm font-normal">{stat.unit}</span>
+                <span className="text-muted-foreground ml-1 text-sm font-normal tracking-normal">
+                  {stat.unit}
+                </span>
               ) : null}
             </>
           )}
         </CardTitle>
       </CardHeader>
-      {stat.delta !== undefined || stat.hint || loading ? (
-        <CardContent className="text-muted-foreground flex flex-col gap-0.5 text-xs">
-          {loading ? (
-            <Skeleton className="h-3 w-28" />
-          ) : (
-            <>
-              {stat.delta !== undefined && trend && TrendIcon ? (
-                <p className="flex items-center gap-1">
-                  <TrendIcon aria-hidden="true" className="size-3.5 shrink-0" />
-                  <span className="sr-only">{statTrendLabel[trend]}, </span>
-                  <span className="text-foreground font-medium tabular-nums">
-                    {formatStatDelta(stat.delta, stat.unit)}
-                  </span>
-                  {stat.deltaLabel ? <span>{stat.deltaLabel}</span> : null}
-                </p>
-              ) : null}
-              {stat.hint ? <p>{stat.hint}</p> : null}
-            </>
-          )}
+      {loading ? (
+        <CardContent className="flex flex-col gap-2">
+          <Skeleton className="h-4 w-28" />
+          <Skeleton className="h-1.5 w-full rounded-full" />
+        </CardContent>
+      ) : stat.delta !== undefined || stat.hint || statMeter(stat) ? (
+        <CardContent className="flex flex-col gap-2.5">
+          <StatDelta stat={stat} />
+          <StatMeter stat={stat} />
+          {stat.hint ? <p className="text-muted-foreground text-xs">{stat.hint}</p> : null}
         </CardContent>
       ) : null}
     </Card>

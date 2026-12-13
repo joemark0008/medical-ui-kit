@@ -1423,6 +1423,38 @@ export interface Stat {
   tone?: StatTone
   /** One short line under the figure ("Target under 30 min"). */
   hint?: string
+  /** Capacity the value is out of (28 beds): draws a meter from 0 to `max`. Numeric values only. */
+  max?: number
+  /** Goal the value is held against (30 min): a labelled tick on the meter. Numeric values only. */
+  target?: number
+}
+
+export interface StatMeterScale {
+  min: 0
+  max: number
+  value: number
+  target?: number
+  /** The meter in words: "24 of 28 beds; target 26". */
+  text: string
+}
+
+/**
+ * The scale a stat's meter is drawn on, or null when there is nothing to draw (a string value,
+ * or neither a positive `max` nor a `target`). Without `max` the scale runs to 1.25 × the
+ * larger of the value and the target.
+ */
+export function statMeter(stat: Stat, locale = 'en-GB'): StatMeterScale | null {
+  if (typeof stat.value !== 'number' || Number.isNaN(stat.value)) return null
+  const hasMax = stat.max !== undefined && stat.max > 0
+  if (!hasMax && stat.target === undefined) return null
+  const max = hasMax
+    ? (stat.max as number)
+    : Math.max(stat.value, stat.target as number, 0) * 1.25 || 1
+  const f = (n: number) => formatStatValue(n, locale)
+  const unit = stat.unit ? ` ${stat.unit}` : ''
+  const parts = [hasMax ? `${f(stat.value)} of ${f(max)}${unit}` : `${f(stat.value)}${unit}`]
+  if (stat.target !== undefined) parts.push(`target ${f(stat.target)}${unit}`)
+  return { min: 0, max, value: stat.value, target: stat.target, text: parts.join('; ') }
 }
 
 export function trendOf(delta: number | undefined): StatTrend | undefined {

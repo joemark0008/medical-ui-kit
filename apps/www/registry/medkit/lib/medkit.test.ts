@@ -104,6 +104,7 @@ import {
   trendOf,
   formatStatDelta,
   formatStatValue,
+  statMeter,
   formatAddress,
   groupFaq,
   groupInsurers,
@@ -994,6 +995,27 @@ describe('app shell records', () => {
     expect(formatStatValue(1234)).toBe('1,234')
     expect(formatStatValue(12.345)).toBe('12.35')
     expect(formatStatValue('12 min')).toBe('12 min')
+  })
+
+  it('scales a stat meter against capacity or target', () => {
+    expect(statMeter({ label: 'Beds', value: 24, unit: 'beds', max: 28 })).toEqual({
+      min: 0,
+      max: 28,
+      value: 24,
+      target: undefined,
+      text: '24 of 28 beds',
+    })
+    expect(statMeter({ label: 'Wait', value: 42, unit: 'min', target: 30 })).toMatchObject({
+      max: 52.5,
+      target: 30,
+      text: '42 min; target 30 min',
+    })
+    expect(statMeter({ label: 'Beds', value: 24, max: 28, target: 26 })?.text).toBe(
+      '24 of 28; target 26',
+    )
+    expect(statMeter({ label: 'Wait', value: '42 min', target: 30 })).toBeNull()
+    expect(statMeter({ label: 'Beds', value: 3 })).toBeNull()
+    expect(statMeter({ label: 'Beds', value: 3, max: 0 })).toBeNull()
   })
 })
 

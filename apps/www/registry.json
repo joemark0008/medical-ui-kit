@@ -435,7 +435,7 @@
       "name": "vitals-card",
       "type": "registry:component",
       "title": "Vitals Card",
-      "description": "Latest vital signs as a ruled chart: value, unit, change from the previous reading, a reference-range bar with the normal band, sparkline, and a Normal/Low/High/Critical word against overridable ranges.",
+      "description": "Latest vital signs as a ruled chart: value, unit, change from the previous reading, a reference-range bar with the normal band and its limits printed under it (Sys/Dia bars for blood pressure), sparkline, and a Normal/Low/High/Critical word against overridable ranges.",
       "registryDependencies": ["card", "skeleton", "@medkit/medkit-utils", "@medkit/medkit-theme"],
       "files": [
         {
@@ -449,7 +449,7 @@
       "name": "vitals-card-list",
       "type": "registry:component",
       "title": "Vitals Card (list)",
-      "description": "List design of the vitals card for sidebars and narrow panels: the same VitalReading[] as vitals-card, one compact row per vital with label and time, value and unit, a reference-range bar, the signed change, a sparkline and a Normal/Low/High/Critical word from the same assessment; rows reflow on narrow containers; default/flush looks and dense.",
+      "description": "List design of the vitals card for sidebars and narrow panels: the same VitalReading[] as vitals-card, one compact row per vital with label and time, value and unit, a reference-range bar with its normal limits printed under it, the signed change, a sparkline and a Normal/Low/High/Critical word from the same assessment; rows reflow on narrow containers; default/flush looks and dense.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "card",
@@ -946,18 +946,33 @@
       "name": "stat-card",
       "type": "registry:component",
       "title": "Stat Card",
-      "description": "One KPI figure for a dashboard tile: label, value with unit, the change since a reference with a trend icon and word, a tone in words when it needs attention, a hint; clickable; default/plain/outline looks, dense, loading.",
+      "description": "One KPI figure for a dashboard tile read against what it should be: label and tone word, the figure with its unit, the change as a chip with its period, a meter against capacity (max) or a labelled target, and a hint; tiles that need attention get a top rule in the tone colour; clickable; default/plain/outline looks, dense, loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["card", "skeleton", "@medkit/medkit-utils", "@medkit/medkit-theme"],
+      "files": [
+        {
+          "path": "registry/medkit/stat-card/stat-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["shell"]
+    },
+    {
+      "name": "stat-card-strip",
+      "type": "registry:component",
+      "title": "Stat Card (strip)",
+      "description": "Strip design of the stat card: several Stat figures in one card divided by hairline rules (one row wide, three or two columns narrow), each cell with the tile's label and tone word, figure, change chip, meter against capacity or target and hint, built from stat-card's parts; selectable cells, default/plain looks, dense, loading.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "card",
-        "badge",
         "skeleton",
+        "@medkit/stat-card",
         "@medkit/medkit-utils",
         "@medkit/medkit-theme"
       ],
       "files": [
         {
-          "path": "registry/medkit/stat-card/stat-card.tsx",
+          "path": "registry/medkit/stat-card-strip/stat-card-strip.tsx",
           "type": "registry:component"
         }
       ],
