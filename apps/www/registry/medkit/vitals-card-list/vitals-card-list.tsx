@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import {
+  BloodPressureBars,
   RangeBar,
   Sparkline,
   assessReading,
@@ -120,7 +121,7 @@ export function VitalRow({
         // narrow: label | status / value | change / bar | time
         "grid-cols-[minmax(0,1fr)_auto] [grid-template-areas:'label_status''value_trend''bar_time']",
         // wide: label+time | value | bar | change | status
-        "@md/vitals:grid-cols-[minmax(0,1fr)_auto_minmax(3.5rem,6rem)_auto_5.5rem] @md/vitals:[grid-template-areas:'label_value_bar_trend_status''time_value_bar_trend_status']",
+        "@md/vitals:grid-cols-[minmax(0,1fr)_auto_minmax(5rem,8rem)_auto_5.5rem] @md/vitals:[grid-template-areas:'label_value_bar_trend_status''time_value_bar_trend_status']",
         dense ? 'py-1.5' : 'py-2.5',
         'data-[status=abnormal]:shadow-[inset_3px_0_0_var(--color-medkit-abnormal)]',
         'data-[status=critical]:bg-medkit-critical-soft data-[status=critical]:shadow-[inset_3px_0_0_var(--color-medkit-critical)]',
@@ -147,22 +148,14 @@ export function VitalRow({
         title={reference ? `Reference ${reference}` : undefined}
       >
         {bp ? (
-          <>
-            <RangeBar
-              value={value.systolic}
-              range={reading.range ?? def?.systolic}
-              status={assessment.status}
-              label={`${label} systolic`}
-              fractionDigits={digits}
-            />
-            <RangeBar
-              value={value.diastolic}
-              range={reading.range ?? def?.diastolic}
-              status={assessment.status}
-              label={`${label} diastolic`}
-              fractionDigits={digits}
-            />
-          </>
+          <BloodPressureBars
+            value={value}
+            definition={def}
+            range={reading.range}
+            status={assessment.status}
+            label={label}
+            fractionDigits={digits}
+          />
         ) : (
           <RangeBar
             value={value}
