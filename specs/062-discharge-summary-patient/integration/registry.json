@@ -1,0 +1,22 @@
+{
+  "name": "discharge-summary-patient",
+  "type": "registry:component",
+  "title": "Discharge Summary (patient)",
+  "description": "Patient-facing design of the discharge summary: the same DischargeSummaryRecord as large plain-language cards for the patient and family. \"Come back or get help if\" first with the return precautions in words, then what happened (reason, other conditions, tests, the stay, condition when leaving, where you went), your medicines grouped as start, change, keep and stop taking, follow-up appointments, things to do at home, results still to come and who looked after you with a contact slot. Only the record's words under friendly headings; a draft says so in words. Print button, default/soft/plain looks, dense, loading.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "button",
+    "card",
+    "skeleton",
+    "@medkit/discharge-summary",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/discharge-summary-patient/discharge-summary-patient.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["clinical"]
+}

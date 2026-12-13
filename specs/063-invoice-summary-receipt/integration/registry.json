@@ -1,0 +1,20 @@
+{
+  "name": "invoice-summary-receipt",
+  "type": "registry:component",
+  "title": "Invoice Summary (receipt)",
+  "description": "Receipt design of the invoice summary: the same InvoiceRecord as a narrow till receipt that prints at 80 mm. Centred header with an optional clinic slot, number, issued and due dates and payer; each charge as a two-column row (description, amount) with quantity × unit price and code under it; subtotal, covered by payer, patient share, payments and the balance due or \"Nothing owed\" in monospaced figures from invoiceTotals; the status in words with its icon at the foot, then the note. Print button and actions hidden on paper; default/outline/plain looks and dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "button",
+    "@medkit/invoice-summary",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/invoice-summary-receipt/invoice-summary-receipt.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["billing"]
+}

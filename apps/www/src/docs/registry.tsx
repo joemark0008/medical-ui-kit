@@ -295,6 +295,12 @@ import faqListTabsSource from '@registry/medkit/faq-list-tabs/faq-list-tabs.tsx?
 import { HealthArticleCardFeaturedDemo } from '@/demos/health-article-card-featured'
 import healthArticleCardFeaturedDemoSource from '@/demos/health-article-card-featured.tsx?raw'
 import healthArticleCardFeaturedSource from '@registry/medkit/health-article-card-featured/health-article-card-featured.tsx?raw'
+import { DischargeSummaryPatientDemo } from '@/demos/discharge-summary-patient'
+import dischargeSummaryPatientDemoSource from '@/demos/discharge-summary-patient.tsx?raw'
+import dischargeSummaryPatientSource from '@registry/medkit/discharge-summary-patient/discharge-summary-patient.tsx?raw'
+import { InvoiceSummaryReceiptDemo } from '@/demos/invoice-summary-receipt'
+import invoiceSummaryReceiptDemoSource from '@/demos/invoice-summary-receipt.tsx?raw'
+import invoiceSummaryReceiptSource from '@registry/medkit/invoice-summary-receipt/invoice-summary-receipt.tsx?raw'
 
 export interface DocsProp {
   name: string
@@ -6160,6 +6166,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'discharge-summary',
     exportName: 'DischargeSummary',
     title: 'Discharge Summary',
+    design: 'Clinical',
     type: 'component',
     category: 'clinical',
     description:
@@ -6235,6 +6242,78 @@ import { AppSidebar } from '@/components/app-sidebar'
         description: 'Look, from dischargeSummaryVariants.',
       },
       { name: 'dense', type: 'boolean', description: 'Tighter spacing and smaller type.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'article'>",
+        description: 'Forwarded to the root article.',
+      },
+    ],
+  },
+  {
+    name: 'discharge-summary-patient',
+    exportName: 'DischargeSummaryPatient',
+    title: 'Discharge Summary (patient)',
+    designOf: 'discharge-summary',
+    design: 'Patient',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'The discharge record for the patient and family: large plain-language cards with "Come back or get help if" first, then what happened, your medicines (start, change, keep, stop taking), follow-up appointments, things to do at home, results still to come and who looked after you. Only the record\'s own words under friendly headings; prints card after card.',
+    dependsOn: ['button', 'card', 'skeleton', 'discharge-summary', 'medkit-utils', 'medkit-theme'],
+    demo: DischargeSummaryPatientDemo,
+    demoSource: dischargeSummaryPatientDemoSource,
+    source: dischargeSummaryPatientSource,
+    usage: `import { DischargeSummaryPatient } from '@/components/discharge-summary-patient'
+
+  <DischargeSummaryPatient
+    printable
+    contact={<p>Ward 4B: (02) 8123 4567, any time of day</p>}
+    summary={{
+      patient: { name: 'Maria Clara Santos', mrn: 'MRN-00042', dateOfBirth: '1990-04-12' },
+      admittedAt: '2026-12-09T14:20:00Z',
+      dischargedAt: '2026-12-12T10:00:00Z',
+      attending: 'Dr Rosa Reyes',
+      service: 'Cardiology',
+      disposition: 'home-with-services',
+      primaryDiagnosis: 'Decompensated heart failure',
+      hospitalCourse: 'Treated with intravenous diuretics; weight fell 2.4 kg over three days.',
+      medications: [{ name: 'Furosemide', instructions: '40 mg once daily', change: 'new' }],
+      followUp: [{ with: 'Cardiology clinic', when: '2026-12-26' }],
+      returnPrecautions: ['you are breathless at rest'],
+      status: 'signed',
+    }}
+  />`,
+    props: [
+      {
+        name: 'summary',
+        type: 'DischargeSummaryRecord',
+        description: 'The same record as the clinical design; every sentence shown comes from it.',
+        required: true,
+      },
+      {
+        name: 'title',
+        type: 'string',
+        description: 'Heading and accessible name; "Your hospital stay" by default.',
+      },
+      {
+        name: 'contact',
+        type: 'ReactNode',
+        description: 'Phone numbers and the like, in the "Who looked after you" card.',
+      },
+      {
+        name: 'printable',
+        type: 'boolean',
+        description: 'Adds a Print button that calls window.print().',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      { name: 'loading', type: 'boolean', description: 'Placeholders instead of the summary.' },
+      {
+        name: 'variant',
+        type: "'default' | 'soft' | 'plain'",
+        description:
+          'Framed cards, soft muted panels or no surfaces, from dischargeSummaryPatientVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller type and spacing.' },
       {
         name: '...props',
         type: "ComponentProps<'article'>",
@@ -7917,6 +7996,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'invoice-summary',
     exportName: 'InvoiceSummary',
     title: 'Invoice Summary',
+    design: 'Document',
     type: 'component',
     category: 'billing',
     description:
@@ -7960,6 +8040,78 @@ import { AppSidebar } from '@/components/app-sidebar'
         name: 'variant',
         type: "'default' | 'plain' | 'outline'",
         description: 'Look, from invoiceSummaryVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller type and tighter rows.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'article'>",
+        description: 'Forwarded to the root article.',
+      },
+    ],
+  },
+  {
+    name: 'invoice-summary-receipt',
+    exportName: 'InvoiceSummaryReceipt',
+    title: 'Invoice Summary (receipt)',
+    designOf: 'invoice-summary',
+    design: 'Receipt',
+    type: 'component',
+    category: 'billing',
+    description:
+      'The bill as a narrow till receipt that prints at 80 mm: centred header, each charge as a two-column row with quantity × unit price under it, subtotal, covered by payer, patient share, payments and the balance due in monospaced figures, and the status spelled out at the foot.',
+    dependsOn: ['button', 'invoice-summary', 'medkit-utils', 'medkit-theme'],
+    demo: InvoiceSummaryReceiptDemo,
+    demoSource: invoiceSummaryReceiptDemoSource,
+    source: invoiceSummaryReceiptSource,
+    usage: `import { InvoiceSummaryReceipt } from '@/components/invoice-summary-receipt'
+
+  <InvoiceSummaryReceipt
+    printable
+    header={<span className="font-semibold">Bayanihan Family Clinic</span>}
+    invoice={{
+      number: 'INV-2026-0142',
+      status: 'partially-paid',
+      currency: 'USD',
+      issuedAt: '2026-12-10',
+      dueAt: '2026-12-24',
+      payerName: 'Sampaguita Health Plan',
+      lines: [
+        { description: 'Office visit', code: '99213', quantity: 1, unitAmount: 120 },
+        { description: 'Complete blood count', code: '85025', quantity: 2, unitAmount: 15.5 },
+      ],
+      payerShare: 100,
+      paid: 20,
+    }}
+  />`,
+    props: [
+      {
+        name: 'invoice',
+        type: 'InvoiceRecord',
+        description:
+          'number, status, currency, issuedAt, dueAt, lines (description, code, quantity, unitAmount), payerShare, paid, payerName, note.',
+        required: true,
+      },
+      { name: 'locale', type: 'string', description: 'Locale for the amounts and dates.' },
+      {
+        name: 'header',
+        type: 'ReactNode',
+        description: 'Clinic name, address or logo above the receipt title.',
+      },
+      {
+        name: 'actions',
+        type: 'ReactNode',
+        description: 'Rendered under the receipt; hidden when printing.',
+      },
+      {
+        name: 'printable',
+        type: 'boolean',
+        description: 'Adds a Print button that calls window.print().',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'outline' | 'plain'",
+        description:
+          'Paper slip, dashed tear-off outline or no frame, from invoiceSummaryReceiptVariants.',
       },
       { name: 'dense', type: 'boolean', description: 'Smaller type and tighter rows.' },
       {

@@ -1768,6 +1768,28 @@
       "categories": ["clinical"]
     },
     {
+      "name": "discharge-summary-patient",
+      "type": "registry:component",
+      "title": "Discharge Summary (patient)",
+      "description": "Patient-facing design of the discharge summary: the same DischargeSummaryRecord as large plain-language cards for the patient and family. \"Come back or get help if\" first with the return precautions in words, then what happened (reason, other conditions, tests, the stay, condition when leaving, where you went), your medicines grouped as start, change, keep and stop taking, follow-up appointments, things to do at home, results still to come and who looked after you with a contact slot. Only the record's words under friendly headings; a draft says so in words. Print button, default/soft/plain looks, dense, loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "card",
+        "skeleton",
+        "@medkit/discharge-summary",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/discharge-summary-patient/discharge-summary-patient.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
       "name": "fluid-balance",
       "type": "registry:component",
       "title": "Fluid Balance",
@@ -2266,6 +2288,26 @@
       "files": [
         {
           "path": "registry/medkit/invoice-summary/invoice-summary.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["billing"]
+    },
+    {
+      "name": "invoice-summary-receipt",
+      "type": "registry:component",
+      "title": "Invoice Summary (receipt)",
+      "description": "Receipt design of the invoice summary: the same InvoiceRecord as a narrow till receipt that prints at 80 mm. Centred header with an optional clinic slot, number, issued and due dates and payer; each charge as a two-column row (description, amount) with quantity \u00d7 unit price and code under it; subtotal, covered by payer, patient share, payments and the balance due or \"Nothing owed\" in monospaced figures from invoiceTotals; the status in words with its icon at the foot, then the note. Print button and actions hidden on paper; default/outline/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "@medkit/invoice-summary",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/invoice-summary-receipt/invoice-summary-receipt.tsx",
           "type": "registry:component"
         }
       ],
