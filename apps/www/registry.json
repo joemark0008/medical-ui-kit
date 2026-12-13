@@ -1657,6 +1657,21 @@
         }
       ],
       "categories": ["workflow"]
+    },
+    {
+      "name": "queue-board",
+      "type": "registry:component",
+      "title": "Queue Board",
+      "description": "Waiting-room display: the ticket now being served at each station in large type with its status and priority lane in words (a polite live region), then the waiting numbers in issue order with a count, finished tickets on request, and explicit states when no ticket is called or nobody is waiting; stations can be listed so an idle counter still shows; numbers only, never names; default/plain/outline looks and a dense setting for a side panel.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@medkit/medkit-utils", "@medkit/medkit-theme"],
+      "files": [
+        {
+          "path": "registry/medkit/queue-board/queue-board.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
     }
   ]
 }

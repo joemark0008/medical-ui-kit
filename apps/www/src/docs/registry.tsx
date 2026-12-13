@@ -200,6 +200,9 @@ import prescriptionFormSource from '@registry/medkit/prescription-form/prescript
 import { MessageThreadDemo } from '@/demos/message-thread'
 import messageThreadDemoSource from '@/demos/message-thread.tsx?raw'
 import messageThreadSource from '@registry/medkit/message-thread/message-thread.tsx?raw'
+import { QueueBoardDemo } from '@/demos/queue-board'
+import queueBoardDemoSource from '@/demos/queue-board.tsx?raw'
+import queueBoardSource from '@registry/medkit/queue-board/queue-board.tsx?raw'
 import { presetCss } from '@/lib/preset-css'
 import { findPreset, type PresetName } from '@/lib/presets'
 
@@ -5458,6 +5461,56 @@ import { AppSidebar } from '@/components/app-sidebar'
         description: 'Look, from messageThreadVariants.',
       },
       { name: 'dense', type: 'boolean', description: 'Smaller type and tighter bubbles.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'queue-board',
+    exportName: 'QueueBoard',
+    title: 'Queue Board',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'Waiting-room display: now serving per station in large type with status and lane in words, the waiting numbers in order with a count, finished tickets on request. Numbers only, never names. Takes QueueTicket records.',
+    dependsOn: ['medkit-utils', 'medkit-theme'],
+    demo: QueueBoardDemo,
+    demoSource: queueBoardDemoSource,
+    source: queueBoardSource,
+    usage: `import { QueueBoard } from '@/components/queue-board'
+
+<QueueBoard
+  title="Pharmacy"
+  stations={['Window 1', 'Window 2']}
+  tickets={[
+    { number: 'A-041', status: 'called', station: 'Window 1', calledAt: '2026-12-14T09:10:00Z' },
+    { number: 'A-042', status: 'waiting', issuedAt: '2026-12-14T09:01:00Z' },
+  ]}
+/>`,
+    props: [
+      {
+        name: 'tickets',
+        type: 'QueueTicket[]',
+        description: 'The queue, in any order; sorted with sortQueue.',
+        required: true,
+      },
+      {
+        name: 'stations',
+        type: 'string[]',
+        description:
+          'Stations to show a now-serving panel for, in order; defaults to those of the called tickets.',
+      },
+      { name: 'showDone', type: 'boolean', description: 'Also list done and skipped tickets.' },
+      { name: 'title', type: 'ReactNode', description: 'Heading; defaults to "Queue".' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from queueBoardVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller numbers and tighter spacing.' },
       {
         name: '...props',
         type: "ComponentProps<'section'>",
