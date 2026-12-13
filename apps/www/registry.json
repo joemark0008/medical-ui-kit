@@ -2335,6 +2335,29 @@
         }
       ],
       "categories": ["billing"]
+    },
+    {
+      "name": "audit-log-table-timeline",
+      "type": "registry:component",
+      "title": "Audit Log Table (timeline)",
+      "description": "Timeline design of the audit log: the same AuditEvent records and props as audit-log-table, grouped by day in the given time zone as a vertical timeline. Each entry shows the time, the action in words with its icon on the rule (access denied spelled out with a critical cue), the subject, who with role, the detail and the source. The base's toolbar and filter logic: an action filter listing only the actions present, a search over subject and person with a live count, plus newest/oldest first; entries become buttons with onSelect; \"No events match\" state; default/muted/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "select",
+        "@medkit/audit-log-table",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/audit-log-table-timeline/audit-log-table-timeline.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["billing"]
     }
   ]
 }
