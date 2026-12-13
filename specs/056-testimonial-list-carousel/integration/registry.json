@@ -1,0 +1,20 @@
+{
+  "name": "testimonial-list-carousel",
+  "type": "registry:component",
+  "title": "Testimonial List (carousel)",
+  "description": "Carousel design of the testimonial list: the same Testimonial records one to three per view (one on narrow containers) on the shadcn carousel, with previous/next buttons and a dot per position under the slides, arrow keys on the focusable region and a polite status line; never auto-advances; each review a figure with the quote, the author as cite and the rating in words; a cap, default/muted/plain looks and dense; \"No reviews yet\" when empty.",
+  "dependencies": ["class-variance-authority", "embla-carousel-react"],
+  "registryDependencies": [
+    "carousel",
+    "button",
+    "@medkit/testimonial-list",
+    "@medkit/medkit-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/testimonial-list-carousel/testimonial-list-carousel.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["site"]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "health-article-card-featured",
+  "type": "registry:component",
+  "title": "Health Article Card (featured)",
+  "description": "Featured design of the health article card: the same HealthArticle as a large image with the topic badge, the title as a link covering the card, the summary and the meta line (author, \"Medically reviewed by … on …\", updated date, reading time) on a scrim of the card's own surface token, so text contrast holds over any photo in light and dark; a solid surface without an image; tall or banner layout, selectable as a whole, default/inverse/plain looks, dense and loading; plus HealthArticleListFeatured, a wide lead then a grid, with a cap, placeholders and \"No articles yet\".",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "badge",
+    "skeleton",
+    "@medkit/health-article-card",
+    "@medkit/medkit-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/health-article-card-featured/health-article-card-featured.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["site"]
+}

@@ -286,6 +286,15 @@ import locationCardCompactSource from '@registry/medkit/location-card-compact/lo
 import { InsuranceListGridDemo } from '@/demos/insurance-list-grid'
 import insuranceListGridDemoSource from '@/demos/insurance-list-grid.tsx?raw'
 import insuranceListGridSource from '@registry/medkit/insurance-list-grid/insurance-list-grid.tsx?raw'
+import { TestimonialListCarouselDemo } from '@/demos/testimonial-list-carousel'
+import testimonialListCarouselDemoSource from '@/demos/testimonial-list-carousel.tsx?raw'
+import testimonialListCarouselSource from '@registry/medkit/testimonial-list-carousel/testimonial-list-carousel.tsx?raw'
+import { FaqListTabsDemo } from '@/demos/faq-list-tabs'
+import faqListTabsDemoSource from '@/demos/faq-list-tabs.tsx?raw'
+import faqListTabsSource from '@registry/medkit/faq-list-tabs/faq-list-tabs.tsx?raw'
+import { HealthArticleCardFeaturedDemo } from '@/demos/health-article-card-featured'
+import healthArticleCardFeaturedDemoSource from '@/demos/health-article-card-featured.tsx?raw'
+import healthArticleCardFeaturedSource from '@registry/medkit/health-article-card-featured/health-article-card-featured.tsx?raw'
 
 export interface DocsProp {
   name: string
@@ -5550,6 +5559,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'testimonial-list',
     exportName: 'TestimonialList',
     title: 'Testimonial List',
+    design: 'Grid',
     type: 'component',
     category: 'site',
     description:
@@ -5621,9 +5631,83 @@ import { AppSidebar } from '@/components/app-sidebar'
     ],
   },
   {
+    name: 'testimonial-list-carousel',
+    exportName: 'TestimonialListCarousel',
+    title: 'Testimonial List (carousel)',
+    designOf: 'testimonial-list',
+    design: 'Carousel',
+    type: 'component',
+    category: 'site',
+    description:
+      'Patient reviews one to three per view on the shadcn carousel, with previous/next buttons and a dot per position. It never moves on its own; the arrow keys move it and a polite line says which reviews are showing. Same Testimonial records, rating in words.',
+    dependsOn: ['carousel', 'button', 'testimonial-list', 'medkit-utils'],
+    demo: TestimonialListCarouselDemo,
+    demoSource: testimonialListCarouselDemoSource,
+    source: testimonialListCarouselSource,
+    usage: `import { TestimonialListCarousel } from '@/components/testimonial-list-carousel'
+
+  <TestimonialListCarousel
+    testimonials={[
+      { id: 't1', quote: 'Friendly staff and a short wait.', author: 'M. S., Quezon City', rating: 5, source: 'Google', date: '2026-11-02', context: 'Cardiology' },
+      { id: 't2', quote: 'Easy to book online.', author: 'Verified patient', rating: 4 },
+      { id: 't3', quote: 'Parking was easy to find.', author: 'R. D., Pasig', rating: 5 },
+    ]}
+    columns={2}
+  />`,
+    props: [
+      {
+        name: 'testimonials',
+        type: 'Testimonial[]',
+        description:
+          'The same records as Testimonial List: id, quote, author, rating (1–5), source, date, context, href.',
+        required: true,
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "What patients say".',
+      },
+      { name: 'note', type: 'ReactNode', description: 'Short line under the heading.' },
+      {
+        name: 'columns',
+        type: '1 | 2 | 3',
+        description: 'Reviews per view on wide containers (one on narrow ones). Default 3.',
+      },
+      { name: 'max', type: 'number', description: 'Show at most this many reviews.' },
+      {
+        name: 'showRating',
+        type: 'boolean',
+        description: 'Stars (decorative) with the rating in words. Default true.',
+      },
+      {
+        name: 'showSource',
+        type: 'boolean',
+        description: 'The source and date line. Default true.',
+      },
+      {
+        name: 'headingLevel',
+        type: '2 | 3 | 4',
+        description: 'Heading level of the title. Default 2.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'muted' | 'plain'",
+        description:
+          'Reviews on cards (default), a muted band, or plain quotes. Classes are exported as testimonialListCarouselVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter padding and a smaller heading.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
     name: 'faq-list',
     exportName: 'FaqList',
     title: 'FAQ List',
+    design: 'Accordion',
     type: 'component',
     category: 'site',
     description:
@@ -5697,9 +5781,105 @@ import { AppSidebar } from '@/components/app-sidebar'
     ],
   },
   {
+    name: 'faq-list-tabs',
+    exportName: 'FaqListTabs',
+    title: 'FAQ List (tabs)',
+    designOf: 'faq-list',
+    design: 'Tabs',
+    type: 'component',
+    category: 'site',
+    description:
+      'The FAQ with its topics as tabs (or a side list) and the chosen topic’s questions as an accordion. A #id link opens the entry in its topic; the search covers every topic and each tab says how many questions match. Same FaqEntry records.',
+    dependsOn: ['tabs', 'accordion', 'input', 'faq-list', 'medkit-utils'],
+    demo: FaqListTabsDemo,
+    demoSource: faqListTabsDemoSource,
+    source: faqListTabsSource,
+    usage: `import { FaqListTabs } from '@/components/faq-list-tabs'
+
+  <FaqListTabs
+    entries={[
+      { id: 'book', question: 'How do I book?', answer: 'Call reception or use the form.', topic: 'Appointments' },
+      { id: 'pay', question: 'How can I pay?', answer: 'Cash, cards and GCash.', topic: 'Billing' },
+      { id: 'parking', question: 'Is there parking?', answer: 'Yes, on Mabini Street.' },
+    ]}
+    orientation="vertical"
+    searchable
+  />
+
+  // /faq#pay opens "How can I pay?" under Billing`,
+    props: [
+      {
+        name: 'entries',
+        type: 'FaqEntry[]',
+        description:
+          'The same records as FAQ List: id, question, answer, topic. Grouped with groupFaq.',
+        required: true,
+      },
+      {
+        name: 'orientation',
+        type: "'horizontal' | 'vertical'",
+        description:
+          'Topics as tabs above the answers (default), or a side list on wide containers (stacked on narrow ones; Up/Down move).',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "Frequently asked questions".',
+      },
+      { name: 'note', type: 'ReactNode', description: 'Short line under the heading.' },
+      {
+        name: 'grouped',
+        type: 'boolean',
+        description:
+          'Topics as tabs. Defaults to true when any entry has a topic; false gives one accordion.',
+      },
+      {
+        name: 'type',
+        type: "'single' | 'multiple'",
+        description: 'One answer open at a time (collapsible), or several. Default single.',
+      },
+      {
+        name: 'defaultOpenId',
+        type: 'string',
+        description:
+          'Entry open at first render, in its topic. A matching #id in the address wins.',
+      },
+      { name: 'openId', type: 'string', description: 'Controlled open entry (single).' },
+      {
+        name: 'onOpenChange',
+        type: '(id: string | undefined) => void',
+        description: 'Called with the open entry, or undefined when all are closed.',
+      },
+      {
+        name: 'searchable',
+        type: 'boolean',
+        description:
+          'Search box over every topic; topics without matches drop out and the status line reads "N questions" or "No questions match".',
+      },
+      {
+        name: 'headingLevel',
+        type: '2 | 3 | 4',
+        description: 'Heading level of the title. Default 2.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'card'",
+        description:
+          'Pill tabs with rules (default), underlined tabs without rules, or a framed card. Classes are exported as faqListTabsVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter questions and a smaller heading.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
     name: 'health-article-card',
     exportName: 'HealthArticleCard',
     title: 'Health Article Card',
+    design: 'Teaser',
     type: 'component',
     category: 'site',
     description:
@@ -5774,6 +5954,87 @@ import { AppSidebar } from '@/components/app-sidebar'
         name: 'HealthArticleList',
         type: '{ articles, columns?, max?, loadingCount?, ...card props }',
         description: 'A ul grid of cards; "No articles yet" when empty.',
+      },
+    ],
+  },
+  {
+    name: 'health-article-card-featured',
+    exportName: 'HealthArticleCardFeatured',
+    title: 'Health Article Card (featured)',
+    designOf: 'health-article-card',
+    design: 'Featured',
+    type: 'component',
+    category: 'site',
+    description:
+      'The lead story of a health-information page: a large image with the topic, linked title, summary and the "medically reviewed by" meta on a scrim of the card’s own surface token, so the text stays readable over any photo; a solid surface without an image. HealthArticleListFeatured puts a wide lead above a grid.',
+    dependsOn: ['badge', 'skeleton', 'health-article-card', 'medkit-utils'],
+    demo: HealthArticleCardFeaturedDemo,
+    demoSource: healthArticleCardFeaturedDemoSource,
+    source: healthArticleCardFeaturedSource,
+    usage: `import {
+    HealthArticleCardFeatured,
+    HealthArticleListFeatured,
+  } from '@/components/health-article-card-featured'
+
+  <HealthArticleCardFeatured
+    layout="horizontal"
+    article={{
+      id: 'a1',
+      title: 'Preparing for a fasting blood test',
+      summary: 'What fasting means and what you can still drink.',
+      href: '/health/fasting-blood-test',
+      reviewedBy: 'Dr. A. Reyes',
+      reviewedAt: '2026-11-02',
+      readingMinutes: 4,
+      imageUrl: '/images/lab.jpg',
+      topic: 'Tests and results',
+    }}
+  />
+
+  <HealthArticleListFeatured articles={articles} columns={3} max={7} />`,
+    props: [
+      {
+        name: 'article',
+        type: 'HealthArticle',
+        description:
+          'The same record as Health Article Card: id, title, summary, href, author, reviewedBy, reviewedAt, publishedAt, readingMinutes, imageUrl, imageAlt, topic.',
+        required: true,
+      },
+      {
+        name: 'layout',
+        type: "'vertical' | 'horizontal'",
+        description: 'A tall card (default) or a wide banner from sm up. Long text grows the card.',
+      },
+      {
+        name: 'headingLevel',
+        type: '2 | 3 | 4',
+        description: 'Heading level of the title. Default 3.',
+      },
+      {
+        name: 'showImage',
+        type: 'boolean',
+        description:
+          'Show imageUrl when given; without it the card is a solid surface. Default true.',
+      },
+      {
+        name: 'onSelect',
+        type: '(article) => void',
+        description:
+          'Makes the whole card the control (click, Enter, Space); the title link then covers only the title.',
+      },
+      { name: 'loading', type: 'boolean', description: 'Placeholders instead of the article.' },
+      {
+        name: 'variant',
+        type: "'default' | 'inverse' | 'plain'",
+        description:
+          'Card surface (default), inverted surface, or page background; the scrim always uses the same surface token. Classes are exported as healthArticleCardFeaturedVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Less padding, a smaller title, no summary.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'article'>",
+        description:
+          'Forwarded to the root article. HealthArticleListFeatured takes articles, columns, max, loadingCount and the card props.',
       },
     ],
   },

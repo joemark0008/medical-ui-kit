@@ -125,7 +125,7 @@ export function HealthArticleCard({
     }
   }
 
-  const meta = metaLines(article)
+  const meta = healthArticleMetaLines(article)
 
   return (
     <article
@@ -196,7 +196,8 @@ function safeDate(value: HealthArticle['publishedAt']): string | undefined {
   }
 }
 
-function metaLines(article: HealthArticle): { key: string; node: ReactNode }[] {
+/** The meta line of an article: byline, "Medically reviewed by", updated date, reading time. */
+export function healthArticleMetaLines(article: HealthArticle): { key: string; node: ReactNode }[] {
   const lines: { key: string; node: ReactNode }[] = []
   if (article.author)
     lines.push({ key: 'author', node: healthArticleCardCopy.byline(article.author) })

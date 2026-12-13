@@ -1,0 +1,21 @@
+{
+  "name": "faq-list-tabs",
+  "type": "registry:component",
+  "title": "FAQ List (tabs)",
+  "description": "Tabs design of the FAQ list: the same FaqEntry records with the topics as shadcn tabs (or a side list on wide containers with orientation vertical) carrying a count each, and the chosen topic's questions as an accordion; #id in the address, defaultOpenId or openId selects the topic and opens the entry; search over every topic drops topics without matches; one or several answers open; default/plain/card looks and dense; \"No questions yet\" when empty.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "tabs",
+    "accordion",
+    "input",
+    "@medkit/faq-list",
+    "@medkit/medkit-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/faq-list-tabs/faq-list-tabs.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["site"]
+}

@@ -181,7 +181,8 @@ function Stars({ rating }: { rating: Rating }) {
   )
 }
 
-function TestimonialFigure({
+/** One review as a `figure`: stars with the rating in words, the quote, the author and source. */
+export function TestimonialFigure({
   testimonial,
   showRating,
   showSource,

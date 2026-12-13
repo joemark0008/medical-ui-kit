@@ -1626,6 +1626,26 @@
       "categories": ["site"]
     },
     {
+      "name": "testimonial-list-carousel",
+      "type": "registry:component",
+      "title": "Testimonial List (carousel)",
+      "description": "Carousel design of the testimonial list: the same Testimonial records one to three per view (one on narrow containers) on the shadcn carousel, with previous/next buttons and a dot per position under the slides, arrow keys on the focusable region and a polite status line; never auto-advances; each review a figure with the quote, the author as cite and the rating in words; a cap, default/muted/plain looks and dense; \"No reviews yet\" when empty.",
+      "dependencies": ["class-variance-authority", "embla-carousel-react"],
+      "registryDependencies": [
+        "carousel",
+        "button",
+        "@medkit/testimonial-list",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/testimonial-list-carousel/testimonial-list-carousel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
       "name": "faq-list",
       "type": "registry:component",
       "title": "FAQ List",
@@ -1641,6 +1661,27 @@
       "categories": ["site"]
     },
     {
+      "name": "faq-list-tabs",
+      "type": "registry:component",
+      "title": "FAQ List (tabs)",
+      "description": "Tabs design of the FAQ list: the same FaqEntry records with the topics as shadcn tabs (or a side list on wide containers with orientation vertical) carrying a count each, and the chosen topic's questions as an accordion; #id in the address, defaultOpenId or openId selects the topic and opens the entry; search over every topic drops topics without matches; one or several answers open; default/plain/card looks and dense; \"No questions yet\" when empty.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "tabs",
+        "accordion",
+        "input",
+        "@medkit/faq-list",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/faq-list-tabs/faq-list-tabs.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
       "name": "health-article-card",
       "type": "registry:component",
       "title": "Health Article Card",
@@ -1650,6 +1691,26 @@
       "files": [
         {
           "path": "registry/medkit/health-article-card/health-article-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "health-article-card-featured",
+      "type": "registry:component",
+      "title": "Health Article Card (featured)",
+      "description": "Featured design of the health article card: the same HealthArticle as a large image with the topic badge, the title as a link covering the card, the summary and the meta line (author, \"Medically reviewed by \u2026 on \u2026\", updated date, reading time) on a scrim of the card's own surface token, so text contrast holds over any photo in light and dark; a solid surface without an image; tall or banner layout, selectable as a whole, default/inverse/plain looks, dense and loading; plus HealthArticleListFeatured, a wide lead then a grid, with a cap, placeholders and \"No articles yet\".",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "skeleton",
+        "@medkit/health-article-card",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/health-article-card-featured/health-article-card-featured.tsx",
           "type": "registry:component"
         }
       ],
