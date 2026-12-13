@@ -110,6 +110,9 @@ import serviceGridSource from '@registry/medkit/service-grid/service-grid.tsx?ra
 import { DoctorCardDemo } from '@/demos/doctor-card'
 import doctorCardDemoSource from '@/demos/doctor-card.tsx?raw'
 import doctorCardSource from '@registry/medkit/doctor-card/doctor-card.tsx?raw'
+import { DoctorDirectoryDemo } from '@/demos/doctor-directory'
+import doctorDirectoryDemoSource from '@/demos/doctor-directory.tsx?raw'
+import doctorDirectorySource from '@registry/medkit/doctor-directory/doctor-directory.tsx?raw'
 import { presetCss } from '@/lib/preset-css'
 import { findPreset, type PresetName } from '@/lib/presets'
 
@@ -3019,6 +3022,104 @@ import { AppSidebar } from '@/components/app-sidebar'
         name: '...props',
         type: "ComponentProps<'article'>",
         description: 'Forwarded to the root article.',
+      },
+    ],
+  },
+  {
+    name: 'doctor-directory',
+    exportName: 'DoctorDirectory',
+    title: 'Doctor Directory',
+    type: 'component',
+    category: 'site',
+    description:
+      'Searchable, filterable list of practitioners on Doctor Card: search text, specialty, location, language, gender and "Accepting new patients" filters, a live count, Clear filters and "Show more" paging.',
+    dependsOn: ['button', 'checkbox', 'input', 'label', 'select', 'doctor-card', 'medkit-utils'],
+    demo: DoctorDirectoryDemo,
+    demoSource: doctorDirectoryDemoSource,
+    source: doctorDirectorySource,
+    usage: `import { DoctorDirectory } from '@/components/doctor-directory'
+
+<DoctorDirectory
+  practitioners={doctors}
+  locations={locations}
+  intro="Search by name, specialty or language, or narrow the list by site."
+  pageSize={6}
+/>
+
+// only some filters, some in force at first
+<DoctorDirectory
+  practitioners={doctors}
+  filters={['specialty', 'accepting']}
+  initialFilters={{ acceptingNewPatients: true }}
+  onSelect={(doctor) => navigate(\`/doctors/\${doctor.id}\`)}
+/>`,
+    props: [
+      {
+        name: 'practitioners',
+        type: 'Practitioner[]',
+        description: 'The directory.',
+        required: true,
+      },
+      {
+        name: 'locations',
+        type: 'Location[]',
+        description: 'Sites for the Location filter and the card facts.',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Heading; defaults to "Find a doctor".' },
+      {
+        name: 'headingLevel',
+        type: '2 | 3',
+        description: 'Element of the heading; cards use the next level.',
+      },
+      { name: 'intro', type: 'ReactNode', description: 'One or two sentences under the heading.' },
+      {
+        name: 'filters',
+        type: "('specialty' | 'location' | 'language' | 'gender' | 'accepting')[]",
+        description:
+          'Which filters to offer, in this order. All by default; facets with no values are left out.',
+      },
+      {
+        name: 'query',
+        type: 'string',
+        description: 'Controlled search text (with onQueryChange).',
+      },
+      {
+        name: 'onQueryChange',
+        type: '(query: string) => void',
+        description: 'Called as the search text changes.',
+      },
+      {
+        name: 'initialFilters',
+        type: 'MatchPractitionersOptions',
+        description:
+          'Filters in force at first render (specialty, locationId, language, gender, acceptingNewPatients).',
+      },
+      {
+        name: 'onSelect',
+        type: '(practitioner) => void',
+        description: 'Makes each card a button.',
+      },
+      {
+        name: 'columns',
+        type: '1 | 2 | 3',
+        description: 'Card columns on wide screens; 2 by default.',
+      },
+      { name: 'layout', type: "'vertical' | 'horizontal'", description: 'Card layout.' },
+      {
+        name: 'pageSize',
+        type: 'number',
+        description: 'Cards before "Show N more"; omit to show all.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'muted' | 'plain'",
+        description: 'Look, from doctorDirectoryVariants; cards follow.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing; cards go dense too.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
       },
     ],
   },

@@ -1029,6 +1029,29 @@
         }
       ],
       "categories": ["site"]
+    },
+    {
+      "name": "doctor-directory",
+      "type": "registry:component",
+      "title": "Doctor Directory",
+      "description": "A searchable, filterable list of practitioners on doctor-card for a clinic website: a search box over name, title, specialties and languages, Specialty, Location, Language and Gender selects with an Any option, an Accepting new patients checkbox, a live count (\"12 doctors\", \"No doctors match\"), Clear filters, paging with \"Show N more\", cards as buttons when onSelect is given; default/muted/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "input",
+        "label",
+        "select",
+        "@medkit/doctor-card",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/doctor-directory/doctor-directory.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
     }
   ]
 }
