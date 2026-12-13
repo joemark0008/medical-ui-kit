@@ -1363,6 +1363,27 @@
         }
       ],
       "categories": ["patient"]
+    },
+    {
+      "name": "emergency-contact-card",
+      "type": "registry:component",
+      "title": "Emergency Contact Card",
+      "description": "The patient's emergency contacts on a card: primary first and marked \"Call first\" in words, relationship, phone and alternate phone as call links, email, address, language and note; a count in the header, \"No emergency contacts on file\" when empty, loading rows, an actions slot and selectable names; EmergencyContactItem renders one contact standalone; default/plain/outline looks, dense one-line rows.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "card",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/emergency-contact-card/emergency-contact-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
     }
   ]
 }
