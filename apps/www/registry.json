@@ -1551,6 +1551,21 @@
         }
       ],
       "categories": ["account"]
+    },
+    {
+      "name": "session-timeout-dialog",
+      "type": "registry:component",
+      "title": "Session Timeout Dialog",
+      "description": "Auto-logout warning on the shadcn dialog: the time left in words (\"1 minute 30 seconds\") updated live in a polite live region, in 5-second steps over a minute and every second under, with \"Stay signed in\" focused by default and \"Sign out now\"; dismissing counts as staying; onExpire fires once when the countdown reaches zero and the body says the session has ended; keeps its own clock or takes `now`; default/plain/outline looks, dense size.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["button", "dialog", "@medkit/medkit-theme"],
+      "files": [
+        {
+          "path": "registry/medkit/session-timeout-dialog/session-timeout-dialog.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
     }
   ]
 }
