@@ -977,6 +977,21 @@
         }
       ],
       "categories": ["site"]
+    },
+    {
+      "name": "site-footer",
+      "type": "registry:component",
+      "title": "Site Footer",
+      "description": "A clinic site's contentinfo landmark: brand, link groups as named navigations, contact facts with call and mail links and the address, an hours summary or the weekly hours as compact lines with the emergency line, social links with accessible names, legal links (privacy, accessibility, notice of privacy practices), copyright and a note; default/plain/inverted looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/site-footer/site-footer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
     }
   ]
 }
