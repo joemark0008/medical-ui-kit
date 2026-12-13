@@ -1052,6 +1052,21 @@
         }
       ],
       "categories": ["site"]
+    },
+    {
+      "name": "opening-hours",
+      "type": "registry:component",
+      "title": "Opening Hours",
+      "description": "Weekly opening hours as a table with today's row marked, an open-now line with the closing time or the next opening (in the site's time zone), holiday and special hours, the emergency line and a note; OpeningHoursStatus exports the status line alone for footers and location cards; default/plain/outline looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["table", "@medkit/medkit-utils", "@medkit/medkit-theme"],
+      "files": [
+        {
+          "path": "registry/medkit/opening-hours/opening-hours.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
     }
   ]
 }
