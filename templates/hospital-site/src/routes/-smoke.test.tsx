@@ -11,7 +11,9 @@ async function renderAt(path: string) {
   await router.load()
 }
 
-it('renders the home page', async () => {
+it('renders the home page inside the site layout', async () => {
   await renderAt('/')
   expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument()
+  expect(screen.getByRole('banner')).toBeInTheDocument()
+  expect(screen.getByRole('contentinfo')).toBeInTheDocument()
 })
