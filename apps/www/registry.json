@@ -1636,6 +1636,27 @@
         }
       ],
       "categories": ["clinical"]
+    },
+    {
+      "name": "message-thread",
+      "type": "registry:component",
+      "title": "Message Thread",
+      "description": "Secure messaging thread: messages grouped by day in time order, the viewer's own on the right with their status in words (sending, sent, delivered, read, not sent), author name and role, times, preserved line breaks and attachments as links with detail; an optional composer shown when onSend is given, where Enter sends and Shift+Enter breaks a line, the button is disabled while empty, busy while the promise is pending and a failure is reported in words; empty state and a scrolling maximum height; default/plain/outline looks and a dense setting.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "textarea",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/message-thread/message-thread.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
     }
   ]
 }
