@@ -1,3 +1,31 @@
 {
-  "items": ["dashboard-shell", "app-sidebar", "stat-card", "bed-board"]
+  "items": [
+    "dashboard-shell",
+    "app-sidebar",
+    "app-sidebar-patient",
+    "stat-card",
+    "bed-board",
+    "task-list",
+    "triage-badge",
+    "appointment-card",
+    "patient-search",
+    "patient-table",
+    "patient-banner",
+    "vitals-card",
+    "vitals-chart",
+    "allergy-list",
+    "medication-list-table",
+    "problem-list",
+    "lab-result-table",
+    "order-list",
+    "clinical-note",
+    "encounter-timeline",
+    "care-team-card",
+    "fluid-balance",
+    "growth-chart",
+    "discharge-summary",
+    "vitals-entry",
+    "consent-form",
+    "schedule-grid"
+  ]
 }
