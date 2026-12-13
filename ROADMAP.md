@@ -128,7 +128,7 @@ Four standalone starter apps in `templates/` (`clinic-dashboard`, `hospital-weba
 Possible follow-ups, unscheduled: live demo deployments, a `create-medkit` CLI, prerendering for
 the sites.
 
-## Phase 6 - registration and sign-in (building, spec 030)
+## Phase 6 - registration and sign-in (shipped 2026-12-14, spec 030)
 
 Scheduled 2026-12-14 on request. The administrative front door of a clinical app: registering
 a patient and the account pages. Records in `medkit-utils` (`PatientRegistration`,
@@ -137,38 +137,38 @@ a patient and the account pages. Records in `medkit-utils` (`PatientRegistration
 the application's identity provider owns sessions and policy. Sign-in items live in a new
 `account` docs category.
 
-| Item                        | Category | Serves                                                                                                                                                                                                  | Status   |
-| --------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| `patient-registration-form` | patient  | Front-desk registration: names, date of birth, sex, optional record number and national ID, contact and preferred method, address, emergency contact, insurance, primary clinician, language, consents. | building |
-| `login-form`                | account  | Sign-in card: brand, email or username, password with show/hide, remember me, forgot link, server error in words, busy state, SSO slot.                                                                 | building |
-| `login-form-split`          | account  | Split design: brand panel with tagline beside the form, full page.                                                                                                                                      | building |
-| `forgot-password-form`      | account  | Email in; neutral "if an account exists we sent a link" out; back to sign-in.                                                                                                                           | building |
-| `reset-password-form`       | account  | New password and confirmation; rules listed in words and ticked as met; done state with sign-in link.                                                                                                   | building |
-| `otp-form`                  | account  | Verification code on shadcn `input-otp`: masked "sent to" hint, resend with countdown, wrong-code error.                                                                                                | building |
+| Item                        | Category | Serves                                                                                                                                                                                                  | Status |
+| --------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| `patient-registration-form` | patient  | Front-desk registration: names, date of birth, sex, optional record number and national ID, contact and preferred method, address, emergency contact, insurance, primary clinician, language, consents. | live   |
+| `login-form`                | account  | Sign-in card: brand, email or username, password with show/hide, remember me, forgot link, server error in words, busy state, SSO slot.                                                                 | live   |
+| `login-form-split`          | account  | Split design: brand panel with tagline beside the form, full page.                                                                                                                                      | live   |
+| `forgot-password-form`      | account  | Email in; neutral "if an account exists we sent a link" out; back to sign-in.                                                                                                                           | live   |
+| `reset-password-form`       | account  | New password and confirmation; rules listed in words and ticked as met; done state with sign-in link.                                                                                                   | live   |
+| `otp-form`                  | account  | Verification code on shadcn `input-otp`: masked "sent to" hint, resend with countdown, wrong-code error.                                                                                                | live   |
 
-## Phase 7 - accounts, coverage, forms, messaging and billing (building, spec 030)
+## Phase 7 - accounts, coverage, forms, messaging and billing (shipped 2026-12-14, spec 030)
 
-Suggested with Phase 6 and queued on the same "go". Records in `medkit-utils`
+Suggested with Phase 6 and built on the same "go". Records in `medkit-utils`
 (`AccountSetupValues`, `TwoFactorSetup`, `EmergencyContact`, `InsuranceCoverage`,
-`Questionnaire`/`QuestionnaireResponse` with `scoreQuestionnaire`, `ReferralValues`,
+`Questionnaire`/`QuestionnaireResponse` (the form exports `QuestionnaireForm`) with `scoreQuestionnaire`, `ReferralValues`,
 `PrescriptionValues`, `Message` with `groupMessagesByDay`, `QueueTicket` with `sortQueue`,
 `InvoiceRecord` with `invoiceTotals`, `AuditEvent`). Questionnaire bands and score words come
 from the application; MedKit ships no instrument.
 
-| Item                     | Category | Serves                                                                                                                         | Status   |
-| ------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------ | -------- |
-| `session-timeout-dialog` | account  | Auto-logout warning: countdown in words, "Stay signed in" and "Sign out now"; focus trapped; announces the time left.          | building |
-| `account-setup-form`     | account  | Invite acceptance: name, email (fixed), password with rules, role choice, terms.                                               | building |
-| `two-factor-setup`       | account  | Authenticator setup: QR code or secret for manual entry, verify with a code, recovery codes shown once with copy and download. | building |
-| `emergency-contact-card` | patient  | The patient's emergency contacts: primary first, relationship, phones, language; actions slot.                                 | building |
-| `insurance-card`         | patient  | Coverage on file: payer, plan, member and group numbers, policy holder, status and priority in words, dates, copay.            | building |
-| `questionnaire`          | clinical | Scored screening form from a `Questionnaire`: one radio group per question, running score, band in words, submit.              | building |
-| `referral-form`          | workflow | Referral: specialty, recipient, priority, reason, summary, question, see-by date, patient informed.                            | building |
-| `prescription-form`      | clinical | Prescription: medication, dose, route, frequency, duration, quantity, refills, instructions, substitution, as needed.          | building |
-| `message-thread`         | workflow | Secure messaging: messages by day, mine on the right, status in words, attachments, composer with send.                        | building |
-| `queue-board`            | workflow | Waiting room display: now serving per station in large type, waiting list, lanes in words; numbers only, never names.          | building |
-| `invoice-summary`        | billing  | A bill: lines with codes, subtotal, payer and patient share, paid, balance, status in words, due date.                         | building |
-| `audit-log-table`        | billing  | Access log: when, who, action in words, subject, detail; filter by action; sortable.                                           | building |
+| Item                     | Category | Serves                                                                                                                         | Status |
+| ------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------ | ------ |
+| `session-timeout-dialog` | account  | Auto-logout warning: countdown in words, "Stay signed in" and "Sign out now"; focus trapped; announces the time left.          | live   |
+| `account-setup-form`     | account  | Invite acceptance: name, email (fixed), password with rules, role choice, terms.                                               | live   |
+| `two-factor-setup`       | account  | Authenticator setup: QR code or secret for manual entry, verify with a code, recovery codes shown once with copy and download. | live   |
+| `emergency-contact-card` | patient  | The patient's emergency contacts: primary first, relationship, phones, language; actions slot.                                 | live   |
+| `insurance-card`         | patient  | Coverage on file: payer, plan, member and group numbers, policy holder, status and priority in words, dates, copay.            | live   |
+| `questionnaire`          | clinical | Scored screening form from a `Questionnaire`: one radio group per question, running score, band in words, submit.              | live   |
+| `referral-form`          | workflow | Referral: specialty, recipient, priority, reason, summary, question, see-by date, patient informed.                            | live   |
+| `prescription-form`      | clinical | Prescription: medication, dose, route, frequency, duration, quantity, refills, instructions, substitution, as needed.          | live   |
+| `message-thread`         | workflow | Secure messaging: messages by day, mine on the right, status in words, attachments, composer with send.                        | live   |
+| `queue-board`            | workflow | Waiting room display: now serving per station in large type, waiting list, lanes in words; numbers only, never names.          | live   |
+| `invoice-summary`        | billing  | A bill: lines with codes, subtotal, payer and patient share, paid, balance, status in words, due date.                         | live   |
+| `audit-log-table`        | billing  | Access log: when, who, action in words, subject, detail; filter by action; sortable.                                           | live   |
 
 ## Rules of the queue
 
