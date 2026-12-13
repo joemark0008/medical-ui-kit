@@ -1,0 +1,23 @@
+{
+  "name": "insurance-card-member",
+  "type": "registry:component",
+  "title": "Insurance Card (member card)",
+  "description": "Member-card design of the insurance card: the same InsuranceCoverage records and props as insurance-card, each plan drawn like the physical member card. Payer and plan on a header band in theme colours with the priority word, the member's name, member and group numbers in mono, policy holder and relationship, the effective period and note, then copay, the payer phone as a call link and the status in words with an icon (active, pending verification, inactive, expired). Primary first, two cards per row on wide containers; summary, actions, selectable payers, \"Self-pay\" when empty and loading cards. InsuranceMemberCard renders one plan standalone; default/muted/outline looks and dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "card",
+    "skeleton",
+    "@medkit/insurance-card",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/insurance-card-member/insurance-card-member.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["patient"]
+}

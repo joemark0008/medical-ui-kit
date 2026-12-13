@@ -1,0 +1,22 @@
+{
+  "name": "message-thread-compact",
+  "type": "registry:component",
+  "title": "Message Thread (compact)",
+  "description": "Compact, email-style design of the message thread: the same Message records and props as message-thread. Messages are stacked full width instead of left/right bubbles, grouped by day in time order; each has a header line with the author (\"You\" for the viewer's own), role, time and status in words (sending, sent, delivered, read, not sent) and the body under it with line breaks kept, attachments as links with detail. The base's composer: Enter sends, Shift+Enter breaks a line, busy while pending, a failure reported in words. Empty state, scrolling maximum height; default/plain/muted looks and dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "textarea",
+    "@medkit/message-thread",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/message-thread-compact/message-thread-compact.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["workflow"]
+}

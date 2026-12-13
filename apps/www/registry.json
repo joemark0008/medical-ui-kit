@@ -1064,6 +1064,28 @@
       "categories": ["clinical"]
     },
     {
+      "name": "clinical-note-compact",
+      "type": "registry:component",
+      "title": "Clinical Note (compact)",
+      "description": "Compact design of the clinical note for note lists and side panels: the same ClinicalNoteRecord and props as clinical-note. One header line with title or kind, author and role, time and the status as a word (Draft, Signed, Amended); the sections as a summary, each heading with its first line, that \"Show full note\" expands in place; signing and cosigning lines and tags at the end. Headings sit beside their text on wide containers and stack on narrow ones. Default, plain and muted looks, dense, loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "skeleton",
+        "@medkit/clinical-note",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/clinical-note-compact/clinical-note-compact.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
       "name": "vitals-chart",
       "type": "registry:component",
       "title": "Vitals Chart",
@@ -2159,6 +2181,29 @@
       "categories": ["patient"]
     },
     {
+      "name": "insurance-card-member",
+      "type": "registry:component",
+      "title": "Insurance Card (member card)",
+      "description": "Member-card design of the insurance card: the same InsuranceCoverage records and props as insurance-card, each plan drawn like the physical member card. Payer and plan on a header band in theme colours with the priority word, the member's name, member and group numbers in mono, policy holder and relationship, the effective period and note, then copay, the payer phone as a call link and the status in words with an icon (active, pending verification, inactive, expired). Primary first, two cards per row on wide containers; summary, actions, selectable payers, \"Self-pay\" when empty and loading cards. InsuranceMemberCard renders one plan standalone; default/muted/outline looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "skeleton",
+        "@medkit/insurance-card",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/insurance-card-member/insurance-card-member.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
       "name": "login-form",
       "type": "registry:component",
       "title": "Login Form",
@@ -2578,6 +2623,28 @@
       "files": [
         {
           "path": "registry/medkit/message-thread/message-thread.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
+      "name": "message-thread-compact",
+      "type": "registry:component",
+      "title": "Message Thread (compact)",
+      "description": "Compact, email-style design of the message thread: the same Message records and props as message-thread. Messages are stacked full width instead of left/right bubbles, grouped by day in time order; each has a header line with the author (\"You\" for the viewer's own), role, time and status in words (sending, sent, delivered, read, not sent) and the body under it with line breaks kept, attachments as links with detail. The base's composer: Enter sends, Shift+Enter breaks a line, busy while pending, a failure reported in words. Empty state, scrolling maximum height; default/plain/muted looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "textarea",
+        "@medkit/message-thread",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/message-thread-compact/message-thread-compact.tsx",
           "type": "registry:component"
         }
       ],

@@ -349,6 +349,15 @@ import referralFormCompactSource from '@registry/medkit/referral-form-compact/re
 import { PrescriptionFormSigDemo } from '@/demos/prescription-form-sig'
 import prescriptionFormSigDemoSource from '@/demos/prescription-form-sig.tsx?raw'
 import prescriptionFormSigSource from '@registry/medkit/prescription-form-sig/prescription-form-sig.tsx?raw'
+import { ClinicalNoteCompactDemo } from '@/demos/clinical-note-compact'
+import clinicalNoteCompactDemoSource from '@/demos/clinical-note-compact.tsx?raw'
+import clinicalNoteCompactSource from '@registry/medkit/clinical-note-compact/clinical-note-compact.tsx?raw'
+import { MessageThreadCompactDemo } from '@/demos/message-thread-compact'
+import messageThreadCompactDemoSource from '@/demos/message-thread-compact.tsx?raw'
+import messageThreadCompactSource from '@registry/medkit/message-thread-compact/message-thread-compact.tsx?raw'
+import { InsuranceCardMemberDemo } from '@/demos/insurance-card-member'
+import insuranceCardMemberDemoSource from '@/demos/insurance-card-member.tsx?raw'
+import insuranceCardMemberSource from '@registry/medkit/insurance-card-member/insurance-card-member.tsx?raw'
 
 export interface DocsProp {
   name: string
@@ -3296,6 +3305,7 @@ const flagged = results.map((r) => ({ ...r, flag: r.flag ?? flagLabResult(r.valu
     name: 'clinical-note',
     exportName: 'ClinicalNote',
     title: 'Clinical Note',
+    design: 'Document',
     type: 'component',
     category: 'clinical',
     description:
@@ -3363,6 +3373,84 @@ import { soapSections } from '@/lib/medkit'
         type: 'boolean',
         description: 'Tighter spacing and smaller text; signing lines and tags are dropped.',
       },
+      {
+        name: '...props',
+        type: "ComponentProps<'article'>",
+        description: 'Forwarded to the root article; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'clinical-note-compact',
+    exportName: 'ClinicalNoteCompact',
+    title: 'Clinical Note (compact)',
+    designOf: 'clinical-note',
+    design: 'Compact',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'The note for lists and side panels: one header line (title or kind, author and role, time, status in words), the sections as a summary with each heading and its first line, "Show full note" to expand in place, and the signing lines at the end.',
+    dependsOn: ['badge', 'button', 'skeleton', 'clinical-note', 'medkit-utils', 'medkit-theme'],
+    demo: ClinicalNoteCompactDemo,
+    demoSource: clinicalNoteCompactDemoSource,
+    source: clinicalNoteCompactSource,
+    usage: `import { ClinicalNoteCompact } from '@/components/clinical-note-compact'
+  import { soapSections } from '@/lib/medkit'
+
+  <ClinicalNoteCompact
+    variant="plain"
+    note={{
+      kind: 'progress',
+      author: 'Dr Rosa Reyes',
+      authorRole: 'Attending physician',
+      authoredAt: '2026-12-12T08:30:00Z',
+      status: 'signed',
+      signedAt: '2026-12-12T09:05:00Z',
+      sections: soapSections({
+        subjective: 'Feels better.\\nSlept through the night.',
+        objective: 'Afebrile, HR 72, BP 118/76.',
+        assessment: 'Improving.',
+        plan: 'Continue current treatment.\\nReview tomorrow.',
+      }),
+    }}
+  />`,
+    props: [
+      {
+        name: 'note',
+        type: 'ClinicalNoteRecord',
+        description:
+          'The same record as clinical-note: title, kind, author, authorRole, authoredAt, status, signedAt, cosigner, cosignedAt, amendedAt, tags, sections.',
+        required: true,
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "Time zone for the times. Defaults to the browser's.",
+      },
+      {
+        name: 'collapsible',
+        type: 'boolean',
+        description:
+          'Offer "Show full note" / "Show summary". Default true; false always shows the full note.',
+      },
+      {
+        name: 'defaultCollapsed',
+        type: 'boolean',
+        description: 'Start on the summary. Default true.',
+      },
+      {
+        name: 'actions',
+        type: 'ReactNode',
+        description: 'Rendered at the end of the header line.',
+      },
+      { name: 'loading', type: 'boolean', description: 'Placeholder shapes and aria-busy.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'muted'",
+        description:
+          'Framed card, a plain list row or a muted side-panel surface, from clinicalNoteCompactVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing and smaller text.' },
       {
         name: '...props',
         type: "ComponentProps<'article'>",
@@ -7760,6 +7848,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'insurance-card',
     exportName: 'InsuranceCard',
     title: 'Insurance Card',
+    design: 'List',
     type: 'component',
     category: 'patient',
     description:
@@ -7815,6 +7904,89 @@ import { AppSidebar } from '@/components/app-sidebar'
         name: '...props',
         type: 'ComponentProps<typeof Card>',
         description: 'Forwarded to the card.',
+      },
+    ],
+  },
+  {
+    name: 'insurance-card-member',
+    exportName: 'InsuranceCardMember',
+    title: 'Insurance Card (member card)',
+    designOf: 'insurance-card',
+    design: 'Member card',
+    type: 'component',
+    category: 'patient',
+    description:
+      "Each plan drawn like the card in the patient's wallet: payer and plan on a header band, the member's name, member and group numbers in mono, policy holder and relationship, the effective period, then copay, the payer phone as a call link and the status in words. Primary first; two cards per row on wide containers.",
+    dependsOn: [
+      'badge',
+      'button',
+      'card',
+      'skeleton',
+      'insurance-card',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: InsuranceCardMemberDemo,
+    demoSource: insuranceCardMemberDemoSource,
+    source: insuranceCardMemberSource,
+    usage: `import { InsuranceCardMember } from '@/components/insurance-card-member'
+
+  <InsuranceCardMember
+    memberName="Maria Clara Santos"
+    coverage={[
+      {
+        payer: 'Bayanihan Health',
+        planName: 'Silver Plus',
+        memberId: 'BH-0042-7781',
+        groupNumber: 'GRP-2210',
+        policyHolderName: 'Maria Clara Santos',
+        policyHolderRelationship: 'Self',
+        effectiveFrom: '2026-01-01',
+        effectiveTo: '2026-12-31',
+        copay: '₱300 consultation',
+        payerPhone: '+63 2 8000 1234',
+      },
+    ]}
+  />`,
+    props: [
+      {
+        name: 'coverage',
+        type: 'InsuranceCoverage[]',
+        description:
+          'payer, planName, memberId, groupNumber, policyHolderName, policyHolderRelationship, status, priority, effectiveFrom, effectiveTo, copay, payerPhone, note.',
+        required: true,
+      },
+      {
+        name: 'memberName',
+        type: 'string',
+        description:
+          'Covered person printed on every card. Defaults to the policy holder when the relationship is "Self" or not given.',
+      },
+      {
+        name: 'sort',
+        type: "'priority' | 'none'",
+        description: 'Primary, secondary, tertiary (default) or the input order.',
+      },
+      {
+        name: 'onSelect',
+        type: '(coverage: InsuranceCoverage) => void',
+        description: 'Makes the payer on each card a button.',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Heading. Default "Insurance".' },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered beside the heading.' },
+      { name: 'loading', type: 'boolean', description: 'Card-shaped placeholders and aria-busy.' },
+      { name: 'loadingRows', type: 'number', description: 'Placeholder cards. Default 2.' },
+      {
+        name: 'variant',
+        type: "'default' | 'muted' | 'outline'",
+        description:
+          'Primary-colour band, muted band or an unfilled card with a ruled band, from insuranceCardMemberVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller cards and type.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
       },
     ],
   },
@@ -9102,6 +9274,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'message-thread',
     exportName: 'MessageThread',
     title: 'Message Thread',
+    design: 'Bubbles',
     type: 'component',
     category: 'workflow',
     description:
@@ -9155,6 +9328,87 @@ import { AppSidebar } from '@/components/app-sidebar'
         description: 'Look, from messageThreadVariants.',
       },
       { name: 'dense', type: 'boolean', description: 'Smaller type and tighter bubbles.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'message-thread-compact',
+    exportName: 'MessageThreadCompact',
+    title: 'Message Thread (compact)',
+    designOf: 'message-thread',
+    design: 'Compact',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'The thread read like an inbox: messages stacked full width and grouped by day, each with a header line of author, role, time and status in words and the body under it. Same composer and callbacks as the bubble thread.',
+    dependsOn: ['avatar', 'button', 'textarea', 'message-thread', 'medkit-utils', 'medkit-theme'],
+    demo: MessageThreadCompactDemo,
+    demoSource: messageThreadCompactDemoSource,
+    source: messageThreadCompactSource,
+    usage: `import { MessageThreadCompact } from '@/components/message-thread-compact'
+
+  <MessageThreadCompact
+    title="Dr. Liwayway Magsaysay"
+    maxHeight={420}
+    onSend={(body) => api.sendMessage(threadId, body)}
+    messages={[
+      {
+        id: 'm1',
+        author: { name: 'Dr. Liwayway Magsaysay', role: 'Family medicine' },
+        sentAt: '2026-12-12T09:15:00Z',
+        body: 'Your results are back.\\nNothing to worry about.',
+      },
+      {
+        id: 'm2',
+        author: { name: 'Maria Clara Santos' },
+        sentAt: '2026-12-12T10:02:00Z',
+        body: 'Thank you, doctor.',
+        mine: true,
+        status: 'read',
+      },
+    ]}
+  />`,
+    props: [
+      {
+        name: 'messages',
+        type: 'Message[]',
+        description:
+          'id, author (name, role, avatarUrl), sentAt, body, mine, status, attachments (name, href, detail).',
+        required: true,
+      },
+      {
+        name: 'onSend',
+        type: '(body: string) => void | Promise<void>',
+        description:
+          'Shows the composer; a promise drives the sending state, a rejection the failed one.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading of the thread. Default "Messages".',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "Zone the day headings and times are shown in; defaults to the viewer's.",
+      },
+      { name: 'locale', type: 'string', description: 'Locale for the day headings and times.' },
+      {
+        name: 'maxHeight',
+        type: 'string | number',
+        description: 'Height of the scrolling message area. Defaults to no limit.',
+      },
+      { name: 'emptyMessage', type: 'ReactNode', description: 'Shown when there are no messages.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'muted'",
+        description: 'Framed card, no frame or a muted panel, from messageThreadCompactVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller type and tighter rows.' },
       {
         name: '...props',
         type: "ComponentProps<'section'>",
