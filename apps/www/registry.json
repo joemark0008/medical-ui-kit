@@ -1506,6 +1506,27 @@
         }
       ],
       "categories": ["account"]
+    },
+    {
+      "name": "two-factor-setup",
+      "type": "registry:component",
+      "title": "Two-Factor Setup",
+      "description": "Two-step sign-in setup in three ordered steps with the current one marked (aria-current=\"step\"): add the account to an authenticator app (the QR code image the application supplies and the key for manual entry, with copy), verify a code from the app on the shadcn input-otp primitive (incomplete and wrong-code states in words, code cleared, back), and save the recovery codes, shown once, with copy all and a .txt download, then a done state; focus moves to each step's heading; the application generates every value; default/plain/outline looks, dense size.",
+      "dependencies": ["class-variance-authority", "input-otp"],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input-otp",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/two-factor-setup/two-factor-setup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
     }
   ]
 }

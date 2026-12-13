@@ -179,6 +179,9 @@ import resetPasswordFormSource from '@registry/medkit/reset-password-form/reset-
 import { OtpFormDemo } from '@/demos/otp-form'
 import otpFormDemoSource from '@/demos/otp-form.tsx?raw'
 import otpFormSource from '@registry/medkit/otp-form/otp-form.tsx?raw'
+import { TwoFactorSetupDemo } from '@/demos/two-factor-setup'
+import twoFactorSetupDemoSource from '@/demos/two-factor-setup.tsx?raw'
+import twoFactorSetupSource from '@registry/medkit/two-factor-setup/two-factor-setup.tsx?raw'
 import { presetCss } from '@/lib/preset-css'
 import { findPreset, type PresetName } from '@/lib/presets'
 
@@ -4955,6 +4958,80 @@ import { AppSidebar } from '@/components/app-sidebar'
       },
       { name: 'dense', type: 'boolean', description: 'Smaller slots and tighter spacing.' },
       { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'two-factor-setup',
+    exportName: 'TwoFactorSetup',
+    title: 'Two-Factor Setup',
+    type: 'component',
+    category: 'account',
+    description:
+      'Authenticator setup in three steps: the QR code and the key for manual entry with copy, a code to verify on the input-otp primitive, and the recovery codes shown once with copy all and download. The application generates the secret, the QR code and the codes.',
+    dependsOn: ['button', 'field', 'input-otp', 'medkit-utils', 'medkit-theme'],
+    demo: TwoFactorSetupDemo,
+    demoSource: twoFactorSetupDemoSource,
+    source: twoFactorSetupSource,
+    usage: `import { TwoFactorSetup } from '@/components/two-factor-setup'
+
+<TwoFactorSetup
+  setup={{
+    secret: enrolment.secret,
+    qrCodeUrl: enrolment.qrCodeDataUrl,
+    account: 'Clinic (dr.santos)',
+    recoveryCodes: enrolment.recoveryCodes,
+  }}
+  onVerify={async (code) => {
+    const res = await fetch('/api/2fa/verify', { method: 'POST', body: JSON.stringify({ code }) })
+    if (!res.ok) throw new Error('wrong code')
+  }}
+  onDone={() => navigate('/settings/security')}
+/>`,
+    props: [
+      {
+        name: 'setup',
+        type: 'TwoFactorSetup (secret, qrCodeUrl?, account?, recoveryCodes)',
+        description:
+          'What the authenticator app needs and the recovery codes, as the application generated them.',
+        required: true,
+      },
+      {
+        name: 'onVerify',
+        type: '(code: string) => void | Promise<void>',
+        description: 'Checks a code from the app; a rejected promise means it was wrong.',
+        required: true,
+      },
+      {
+        name: 'onDone',
+        type: '() => void',
+        description: 'Called when the person confirms they saved the recovery codes.',
+      },
+      {
+        name: 'onCopy',
+        type: '(text: string) => void',
+        description: 'Called with what was copied; a fallback when the clipboard is blocked.',
+      },
+      { name: 'codeLength', type: 'number', description: 'Digits in a code. Defaults to 6.' },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "Turn on two-step sign-in".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from twoFactorSetupVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Smaller QR code and slots, tighter spacing.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section (except onCopy).',
+      },
     ],
   },
 ]
