@@ -1,0 +1,20 @@
+{
+  "name": "service-grid-list",
+  "type": "registry:component",
+  "title": "Service Grid (list)",
+  "description": "List design of the service grid: the same Service records and props as a ruled list, one row per service with icon, name, summary, Featured in words and a link arrow, grouped under department sub-headings when asked; department filter, Show all cap, rows as buttons with onSelect; default/muted/plain looks and dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "button",
+    "toggle-group",
+    "@medkit/service-grid",
+    "@medkit/medkit-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/service-grid-list/service-grid-list.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["site"]
+}

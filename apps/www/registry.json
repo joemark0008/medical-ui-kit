@@ -1310,6 +1310,26 @@
       "categories": ["site"]
     },
     {
+      "name": "service-grid-list",
+      "type": "registry:component",
+      "title": "Service Grid (list)",
+      "description": "List design of the service grid: the same Service records and props as a ruled list, one row per service with icon, name, summary, Featured in words and a link arrow, grouped under department sub-headings when asked; department filter, Show all cap, rows as buttons with onSelect; default/muted/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "toggle-group",
+        "@medkit/service-grid",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/service-grid-list/service-grid-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
       "name": "doctor-card",
       "type": "registry:component",
       "title": "Doctor Card",
@@ -1326,6 +1346,28 @@
       "files": [
         {
           "path": "registry/medkit/doctor-card/doctor-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "doctor-card-row",
+      "type": "registry:component",
+      "title": "Doctor Card (row)",
+      "description": "Row design of the doctor card for directories and search results: the same Practitioner record and props as one horizontal row, photo left, name with credentials, title and availability in words, then specialties, languages and sites as labelled lines and the booking and profile links at the end; wraps under the name on narrow containers; whole row clickable with onSelect, actions slot, loading; default/plain/outline looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "skeleton",
+        "@medkit/doctor-card",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/doctor-card-row/doctor-card-row.tsx",
           "type": "registry:component"
         }
       ],
@@ -1349,6 +1391,30 @@
       "files": [
         {
           "path": "registry/medkit/doctor-directory/doctor-directory.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "doctor-directory-sidebar",
+      "type": "registry:component",
+      "title": "Doctor Directory (sidebar)",
+      "description": "Sidebar design of the doctor directory: the same Practitioner records, props and filtering (the base's useDoctorDirectory) as a results page, the search box and the specialty, location, language, gender and accepting-new-patients filters stacked in a left column (above on narrow containers), a live count and the matching doctors as doctor-card-row rows with Show more paging and Clear filters; default/muted/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "input",
+        "label",
+        "select",
+        "@medkit/doctor-directory",
+        "@medkit/doctor-card-row",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/doctor-directory-sidebar/doctor-directory-sidebar.tsx",
           "type": "registry:component"
         }
       ],

@@ -259,6 +259,15 @@ import bedBoardTableSource from '@registry/medkit/bed-board-table/bed-board-tabl
 import { QueueBoardListDemo } from '@/demos/queue-board-list'
 import queueBoardListDemoSource from '@/demos/queue-board-list.tsx?raw'
 import queueBoardListSource from '@registry/medkit/queue-board-list/queue-board-list.tsx?raw'
+import { ServiceGridListDemo } from '@/demos/service-grid-list'
+import serviceGridListDemoSource from '@/demos/service-grid-list.tsx?raw'
+import serviceGridListSource from '@registry/medkit/service-grid-list/service-grid-list.tsx?raw'
+import { DoctorCardRowDemo } from '@/demos/doctor-card-row'
+import doctorCardRowDemoSource from '@/demos/doctor-card-row.tsx?raw'
+import doctorCardRowSource from '@registry/medkit/doctor-card-row/doctor-card-row.tsx?raw'
+import { DoctorDirectorySidebarDemo } from '@/demos/doctor-directory-sidebar'
+import doctorDirectorySidebarDemoSource from '@/demos/doctor-directory-sidebar.tsx?raw'
+import doctorDirectorySidebarSource from '@registry/medkit/doctor-directory-sidebar/doctor-directory-sidebar.tsx?raw'
 
 export interface DocsProp {
   name: string
@@ -4171,6 +4180,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'service-grid',
     exportName: 'ServiceGrid',
     title: 'Service Grid',
+    design: 'Cards',
     type: 'component',
     category: 'site',
     description:
@@ -4246,9 +4256,90 @@ import { AppSidebar } from '@/components/app-sidebar'
     ],
   },
   {
+    name: 'service-grid-list',
+    exportName: 'ServiceGridList',
+    title: 'Service Grid (list)',
+    designOf: 'service-grid',
+    design: 'List',
+    type: 'component',
+    category: 'site',
+    description:
+      'Services as a ruled list: icon, name, summary, "Featured" in words and a link arrow per row, grouped under department sub-headings when asked. Same props as Service Grid: department filter, "Show all" cap, rows as buttons with onSelect.',
+    dependsOn: ['button', 'toggle-group', 'service-grid', 'medkit-utils'],
+    demo: ServiceGridListDemo,
+    demoSource: serviceGridListDemoSource,
+    source: serviceGridListSource,
+    usage: `import { ServiceGridList } from '@/components/service-grid-list'
+
+  <ServiceGridList
+    services={[
+      { id: 'cardio', name: 'Cardiology', summary: 'Heart and vascular care.', department: 'Specialist clinics', icon: HeartPulse, href: '/services/cardiology', featured: true },
+      { id: 'lab', name: 'Laboratory', summary: 'Blood tests with same-day results.', department: 'Diagnostics', href: '/services/laboratory' },
+    ]}
+    grouped
+    filterable
+  />`,
+    props: [
+      {
+        name: 'services',
+        type: 'Service[]',
+        description:
+          'The same records as Service Grid: id, name, summary, department, icon, href, featured.',
+        required: true,
+      },
+      { name: 'title', type: 'ReactNode', description: 'Heading; defaults to "Our services".' },
+      {
+        name: 'headingLevel',
+        type: '2 | 3',
+        description: 'Element of the heading; rows use the next level.',
+      },
+      { name: 'intro', type: 'ReactNode', description: 'One or two sentences under the heading.' },
+      {
+        name: 'grouped',
+        type: 'boolean',
+        description: 'One list per department with a sub-heading each.',
+      },
+      {
+        name: 'filterable',
+        type: 'boolean',
+        description: 'Department toggle group above the list ("All" first).',
+      },
+      {
+        name: 'onSelect',
+        type: '(service) => void',
+        description:
+          'Makes rows without an href buttons (click, Enter, Space); rows with an href stay links.',
+      },
+      {
+        name: 'max',
+        type: 'number',
+        description: 'Rows shown until "Show all N services" is pressed.',
+      },
+      { name: 'footer', type: 'ReactNode', description: 'Rendered after the list.' },
+      {
+        name: 'columns',
+        type: '2 | 3 | 4',
+        description: 'Accepted so the grid and list swap freely; the list is one column.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'muted' | 'plain'",
+        description:
+          'Framed list (default), muted band, or rules only. Classes are exported as serviceGridListVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter rows, no summaries.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
     name: 'doctor-card',
     exportName: 'DoctorCard',
     title: 'Doctor Card',
+    design: 'Card',
     type: 'component',
     category: 'site',
     description:
@@ -4328,9 +4419,88 @@ import { AppSidebar } from '@/components/app-sidebar'
     ],
   },
   {
+    name: 'doctor-card-row',
+    exportName: 'DoctorCardRow',
+    title: 'Doctor Card (row)',
+    designOf: 'doctor-card',
+    design: 'Row',
+    type: 'component',
+    category: 'site',
+    description:
+      'One practitioner as a horizontal row for directories and search results: photo left, name with credentials, title and availability in words, then specialties, languages and sites as labelled lines, Book / View profile at the end. Wraps under the name on narrow containers.',
+    dependsOn: ['avatar', 'button', 'skeleton', 'doctor-card', 'medkit-utils', 'medkit-theme'],
+    demo: DoctorCardRowDemo,
+    demoSource: doctorCardRowDemoSource,
+    source: doctorCardRowSource,
+    usage: `import { DoctorCardRow } from '@/components/doctor-card-row'
+
+  <DoctorCardRow
+    practitioner={{
+      id: 'd1',
+      name: 'Dr. Ana Reyes',
+      credentials: 'MD, FPCP',
+      title: 'Consultant cardiologist',
+      specialties: ['Cardiology'],
+      languages: ['English', 'Filipino'],
+      locationIds: ['main'],
+      acceptingNewPatients: true,
+      bookHref: '/book/d1',
+      profileHref: '/doctors/d1',
+    }}
+    locations={[{ id: 'main', name: 'Main clinic', address: { line1: '12 Rizal Ave', city: 'Quezon City' } }]}
+  />`,
+    props: [
+      {
+        name: 'practitioner',
+        type: 'Practitioner',
+        description:
+          'The same record as Doctor Card: id, name, credentials, title, specialties, languages, locationIds, acceptingNewPatients, telehealth, photoUrl, bio, profileHref, bookHref.',
+        required: true,
+      },
+      {
+        name: 'locations',
+        type: 'Location[]',
+        description: 'Resolves locationIds to names; unknown ids are shown as given.',
+      },
+      {
+        name: 'headingLevel',
+        type: '2 | 3 | 4',
+        description: 'Element of the name heading; 3 by default.',
+      },
+      {
+        name: 'onSelect',
+        type: '(practitioner) => void',
+        description: 'Makes the whole row a button (click, Enter, Space); links inside still work.',
+      },
+      {
+        name: 'actions',
+        type: 'ReactNode',
+        description: 'Replaces the default Book and View profile links at the end of the row.',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholders instead of the practitioner.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed row (default), no frame, or border only. Classes are exported as doctorCardRowVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller photo, tighter spacing, no bio.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'article'>",
+        description: 'Forwarded to the root article.',
+      },
+    ],
+  },
+  {
     name: 'doctor-directory',
     exportName: 'DoctorDirectory',
     title: 'Doctor Directory',
+    design: 'Grid',
     type: 'component',
     category: 'site',
     description:
@@ -4418,6 +4588,107 @@ import { AppSidebar } from '@/components/app-sidebar'
         description: 'Look, from doctorDirectoryVariants; cards follow.',
       },
       { name: 'dense', type: 'boolean', description: 'Tighter spacing; cards go dense too.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'doctor-directory-sidebar',
+    exportName: 'DoctorDirectorySidebar',
+    title: 'Doctor Directory (sidebar)',
+    designOf: 'doctor-directory',
+    design: 'Sidebar',
+    type: 'component',
+    category: 'site',
+    description:
+      'The doctor directory as a results page: search and filters stacked in a left column (above on narrow containers), a live count and the matches as Doctor Card rows, with Clear filters and "Show more" paging. Same props and filtering as Doctor Directory.',
+    dependsOn: [
+      'button',
+      'checkbox',
+      'input',
+      'label',
+      'select',
+      'doctor-directory',
+      'doctor-card-row',
+      'medkit-utils',
+    ],
+    demo: DoctorDirectorySidebarDemo,
+    demoSource: doctorDirectorySidebarDemoSource,
+    source: doctorDirectorySidebarSource,
+    usage: `import { DoctorDirectorySidebar } from '@/components/doctor-directory-sidebar'
+
+  <DoctorDirectorySidebar
+    practitioners={doctors}
+    locations={locations}
+    intro="Search by name, specialty or language, or narrow the list by site."
+    pageSize={6}
+  />
+
+  // the same filtering in your own layout
+  import { useDoctorDirectory } from '@/components/doctor-directory'
+  const directory = useDoctorDirectory({ practitioners: doctors, locations })`,
+    props: [
+      {
+        name: 'practitioners',
+        type: 'Practitioner[]',
+        description: 'The directory; the same records as Doctor Directory.',
+        required: true,
+      },
+      {
+        name: 'locations',
+        type: 'Location[]',
+        description: 'Sites for the Location filter and the row facts.',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Heading; defaults to "Find a doctor".' },
+      {
+        name: 'headingLevel',
+        type: '2 | 3',
+        description: 'Element of the heading; rows use the next level.',
+      },
+      { name: 'intro', type: 'ReactNode', description: 'One or two sentences under the heading.' },
+      {
+        name: 'filters',
+        type: "('specialty' | 'location' | 'language' | 'gender' | 'accepting')[]",
+        description:
+          'Which filters to offer in the sidebar, in this order. All by default; facets with no values are left out.',
+      },
+      {
+        name: 'query',
+        type: 'string',
+        description: 'Controlled search text (with onQueryChange).',
+      },
+      {
+        name: 'onQueryChange',
+        type: '(query: string) => void',
+        description: 'Called as the search text changes.',
+      },
+      {
+        name: 'initialFilters',
+        type: 'MatchPractitionersOptions',
+        description:
+          'Filters in force at first render (specialty, locationId, language, gender, acceptingNewPatients).',
+      },
+      { name: 'onSelect', type: '(practitioner) => void', description: 'Makes each row a button.' },
+      {
+        name: 'pageSize',
+        type: 'number',
+        description: 'Rows before "Show N more"; omit to show all.',
+      },
+      {
+        name: 'columns / layout',
+        type: '1 | 2 | 3 / DoctorCardLayout',
+        description: 'Accepted so the designs swap freely; results are always one row each.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'muted' | 'plain'",
+        description:
+          'Framed filter panel and rows (default), muted band, or a rule and outlined rows. Classes are exported as doctorDirectorySidebarVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing; rows go dense too.' },
       {
         name: '...props',
         type: "ComponentProps<'section'>",

@@ -1,0 +1,22 @@
+{
+  "name": "doctor-card-row",
+  "type": "registry:component",
+  "title": "Doctor Card (row)",
+  "description": "Row design of the doctor card for directories and search results: the same Practitioner record and props as one horizontal row, photo left, name with credentials, title and availability in words, then specialties, languages and sites as labelled lines and the booking and profile links at the end; wraps under the name on narrow containers; whole row clickable with onSelect, actions slot, loading; default/plain/outline looks and dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "skeleton",
+    "@medkit/doctor-card",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/doctor-card-row/doctor-card-row.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["site"]
+}

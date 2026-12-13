@@ -101,7 +101,8 @@ const columnClass: Record<DoctorDirectoryColumns, string> = {
 }
 
 /** The value a Select carries for "Any"; Radix selects cannot carry an empty string. */
-const ANY = '__any__'
+export const doctorDirectoryAny = '__any__'
+const ANY = doctorDirectoryAny
 
 export interface DoctorDirectoryProps
   extends
@@ -128,7 +129,124 @@ export interface DoctorDirectoryProps
   pageSize?: number
 }
 
-type Filters = Omit<MatchPractitionersOptions, 'query'>
+/** Filters other than the search text. */
+export type DoctorDirectoryFilterValues = Omit<MatchPractitionersOptions, 'query'>
+
+type Filters = DoctorDirectoryFilterValues
+
+/** The filters offered as a Select. */
+export type DoctorDirectorySelectFilter = Exclude<DoctorDirectoryFilter, 'accepting'>
+
+export interface UseDoctorDirectoryOptions {
+  practitioners: Practitioner[]
+  locations?: Location[]
+  query?: string
+  onQueryChange?: (query: string) => void
+  initialFilters?: DoctorDirectoryFilterValues
+  pageSize?: number
+}
+
+/**
+ * Search, filter and paging state of a doctor directory, shared by its designs
+ * (`doctor-directory-sidebar`) so they filter exactly alike.
+ */
+export function useDoctorDirectory({
+  practitioners,
+  locations = [],
+  query,
+  onQueryChange,
+  initialFilters,
+  pageSize,
+}: UseDoctorDirectoryOptions) {
+  const [ownQuery, setOwnQuery] = useState('')
+  const [active, setActive] = useState<Filters>(initialFilters ?? {})
+  const [shownCount, setShownCount] = useState(pageSize)
+
+  const text = query ?? ownQuery
+  const setQuery = (value: string) => {
+    if (onQueryChange) onQueryChange(value)
+    if (query === undefined) setOwnQuery(value)
+    setShownCount(pageSize)
+  }
+  const patch = (change: Filters) => {
+    setActive((current) => ({ ...current, ...change }))
+    setShownCount(pageSize)
+  }
+
+  const specialties = practitionerFacets(practitioners, 'specialties')
+  const languages = practitionerFacets(practitioners, 'languages')
+  const matched = matchPractitioners(practitioners, { ...active, query: text })
+  const shown = shownCount !== undefined ? matched.slice(0, shownCount) : matched
+  const hidden = matched.length - shown.length
+  const filtering = text.trim() !== '' || Object.values(active).some((value) => value !== undefined)
+
+  /** Label and options of a Select filter, or null when there is nothing to choose from. */
+  const selectOptions = (
+    key: DoctorDirectorySelectFilter,
+  ): { label: string; options: { value: string; label: string }[] } | null => {
+    switch (key) {
+      case 'specialty':
+        return {
+          label: doctorDirectoryText.specialty,
+          options: specialties.map((value) => ({ value, label: value })),
+        }
+      case 'location':
+        return locations.length > 0
+          ? {
+              label: doctorDirectoryText.location,
+              options: locations.map((location) => ({ value: location.id, label: location.name })),
+            }
+          : null
+      case 'language':
+        return languages.length > 0
+          ? {
+              label: doctorDirectoryText.language,
+              options: languages.map((value) => ({ value, label: value })),
+            }
+          : null
+      case 'gender':
+        return {
+          label: doctorDirectoryText.gender,
+          options: (Object.keys(practitionerGenderLabel) as PractitionerGender[]).map((value) => ({
+            value,
+            label: practitionerGenderLabel[value],
+          })),
+        }
+    }
+  }
+  /** Current value of a Select filter; `doctorDirectoryAny` when none is chosen. */
+  const selectValue = (key: DoctorDirectorySelectFilter) =>
+    (key === 'location' ? active.locationId : key === 'gender' ? active.gender : active[key]) ?? ANY
+  const setSelect = (key: DoctorDirectorySelectFilter, value: string) => {
+    const next = value === ANY ? undefined : value
+    if (key === 'location') patch({ locationId: next })
+    else if (key === 'gender') patch({ gender: next as PractitionerGender | undefined })
+    else patch({ [key]: next })
+  }
+  const setAccepting = (checked: boolean) =>
+    patch({ acceptingNewPatients: checked ? true : undefined })
+  const clear = () => {
+    setActive({})
+    setQuery('')
+  }
+  const showMore = () => setShownCount((count) => (count ?? 0) + (pageSize ?? hidden))
+
+  return {
+    query: text,
+    setQuery,
+    active,
+    matched,
+    shown,
+    hidden,
+    filtering,
+    selectOptions,
+    selectValue,
+    setSelect,
+    setAccepting,
+    clear,
+    showMore,
+  }
+}
 
 export function DoctorDirectory({
   practitioners,
@@ -153,51 +271,32 @@ export function DoctorDirectory({
   const isDense = dense ?? false
   const id = useId()
   const Heading = `h${headingLevel}` as const
-  const [ownQuery, setOwnQuery] = useState('')
-  const [active, setActive] = useState<Filters>(initialFilters ?? {})
-  const [shownCount, setShownCount] = useState(pageSize)
+  const directory = useDoctorDirectory({
+    practitioners,
+    locations,
+    query,
+    onQueryChange,
+    initialFilters,
+    pageSize,
+  })
+  const { matched, shown, hidden, filtering } = directory
 
-  const text = query ?? ownQuery
-  const setQuery = (value: string) => {
-    if (onQueryChange) onQueryChange(value)
-    if (query === undefined) setOwnQuery(value)
-    setShownCount(pageSize)
-  }
-  const patch = (change: Filters) => {
-    setActive((current) => ({ ...current, ...change }))
-    setShownCount(pageSize)
-  }
-
-  const specialties = practitionerFacets(practitioners, 'specialties')
-  const languages = practitionerFacets(practitioners, 'languages')
-  const matched = matchPractitioners(practitioners, { ...active, query: text })
-  const shown = shownCount !== undefined ? matched.slice(0, shownCount) : matched
-  const hidden = matched.length - shown.length
-  const filtering = text.trim() !== '' || Object.values(active).some((value) => value !== undefined)
-
-  const selectFilter = (
-    key: 'specialty' | 'location' | 'language' | 'gender',
-    label: string,
-    options: { value: string; label: string }[],
-  ) => {
-    const current =
-      key === 'location' ? active.locationId : key === 'gender' ? active.gender : active[key]
-    const set = (value: string) => {
-      const next = value === ANY ? undefined : value
-      if (key === 'location') patch({ locationId: next })
-      else if (key === 'gender') patch({ gender: next as PractitionerGender | undefined })
-      else patch({ [key]: next })
-    }
+  const selectFilter = (key: DoctorDirectorySelectFilter) => {
+    const filter = directory.selectOptions(key)
+    if (!filter) return null
     return (
       <div key={key} className="flex min-w-0 flex-col gap-1.5">
-        <Label htmlFor={`${id}-${key}`}>{label}</Label>
-        <Select value={current ?? ANY} onValueChange={set}>
+        <Label htmlFor={`${id}-${key}`}>{filter.label}</Label>
+        <Select
+          value={directory.selectValue(key)}
+          onValueChange={(value) => directory.setSelect(key, value)}
+        >
           <SelectTrigger id={`${id}-${key}`} className="w-full" size={isDense ? 'sm' : 'default'}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value={ANY}>{doctorDirectoryText.any}</SelectItem>
-            {options.map((option) => (
+            {filter.options.map((option) => (
               <SelectItem key={option.value} value={option.value}>
                 {option.label}
               </SelectItem>
@@ -248,61 +347,27 @@ export function DoctorDirectory({
             <Input
               id={`${id}-query`}
               type="search"
-              value={text}
+              value={directory.query}
               placeholder={doctorDirectoryText.placeholder}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => directory.setQuery(event.target.value)}
               className="pl-8"
             />
           </div>
         </div>
-        {filters.map((filter) => {
-          switch (filter) {
-            case 'specialty':
-              return selectFilter(
-                'specialty',
-                doctorDirectoryText.specialty,
-                specialties.map((value) => ({ value, label: value })),
-              )
-            case 'location':
-              return locations.length > 0
-                ? selectFilter(
-                    'location',
-                    doctorDirectoryText.location,
-                    locations.map((location) => ({ value: location.id, label: location.name })),
-                  )
-                : null
-            case 'language':
-              return languages.length > 0
-                ? selectFilter(
-                    'language',
-                    doctorDirectoryText.language,
-                    languages.map((value) => ({ value, label: value })),
-                  )
-                : null
-            case 'gender':
-              return selectFilter(
-                'gender',
-                doctorDirectoryText.gender,
-                (Object.keys(practitionerGenderLabel) as PractitionerGender[]).map((value) => ({
-                  value,
-                  label: practitionerGenderLabel[value],
-                })),
-              )
-            case 'accepting':
-              return (
-                <div key="accepting" className="flex items-center gap-2 self-end pb-2">
-                  <Checkbox
-                    id={`${id}-accepting`}
-                    checked={active.acceptingNewPatients === true}
-                    onCheckedChange={(checked) =>
-                      patch({ acceptingNewPatients: checked === true ? true : undefined })
-                    }
-                  />
-                  <Label htmlFor={`${id}-accepting`}>{doctorDirectoryText.accepting}</Label>
-                </div>
-              )
-          }
-        })}
+        {filters.map((filter) =>
+          filter === 'accepting' ? (
+            <div key="accepting" className="flex items-center gap-2 self-end pb-2">
+              <Checkbox
+                id={`${id}-accepting`}
+                checked={directory.active.acceptingNewPatients === true}
+                onCheckedChange={(checked) => directory.setAccepting(checked === true)}
+              />
+              <Label htmlFor={`${id}-accepting`}>{doctorDirectoryText.accepting}</Label>
+            </div>
+          ) : (
+            selectFilter(filter)
+          ),
+        )}
       </form>
 
       <div className="flex flex-wrap items-center gap-3">
@@ -314,15 +379,7 @@ export function DoctorDirectory({
               : doctorDirectoryText.count(matched.length)}
         </p>
         {filtering ? (
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={() => {
-              setActive({})
-              setQuery('')
-            }}
-          >
+          <Button type="button" variant="ghost" size="sm" onClick={directory.clear}>
             {doctorDirectoryText.clear}
           </Button>
         ) : null}
@@ -349,12 +406,7 @@ export function DoctorDirectory({
 
       {hidden > 0 ? (
         <div>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => setShownCount((count) => (count ?? 0) + (pageSize ?? hidden))}
-          >
+          <Button type="button" variant="outline" size="sm" onClick={directory.showMore}>
             {doctorDirectoryText.showMore(hidden)}
           </Button>
         </div>
