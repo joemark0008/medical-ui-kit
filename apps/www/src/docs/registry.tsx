@@ -87,6 +87,76 @@ import dashboardShellSplitSource from '@registry/medkit/dashboard-shell-split/da
 import { StatCardDemo } from '@/demos/stat-card'
 import statCardDemoSource from '@/demos/stat-card.tsx?raw'
 import statCardSource from '@registry/medkit/stat-card/stat-card.tsx?raw'
+import { ThemeTealDemo } from '@/demos/theme-teal'
+import themeTealDemoSource from '@/demos/theme-teal.tsx?raw'
+import { ThemeNavyDemo } from '@/demos/theme-navy'
+import themeNavyDemoSource from '@/demos/theme-navy.tsx?raw'
+import { ThemeWarmDemo } from '@/demos/theme-warm'
+import themeWarmDemoSource from '@/demos/theme-warm.tsx?raw'
+import { ThemeSlateDemo } from '@/demos/theme-slate'
+import themeSlateDemoSource from '@/demos/theme-slate.tsx?raw'
+import { SiteHeaderDemo } from '@/demos/site-header'
+import siteHeaderDemoSource from '@/demos/site-header.tsx?raw'
+import siteHeaderSource from '@registry/medkit/site-header/site-header.tsx?raw'
+import { ClinicHeroDemo } from '@/demos/clinic-hero'
+import clinicHeroDemoSource from '@/demos/clinic-hero.tsx?raw'
+import clinicHeroSource from '@registry/medkit/clinic-hero/clinic-hero.tsx?raw'
+import { SiteFooterDemo } from '@/demos/site-footer'
+import siteFooterDemoSource from '@/demos/site-footer.tsx?raw'
+import siteFooterSource from '@registry/medkit/site-footer/site-footer.tsx?raw'
+import { ServiceGridDemo } from '@/demos/service-grid'
+import serviceGridDemoSource from '@/demos/service-grid.tsx?raw'
+import serviceGridSource from '@registry/medkit/service-grid/service-grid.tsx?raw'
+import { DoctorCardDemo } from '@/demos/doctor-card'
+import doctorCardDemoSource from '@/demos/doctor-card.tsx?raw'
+import doctorCardSource from '@registry/medkit/doctor-card/doctor-card.tsx?raw'
+import { DoctorDirectoryDemo } from '@/demos/doctor-directory'
+import doctorDirectoryDemoSource from '@/demos/doctor-directory.tsx?raw'
+import doctorDirectorySource from '@registry/medkit/doctor-directory/doctor-directory.tsx?raw'
+import { OpeningHoursDemo } from '@/demos/opening-hours'
+import openingHoursDemoSource from '@/demos/opening-hours.tsx?raw'
+import openingHoursSource from '@registry/medkit/opening-hours/opening-hours.tsx?raw'
+import { LocationCardDemo } from '@/demos/location-card'
+import locationCardDemoSource from '@/demos/location-card.tsx?raw'
+import locationCardSource from '@registry/medkit/location-card/location-card.tsx?raw'
+import { AppointmentRequestDemo } from '@/demos/appointment-request'
+import appointmentRequestDemoSource from '@/demos/appointment-request.tsx?raw'
+import appointmentRequestSource from '@registry/medkit/appointment-request/appointment-request.tsx?raw'
+import { InsuranceListDemo } from '@/demos/insurance-list'
+import insuranceListDemoSource from '@/demos/insurance-list.tsx?raw'
+import insuranceListSource from '@registry/medkit/insurance-list/insurance-list.tsx?raw'
+import { TestimonialListDemo } from '@/demos/testimonial-list'
+import testimonialListDemoSource from '@/demos/testimonial-list.tsx?raw'
+import testimonialListSource from '@registry/medkit/testimonial-list/testimonial-list.tsx?raw'
+import { FaqListDemo } from '@/demos/faq-list'
+import faqListDemoSource from '@/demos/faq-list.tsx?raw'
+import faqListSource from '@registry/medkit/faq-list/faq-list.tsx?raw'
+import { HealthArticleCardDemo } from '@/demos/health-article-card'
+import healthArticleCardDemoSource from '@/demos/health-article-card.tsx?raw'
+import healthArticleCardSource from '@registry/medkit/health-article-card/health-article-card.tsx?raw'
+import { ScheduleGridDemo } from '@/demos/schedule-grid'
+import scheduleGridDemoSource from '@/demos/schedule-grid.tsx?raw'
+import scheduleGridSource from '@registry/medkit/schedule-grid/schedule-grid.tsx?raw'
+import { DischargeSummaryDemo } from '@/demos/discharge-summary'
+import dischargeSummaryDemoSource from '@/demos/discharge-summary.tsx?raw'
+import dischargeSummarySource from '@registry/medkit/discharge-summary/discharge-summary.tsx?raw'
+import { FluidBalanceDemo } from '@/demos/fluid-balance'
+import fluidBalanceDemoSource from '@/demos/fluid-balance.tsx?raw'
+import fluidBalanceSource from '@registry/medkit/fluid-balance/fluid-balance.tsx?raw'
+import { GrowthChartDemo } from '@/demos/growth-chart'
+import growthChartDemoSource from '@/demos/growth-chart.tsx?raw'
+import growthChartSource from '@registry/medkit/growth-chart/growth-chart.tsx?raw'
+import { VitalsEntryDemo } from '@/demos/vitals-entry'
+import vitalsEntryDemoSource from '@/demos/vitals-entry.tsx?raw'
+import vitalsEntrySource from '@registry/medkit/vitals-entry/vitals-entry.tsx?raw'
+import { IntakeFormDemo } from '@/demos/intake-form'
+import intakeFormDemoSource from '@/demos/intake-form.tsx?raw'
+import intakeFormSource from '@registry/medkit/intake-form/intake-form.tsx?raw'
+import { ConsentFormDemo } from '@/demos/consent-form'
+import consentFormDemoSource from '@/demos/consent-form.tsx?raw'
+import consentFormSource from '@registry/medkit/consent-form/consent-form.tsx?raw'
+import { presetCss } from '@/lib/preset-css'
+import { findPreset, type PresetName } from '@/lib/presets'
 
 export interface DocsProp {
   name: string
@@ -106,7 +176,9 @@ export const docsCategories: DocsCategory[] = [
   { id: 'patient', title: 'Patient' },
   { id: 'clinical', title: 'Clinical data' },
   { id: 'workflow', title: 'Workflow' },
+  { id: 'site', title: 'Website' },
   { id: 'foundation', title: 'Foundation' },
+  { id: 'theme', title: 'Themes' },
 ]
 
 export interface DocsItem {
@@ -2592,7 +2664,1773 @@ import { AppSidebar } from '@/components/app-sidebar'
       },
     ],
   },
+  {
+    name: 'site-header',
+    exportName: 'SiteHeader',
+    title: 'Site Header',
+    type: 'component',
+    category: 'site',
+    description:
+      'A clinic site\'s top bar: brand, main navigation with one level of dropdown sub-items, the phone as a call link, an emergency line in words and a "Book an appointment" call to action. Below the md breakpoint the navigation, phone and call to action move into a drawer behind an "Open menu" button.',
+    dependsOn: ['button', 'navigation-menu', 'sheet', 'medkit-utils', 'medkit-theme'],
+    demo: SiteHeaderDemo,
+    demoSource: siteHeaderDemoSource,
+    source: siteHeaderSource,
+    usage: `import { SiteHeader } from '@/components/site-header'
+
+<SiteHeader
+  sticky
+  brand={{ name: 'Sampaguita Medical Center', icon: HeartPulse, href: '/' }}
+  items={[
+    { id: 'services', label: 'Services', href: '/services' },
+    { id: 'doctors', label: 'Doctors', href: '/doctors' },
+    {
+      id: 'patients',
+      label: 'For patients',
+      items: [
+        { id: 'hours', label: 'Hours and locations', href: '/locations' },
+        { id: 'insurance', label: 'Insurance', href: '/insurance' },
+      ],
+    },
+  ]}
+  phone="+63 900 000 0000"
+  emergency={{ phone: '+63 900 000 0911' }}
+  cta={{ label: 'Book an appointment', href: '/book' }}
+  currentId="doctors"
+/>`,
+    props: [
+      {
+        name: 'brand',
+        type: 'SiteBrand',
+        description:
+          'name, tagline, icon, href, logoUrl, logoAlt. A logo image replaces the icon and name.',
+        required: true,
+      },
+      {
+        name: 'items',
+        type: 'NavItem[]',
+        description: 'Main navigation; an item with items opens a dropdown of them.',
+        required: true,
+      },
+      { name: 'phone', type: 'string', description: 'Main number, shown as a "Call" link.' },
+      {
+        name: 'emergency',
+        type: '{ label?, phone }',
+        description:
+          'A separate emergency line, shown with the word "Emergency" (or label) in the critical tone.',
+      },
+      {
+        name: 'cta',
+        type: '{ label, href }',
+        description: 'The call to action, a link styled as the primary button.',
+      },
+      {
+        name: 'currentId',
+        type: 'string',
+        description: 'Id of the current page, marked with aria-current.',
+      },
+      {
+        name: 'sticky',
+        type: 'boolean',
+        description: 'Keep the bar at the top while the page scrolls.',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered before the call to action.' },
+      {
+        name: 'onNavigate',
+        type: '(item, event) => void',
+        description: 'Called when an item is chosen; preventDefault to route client-side.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'muted' | 'plain'",
+        description: 'Look, from siteHeaderVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Shorter bar, smaller brand.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'header'>",
+        description: 'Forwarded to the root header.',
+      },
+    ],
+  },
+  {
+    name: 'clinic-hero',
+    exportName: 'ClinicHero',
+    title: 'Clinic Hero',
+    type: 'component',
+    category: 'site',
+    description:
+      'The landing section of a clinic site: eyebrow, headline as the page h1, supporting copy, primary and secondary call-to-action links, a few facts, an image or any media, and a trust line of accreditations. The copy is yours; the block makes no claim of its own.',
+    dependsOn: ['button', 'medkit-utils'],
+    demo: ClinicHeroDemo,
+    demoSource: clinicHeroDemoSource,
+    source: clinicHeroSource,
+    usage: `import { ClinicHero } from '@/components/clinic-hero'
+
+<ClinicHero
+  eyebrow="Family medicine in Quezon City"
+  headline="Care for every family, close to home"
+  copy="Same-week appointments, extended hours and doctors who take time to listen."
+  primaryAction={{ label: 'Book an appointment', href: '/book', icon: CalendarCheck }}
+  secondaryAction={{ label: 'See our services', href: '/services' }}
+  facts={[{ label: 'Open today', value: '08:00–17:00' }]}
+  accreditations={[{ label: 'DOH licensed' }, { label: 'PhilHealth accredited', logoUrl: '/philhealth.svg' }]}
+  image={{ src: '/lobby.jpg', alt: 'The clinic lobby' }}
+/>`,
+    props: [
+      {
+        name: 'headline',
+        type: 'string',
+        description: 'The heading; labels the section.',
+        required: true,
+      },
+      {
+        name: 'headingLevel',
+        type: '1 | 2',
+        description: 'Heading level of the headline. Default 1.',
+      },
+      { name: 'eyebrow', type: 'string', description: 'Short line above the headline.' },
+      { name: 'copy', type: 'string', description: 'Supporting paragraph.' },
+      {
+        name: 'primaryAction',
+        type: '{ label, href, icon? }',
+        description: 'Link styled as the primary button.',
+      },
+      {
+        name: 'secondaryAction',
+        type: '{ label, href, icon? }',
+        description: 'Link styled as the outline button.',
+      },
+      {
+        name: 'facts',
+        type: '{ label, value }[]',
+        description: 'Short facts as a description list.',
+      },
+      {
+        name: 'accreditations',
+        type: 'Accreditation[]',
+        description: 'Trust line: label, href, logoUrl; logos when given, names otherwise.',
+      },
+      { name: 'image', type: '{ src, alt }', description: 'Image beside the text.' },
+      { name: 'media', type: 'ReactNode', description: 'Anything in place of image.' },
+      {
+        name: 'align',
+        type: "'start' | 'center'",
+        description: 'Text alignment; centre is for heroes without media.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'muted' | 'plain'",
+        description: 'Look, from clinicHeroVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing and a smaller headline.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'site-footer',
+    exportName: 'SiteFooter',
+    title: 'Site Footer',
+    type: 'component',
+    category: 'site',
+    description:
+      'A clinic site\'s closing landmark: brand, link groups as named navigations, contact facts with call and mail links, an hours summary or the weekly hours, social links with accessible names, the legal links, a copyright line and a note such as "general information, not medical advice".',
+    dependsOn: ['medkit-utils'],
+    demo: SiteFooterDemo,
+    demoSource: siteFooterDemoSource,
+    source: siteFooterSource,
+    usage: `import { SiteFooter } from '@/components/site-footer'
+
+<SiteFooter
+  brand={{ name: 'Sampaguita Medical Center', icon: HeartPulse, href: '/' }}
+  groups={[
+    { label: 'Services', items: [{ id: 'family', label: 'Family medicine', href: '/services/family' }] },
+    { label: 'For patients', items: [{ id: 'book', label: 'Book an appointment', href: '/book' }] },
+  ]}
+  contact={{ phone: '+63 900 000 0000', emergencyPhone: '+63 900 000 0911', email: 'hello@example.org' }}
+  hoursSummary="Mon–Fri 08:00–17:00, Sat 09:00–12:00"
+  legal={[{ id: 'privacy', label: 'Privacy', href: '/privacy' }]}
+  copyright="© 2026 Sampaguita Medical Center"
+  note="This site provides general information, not medical advice."
+/>`,
+    props: [
+      {
+        name: 'brand',
+        type: 'SiteBrand',
+        description: 'name, tagline, icon, href, logoUrl, logoAlt.',
+        required: true,
+      },
+      { name: 'description', type: 'string', description: 'Short line under the brand.' },
+      {
+        name: 'groups',
+        type: 'NavGroup[]',
+        description: 'Link columns; each a nav named by its label.',
+      },
+      {
+        name: 'contact',
+        type: '{ phone?, emergencyPhone?, email?, address?: Address }',
+        description: 'Contact facts as a description list with tel: and mailto: links.',
+      },
+      { name: 'hoursSummary', type: 'string', description: 'One line of hours; wins over hours.' },
+      {
+        name: 'hours',
+        type: 'OpeningHours',
+        description: 'Weekly hours as compact lines, closed days named, plus the emergency line.',
+      },
+      {
+        name: 'social',
+        type: '{ label, href, icon? }[]',
+        description: 'Social links; label is the accessible name.',
+      },
+      {
+        name: 'legal',
+        type: 'NavItem[]',
+        description: 'Privacy, accessibility, notice of privacy practices, terms.',
+      },
+      { name: 'copyright', type: 'string', description: 'Copyright line.' },
+      { name: 'note', type: 'string', description: 'Shown last, muted.' },
+      { name: 'children', type: 'ReactNode', description: 'Rendered after the brand column.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'inverted'",
+        description: 'Look, from siteFooterVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing and smaller type.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'footer'>",
+        description: 'Forwarded to the root footer.',
+      },
+    ],
+  },
+  {
+    name: 'service-grid',
+    exportName: 'ServiceGrid',
+    title: 'Service Grid',
+    type: 'component',
+    category: 'site',
+    description:
+      'Services and specialties as cards with an icon, summary and link, grouped by department when asked, with a department filter and a "Show all" cap. Cards become buttons when onSelect is given and they have no link.',
+    dependsOn: ['badge', 'button', 'toggle-group', 'medkit-utils'],
+    demo: ServiceGridDemo,
+    demoSource: serviceGridDemoSource,
+    source: serviceGridSource,
+    usage: `import { ServiceGrid } from '@/components/service-grid'
+
+<ServiceGrid
+  intro="Care for the whole family, under one roof."
+  services={[
+    { id: 'cardio', name: 'Cardiology', summary: 'Heart and vascular care.', department: 'Specialist clinics', icon: HeartPulse, href: '/services/cardiology', featured: true },
+    { id: 'lab', name: 'Laboratory', summary: 'Blood tests with same-day results.', department: 'Diagnostics', href: '/services/laboratory' },
+  ]}
+  grouped
+  filterable
+  max={6}
+/>`,
+    props: [
+      {
+        name: 'services',
+        type: 'Service[]',
+        description: 'id, name, summary, department, icon, href, featured.',
+        required: true,
+      },
+      { name: 'title', type: 'ReactNode', description: 'Heading; defaults to "Our services".' },
+      {
+        name: 'headingLevel',
+        type: '2 | 3',
+        description: 'Element of the heading; cards use the next level.',
+      },
+      { name: 'intro', type: 'ReactNode', description: 'One or two sentences under the heading.' },
+      {
+        name: 'grouped',
+        type: 'boolean',
+        description: 'Group the cards by department with a sub-heading per group.',
+      },
+      {
+        name: 'filterable',
+        type: 'boolean',
+        description: 'Department toggle group above the cards ("All" first).',
+      },
+      {
+        name: 'columns',
+        type: '2 | 3 | 4',
+        description: 'Columns on wide screens; one on phones.',
+      },
+      {
+        name: 'onSelect',
+        type: '(service) => void',
+        description:
+          'Makes cards without an href buttons (click, Enter, Space); cards with an href stay links.',
+      },
+      {
+        name: 'max',
+        type: 'number',
+        description: 'Cards shown until "Show all N services" is pressed.',
+      },
+      { name: 'footer', type: 'ReactNode', description: 'Rendered after the cards.' },
+      {
+        name: 'variant',
+        type: "'default' | 'muted' | 'plain'",
+        description: 'Look, from serviceGridVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing, no summaries.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'doctor-card',
+    exportName: 'DoctorCard',
+    title: 'Doctor Card',
+    type: 'component',
+    category: 'site',
+    description:
+      'One practitioner for a clinic website: photo or initials, name with credentials, title, specialties, languages, sites, "Accepting new patients" and telehealth in words, a short bio and Book / View profile links. Vertical or horizontal; clickable as a whole with an actions slot.',
+    dependsOn: ['avatar', 'badge', 'button', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: DoctorCardDemo,
+    demoSource: doctorCardDemoSource,
+    source: doctorCardSource,
+    usage: `import { DoctorCard } from '@/components/doctor-card'
+
+<DoctorCard
+  practitioner={{
+    id: 'd1',
+    name: 'Dr. Ana Reyes',
+    credentials: 'MD, FPCP',
+    title: 'Consultant cardiologist',
+    specialties: ['Cardiology'],
+    languages: ['English', 'Filipino'],
+    locationIds: ['main'],
+    acceptingNewPatients: true,
+    telehealth: true,
+    bookHref: '/book/d1',
+    profileHref: '/doctors/d1',
+  }}
+  locations={[{ id: 'main', name: 'Main clinic', address: { line1: '12 Rizal Ave', city: 'Quezon City' } }]}
+/>`,
+    props: [
+      {
+        name: 'practitioner',
+        type: 'Practitioner',
+        description:
+          'id, name, credentials, title, specialties, languages, gender, locationIds, acceptingNewPatients, telehealth, photoUrl, bio, profileHref, bookHref.',
+        required: true,
+      },
+      {
+        name: 'locations',
+        type: 'Location[]',
+        description: 'Resolves locationIds to names; unknown ids are shown as given.',
+      },
+      {
+        name: 'headingLevel',
+        type: '2 | 3 | 4',
+        description: 'Element of the name heading; 3 by default.',
+      },
+      {
+        name: 'layout',
+        type: "'vertical' | 'horizontal'",
+        description: 'Avatar above the text, or beside it.',
+      },
+      {
+        name: 'onSelect',
+        type: '(practitioner) => void',
+        description:
+          'Makes the whole card a button (click, Enter, Space); links inside still work.',
+      },
+      {
+        name: 'actions',
+        type: 'ReactNode',
+        description: 'Replaces the default Book and View profile links.',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Placeholders instead of the practitioner.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from doctorCardVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller avatar, tighter spacing, no bio.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'article'>",
+        description: 'Forwarded to the root article.',
+      },
+    ],
+  },
+  {
+    name: 'doctor-directory',
+    exportName: 'DoctorDirectory',
+    title: 'Doctor Directory',
+    type: 'component',
+    category: 'site',
+    description:
+      'Searchable, filterable list of practitioners on Doctor Card: search text, specialty, location, language, gender and "Accepting new patients" filters, a live count, Clear filters and "Show more" paging.',
+    dependsOn: ['button', 'checkbox', 'input', 'label', 'select', 'doctor-card', 'medkit-utils'],
+    demo: DoctorDirectoryDemo,
+    demoSource: doctorDirectoryDemoSource,
+    source: doctorDirectorySource,
+    usage: `import { DoctorDirectory } from '@/components/doctor-directory'
+
+<DoctorDirectory
+  practitioners={doctors}
+  locations={locations}
+  intro="Search by name, specialty or language, or narrow the list by site."
+  pageSize={6}
+/>
+
+// only some filters, some in force at first
+<DoctorDirectory
+  practitioners={doctors}
+  filters={['specialty', 'accepting']}
+  initialFilters={{ acceptingNewPatients: true }}
+  onSelect={(doctor) => navigate(\`/doctors/\${doctor.id}\`)}
+/>`,
+    props: [
+      {
+        name: 'practitioners',
+        type: 'Practitioner[]',
+        description: 'The directory.',
+        required: true,
+      },
+      {
+        name: 'locations',
+        type: 'Location[]',
+        description: 'Sites for the Location filter and the card facts.',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Heading; defaults to "Find a doctor".' },
+      {
+        name: 'headingLevel',
+        type: '2 | 3',
+        description: 'Element of the heading; cards use the next level.',
+      },
+      { name: 'intro', type: 'ReactNode', description: 'One or two sentences under the heading.' },
+      {
+        name: 'filters',
+        type: "('specialty' | 'location' | 'language' | 'gender' | 'accepting')[]",
+        description:
+          'Which filters to offer, in this order. All by default; facets with no values are left out.',
+      },
+      {
+        name: 'query',
+        type: 'string',
+        description: 'Controlled search text (with onQueryChange).',
+      },
+      {
+        name: 'onQueryChange',
+        type: '(query: string) => void',
+        description: 'Called as the search text changes.',
+      },
+      {
+        name: 'initialFilters',
+        type: 'MatchPractitionersOptions',
+        description:
+          'Filters in force at first render (specialty, locationId, language, gender, acceptingNewPatients).',
+      },
+      {
+        name: 'onSelect',
+        type: '(practitioner) => void',
+        description: 'Makes each card a button.',
+      },
+      {
+        name: 'columns',
+        type: '1 | 2 | 3',
+        description: 'Card columns on wide screens; 2 by default.',
+      },
+      { name: 'layout', type: "'vertical' | 'horizontal'", description: 'Card layout.' },
+      {
+        name: 'pageSize',
+        type: 'number',
+        description: 'Cards before "Show N more"; omit to show all.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'muted' | 'plain'",
+        description: 'Look, from doctorDirectoryVariants; cards follow.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing; cards go dense too.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'opening-hours',
+    exportName: 'OpeningHoursCard',
+    title: 'Opening Hours',
+    type: 'component',
+    category: 'site',
+    description:
+      "Weekly opening hours as a table with today's row marked, an open-now line with the closing time or the next opening, holiday and special hours, and the emergency line. Times are shown as the record gives them, in the site's time zone. OpeningHoursStatus is the status line alone, for footers and location cards.",
+    dependsOn: ['table', 'medkit-utils', 'medkit-theme'],
+    demo: OpeningHoursDemo,
+    demoSource: openingHoursDemoSource,
+    source: openingHoursSource,
+    usage: `import { OpeningHours, OpeningHoursStatus } from '@/components/opening-hours'
+
+<OpeningHours
+  hours={{
+    timeZone: 'Asia/Manila',
+    regular: [
+      { day: 1, ranges: [{ open: '08:00', close: '12:00' }, { open: '13:00', close: '17:00' }] },
+      { day: 2, ranges: [{ open: '08:00', close: '17:00' }] },
+      { day: 6, ranges: [{ open: '09:00', close: '12:00' }], note: 'Walk-in only' },
+    ],
+    exceptions: [{ date: '2026-12-25', label: 'Christmas Day', ranges: [] }],
+    emergency: 'Emergency department open 24 hours',
+  }}
+/>
+
+// the status line alone
+<OpeningHoursStatus hours={hours} dense />`,
+    props: [
+      {
+        name: 'hours',
+        type: 'OpeningHours',
+        description:
+          'regular (day 0–6 with HH:MM ranges and a note), exceptions (date, label, ranges), timeZone, emergency, note.',
+        required: true,
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description: 'Reference time for today and the status; defaults to now.',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Heading; defaults to "Opening hours".' },
+      {
+        name: 'showStatus',
+        type: 'boolean',
+        description: 'Open-now line above the table (default true).',
+      },
+      {
+        name: 'showExceptions',
+        type: 'boolean',
+        description: 'List exceptions on or after today (default true).',
+      },
+      { name: 'weekStart', type: "'monday' | 'sunday'", description: 'First row of the table.' },
+      { name: 'locale', type: 'string', description: 'Locale for times and dates.' },
+      { name: 'closedLabel', type: 'string', description: 'Word for a day with no hours.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from openingHoursVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Short weekday names and tighter rows.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'location-card',
+    exportName: 'LocationCard',
+    title: 'Location Card',
+    type: 'component',
+    category: 'site',
+    description:
+      "One site of the organisation: address, directions, phone, fax and email, today's hours with the open state, parking, transport and accessibility notes, services, and a map embed when the record has one. LocationList renders every site with the main one first.",
+    dependsOn: ['badge', 'skeleton', 'opening-hours', 'medkit-utils', 'medkit-theme'],
+    demo: LocationCardDemo,
+    demoSource: locationCardDemoSource,
+    source: locationCardSource,
+    usage: `import { LocationCard, LocationList } from '@/components/location-card'
+
+<LocationCard
+  location={{
+    id: 'main',
+    name: 'Rizal Avenue Clinic',
+    primary: true,
+    address: { line1: '12 Rizal Ave', city: 'Quezon City', postalCode: '1100' },
+    phone: '+63 900 000 0100',
+    mapUrl: 'https://maps.example.org/rizal',
+    hours: { timeZone: 'Asia/Manila', regular: [{ day: 1, ranges: [{ open: '08:00', close: '17:00' }] }] },
+    parking: 'Free parking behind the building',
+    services: ['Family medicine', 'Laboratory'],
+  }}
+/>
+
+// every site, main one first
+<LocationList locations={locations} onSelect={(l) => navigate(l.id)} />`,
+    props: [
+      {
+        name: 'location',
+        type: 'Location',
+        description:
+          'id, name, address, phone, fax, email, mapUrl, mapEmbedUrl, hours, parking, transit, accessibility, services, primary.',
+        required: true,
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description: "Reference time for today's hours; defaults to now.",
+      },
+      {
+        name: 'showHours',
+        type: 'boolean',
+        description: "Today's hours and the open state (default true).",
+      },
+      {
+        name: 'showMap',
+        type: 'boolean',
+        description: 'Embed the map when mapEmbedUrl is given (default true).',
+      },
+      {
+        name: 'layout',
+        type: "'vertical' | 'horizontal'",
+        description: 'Map below or beside the details.',
+      },
+      {
+        name: 'actions',
+        type: 'ReactNode',
+        description: 'Rendered after the name; clicks inside do not select.',
+      },
+      {
+        name: 'onSelect',
+        type: '(location) => void',
+        description: 'Makes the card a button (click, Enter, Space).',
+      },
+      { name: 'loading', type: 'boolean', description: 'Placeholders instead of the location.' },
+      { name: 'locale', type: 'string', description: 'Locale for times.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from locationCardVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Inline address, no notes, fax or services.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+      {
+        name: 'LocationList',
+        type: '{ locations, emptyMessage, ...card props }',
+        description:
+          'A list of cards sorted with the main location first; "No locations listed" when empty.',
+      },
+    ],
+  },
+  {
+    name: 'appointment-request',
+    exportName: 'AppointmentRequestForm',
+    title: 'Appointment Request',
+    type: 'component',
+    category: 'site',
+    description:
+      'Appointment request form for a public site: contact, new or returning, reason, optional service, doctor, location, date and time, and consent. Validates on submit, moves focus to the first problem and reports sent or failed in words. A request, not a booking: the clinic confirms.',
+    dependsOn: [
+      'button',
+      'checkbox',
+      'field',
+      'input',
+      'radio-group',
+      'select',
+      'textarea',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: AppointmentRequestDemo,
+    demoSource: appointmentRequestDemoSource,
+    source: appointmentRequestSource,
+    usage: `import { AppointmentRequest } from '@/components/appointment-request'
+
+<AppointmentRequest
+  services={services}
+  practitioners={practitioners}
+  locations={locations}
+  emergencyPhone="+63 900 911 0000"
+  privacyHref="/privacy"
+  now={new Date()}
+  onSubmit={async (request) => {
+    await fetch('/api/appointment-requests', { method: 'POST', body: JSON.stringify(request) })
+  }}
+/>`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(request: AppointmentRequest) => void | Promise<void>',
+        description:
+          'Receives the validated request; a promise drives the sending and sent states, a rejection the failed one.',
+        required: true,
+      },
+      {
+        name: 'services',
+        type: 'Service[]',
+        description: 'Service choices; the select is omitted when empty.',
+      },
+      {
+        name: 'practitioners',
+        type: 'Practitioner[]',
+        description: 'Doctor choices; omitted when empty.',
+      },
+      {
+        name: 'locations',
+        type: 'Location[]',
+        description: 'Location choices; omitted when empty.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "Request an appointment".',
+      },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Button text; defaults to "Send request".',
+      },
+      {
+        name: 'privacyHref',
+        type: 'string',
+        description: 'Link target of "privacy notice" in the consent line.',
+      },
+      {
+        name: 'emergencyPhone',
+        type: 'string',
+        description: 'Shown as "For emergencies call …" under the title.',
+      },
+      {
+        name: 'initial',
+        type: 'Partial<AppointmentRequest>',
+        description: 'Pre-filled values, such as a chosen doctor.',
+      },
+      { name: 'now', type: 'Date', description: 'Preferred dates before this day are refused.' },
+      {
+        name: 'maxReasonLength',
+        type: 'number',
+        description: 'Longest reason accepted (default 500).',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from appointmentRequestVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Short fields two to a row, tighter spacing.',
+      },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'insurance-list',
+    exportName: 'InsuranceList',
+    title: 'Insurance List',
+    type: 'component',
+    category: 'site',
+    description:
+      'Accepted insurers and payment options for a clinic website: insurers grouped by scheme with plans, notes and links, a live search, a payment options list and a note. Says "No insurers listed" when empty.',
+    dependsOn: ['badge', 'input', 'medkit-utils'],
+    demo: InsuranceListDemo,
+    demoSource: insuranceListDemoSource,
+    source: insuranceListSource,
+    usage: `import { InsuranceList } from '@/components/insurance-list'
+
+<InsuranceList
+  insurers={[
+    { id: 'i1', name: 'Lakambini HealthPlan', group: 'HMO', plans: ['Gold', 'Silver'] },
+    { id: 'i2', name: 'National health scheme', group: 'Government', note: 'Bring your member ID.' },
+  ]}
+  paymentOptions={['Cash', 'Cards', 'GCash']}
+  note="Coverage depends on your plan."
+  searchable
+/>`,
+    props: [
+      {
+        name: 'insurers',
+        type: 'Insurer[]',
+        description:
+          'id, name, group, plans, note, href. Grouped with groupInsurers, searched with matchInsurers.',
+        required: true,
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "Insurance and payment".',
+      },
+      { name: 'note', type: 'ReactNode', description: 'Short line under the heading.' },
+      {
+        name: 'paymentOptions',
+        type: 'string[]',
+        description: 'Ways to pay, listed after the insurers.',
+      },
+      {
+        name: 'searchable',
+        type: 'boolean',
+        description:
+          'Search box that filters live; a status line reads "N insurers" or "No insurers match".',
+      },
+      {
+        name: 'grouped',
+        type: 'boolean',
+        description: 'Group under the insurer group heading. Default true.',
+      },
+      { name: 'columns', type: '1 | 2 | 3', description: 'Columns on wide viewports. Default 2.' },
+      {
+        name: 'headingLevel',
+        type: '2 | 3 | 4',
+        description: 'Heading level of the title; groups are one below. Default 2.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'muted' | 'plain'",
+        description: 'Look, from insuranceListVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter rows; insurer notes hidden.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'testimonial-list',
+    exportName: 'TestimonialList',
+    title: 'Testimonial List',
+    type: 'component',
+    category: 'site',
+    description:
+      'Patient reviews for a clinic website: each a quote with its author, what it is about, the rating in words, source and date, in a grid or a carousel. Says "No reviews yet" when empty.',
+    dependsOn: ['carousel', 'medkit-utils'],
+    demo: TestimonialListDemo,
+    demoSource: testimonialListDemoSource,
+    source: testimonialListSource,
+    usage: `import { TestimonialList } from '@/components/testimonial-list'
+
+<TestimonialList
+  testimonials={[
+    { id: 't1', quote: 'Friendly staff and a short wait.', author: 'M. S., Quezon City', rating: 5, source: 'Google', date: '2026-11-02', context: 'Cardiology' },
+    { id: 't2', quote: 'Easy to book online.', author: 'Verified patient', rating: 4 },
+  ]}
+  layout="carousel"
+/>`,
+    props: [
+      {
+        name: 'testimonials',
+        type: 'Testimonial[]',
+        description: 'id, quote, author, rating (1–5), source, date, context, href.',
+        required: true,
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "What patients say".',
+      },
+      { name: 'note', type: 'ReactNode', description: 'Short line under the heading.' },
+      {
+        name: 'layout',
+        type: "'grid' | 'carousel'",
+        description:
+          'Columns, or one slide at a time with previous/next buttons (none for a single review). Default grid.',
+      },
+      {
+        name: 'columns',
+        type: '1 | 2 | 3',
+        description: 'Grid columns on wide viewports. Default 3.',
+      },
+      { name: 'max', type: 'number', description: 'Show at most this many reviews.' },
+      {
+        name: 'showRating',
+        type: 'boolean',
+        description: 'Stars (decorative) with the rating in words. Default true.',
+      },
+      {
+        name: 'showSource',
+        type: 'boolean',
+        description: 'The source and date line. Default true.',
+      },
+      {
+        name: 'headingLevel',
+        type: '2 | 3 | 4',
+        description: 'Heading level of the title. Default 2.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'muted' | 'plain'",
+        description: 'Look, from testimonialListVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter cards and smaller quotes.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'faq-list',
+    exportName: 'FaqList',
+    title: 'FAQ List',
+    type: 'component',
+    category: 'site',
+    description:
+      'Questions and answers on the shadcn accordion, grouped by topic, searchable and deep-linkable: each entry carries its id, so #id in the address or defaultOpenId opens it. Says "No questions yet" when empty.',
+    dependsOn: ['accordion', 'input', 'medkit-utils'],
+    demo: FaqListDemo,
+    demoSource: faqListDemoSource,
+    source: faqListSource,
+    usage: `import { FaqList } from '@/components/faq-list'
+
+<FaqList
+  entries={[
+    { id: 'book', question: 'How do I book?', answer: 'Call reception or use the form.', topic: 'Appointments' },
+    { id: 'parking', question: 'Is there parking?', answer: 'Yes, on Mabini Street.' },
+  ]}
+  defaultOpenId={location.hash.slice(1) || undefined}
+  searchable
+/>`,
+    props: [
+      {
+        name: 'entries',
+        type: 'FaqEntry[]',
+        description: 'id, question, answer, topic. Grouped with groupFaq.',
+        required: true,
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "Frequently asked questions".',
+      },
+      { name: 'note', type: 'ReactNode', description: 'Short line under the heading.' },
+      {
+        name: 'grouped',
+        type: 'boolean',
+        description: 'Group under topic headings. Defaults to true when any entry has a topic.',
+      },
+      {
+        name: 'type',
+        type: "'single' | 'multiple'",
+        description: 'One answer open at a time (collapsible), or several. Default single.',
+      },
+      { name: 'defaultOpenId', type: 'string', description: 'Entry open at first render.' },
+      { name: 'openId', type: 'string', description: 'Controlled open entry (single).' },
+      {
+        name: 'onOpenChange',
+        type: '(id: string | undefined) => void',
+        description: 'Called with the open entry, or undefined when all are closed.',
+      },
+      {
+        name: 'searchable',
+        type: 'boolean',
+        description:
+          'Search box over questions and answers; a status line reads "N questions" or "No questions match".',
+      },
+      {
+        name: 'headingLevel',
+        type: '2 | 3 | 4',
+        description: 'Heading level of the title; topics are one below. Default 2.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'card'",
+        description: 'Look, from faqListVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter rows and smaller text.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'health-article-card',
+    exportName: 'HealthArticleCard',
+    title: 'Health Article Card',
+    type: 'component',
+    category: 'site',
+    description:
+      'Article teaser for health-information pages: image, topic, linked title, summary, and a meta line with the author, the "medically reviewed by" line, the updated date and the reading time. HealthArticleList lays cards out in a grid with a cap, placeholders and "No articles yet".',
+    dependsOn: ['badge', 'skeleton', 'medkit-utils'],
+    demo: HealthArticleCardDemo,
+    demoSource: healthArticleCardDemoSource,
+    source: healthArticleCardSource,
+    usage: `import { HealthArticleCard, HealthArticleList } from '@/components/health-article-card'
+
+<HealthArticleCard
+  article={{
+    id: 'a1',
+    title: 'Preparing for a fasting blood test',
+    summary: 'What fasting means and what you can still drink.',
+    href: '/health/fasting-blood-test',
+    reviewedBy: 'Dr. A. Reyes',
+    reviewedAt: '2026-11-02',
+    publishedAt: '2026-10-20',
+    readingMinutes: 4,
+    topic: 'Tests and results',
+  }}
+/>
+
+<HealthArticleList articles={articles} columns={3} max={6} />`,
+    props: [
+      {
+        name: 'article',
+        type: 'HealthArticle',
+        description:
+          'id, title, summary, href, author, reviewedBy, reviewedAt, publishedAt, readingMinutes (see readingMinutes()), imageUrl, imageAlt, topic.',
+        required: true,
+      },
+      {
+        name: 'layout',
+        type: "'vertical' | 'horizontal'",
+        description: 'Image above the text, or beside it. Default vertical.',
+      },
+      {
+        name: 'headingLevel',
+        type: '2 | 3 | 4',
+        description: 'Heading level of the title. Default 3.',
+      },
+      {
+        name: 'showImage',
+        type: 'boolean',
+        description: 'Show imageUrl when given. Default true.',
+      },
+      {
+        name: 'onSelect',
+        type: '(article) => void',
+        description:
+          'Makes the whole card interactive (click, Enter, Space); the title link still works on its own.',
+      },
+      { name: 'loading', type: 'boolean', description: 'Placeholders instead of the article.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from healthArticleCardVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Tighter padding, smaller title, no summary.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'article'>",
+        description: 'Forwarded to the root article.',
+      },
+      {
+        name: 'HealthArticleList',
+        type: '{ articles, columns?, max?, loadingCount?, ...card props }',
+        description: 'A ul grid of cards; "No articles yet" when empty.',
+      },
+    ],
+  },
+  {
+    name: 'schedule-grid',
+    exportName: 'ScheduleGrid',
+    title: 'Schedule Grid',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'A day on a CSS grid: a time axis and one column per clinician, room or device, appointments as blocks named by patient, type, time range and status word, overlapping blocks in lanes, free slots bookable, a Now line. Cancelled and no-show blocks are muted and say so; nothing is inferred from the clock.',
+    dependsOn: ['skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: ScheduleGridDemo,
+    demoSource: scheduleGridDemoSource,
+    source: scheduleGridSource,
+    usage: `import { ScheduleGrid } from '@/components/schedule-grid'
+
+<ScheduleGrid
+  date="2026-12-12"
+  timeZone="Asia/Manila"
+  dayStart="08:00"
+  dayEnd="17:00"
+  resources={[
+    { id: 'reyes', name: 'Dr. A. Reyes', kind: 'Cardiologist' },
+    { id: 'echo', name: 'Echo room', kind: 'Room' },
+  ]}
+  appointments={appointments}
+  now={new Date()}
+  onSelect={(appointment) => open(appointment)}
+  onSlotSelect={(resource, start) => book(resource, start)}
+/>`,
+    props: [
+      {
+        name: 'appointments',
+        type: 'Appointment[]',
+        description: 'Appointments on the shown day are placed; others are left out.',
+        required: true,
+      },
+      {
+        name: 'date',
+        type: 'DateInput',
+        description: 'The day shown, read in timeZone.',
+        required: true,
+      },
+      {
+        name: 'resources',
+        type: 'ScheduleResource[]',
+        description:
+          'The columns (id, name, kind). Omitted: one column per provider name, plus "Unassigned" when needed, or a single "Schedule" column.',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "IANA zone the day and the times are read in; the viewer's by default.",
+      },
+      {
+        name: 'title',
+        type: 'string',
+        description:
+          'Heading; "Schedule" by default. The section is named by the title and the day.',
+      },
+      {
+        name: 'dayStart',
+        type: 'string',
+        description: 'First hour shown as "HH:MM"; "08:00" by default.',
+      },
+      {
+        name: 'dayEnd',
+        type: 'string',
+        description: 'Last hour shown as "HH:MM"; "18:00" by default.',
+      },
+      {
+        name: 'slotMinutes',
+        type: 'number',
+        description: 'Minutes per grid row; 30, or 15 when dense.',
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description: 'Draws a "Now <time>" line when it falls on the shown day within the hours.',
+      },
+      {
+        name: 'onSelect',
+        type: '(appointment) => void',
+        description: 'Makes every block a button (click, Enter, Space).',
+      },
+      {
+        name: 'onSlotSelect',
+        type: '(resource, start: string) => void',
+        description:
+          'Makes every free slot a button named "Book <resource> at <time>"; start is an ISO instant.',
+      },
+      {
+        name: 'resourceOf',
+        type: '(appointment) => string | undefined',
+        description:
+          'Column id for an appointment; by default the provider name matched against a column id or name. Unmatched appointments are left out.',
+      },
+      { name: 'loading', type: 'boolean', description: 'Placeholders instead of the schedule.' },
+      {
+        name: 'emptyMessage',
+        type: 'string',
+        description: 'Replaces "No appointments on <date>".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'striped'",
+        description: 'Look, from scheduleGridVariants; striped tints alternate hours.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Shorter rows, 15-minute slots, one-line blocks.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'discharge-summary',
+    exportName: 'DischargeSummary',
+    title: 'Discharge Summary',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'A discharge document: admission facts with the length of stay and the disposition in words, diagnoses, procedures, hospital course, condition at discharge, medications grouped by change, follow-up, instructions, pending results, return precautions as "Seek care if ..." and the signature with the status word. Sections can collapse; a Print button is optional.',
+    dependsOn: ['badge', 'button', 'collapsible', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: DischargeSummaryDemo,
+    demoSource: dischargeSummaryDemoSource,
+    source: dischargeSummarySource,
+    usage: `import { DischargeSummary } from '@/components/discharge-summary'
+
+<DischargeSummary
+  showPatient
+  printable
+  summary={{
+    patient: { name: 'Maria Clara Santos', mrn: 'MRN-00042', dateOfBirth: '1990-04-12' },
+    admittedAt: '2026-12-09T14:20:00Z',
+    dischargedAt: '2026-12-12T10:00:00Z',
+    attending: 'Dr Rosa Reyes',
+    service: 'Cardiology',
+    disposition: 'home-with-services',
+    primaryDiagnosis: 'Decompensated heart failure',
+    hospitalCourse: 'Treated with intravenous diuretics; weight fell 2.4 kg over three days.',
+    medications: [{ name: 'Furosemide', instructions: '40 mg once daily', change: 'new' }],
+    followUp: [{ with: 'Cardiology clinic', when: '2026-12-26' }],
+    returnPrecautions: ['you are breathless at rest'],
+    status: 'signed',
+    signedAt: '2026-12-12T11:30:00Z',
+  }}
+/>`,
+    props: [
+      {
+        name: 'summary',
+        type: 'DischargeSummaryRecord',
+        description:
+          'patient, admittedAt, dischargedAt, attending, service, disposition, primaryDiagnosis, secondaryDiagnoses, procedures, hospitalCourse, conditionAtDischarge, medications, followUp, instructions, pendingResults, returnPrecautions, status, signedAt, cosigner.',
+        required: true,
+      },
+      {
+        name: 'title',
+        type: 'string',
+        description: 'Heading and accessible name; "Discharge summary" by default.',
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description: "Reference date for the patient's age; today by default.",
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: 'IANA zone for the admission, discharge and signing times.',
+      },
+      {
+        name: 'showPatient',
+        type: 'boolean',
+        description: 'Adds a Patient section with name, MRN and date of birth with age.',
+      },
+      {
+        name: 'collapsible',
+        type: 'boolean',
+        description: 'Every section heading becomes a trigger that hides its body; open at first.',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'printable',
+        type: 'boolean',
+        description: 'Adds a Print button that calls window.print().',
+      },
+      { name: 'loading', type: 'boolean', description: 'Placeholders instead of the summary.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from dischargeSummaryVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing and smaller type.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'article'>",
+        description: 'Forwarded to the root article.',
+      },
+    ],
+  },
+  {
+    name: 'fluid-balance',
+    exportName: 'FluidBalance',
+    title: 'Fluid Balance',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'Intake and output chart: every recorded volume in time order, optionally grouped by shift with subtotals, the intake, output and balance totals (the balance is intake minus output, a number with a sign and the word positive, negative or even), totals per kind, and an inline form to add an entry. Entries outside the period are ignored.',
+    dependsOn: [
+      'button',
+      'field',
+      'input',
+      'radio-group',
+      'select',
+      'skeleton',
+      'table',
+      'medkit-utils',
+    ],
+    demo: FluidBalanceDemo,
+    demoSource: fluidBalanceDemoSource,
+    source: fluidBalanceSource,
+    usage: `import { FluidBalance } from '@/components/fluid-balance'
+
+<FluidBalance
+  entries={[
+    { at: '2026-12-12T08:00:00Z', kind: 'oral', volumeMl: 200, recordedBy: 'RN Cruz' },
+    { at: '2026-12-12T08:00:00Z', kind: 'iv', label: '0.9% NaCl', volumeMl: 500 },
+    { at: '2026-12-12T12:00:00Z', kind: 'urine', volumeMl: 350 },
+  ]}
+  periodStart="2026-12-12T07:00:00Z"
+  periodEnd="2026-12-13T07:00:00Z"
+  timeZone="Asia/Manila"
+  groupBy="shift"
+  onAdd={(entry) => save(entry)}
+/>`,
+    props: [
+      {
+        name: 'entries',
+        type: 'FluidEntry[]',
+        description:
+          'at, kind (oral, iv, enteral, blood, urine, stool, emesis, drain, blood-loss, other-intake, other-output, or any string with direction), direction, label, volumeMl, route, recordedBy, note.',
+        required: true,
+      },
+      { name: 'periodStart', type: 'DateInput', description: 'Entries before it are ignored.' },
+      { name: 'periodEnd', type: 'DateInput', description: 'Entries at or after it are ignored.' },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "Zone for times and shift boundaries; defaults to the viewer's.",
+      },
+      { name: 'locale', type: 'string', description: 'Locale for times and volumes.' },
+      {
+        name: 'groupBy',
+        type: "'none' | 'shift'",
+        description: 'Group rows by shift with a subtotal per group.',
+      },
+      {
+        name: 'shifts',
+        type: 'string[]',
+        description:
+          "Shift boundaries as HH:MM; the last wraps past midnight (default ['07:00', '19:00']).",
+      },
+      {
+        name: 'shiftNames',
+        type: 'string[]',
+        description: "Names of the shifts (default ['Day', 'Night']).",
+      },
+      {
+        name: 'onAdd',
+        type: '(entry: FluidEntry) => void',
+        description: 'Shows the add form; receives a valid entry (volume above 0).',
+      },
+      {
+        name: 'onSelect',
+        type: '(entry: FluidEntry) => void',
+        description: 'Rows become selectable by click, Enter or Space.',
+      },
+      {
+        name: 'showTotalsByKind',
+        type: 'boolean',
+        description: 'Totals per kind under the table (default true).',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Heading; defaults to "Fluid balance".' },
+      { name: 'actions', type: 'ReactNode', description: 'Buttons at the right of the heading.' },
+      { name: 'now', type: 'Date', description: 'Default time of the add form; defaults to now.' },
+      { name: 'loading', type: 'boolean', description: 'Busy skeleton.' },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description: 'Shown with no entries in the period.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'striped'",
+        description: 'Look, from fluidBalanceVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Tighter rows, smaller type, no note column.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'growth-chart',
+    exportName: 'GrowthChart',
+    title: 'Growth Chart',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'A child\'s measurements plotted over the percentile curves of a reference the application supplies (WHO, CDC or local tables), with a Measure switch when several references are given, every reading in a table with its estimated percentile, and the latest reading in words: "Latest: 8.2 kg at 9 m, about the 55th percentile of <source>." The percentile is interpolated between the curves, a display aid rather than a clinical calculation. MedKit ships no reference data; the demo draws illustrative curves.',
+    dependsOn: ['chart', 'skeleton', 'table', 'toggle-group', 'medkit-utils'],
+    demo: GrowthChartDemo,
+    demoSource: growthChartDemoSource,
+    source: growthChartSource,
+    usage: `import { GrowthChart } from '@/components/growth-chart'
+
+<GrowthChart
+  measurements={[
+    { ageMonths: 0, value: 3.4, takenAt: '2026-03-01' },
+    { ageMonths: 6, value: 6.9, takenAt: '2026-09-01' },
+    { ageMonths: 9, value: 8.2, takenAt: '2026-12-01' },
+  ]}
+  reference={{
+    measure: 'weight',
+    sex: 'female',
+    source: 'WHO 2006',
+    curves: [
+      { percentile: 3, points: [{ ageMonths: 0, value: 2.4 }, { ageMonths: 12, value: 7.0 }] },
+      { percentile: 50, points: [{ ageMonths: 0, value: 3.2 }, { ageMonths: 12, value: 8.9 }] },
+      { percentile: 97, points: [{ ageMonths: 0, value: 4.2 }, { ageMonths: 12, value: 11.5 }] },
+    ],
+    ageRange: [0, 24],
+  }}
+/>
+
+// several measures: one list per measure and a Measure switch
+<GrowthChart measurements={{ weight, length }} references={[weightRef, lengthRef]} measure="weight" />`,
+    props: [
+      {
+        name: 'measurements',
+        type: 'GrowthMeasurement[] | Partial<Record<GrowthMeasure, GrowthMeasurement[]>>',
+        description:
+          'Readings (ageMonths, value, takenAt, note); or one list per measure with several references.',
+        required: true,
+      },
+      {
+        name: 'reference',
+        type: 'GrowthReference',
+        description: 'measure, sex, source, curves (percentile, points by age), ageRange.',
+      },
+      {
+        name: 'references',
+        type: 'GrowthReference[]',
+        description: 'Several references: a Measure switch picks one.',
+      },
+      {
+        name: 'measure',
+        type: "'weight' | 'length' | 'headCircumference' | 'bmi'",
+        description: "The measure shown first; defaults to the first reference's.",
+      },
+      {
+        name: 'ageRange',
+        type: '[number, number]',
+        description: "Age span to draw in months; defaults to the reference's.",
+      },
+      { name: 'locale', type: 'string', description: 'Locale for dates in the table.' },
+      {
+        name: 'height',
+        type: 'number',
+        description: "Plot height in pixels; defaults to the variant's.",
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "<measure> for age".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Buttons at the right of the heading.' },
+      {
+        name: 'onSelect',
+        type: '(measurement: GrowthMeasurement) => void',
+        description: 'Called from a table row (click, Enter, Space) or a point on the plot.',
+      },
+      {
+        name: 'showPercentileTable',
+        type: 'boolean',
+        description:
+          'Readings table under the plot; default shown unless dense (always there for screen readers).',
+      },
+      { name: 'loading', type: 'boolean', description: 'Busy skeleton.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from growthChartVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Shorter plot, tighter spacing, table on request.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'vitals-entry',
+    exportName: 'VitalsEntryForm',
+    title: 'Vitals Entry',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'Form for recording a set of vital signs: one input per vital with its unit and usual range, blood pressure as a systolic and diastolic pair, when they were taken and a note. Checks numbers and limits on submit, moves focus to the first problem, warns in words about a value outside the usual range without blocking it, and reports saved or failed.',
+    dependsOn: [
+      'button',
+      'field',
+      'input',
+      'textarea',
+      'vitals-card',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: VitalsEntryDemo,
+    demoSource: vitalsEntryDemoSource,
+    source: vitalsEntrySource,
+    usage: `import { VitalsEntryForm } from '@/components/vitals-entry'
+
+<VitalsEntryForm
+  kinds={['bloodPressure', 'heartRate', 'temperature', 'spo2']}
+  onSubmit={async (readings, { takenAt, note }) => {
+    await fetch('/api/vitals', { method: 'POST', body: JSON.stringify({ readings, takenAt, note }) })
+  }}
+/>`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(readings: VitalReading[], meta: { takenAt: string; note?: string }) => void | Promise<void>',
+        description:
+          'Receives the readings entered (each with takenAt); a promise drives the saving and recorded states, a rejection the failed one.',
+        required: true,
+      },
+      {
+        name: 'kinds',
+        type: 'VitalKind[]',
+        description:
+          'Vitals asked for, in order; defaults to blood pressure, heart rate, respiratory rate, temperature, SpO₂ and pain score.',
+      },
+      {
+        name: 'definitions',
+        type: 'Partial<Record<VitalKind, Partial<VitalDefinition>>>',
+        description: 'Overrides merged over vitalDefinitions: labels, units, usual ranges.',
+      },
+      {
+        name: 'initial',
+        type: 'Partial<Record<VitalKind, number | BloodPressureValue>>',
+        description: 'Pre-filled values.',
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description: 'Default of "Taken at"; defaults to the time of rendering.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "Record vital signs".',
+      },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Button text; defaults to "Record vitals".',
+      },
+      {
+        name: 'requireAll',
+        type: 'boolean',
+        description: 'Every vital must be entered; by default one value is enough.',
+      },
+      { name: 'withNote', type: 'boolean', description: 'Offer a free-text note (default true).' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from vitalsEntryVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Three vitals to a row, tighter spacing.' },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'intake-form',
+    exportName: 'IntakeForm',
+    title: 'Intake Form',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'New patient intake form: about you, contact, emergency contact, insurance, the visit with allergies, medicines and conditions, and the agreements. Validates on submit, moves focus to the first problem, lets sections be left out and reports sent or failed in words. Submits an IntakeFormValues record.',
+    dependsOn: [
+      'button',
+      'checkbox',
+      'field',
+      'input',
+      'radio-group',
+      'textarea',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: IntakeFormDemo,
+    demoSource: intakeFormDemoSource,
+    source: intakeFormSource,
+    usage: `import { IntakeForm } from '@/components/intake-form'
+
+<IntakeForm
+  privacyHref="/privacy"
+  now={new Date()}
+  onSubmit={async (values) => {
+    await fetch('/api/intake', { method: 'POST', body: JSON.stringify(values) })
+  }}
+/>`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(values: IntakeFormValues) => void | Promise<void>',
+        description:
+          'Receives the validated values; a promise drives the sending and sent states, a rejection the failed one.',
+        required: true,
+      },
+      { name: 'initial', type: 'Partial<IntakeFormValues>', description: 'Pre-filled values.' },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "New patient intake".',
+      },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Button text; defaults to "Submit intake form".',
+      },
+      {
+        name: 'privacyHref',
+        type: 'string',
+        description: 'Link target of "privacy notice" in the agreements.',
+      },
+      {
+        name: 'sections',
+        type: "('about' | 'contact' | 'emergency' | 'insurance' | 'visit' | 'agreements')[]",
+        description:
+          'Sections shown, in order; defaults to all. Fields of a hidden section are not required.',
+      },
+      { name: 'now', type: 'Date', description: 'A date of birth after this day is refused.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from intakeFormVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Short fields two to a row, tighter spacing.',
+      },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'consent-form',
+    exportName: 'ConsentForm',
+    title: 'Consent Form',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'Consent form: what the consent is for, the statements to acknowledge, consent or decline, and a typed signature with the date. Required statements must be acknowledged to consent; declining needs only the signature. Validates on submit, moves focus to the first problem and reports saved or failed in words. The wording of the statements and description comes from the application.',
+    dependsOn: [
+      'button',
+      'checkbox',
+      'field',
+      'input',
+      'radio-group',
+      'textarea',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: ConsentFormDemo,
+    demoSource: consentFormDemoSource,
+    source: consentFormSource,
+    usage: `import { ConsentForm } from '@/components/consent-form'
+
+<ConsentForm
+  title="Consent to procedure"
+  procedure="Removal of a skin lesion"
+  clinician="Dr. Ana Reyes"
+  description="This consent covers the procedure named above and the local anaesthetic used for it."
+  statements={[
+    { id: 'explained', text: 'The procedure, its benefits and risks have been explained to me.' },
+    { id: 'photos', text: 'Photographs may be used for teaching.', required: false },
+  ]}
+  showWitness
+  onSubmit={async (values) => {
+    await fetch('/api/consents', { method: 'POST', body: JSON.stringify(values) })
+  }}
+/>`,
+    props: [
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading, for instance "Consent to procedure".',
+        required: true,
+      },
+      {
+        name: 'onSubmit',
+        type: '(values: ConsentFormValues) => void | Promise<void>',
+        description:
+          'Receives the decision, the acknowledged statement ids and the signature; a promise drives the saving and saved states, a rejection the failed one.',
+        required: true,
+      },
+      {
+        name: 'statements',
+        type: 'ConsentStatement[]',
+        description:
+          'Statements to acknowledge; required ones (the default) must be ticked to consent.',
+        required: true,
+      },
+      { name: 'procedure', type: 'string', description: 'Shown as "Procedure: …".' },
+      { name: 'clinician', type: 'string', description: 'Shown as "Clinician: …".' },
+      {
+        name: 'description',
+        type: 'ReactNode',
+        description: 'What the consent covers; a string becomes a paragraph.',
+      },
+      {
+        name: 'allowDecline',
+        type: 'boolean',
+        description:
+          'Offer "I decline" besides "I consent" (default true). Declining skips the statements and labels the button "Record decision".',
+      },
+      { name: 'showWitness', type: 'boolean', description: 'Ask for a witness name.' },
+      { name: 'showInterpreter', type: 'boolean', description: 'Ask for an interpreter name.' },
+      { name: 'initial', type: 'Partial<ConsentFormValues>', description: 'Pre-filled values.' },
+      {
+        name: 'now',
+        type: 'Date',
+        description: 'Default of the date field; defaults to the day of rendering.',
+      },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Button text; defaults to "Sign and submit" or "Record decision".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from consentFormVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Signer fields two to a row, tighter spacing.',
+      },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
 ]
+
+/** A palette preset's docs entry: the card as demo, the npm stylesheet as source. */
+function themeItem(
+  name: PresetName,
+  demo: ComponentType,
+  demoSource: string,
+  dependsOn: string[] = ['medkit-theme'],
+): DocsItem {
+  const preset = findPreset(name)
+  return {
+    name: `theme-${name}`,
+    exportName: `themes/${name}.css`,
+    title: preset.title,
+    type: 'theme',
+    category: 'theme',
+    description: preset.description,
+    dependsOn,
+    demo,
+    demoSource,
+    source: presetCss(name, preset, 'npm'),
+    usage: `/* app.css: after styles.css, instead of theme.css */
+@import '@joemark0008/medkit/styles.css';
+@import '@joemark0008/medkit/themes/${name}.css';`,
+    props: [],
+  }
+}
+
+docsItems.push(
+  themeItem('teal', ThemeTealDemo, themeTealDemoSource),
+  themeItem('navy', ThemeNavyDemo, themeNavyDemoSource),
+  themeItem('warm', ThemeWarmDemo, themeWarmDemoSource),
+  themeItem('slate', ThemeSlateDemo, themeSlateDemoSource),
+)
 
 export function findDocsItem(name: string): DocsItem | undefined {
   return docsItems.find((item) => item.name === name)

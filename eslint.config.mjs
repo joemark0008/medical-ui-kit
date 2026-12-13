@@ -34,6 +34,11 @@ export default tseslint.config(
     },
   },
   {
+    // Build scripts run under Node.
+    files: ['scripts/**/*.{js,mjs}'],
+    languageOptions: { globals: globals.node },
+  },
+  {
     files: ['apps/www/**/*.{ts,tsx}'],
     languageOptions: { globals: globals.browser },
     plugins: { 'react-hooks': reactHooks },
@@ -63,6 +68,11 @@ export default tseslint.config(
         },
       ],
     },
+  },
+  {
+    // Stock shadcn files are copied, not written here: keep them as the CLI emits them.
+    files: ['apps/www/src/components/ui/**/*.tsx'],
+    rules: { 'react-hooks/set-state-in-effect': 'off' },
   },
   {
     files: ['**/*.{js,mjs,cjs}'],

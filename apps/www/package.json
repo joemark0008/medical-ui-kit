@@ -13,8 +13,9 @@
     "typecheck": "tsr generate && tsc --noEmit -p tsconfig.json",
     "test": "tsr generate && vitest run",
     "test:watch": "vitest",
-    "registry:build": "shadcn build",
-    "routes:generate": "tsr generate"
+    "registry:build": "node ../../scripts/build-presets.mjs --site src/styles/presets.css && node ../../scripts/build-llm-docs.mjs && shadcn build",
+    "routes:generate": "tsr generate",
+    "docs:llm": "node ../../scripts/build-llm-docs.mjs"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "^5.3.1",
@@ -24,6 +25,7 @@
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
     "cn": "^0.5.2",
+    "embla-carousel-react": "^8.6.0",
     "lucide-react": "^1.0.0",
     "monaco-editor": "^0.58.0",
     "radix-ui": "^1.8.1",

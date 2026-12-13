@@ -5,6 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0f766e" />
+    <script>
+      // Apply the stored theme before the first paint, so a dark reader never sees a light
+      // flash. Mirrors src/lib/theme.ts (readPreference, readPreset, applyTheme); keep them in step.
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('medkit-theme')
+          var dark =
+            stored === 'dark' ||
+            (stored !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.classList.toggle('dark', dark)
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+          // A previewed palette preset; an unknown name matches no CSS and is cleared on mount.
+          var preset = localStorage.getItem('medkit-preset')
+          if (preset && preset !== 'teal' && /^[a-z-]+$/.test(preset)) {
+            document.documentElement.setAttribute('data-preset', preset)
+          }
+          // A customizer design carries its own stylesheet (this browser's stored text).
+          if (preset === 'custom') {
+            var custom = JSON.parse(localStorage.getItem('medkit-custom') || 'null')
+            if (custom && typeof custom.css === 'string') {
+              var style = document.createElement('style')
+              style.id = 'medkit-custom-theme'
+              style.textContent = custom.css
+              document.head.appendChild(style)
+            } else {
+              document.documentElement.removeAttribute('data-preset')
+            }
+          }
+        } catch (error) {
+          /* storage blocked: the app applies the theme after it mounts */
+        }
+      })()
+    </script>
     <meta
       name="description"
       content="MedKit: medical UI components for React, built on shadcn/ui and installed with the shadcn CLI."

@@ -14,6 +14,10 @@ Status words: **live** (on the docs site and in the registry), **building**, **q
 | Item                  | Category | Status |
 | --------------------- | -------- | ------ |
 | `medkit-theme`        | theme    | live   |
+| `theme-teal`          | theme    | live   |
+| `theme-navy`          | theme    | live   |
+| `theme-warm`          | theme    | live   |
+| `theme-slate`         | theme    | live   |
 | `medkit-utils`        | lib      | live   |
 | `patient-banner`      | patient  | live   |
 | `patient-card`        | patient  | live   |
@@ -54,11 +58,25 @@ per item, `variant` + `dense` on every item.
 | 5   | `clinical-note`  | clinical | One note as a document: kind, author, time, status (draft/signed/amended) in words, cosigner; sections (SOAP or any headings) with preserved line breaks; collapsible.                   | `ClinicalNoteRecord`, `NoteSection` | live   |
 | 6   | `vitals-chart`   | clinical | Trend of one vital over time on the shadcn `chart` primitive: line with points, reference range band, critical bounds, flagged points in words in the tooltip; period and `now`.         | `VitalRange` (vitals-card)          | live   |
 
-## Phase 4 - later
+## Phase 4 - clinical workflow and forms (shipped 2026-12-14, spec 028)
 
-Not scheduled. Candidates: `growth-chart`, `fluid-balance`, `schedule-grid`, `discharge-summary`,
-forms (`intake-form`, `consent-form`, `vitals-entry` on shadcn `form` + `react-hook-form`), and
-listing in the shadcn registry directory.
+Records in `medkit-utils` (`ScheduleResource`, `FluidEntry` with intake/output summaries,
+`GrowthReference` with percentile interpolation, `DischargeSummaryRecord`, `IntakeFormValues`,
+`ConsentStatement`/`ConsentFormValues`); every item takes `variant` + `dense`. Forms use plain
+state with the shadcn `field` primitives, no form library. Growth charts take their reference
+curves from the application and name the source; MedKit ships no reference data.
+
+| Item                | Category | Serves                                                                                           | Status |
+| ------------------- | -------- | ------------------------------------------------------------------------------------------------ | ------ |
+| `schedule-grid`     | workflow | A day schedule on a CSS grid: a time axis with hour labels and one column per clinician, room o… | live   |
+| `vitals-entry`      | clinical | Form for recording a set of vital signs: one numeric input per vital labelled with its unit and… | live   |
+| `fluid-balance`     | clinical | Intake and output chart: every recorded volume in time order, optional grouping by shift with s… | live   |
+| `growth-chart`      | clinical | A child's measurements plotted over the percentile curves of a reference the application suppli… | live   |
+| `discharge-summary` | clinical | A discharge document from a DischargeSummaryRecord: status word, admission and discharge times…  | live   |
+| `intake-form`       | workflow | New patient intake form in sections: about you (name, date of birth not in the future, sex, pre… | live   |
+| `consent-form`      | workflow | Consent form: title, procedure and clinician, a description of what the consent covers in the a… | live   |
+
+Still open: listing in the shadcn registry directory (a submission, not code).
 
 ## App shell (live)
 
@@ -76,7 +94,7 @@ every item takes `variant` + `dense`; designs follow rule 11.
 | `dashboard-shell-split`  | shell    | Split design: list pane beside a detail pane (worklist and chart).                                | live   |
 | `stat-card`              | shell    | KPI tile: value with unit, delta with trend word, tone in words, hint; clickable.                 | live   |
 
-## Phase 5 - medical websites (later)
+## Phase 5 - medical websites (shipped 2026-12-13, spec 026)
 
 MedKit is for medical **websites** as well as clinical web applications: the public site of a
 clinic, hospital, practice, lab or pharmacy, built with the same registry. These items are
@@ -85,7 +103,7 @@ live in a `site` category, keep the same rules (`variant` + `dense`, tokens only
 npm export) and share site-level record types (`Practitioner`, `Location`, `Service`) in
 `medkit-utils`.
 
-Candidates, roughly in build order:
+All thirteen are on `staging` (spec `026-site-blocks`), each with tests, demo, docs page, npm export and changeset. The records they share live in `medkit-utils` (`SiteBrand`, `Address`, `OpeningHours`, `Location`, `Service`, `Practitioner`, `Insurer`, `Testimonial`, `FaqEntry`, `HealthArticle`, `Accreditation`, `AppointmentRequest`).
 
 | Item                  | Serves                                                                                                     |
 | --------------------- | ---------------------------------------------------------------------------------------------------------- |

@@ -36,10 +36,322 @@
       }
     },
     {
+      "name": "theme-teal",
+      "type": "registry:theme",
+      "title": "Teal theme",
+      "description": "The MedKit house palette: warm paper canvas, ink text and a clinical teal accent, for light and dark. Installs the default look into any shadcn project.",
+      "registryDependencies": ["@medkit/medkit-theme"],
+      "cssVars": {
+        "light": {
+          "background": "#f7f6f3",
+          "foreground": "#16211f",
+          "card": "#ffffff",
+          "card-foreground": "#16211f",
+          "popover": "#ffffff",
+          "popover-foreground": "#16211f",
+          "primary": "#0f766e",
+          "primary-foreground": "#ffffff",
+          "primary-active": "#0b5e58",
+          "secondary": "#eef1f0",
+          "secondary-foreground": "#16211f",
+          "muted": "#eef1f0",
+          "muted-foreground": "#5c6b68",
+          "accent": "#e6f2ef",
+          "accent-foreground": "#0b5e58",
+          "destructive": "#c53030",
+          "border": "#dfe3e0",
+          "input": "#dfe3e0",
+          "ring": "#0f766e",
+          "chart-1": "#0f766e",
+          "chart-2": "#1a7f4b",
+          "chart-3": "#b7791f",
+          "chart-4": "#c53030",
+          "chart-5": "#5c6b68",
+          "sidebar": "#f7f6f3",
+          "sidebar-foreground": "#16211f",
+          "sidebar-primary": "#0f766e",
+          "sidebar-primary-foreground": "#ffffff",
+          "sidebar-accent": "#e6f2ef",
+          "sidebar-accent-foreground": "#0b5e58",
+          "sidebar-border": "#dfe3e0",
+          "sidebar-ring": "#0f766e"
+        },
+        "dark": {
+          "background": "#101615",
+          "foreground": "#eef2f0",
+          "card": "#17201e",
+          "card-foreground": "#eef2f0",
+          "popover": "#17201e",
+          "popover-foreground": "#eef2f0",
+          "primary": "#2bb5a8",
+          "primary-foreground": "#06201d",
+          "primary-active": "#5fd0c4",
+          "secondary": "#1f2a28",
+          "secondary-foreground": "#eef2f0",
+          "muted": "#1f2a28",
+          "muted-foreground": "#9aa9a5",
+          "accent": "#163b36",
+          "accent-foreground": "#a7e8dc",
+          "destructive": "#f26b6b",
+          "border": "#243230",
+          "input": "#243230",
+          "ring": "#2bb5a8",
+          "chart-1": "#2bb5a8",
+          "chart-2": "#3fbf78",
+          "chart-3": "#e2a93b",
+          "chart-4": "#f26b6b",
+          "chart-5": "#9aa9a5",
+          "sidebar": "#101615",
+          "sidebar-foreground": "#eef2f0",
+          "sidebar-primary": "#2bb5a8",
+          "sidebar-primary-foreground": "#06201d",
+          "sidebar-accent": "#163b36",
+          "sidebar-accent-foreground": "#a7e8dc",
+          "sidebar-border": "#243230",
+          "sidebar-ring": "#2bb5a8"
+        }
+      },
+      "categories": ["theme"]
+    },
+    {
+      "name": "theme-navy",
+      "type": "registry:theme",
+      "title": "Navy theme",
+      "description": "Hospital blue: cool canvas, deep navy actions and focus, tinted dark surfaces. Status colours are unchanged.",
+      "registryDependencies": ["@medkit/medkit-theme"],
+      "cssVars": {
+        "light": {
+          "background": "#f5f7fb",
+          "foreground": "#111a2e",
+          "card": "#ffffff",
+          "card-foreground": "#111a2e",
+          "popover": "#ffffff",
+          "popover-foreground": "#111a2e",
+          "primary": "#1e40af",
+          "primary-foreground": "#ffffff",
+          "primary-active": "#172f85",
+          "secondary": "#e8edf7",
+          "secondary-foreground": "#111a2e",
+          "muted": "#e8edf7",
+          "muted-foreground": "#55627a",
+          "accent": "#e3eaff",
+          "accent-foreground": "#172f85",
+          "destructive": "#c53030",
+          "border": "#d9e0ee",
+          "input": "#d9e0ee",
+          "ring": "#1e40af",
+          "chart-1": "#1e40af",
+          "chart-2": "#1a7f4b",
+          "chart-3": "#b7791f",
+          "chart-4": "#c53030",
+          "chart-5": "#55627a",
+          "sidebar": "#f5f7fb",
+          "sidebar-foreground": "#111a2e",
+          "sidebar-primary": "#1e40af",
+          "sidebar-primary-foreground": "#ffffff",
+          "sidebar-accent": "#e3eaff",
+          "sidebar-accent-foreground": "#172f85",
+          "sidebar-border": "#d9e0ee",
+          "sidebar-ring": "#1e40af"
+        },
+        "dark": {
+          "background": "#0d1322",
+          "foreground": "#e9edf6",
+          "card": "#141c30",
+          "card-foreground": "#e9edf6",
+          "popover": "#141c30",
+          "popover-foreground": "#e9edf6",
+          "primary": "#7ea2ff",
+          "primary-foreground": "#0a1330",
+          "primary-active": "#a3bcff",
+          "secondary": "#1c2742",
+          "secondary-foreground": "#e9edf6",
+          "muted": "#1c2742",
+          "muted-foreground": "#9aa7c2",
+          "accent": "#1f2d55",
+          "accent-foreground": "#c3d2ff",
+          "destructive": "#f26b6b",
+          "border": "#243152",
+          "input": "#243152",
+          "ring": "#7ea2ff",
+          "chart-1": "#7ea2ff",
+          "chart-2": "#3fbf78",
+          "chart-3": "#e2a93b",
+          "chart-4": "#f26b6b",
+          "chart-5": "#9aa7c2",
+          "sidebar": "#0d1322",
+          "sidebar-foreground": "#e9edf6",
+          "sidebar-primary": "#7ea2ff",
+          "sidebar-primary-foreground": "#0a1330",
+          "sidebar-accent": "#1f2d55",
+          "sidebar-accent-foreground": "#c3d2ff",
+          "sidebar-border": "#243152",
+          "sidebar-ring": "#7ea2ff"
+        }
+      },
+      "categories": ["theme"]
+    },
+    {
+      "name": "theme-warm",
+      "type": "registry:theme",
+      "title": "Warm theme",
+      "description": "Sand canvas, cream cards and brown-grey ink with a plum accent, for clinics and wellness. Warm hues stay reserved for status, so the accent is plum, not terracotta.",
+      "registryDependencies": ["@medkit/medkit-theme"],
+      "cssVars": {
+        "light": {
+          "background": "#f8f5ef",
+          "foreground": "#2a2420",
+          "card": "#fffdf9",
+          "card-foreground": "#2a2420",
+          "popover": "#fffdf9",
+          "popover-foreground": "#2a2420",
+          "primary": "#7e22ce",
+          "primary-foreground": "#ffffff",
+          "primary-active": "#6b21a8",
+          "secondary": "#efe9df",
+          "secondary-foreground": "#2a2420",
+          "muted": "#efe9df",
+          "muted-foreground": "#6e645b",
+          "accent": "#f1e8f8",
+          "accent-foreground": "#581c87",
+          "destructive": "#c53030",
+          "border": "#e3dccf",
+          "input": "#e3dccf",
+          "ring": "#7e22ce",
+          "chart-1": "#7e22ce",
+          "chart-2": "#1a7f4b",
+          "chart-3": "#b7791f",
+          "chart-4": "#c53030",
+          "chart-5": "#6e645b",
+          "sidebar": "#f8f5ef",
+          "sidebar-foreground": "#2a2420",
+          "sidebar-primary": "#7e22ce",
+          "sidebar-primary-foreground": "#ffffff",
+          "sidebar-accent": "#f1e8f8",
+          "sidebar-accent-foreground": "#581c87",
+          "sidebar-border": "#e3dccf",
+          "sidebar-ring": "#7e22ce"
+        },
+        "dark": {
+          "background": "#1a1613",
+          "foreground": "#f1ece4",
+          "card": "#221d19",
+          "card-foreground": "#f1ece4",
+          "popover": "#221d19",
+          "popover-foreground": "#f1ece4",
+          "primary": "#c084fc",
+          "primary-foreground": "#1e0b33",
+          "primary-active": "#d8b4fe",
+          "secondary": "#2c2621",
+          "secondary-foreground": "#f1ece4",
+          "muted": "#2c2621",
+          "muted-foreground": "#a89e92",
+          "accent": "#3a2a4d",
+          "accent-foreground": "#e9d5ff",
+          "destructive": "#f26b6b",
+          "border": "#352e28",
+          "input": "#352e28",
+          "ring": "#c084fc",
+          "chart-1": "#c084fc",
+          "chart-2": "#3fbf78",
+          "chart-3": "#e2a93b",
+          "chart-4": "#f26b6b",
+          "chart-5": "#a89e92",
+          "sidebar": "#1a1613",
+          "sidebar-foreground": "#f1ece4",
+          "sidebar-primary": "#c084fc",
+          "sidebar-primary-foreground": "#1e0b33",
+          "sidebar-accent": "#3a2a4d",
+          "sidebar-accent-foreground": "#e9d5ff",
+          "sidebar-border": "#352e28",
+          "sidebar-ring": "#c084fc"
+        }
+      },
+      "categories": ["theme"]
+    },
+    {
+      "name": "theme-slate",
+      "type": "registry:theme",
+      "title": "Slate theme",
+      "description": "Neutral grey accent for data-heavy tools: nothing competes with the status colours or the data.",
+      "registryDependencies": ["@medkit/medkit-theme"],
+      "cssVars": {
+        "light": {
+          "background": "#f6f7f9",
+          "foreground": "#0f172a",
+          "card": "#ffffff",
+          "card-foreground": "#0f172a",
+          "popover": "#ffffff",
+          "popover-foreground": "#0f172a",
+          "primary": "#334155",
+          "primary-foreground": "#ffffff",
+          "primary-active": "#1e293b",
+          "secondary": "#e9edf2",
+          "secondary-foreground": "#0f172a",
+          "muted": "#e9edf2",
+          "muted-foreground": "#5b6675",
+          "accent": "#e2e8f0",
+          "accent-foreground": "#1e293b",
+          "destructive": "#c53030",
+          "border": "#d8dee6",
+          "input": "#d8dee6",
+          "ring": "#334155",
+          "chart-1": "#334155",
+          "chart-2": "#1a7f4b",
+          "chart-3": "#b7791f",
+          "chart-4": "#c53030",
+          "chart-5": "#5b6675",
+          "sidebar": "#f6f7f9",
+          "sidebar-foreground": "#0f172a",
+          "sidebar-primary": "#334155",
+          "sidebar-primary-foreground": "#ffffff",
+          "sidebar-accent": "#e2e8f0",
+          "sidebar-accent-foreground": "#1e293b",
+          "sidebar-border": "#d8dee6",
+          "sidebar-ring": "#334155"
+        },
+        "dark": {
+          "background": "#0f131a",
+          "foreground": "#e6eaf0",
+          "card": "#161c25",
+          "card-foreground": "#e6eaf0",
+          "popover": "#161c25",
+          "popover-foreground": "#e6eaf0",
+          "primary": "#a3b0c2",
+          "primary-foreground": "#0f172a",
+          "primary-active": "#c0cad8",
+          "secondary": "#1f2733",
+          "secondary-foreground": "#e6eaf0",
+          "muted": "#1f2733",
+          "muted-foreground": "#94a0b1",
+          "accent": "#263142",
+          "accent-foreground": "#dbe3ee",
+          "destructive": "#f26b6b",
+          "border": "#283241",
+          "input": "#283241",
+          "ring": "#a3b0c2",
+          "chart-1": "#a3b0c2",
+          "chart-2": "#3fbf78",
+          "chart-3": "#e2a93b",
+          "chart-4": "#f26b6b",
+          "chart-5": "#94a0b1",
+          "sidebar": "#0f131a",
+          "sidebar-foreground": "#e6eaf0",
+          "sidebar-primary": "#a3b0c2",
+          "sidebar-primary-foreground": "#0f172a",
+          "sidebar-accent": "#263142",
+          "sidebar-accent-foreground": "#dbe3ee",
+          "sidebar-border": "#283241",
+          "sidebar-ring": "#a3b0c2"
+        }
+      },
+      "categories": ["theme"]
+    },
+    {
       "name": "medkit-utils",
       "type": "registry:lib",
       "title": "MedKit utilities",
-      "description": "Date, age, time and duration helpers, the Patient record shared by the patient items (with a matchPatients lookup for client-side lists), the Medication, Problem, LabResult and Immunization records shared by the clinical items (with the lab flag and status words, range text and an opt-in flag helper, and the immunization status words, grouping by vaccine and status summary), and the triage level vocabulary, the Appointment record (status and modality words) and the Encounter record (kind and status words, day grouping) shared by the workflow items, and the Bed, Task and CareTeamMember records shared by the workflow items.",
+      "description": "Date, age, time and duration helpers, the Patient record shared by the patient items (with a matchPatients lookup for client-side lists), the Medication, Problem, LabResult and Immunization records shared by the clinical items (with the lab flag and status words, range text and an opt-in flag helper, and the immunization status words, grouping by vaccine and status summary), and the triage level vocabulary, the Appointment record (status and modality words) and the Encounter record (kind and status words, day grouping) shared by the workflow items, and the Bed, Task and CareTeamMember records shared by the workflow items, and the website records shared by the site blocks (SiteBrand, Address, OpeningHours with open-now state, Location, Service, Practitioner with a directory filter, Insurer, Testimonial, FaqEntry, HealthArticle, Accreditation, AppointmentRequest), and the Phase 4 records (ScheduleResource, FluidEntry with intake/output summaries, GrowthMeasurement and GrowthReference with percentile interpolation, DischargeSummaryRecord, IntakeFormValues, ConsentStatement and ConsentFormValues).",
       "files": [
         {
           "path": "registry/medkit/lib/medkit.ts",
@@ -629,6 +941,405 @@
         }
       ],
       "categories": ["shell"]
+    },
+    {
+      "name": "site-header",
+      "type": "registry:component",
+      "title": "Site Header",
+      "description": "A clinic site's top bar: brand (logo or icon and name), main navigation with one level of dropdown sub-items, the phone as a call link, an emergency line in words, a \"Book an appointment\" call to action, the current page marked, sticky, an actions slot; below md everything moves into a drawer behind an \"Open menu\" button; default/muted/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "navigation-menu",
+        "sheet",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/site-header/site-header.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "clinic-hero",
+      "type": "registry:component",
+      "title": "Clinic Hero",
+      "description": "The landing section of a clinic site: eyebrow, headline (h1, or h2 with headingLevel), supporting copy, primary and secondary call-to-action links, facts as a description list, an image or any media, a trust line of accreditations as logos or names, start or centre alignment; default/muted/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["button", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/clinic-hero/clinic-hero.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "site-footer",
+      "type": "registry:component",
+      "title": "Site Footer",
+      "description": "A clinic site's contentinfo landmark: brand, link groups as named navigations, contact facts with call and mail links and the address, an hours summary or the weekly hours as compact lines with the emergency line, social links with accessible names, legal links (privacy, accessibility, notice of privacy practices), copyright and a note; default/plain/inverted looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/site-footer/site-footer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "service-grid",
+      "type": "registry:component",
+      "title": "Service Grid",
+      "description": "Services and specialties of a clinic as cards with an icon or initial, name, summary, the word Featured and a link; optional grouping by department with a sub-heading per group, a department filter, a cap with \"Show all N services\", and cards as buttons when onSelect is given; default/muted/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["badge", "button", "toggle-group", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/service-grid/service-grid.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "doctor-card",
+      "type": "registry:component",
+      "title": "Doctor Card",
+      "description": "One practitioner on a public site: photo or initials, name with credentials, title, specialties as badges, languages, the sites they see patients at, \"Accepting new patients\" or \"Not accepting new patients\" and \"Telehealth available\" in words with an icon, a clamped bio, Book and View profile links or an actions slot; vertical or horizontal layout, clickable as a whole, default/plain/outline looks, dense and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/doctor-card/doctor-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "doctor-directory",
+      "type": "registry:component",
+      "title": "Doctor Directory",
+      "description": "A searchable, filterable list of practitioners on doctor-card for a clinic website: a search box over name, title, specialties and languages, Specialty, Location, Language and Gender selects with an Any option, an Accepting new patients checkbox, a live count (\"12 doctors\", \"No doctors match\"), Clear filters, paging with \"Show N more\", cards as buttons when onSelect is given; default/muted/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "input",
+        "label",
+        "select",
+        "@medkit/doctor-card",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/doctor-directory/doctor-directory.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "opening-hours",
+      "type": "registry:component",
+      "title": "Opening Hours",
+      "description": "Weekly opening hours as a table with today's row marked, an open-now line with the closing time or the next opening (in the site's time zone), holiday and special hours, the emergency line and a note; OpeningHoursStatus exports the status line alone for footers and location cards; default/plain/outline looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["table", "@medkit/medkit-utils", "@medkit/medkit-theme"],
+      "files": [
+        {
+          "path": "registry/medkit/opening-hours/opening-hours.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "location-card",
+      "type": "registry:component",
+      "title": "Location Card",
+      "description": "One site of the organisation: name with the main-location word, address, directions link, phone, fax and email links, today's hours with the open state, parking, transport and accessibility notes, services as badges and an optional map embed; clickable with an actions slot; LocationList renders every site with the main one first; default/plain/outline looks, dense, horizontal layout, loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "skeleton",
+        "@medkit/opening-hours",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/location-card/location-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "appointment-request",
+      "type": "registry:component",
+      "title": "Appointment Request",
+      "description": "Appointment request form for a public site: full name, phone, optional email, new or returning, reason with a length counter, optional service, doctor, location, preferred date and time, a note and consent with a privacy-notice link; validates on submit, marks fields invalid with messages and moves focus to the first problem, disables the button while sending and reports sent (with a way to start again) or failed in words; default/plain/outline looks, dense two-column layout.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "radio-group",
+        "select",
+        "textarea",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/appointment-request/appointment-request.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "insurance-list",
+      "type": "registry:component",
+      "title": "Insurance List",
+      "description": "Accepted insurers and payment options for a clinic website: insurers grouped by scheme (HMO, Government, \u2026) with plans as badges or \"All plans\", notes and links, a live search with a results line, a payment options list, a note line; default/muted/plain looks and a dense mode; \"No insurers listed\" when empty.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["badge", "input", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/insurance-list/insurance-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "testimonial-list",
+      "type": "registry:component",
+      "title": "Testimonial List",
+      "description": "Patient reviews for a clinic website: each as a figure with the quote, the author as cite, what it is about, the rating in words with decorative stars, source and date, and a link to the full review; a grid with columns or a carousel with previous/next buttons; a cap, default/muted/plain looks and a dense mode; \"No reviews yet\" when empty.",
+      "dependencies": ["class-variance-authority", "embla-carousel-react"],
+      "registryDependencies": ["carousel", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/testimonial-list/testimonial-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "faq-list",
+      "type": "registry:component",
+      "title": "FAQ List",
+      "description": "Questions and answers for a clinic website on the shadcn accordion: grouped by topic, one or several answers open, an entry open by default or by #id deep link, controlled or not, a live search over questions and answers with a results line; default/plain/card looks and a dense mode; \"No questions yet\" when empty.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["accordion", "input", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/faq-list/faq-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "health-article-card",
+      "type": "registry:component",
+      "title": "Health Article Card",
+      "description": "Article teaser for health-information pages: optional image, topic badge, the title as a link, a clamped summary and a meta line with the author, \"Medically reviewed by \u2026 on \u2026\", the updated date and the reading time; vertical or horizontal, clickable as a whole, default/plain/outline looks, dense and loading; plus HealthArticleList, a grid with a cap, placeholders and \"No articles yet\".",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["badge", "skeleton", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/health-article-card/health-article-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "agent-skill",
+      "type": "registry:file",
+      "title": "Agent skill",
+      "description": "A skill file for AI coding agents (Claude Code reads .claude/skills; paste it into Cursor or Codex rules): what MedKit is, how to install items, the conventions (variant, dense, records, status words, fictional data), the catalog of every item with where to fetch its props, and working rules. Generated from the docs, so it is always current.",
+      "files": [
+        {
+          "path": "registry/medkit/agent-skill/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/medkit/SKILL.md"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "schedule-grid",
+      "type": "registry:component",
+      "title": "Schedule Grid",
+      "description": "A day schedule on a CSS grid: a time axis with hour labels and one column per clinician, room or device; appointments as blocks named by patient, type, time range and status word, overlapping blocks split into lanes, free slots bookable as \"Book <resource> at <time>\", a Now line on the shown day, cancelled and no-show blocks muted with the word; horizontally scrollable, default/plain/striped looks, dense (15-minute slots) and loading. Exports the pure slot and lane maths.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["skeleton", "@medkit/medkit-utils", "@medkit/medkit-theme"],
+      "files": [
+        {
+          "path": "registry/medkit/schedule-grid/schedule-grid.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
+      "name": "discharge-summary",
+      "type": "registry:component",
+      "title": "Discharge Summary",
+      "description": "A discharge document from a DischargeSummaryRecord: status word, admission and discharge times with the length of stay, attending, service and disposition in words, primary and secondary diagnoses, procedures, the hospital course in paragraphs, condition at discharge, medications grouped by change (New, Changed, Continue, Stop) with instructions and reasons, follow-up, numbered instructions, pending results, return precautions as \"Seek care if ...\" and the signature; optional patient facts, collapsible sections, a Print button and an actions slot; default/plain/outline looks, dense and loading. Empty sections are left out.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "collapsible",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/discharge-summary/discharge-summary.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "fluid-balance",
+      "type": "registry:component",
+      "title": "Fluid Balance",
+      "description": "Intake and output chart: every recorded volume in time order, optional grouping by shift with subtotals, intake, output and balance totals with the sign in words, totals per kind, row selection and an inline add form; default/plain/striped looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input",
+        "radio-group",
+        "select",
+        "skeleton",
+        "table",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/fluid-balance/fluid-balance.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "growth-chart",
+      "type": "registry:component",
+      "title": "Growth Chart",
+      "description": "A child's measurements plotted over the percentile curves of a reference the application supplies, with a measure switch, every reading in a table with its estimated percentile, the latest reading in words and the source named; default/plain/outline looks, dense. MedKit ships no reference data.",
+      "dependencies": ["class-variance-authority", "recharts"],
+      "registryDependencies": [
+        "chart",
+        "skeleton",
+        "table",
+        "toggle-group",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/growth-chart/growth-chart.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "vitals-entry",
+      "type": "registry:component",
+      "title": "Vitals Entry",
+      "description": "Form for recording a set of vital signs: one numeric input per vital labelled with its unit and showing its usual range from the vital definitions, blood pressure as a systolic and diastolic pair, a taken-at date and time and an optional note; checks numbers, input bounds and the systolic/diastolic order on submit, marks fields invalid with messages and moves focus to the first problem, warns in words about a value outside the usual range without blocking it, disables the button while saving and reports recorded (with a way to record another) or failed; default/plain/outline looks, dense three-column layout.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input",
+        "textarea",
+        "@medkit/vitals-card",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/vitals-entry/vitals-entry.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "intake-form",
+      "type": "registry:component",
+      "title": "Intake Form",
+      "description": "New patient intake form in sections: about you (name, date of birth not in the future, sex, preferred language, interpreter), contact (phone, optional email, address), emergency contact, optional insurance (insurer, member number), the visit (reason, allergies or a no-known-allergies tick that disables the field, medicines, conditions) and agreements (consent to treat, privacy notice with a link); validates on submit, marks fields invalid with messages and moves focus to the first problem, lets sections be left out, disables the button while sending and reports received (with a way to start again) or failed in words; default/plain/outline looks, dense two-column layout.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "radio-group",
+        "textarea",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/intake-form/intake-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
+      "name": "consent-form",
+      "type": "registry:component",
+      "title": "Consent Form",
+      "description": "Consent form: title, procedure and clinician, a description of what the consent covers in the application's words, statements to acknowledge as checkboxes, a consent-or-decline choice, and a typed signature with the date, relationship to the patient, optional witness and interpreter and a note; required statements must be ticked to consent while declining needs only the signature and changes the button to Record decision; validates on submit, marks problems with messages and moves focus to the first, disables the button while saving and reports recorded (with a way to start again) or failed in words; default/plain/outline looks, dense two-column signer fields.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "radio-group",
+        "textarea",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/consent-form/consent-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
     }
   ]
 }

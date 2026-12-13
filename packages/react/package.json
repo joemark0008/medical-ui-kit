@@ -14,6 +14,7 @@
     },
     "./styles.css": "./dist/styles.css",
     "./theme.css": "./dist/theme.css",
+    "./themes/*.css": "./dist/themes/*.css",
     "./package.json": "./package.json"
   },
   "files": [
@@ -22,7 +23,7 @@
   ],
   "scripts": {
     "build": "tsdown && npm run build:css",
-    "build:css": "tailwindcss -i src/styles.css -o dist/styles.css --minify && tailwindcss -i src/theme.css -o dist/theme.css",
+    "build:css": "tailwindcss -i src/styles.css -o dist/styles.css --minify && tailwindcss -i src/theme.css -o dist/theme.css && node ../../scripts/build-presets.mjs --npm dist/themes",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "prepack": "npm run build"
   },
@@ -34,6 +35,7 @@
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
     "cn": "^0.2.6",
+    "embla-carousel-react": "^8.6.0",
     "lucide-react": "^1.0.0",
     "radix-ui": "^1.8.1",
     "recharts": "^3.8.0"

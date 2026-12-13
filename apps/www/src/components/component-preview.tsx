@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Maximize2, Monitor, Smartphone, Tablet } from 'lucide-react'
 import { CodeBlock } from '@/components/code-block'
+import { PaletteMenu } from '@/components/palette-menu'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
@@ -77,6 +78,8 @@ export interface ComponentPreviewProps {
   title: string
   /** Source of the registry item itself. */
   source: string
+  /** Language of `source` for highlighting; `tsx` unless the item is a stylesheet. */
+  sourceLanguage?: string
   /** Source of the demo shown in the preview tab. */
   demoSource: string
   /** Fixed frame height in px; the demo then scrolls inside the frame (full-page demos). */
@@ -87,6 +90,7 @@ export function ComponentPreview({
   name,
   title,
   source,
+  sourceLanguage = 'tsx',
   demoSource,
   height,
 }: ComponentPreviewProps) {
@@ -101,6 +105,7 @@ export function ComponentPreview({
           <TabsTrigger value="source">Component source</TabsTrigger>
         </TabsList>
         <div className="ml-auto flex items-center gap-1">
+          <PaletteMenu />
           <ViewportToggle value={viewport} onChange={setViewport} />
           <Button asChild variant="ghost" size="icon-sm" aria-label="Open fullscreen preview">
             <a href={fullscreenPath(name, viewport)} target="_blank" rel="noreferrer">
@@ -122,7 +127,7 @@ export function ComponentPreview({
         <CodeBlock language="tsx" code={demoSource} />
       </TabsContent>
       <TabsContent value="source">
-        <CodeBlock language="tsx" code={source} />
+        <CodeBlock language={sourceLanguage} code={source} />
       </TabsContent>
     </Tabs>
   )

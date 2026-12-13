@@ -7,6 +7,7 @@ ENV NPM_CONFIG_UPDATE_NOTIFIER=false NPM_CONFIG_FUND=false
 COPY package.json package-lock.json tsconfig.base.json ./
 COPY apps/www/package.json apps/www/
 RUN npm ci --workspace apps/www --include-workspace-root --ignore-scripts
+COPY scripts scripts
 COPY apps/www apps/www
 RUN npm run build -w apps/www
 

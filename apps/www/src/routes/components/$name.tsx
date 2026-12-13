@@ -1,5 +1,6 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { CodeBlock } from '@/components/code-block'
+import { MarkdownActions } from '@/components/markdown-actions'
 import { ComponentPreview } from '@/components/component-preview'
 import { Badge } from '@/components/ui/badge'
 import { designFamily, docsCategories, findDocsItem } from '@/docs/registry'
@@ -25,7 +26,10 @@ function ComponentPage() {
         <p className="type-eyebrow">
           {category?.title ?? 'Component'} · {item.type}
         </p>
-        <h1 className="type-display">{item.title}</h1>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <h1 className="type-display">{item.title}</h1>
+          <MarkdownActions name={item.name} />
+        </div>
         <p className="text-muted-foreground max-w-prose">{item.description}</p>
         {family.length > 1 ? (
           <nav aria-label="Designs" className="mt-2 flex flex-wrap items-center gap-2">
@@ -52,6 +56,7 @@ function ComponentPage() {
         name={item.name}
         title={item.title}
         source={item.source}
+        sourceLanguage={item.type === 'theme' ? 'css' : 'tsx'}
         demoSource={item.demoSource}
         height={item.previewHeight}
       />
@@ -69,20 +74,32 @@ function ComponentPage() {
             ))}
           </p>
         ) : null}
-        <p className="text-muted-foreground text-sm">
-          Or from npm:{' '}
-          <code className="font-mono">
-            import {'{ '}
-            {item.exportName}
-            {' }'} from '{site.npmPackage}'
-          </code>
-          . See <Link to="/docs/installation">Installation</Link>.
-        </p>
+        {item.type === 'theme' ? (
+          <p className="text-muted-foreground text-sm">
+            Or from npm:{' '}
+            <code className="font-mono">
+              {site.npmPackage}/{item.exportName}
+            </code>
+            . Status colours are not part of a theme; they stay those of{' '}
+            <code className="font-mono">medkit-theme</code>. See{' '}
+            <Link to="/docs/theming">Theming</Link>.
+          </p>
+        ) : (
+          <p className="text-muted-foreground text-sm">
+            Or from npm:{' '}
+            <code className="font-mono">
+              import {'{ '}
+              {item.exportName}
+              {' }'} from '{site.npmPackage}'
+            </code>
+            . See <Link to="/docs/installation">Installation</Link>.
+          </p>
+        )}
       </section>
 
       <section className="flex flex-col gap-3">
         <h2 className="type-eyebrow">Usage</h2>
-        <CodeBlock language="tsx" code={item.usage} />
+        <CodeBlock language={item.type === 'theme' ? 'css' : 'tsx'} code={item.usage} />
       </section>
 
       {item.props.length > 0 ? (

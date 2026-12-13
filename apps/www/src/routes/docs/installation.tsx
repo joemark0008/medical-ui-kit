@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { Link, createFileRoute } from '@tanstack/react-router'
 import { CodeBlock } from '@/components/code-block'
 import { site } from '@/site'
 
@@ -49,6 +49,13 @@ function Installation() {
           <code className="font-mono">medkit-critical</code> and their soft tints) to your CSS.
         </p>
         <CodeBlock language="sh" code={`npx shadcn@latest add ${site.namespace}/medkit-theme`} />
+        <p className="text-sm">
+          To change the colours, fonts or corners of every component, see{' '}
+          <Link to="/docs/theming" className="underline underline-offset-4">
+            Theming
+          </Link>
+          .
+        </p>
       </Step>
 
       <Step n={3} title="Add components">
@@ -70,6 +77,18 @@ function Installation() {
           language="sh"
           code={`npx shadcn@latest add ${site.registryUrl.replace('{name}', 'patient-banner')}`}
         />
+      </Step>
+
+      <Step n={5} title="Working with an AI coding agent">
+        <p className="text-sm">
+          The docs are also published as Markdown for agents: an index at{' '}
+          <code className="font-mono">/llms.txt</code>, one page per item and a skill you can
+          install into the project. See{' '}
+          <Link to="/docs/ai" className="underline underline-offset-4">
+            AI tools
+          </Link>
+          .
+        </p>
       </Step>
 
       <section className="flex flex-col gap-4 border-t pt-10">
