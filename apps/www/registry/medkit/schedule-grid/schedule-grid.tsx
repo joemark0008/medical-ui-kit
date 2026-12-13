@@ -566,6 +566,8 @@ function ScheduleBlockView({ block, column, timeZone, dense, onSelect }: Schedul
   ]
     .filter(Boolean)
     .join(', ')
+  /** A block one row tall has room for two lines, so the status joins the time line. */
+  const oneRow = block.rowEnd - block.rowStart <= 1
   const Modality = appointment.modality ? modalityIcon[appointment.modality] : null
   const modalityWord = appointment.modality ? appointmentModalityLabel[appointment.modality] : ''
   const width = 100 / block.lanes
@@ -598,8 +600,11 @@ function ScheduleBlockView({ block, column, timeZone, dense, onSelect }: Schedul
       <span className={cn('truncate tabular-nums', !dense && 'opacity-80')}>
         {range}
         {appointment.type && appointment.patient?.name ? ` · ${appointment.type}` : ''}
+        {oneRow ? ` · ${statusWord}` : ''}
       </span>
-      <span className={cn('truncate', dense ? 'sr-only' : 'opacity-80')}>{statusWord}</span>
+      {oneRow ? null : (
+        <span className={cn('truncate', dense ? 'sr-only' : 'opacity-80')}>{statusWord}</span>
+      )}
     </>
   )
   const shared = {
