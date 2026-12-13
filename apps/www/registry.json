@@ -1269,6 +1269,29 @@
         }
       ],
       "categories": ["clinical"]
+    },
+    {
+      "name": "vitals-entry",
+      "type": "registry:component",
+      "title": "Vitals Entry",
+      "description": "Form for recording a set of vital signs: one numeric input per vital labelled with its unit and showing its usual range from the vital definitions, blood pressure as a systolic and diastolic pair, a taken-at date and time and an optional note; checks numbers, input bounds and the systolic/diastolic order on submit, marks fields invalid with messages and moves focus to the first problem, warns in words about a value outside the usual range without blocking it, disables the button while saving and reports recorded (with a way to record another) or failed; default/plain/outline looks, dense three-column layout.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input",
+        "textarea",
+        "@medkit/vitals-card",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/vitals-entry/vitals-entry.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
     }
   ]
 }
