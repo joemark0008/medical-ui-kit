@@ -1128,6 +1128,21 @@
         }
       ],
       "categories": ["site"]
+    },
+    {
+      "name": "testimonial-list",
+      "type": "registry:component",
+      "title": "Testimonial List",
+      "description": "Patient reviews for a clinic website: each as a figure with the quote, the author as cite, what it is about, the rating in words with decorative stars, source and date, and a link to the full review; a grid with columns or a carousel with previous/next buttons; a cap, default/muted/plain looks and a dense mode; \"No reviews yet\" when empty.",
+      "dependencies": ["class-variance-authority", "embla-carousel-react"],
+      "registryDependencies": ["carousel", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/testimonial-list/testimonial-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
     }
   ]
 }
