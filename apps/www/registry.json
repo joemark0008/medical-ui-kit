@@ -1612,6 +1612,30 @@
         }
       ],
       "categories": ["workflow"]
+    },
+    {
+      "name": "prescription-form",
+      "type": "registry:component",
+      "title": "Prescription Form",
+      "description": "Prescription form: medication, dose, route from an editable list (prescriptionRoutes by default), frequency, as needed, duration in days, quantity, refills from 0 to a presentation maximum, generic substitution (allowed by default), instructions and indication, with the directions read back in one line (\"Amoxicillin 500 mg Oral three times daily for 7 days, as needed\") in a polite live region as the form is filled in; no drug data and no interaction checks; validates on submit, marks fields invalid with messages and moves focus to the first problem, disables the button while sending and reports sent (with a way to write another) or failed in words; submits PrescriptionValues; default/plain/outline looks, dense two-column layout.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "select",
+        "textarea",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/prescription-form/prescription-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
     }
   ]
 }
