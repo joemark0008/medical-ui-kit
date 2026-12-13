@@ -992,6 +992,21 @@
         }
       ],
       "categories": ["site"]
+    },
+    {
+      "name": "service-grid",
+      "type": "registry:component",
+      "title": "Service Grid",
+      "description": "Services and specialties of a clinic as cards with an icon or initial, name, summary, the word Featured and a link; optional grouping by department with a sub-heading per group, a department filter, a cap with \"Show all N services\", and cards as buttons when onSelect is given; default/muted/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["badge", "button", "toggle-group", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/service-grid/service-grid.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
     }
   ]
 }
