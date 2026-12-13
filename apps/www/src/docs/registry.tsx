@@ -137,6 +137,9 @@ import healthArticleCardSource from '@registry/medkit/health-article-card/health
 import { ScheduleGridDemo } from '@/demos/schedule-grid'
 import scheduleGridDemoSource from '@/demos/schedule-grid.tsx?raw'
 import scheduleGridSource from '@registry/medkit/schedule-grid/schedule-grid.tsx?raw'
+import { DischargeSummaryDemo } from '@/demos/discharge-summary'
+import dischargeSummaryDemoSource from '@/demos/discharge-summary.tsx?raw'
+import dischargeSummarySource from '@registry/medkit/discharge-summary/discharge-summary.tsx?raw'
 import { presetCss } from '@/lib/preset-css'
 import { findPreset, type PresetName } from '@/lib/presets'
 
@@ -3825,6 +3828,92 @@ import { AppSidebar } from '@/components/app-sidebar'
         name: '...props',
         type: "ComponentProps<'section'>",
         description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'discharge-summary',
+    exportName: 'DischargeSummary',
+    title: 'Discharge Summary',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'A discharge document: admission facts with the length of stay and the disposition in words, diagnoses, procedures, hospital course, condition at discharge, medications grouped by change, follow-up, instructions, pending results, return precautions as "Seek care if ..." and the signature with the status word. Sections can collapse; a Print button is optional.',
+    dependsOn: ['badge', 'button', 'collapsible', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: DischargeSummaryDemo,
+    demoSource: dischargeSummaryDemoSource,
+    source: dischargeSummarySource,
+    usage: `import { DischargeSummary } from '@/components/discharge-summary'
+
+<DischargeSummary
+  showPatient
+  printable
+  summary={{
+    patient: { name: 'Maria Clara Santos', mrn: 'MRN-00042', dateOfBirth: '1990-04-12' },
+    admittedAt: '2026-12-09T14:20:00Z',
+    dischargedAt: '2026-12-12T10:00:00Z',
+    attending: 'Dr Rosa Reyes',
+    service: 'Cardiology',
+    disposition: 'home-with-services',
+    primaryDiagnosis: 'Decompensated heart failure',
+    hospitalCourse: 'Treated with intravenous diuretics; weight fell 2.4 kg over three days.',
+    medications: [{ name: 'Furosemide', instructions: '40 mg once daily', change: 'new' }],
+    followUp: [{ with: 'Cardiology clinic', when: '2026-12-26' }],
+    returnPrecautions: ['you are breathless at rest'],
+    status: 'signed',
+    signedAt: '2026-12-12T11:30:00Z',
+  }}
+/>`,
+    props: [
+      {
+        name: 'summary',
+        type: 'DischargeSummaryRecord',
+        description:
+          'patient, admittedAt, dischargedAt, attending, service, disposition, primaryDiagnosis, secondaryDiagnoses, procedures, hospitalCourse, conditionAtDischarge, medications, followUp, instructions, pendingResults, returnPrecautions, status, signedAt, cosigner.',
+        required: true,
+      },
+      {
+        name: 'title',
+        type: 'string',
+        description: 'Heading and accessible name; "Discharge summary" by default.',
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description: "Reference date for the patient's age; today by default.",
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: 'IANA zone for the admission, discharge and signing times.',
+      },
+      {
+        name: 'showPatient',
+        type: 'boolean',
+        description: 'Adds a Patient section with name, MRN and date of birth with age.',
+      },
+      {
+        name: 'collapsible',
+        type: 'boolean',
+        description: 'Every section heading becomes a trigger that hides its body; open at first.',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'printable',
+        type: 'boolean',
+        description: 'Adds a Print button that calls window.print().',
+      },
+      { name: 'loading', type: 'boolean', description: 'Placeholders instead of the summary.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from dischargeSummaryVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing and smaller type.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'article'>",
+        description: 'Forwarded to the root article.',
       },
     ],
   },

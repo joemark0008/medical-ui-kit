@@ -1202,6 +1202,28 @@
         }
       ],
       "categories": ["workflow"]
+    },
+    {
+      "name": "discharge-summary",
+      "type": "registry:component",
+      "title": "Discharge Summary",
+      "description": "A discharge document from a DischargeSummaryRecord: status word, admission and discharge times with the length of stay, attending, service and disposition in words, primary and secondary diagnoses, procedures, the hospital course in paragraphs, condition at discharge, medications grouped by change (New, Changed, Continue, Stop) with instructions and reasons, follow-up, numbered instructions, pending results, return precautions as \"Seek care if ...\" and the signature; optional patient facts, collapsible sections, a Print button and an actions slot; default/plain/outline looks, dense and loading. Empty sections are left out.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "collapsible",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/discharge-summary/discharge-summary.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
     }
   ]
 }
