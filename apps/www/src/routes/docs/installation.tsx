@@ -79,6 +79,18 @@ function Installation() {
         />
       </Step>
 
+      <Step n={5} title="Working with an AI coding agent">
+        <p className="text-sm">
+          The docs are also published as Markdown for agents: an index at{' '}
+          <code className="font-mono">/llms.txt</code>, one page per item and a skill you can
+          install into the project. See{' '}
+          <Link to="/docs/ai" className="underline underline-offset-4">
+            AI tools
+          </Link>
+          .
+        </p>
+      </Step>
+
       <section className="flex flex-col gap-4 border-t pt-10">
         <div className="flex flex-col gap-2">
           <p className="type-eyebrow">Alternative</p>

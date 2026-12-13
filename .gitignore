@@ -10,6 +10,10 @@ coverage/
 apps/www/src/routeTree.gen.ts
 apps/www/public/r/
 apps/www/src/styles/presets.css
+apps/www/public/llms.txt
+apps/www/public/llms-full.txt
+apps/www/public/docs/
+apps/www/registry/medkit/agent-skill/SKILL.md
 packages/react/src/themes/
 packages/react/dist/
 

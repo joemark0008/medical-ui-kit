@@ -52,14 +52,15 @@ describe('ComponentsSidebar', () => {
     ])
   })
 
-  it('starts with Installation, Theming, Customizer and Brand', async () => {
+  it('starts with Installation, Theming, Customizer, AI tools and Brand', async () => {
     renderSidebar()
     const nav = await screen.findByRole('navigation', { name: 'Components' })
-    const links = within(nav).getAllByRole('link').slice(0, 4)
+    const links = within(nav).getAllByRole('link').slice(0, 5)
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
       '/docs/installation',
       '/docs/theming',
       '/docs/customizer',
+      '/docs/ai',
       '/docs/brand',
     ])
   })

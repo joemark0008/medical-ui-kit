@@ -1,5 +1,6 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { CodeBlock } from '@/components/code-block'
+import { MarkdownActions } from '@/components/markdown-actions'
 import { ComponentPreview } from '@/components/component-preview'
 import { Badge } from '@/components/ui/badge'
 import { designFamily, docsCategories, findDocsItem } from '@/docs/registry'
@@ -25,7 +26,10 @@ function ComponentPage() {
         <p className="type-eyebrow">
           {category?.title ?? 'Component'} · {item.type}
         </p>
-        <h1 className="type-display">{item.title}</h1>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <h1 className="type-display">{item.title}</h1>
+          <MarkdownActions name={item.name} />
+        </div>
         <p className="text-muted-foreground max-w-prose">{item.description}</p>
         {family.length > 1 ? (
           <nav aria-label="Designs" className="mt-2 flex flex-wrap items-center gap-2">

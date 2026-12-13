@@ -1173,6 +1173,20 @@
         }
       ],
       "categories": ["site"]
+    },
+    {
+      "name": "agent-skill",
+      "type": "registry:file",
+      "title": "Agent skill",
+      "description": "A skill file for AI coding agents (Claude Code reads .claude/skills; paste it into Cursor or Codex rules): what MedKit is, how to install items, the conventions (variant, dense, records, status words, fictional data), the catalog of every item with where to fetch its props, and working rules. Generated from the docs, so it is always current.",
+      "files": [
+        {
+          "path": "registry/medkit/agent-skill/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/medkit/SKILL.md"
+        }
+      ],
+      "categories": ["site"]
     }
   ]
 }

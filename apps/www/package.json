@@ -13,8 +13,9 @@
     "typecheck": "tsr generate && tsc --noEmit -p tsconfig.json",
     "test": "tsr generate && vitest run",
     "test:watch": "vitest",
-    "registry:build": "node ../../scripts/build-presets.mjs --site src/styles/presets.css && shadcn build",
-    "routes:generate": "tsr generate"
+    "registry:build": "node ../../scripts/build-presets.mjs --site src/styles/presets.css && node ../../scripts/build-llm-docs.mjs && shadcn build",
+    "routes:generate": "tsr generate",
+    "docs:llm": "node ../../scripts/build-llm-docs.mjs"
   },
   "dependencies": {
     "@fontsource-variable/ibm-plex-sans": "^5.3.1",

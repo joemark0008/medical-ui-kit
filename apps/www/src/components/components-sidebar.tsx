@@ -218,6 +218,11 @@ function GettingStarted() {
           </Link>
         </li>
         <li>
+          <Link to="/docs/ai" className={linkClass} activeProps={{ className: activeClass }}>
+            AI tools
+          </Link>
+        </li>
+        <li>
           <Link to="/docs/brand" className={linkClass} activeProps={{ className: activeClass }}>
             Brand
           </Link>

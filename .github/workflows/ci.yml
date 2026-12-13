@@ -21,7 +21,9 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: Registry output exists
-        run: test -f apps/www/public/r/patient-banner.json && test -f apps/www/public/r/theme-navy.json
+        run: test -f apps/www/public/r/patient-banner.json && test -f apps/www/public/r/theme-navy.json && test -f apps/www/public/r/agent-skill.json
+      - name: LLM docs exist
+        run: test -f apps/www/public/llms.txt && test -f apps/www/public/llms-full.txt && test -f apps/www/public/docs/patient-banner.md && test -f apps/www/public/docs/agent-skill.md
       - name: npm package builds and packs
         run: |
           test -f packages/react/dist/index.js
