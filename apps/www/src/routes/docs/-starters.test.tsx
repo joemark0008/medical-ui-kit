@@ -42,7 +42,7 @@ describe('Starters page', () => {
     for (const starter of starters) {
       expect(screen.getByRole('region', { name: starter.title })).toBeInTheDocument()
       expect(
-        screen.getByText(new RegExp(`^npx degit .*/templates/${starter.name} my-app$`)),
+        screen.getByText(new RegExp(`^npx degit .*/templates/${starter.name}#main my-app$`)),
       ).toBeInTheDocument()
       expect(screen.getByText(`http://localhost:${starter.port}`)).toBeInTheDocument()
     }

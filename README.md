@@ -218,7 +218,7 @@ project with every page wired to fictional data and the MedKit component code in
 `src/components`. Copy one and run it:
 
 ```sh
-npx degit joemark0008/medical-ui-kit/templates/clinic-dashboard my-app
+npx degit joemark0008/medical-ui-kit/templates/clinic-dashboard#main my-app
 cd my-app && npm install && npm run dev
 ```
 
