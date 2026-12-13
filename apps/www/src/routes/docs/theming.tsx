@@ -245,13 +245,7 @@ function Theming() {
       </Section>
 
       <Section id="tokens" title="Token reference">
-        <p className="text-sm">
-          The defaults this site runs on, read from its own stylesheet. The{' '}
-          <Link to="/docs/brand" className="underline underline-offset-4">
-            Brand
-          </Link>{' '}
-          page explains the choices behind them.
-        </p>
+        <p className="text-sm">The defaults this site runs on, read from its own stylesheet.</p>
         <TokenTable caption="Base tokens (shadcn)" tokens={base} />
         <TokenTable caption="Clinical status tokens (medkit-theme)" tokens={status} />
       </Section>

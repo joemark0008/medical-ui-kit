@@ -225,11 +225,6 @@ function GettingStarted() {
           </Link>
         </li>
         <li>
-          <Link to="/docs/brand" className={linkClass} activeProps={{ className: activeClass }}>
-            Brand
-          </Link>
-        </li>
-        <li>
           <Link
             to="/components"
             activeOptions={{ exact: true }}
