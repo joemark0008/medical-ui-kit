@@ -1,5 +1,63 @@
 # @joemark0008/medkit
 
+## 0.5.0
+
+### Minor Changes
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - appointment-request: appointment request form for public sites with contact, new or returning, reason, optional service, doctor, location, date and time, consent, validation that moves focus to the first problem, and sent and failed states in words.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - New `ClinicHero`, a Phase 5 website block: the landing section of a clinic site with eyebrow,
+  headline (`h1`, or `h2` with `headingLevel`), copy, primary and secondary call-to-action links,
+  facts as a description list, an image or any `media`, a trust line of `Accreditation`s and
+  `align`. `variant` (`default`, `muted`, `plain`) via `clinicHeroVariants` and `dense`.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - consent-form: consent form with the procedure and clinician, statements to acknowledge, consent or decline, and a typed signature with date, relationship to the patient, optional witness and interpreter and a note; required statements must be acknowledged to consent, declining needs only the signature; validation that moves focus to the first problem and saved and failed states in words.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - `DischargeSummary`: a discharge document from a `DischargeSummaryRecord` with admission facts and length of stay, diagnoses, procedures, hospital course, condition at discharge, medications grouped by change (new, changed, continue, stop), follow-up, instructions, pending results, return precautions ("Seek care if ...") and the signature; optional patient facts, collapsible sections, a Print button and an actions slot; default/plain/outline looks, dense and loading.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - `doctor-card`: one practitioner for a public site: photo or initials, name and credentials, title, specialties, languages, sites, "Accepting new patients" and telehealth in words, bio, Book and View profile links; vertical or horizontal layout, default/plain/outline looks, dense and loading.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - `doctor-directory`: a searchable, filterable list of practitioners on `doctor-card` (search text, specialty, location, language, gender, accepting new patients) with a live count, clear filters and paging; default/muted/plain looks and dense.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - `FaqList`: questions and answers on the shadcn accordion, grouped by topic, searchable, deep-linkable by entry id; default/plain/card looks and a dense mode. For clinic websites.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - fluid-balance: intake and output chart with every volume in time order, optional grouping by shift with subtotals, intake, output and balance totals with the sign in words, totals per kind, row selection and an inline add form; default/plain/striped looks, dense.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - growth-chart: a child's measurements plotted over the percentile curves of a reference the application supplies, with a measure switch, every reading in a table with its estimated percentile, the latest reading in words and the source named; default/plain/outline looks, dense. MedKit ships no reference data.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - `HealthArticleCard` and `HealthArticleList`: article teasers for health-information pages with topic, linked title, summary, author, the "medically reviewed by" line, updated date and reading time; vertical or horizontal, default/plain/outline looks, dense and loading. For clinic websites.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - `InsuranceList`: accepted insurers grouped by scheme with plans, notes and links, a live search, payment options, and default/muted/plain looks with a dense mode. For clinic websites.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - intake-form: new patient intake form with about-you, contact, emergency contact, insurance, visit (reason, allergies or no known allergies, medicines, conditions) and agreements sections; validation that moves focus to the first problem, sections that can be left out, and sent and failed states in words.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - location-card and LocationList: a site's address, directions, phone, today's hours with the open state, access notes, services and an optional map embed; the main location first.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - opening-hours: weekly hours table with today marked, an open-now line with the next change, holiday hours and the emergency line; OpeningHoursStatus for footers and cards.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - `ScheduleGrid`: a day schedule on a CSS grid with a time axis and one column per clinician, room or device; appointments as blocks named by patient, type, time range and status word, overlapping blocks split into lanes, free slots bookable as "Book <resource> at <time>", a Now line, cancelled and no-show blocks muted with the word; default/plain/striped looks, dense (15-minute slots) and loading. Pure `layoutBlocks`, `parseClock`, `clockOf` and `slotInstant` helpers are exported.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - `service-grid`: services and specialties as cards with icon, summary, Featured word and link, grouped by department, with a department filter and a "Show all" cap; default/muted/plain looks and dense.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - New `SiteFooter`, a Phase 5 website block: the `contentinfo` landmark of a clinic site with
+  brand, link groups as named `nav`s, contact facts with call and mail links, an hours summary
+  or the weekly `OpeningHours` as compact lines, social links with accessible names, legal
+  links, copyright and a note. `variant` (`default`, `plain`, `inverted`) via
+  `siteFooterVariants` and `dense`.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - New `SiteHeader`, the first Phase 5 website block: a clinic site's top bar with the brand
+  (logo or icon and name), main navigation with one level of dropdown sub-items on shadcn
+  `navigation-menu`, the phone as a call link, an emergency line in words, a "Book an
+  appointment" call to action, `aria-current` on the current page, `sticky`, an `actions` slot
+  and `onNavigate`. Below `md` everything moves into a drawer behind an "Open menu" button.
+  `variant` (`default`, `muted`, `plain`) via `siteHeaderVariants` and `dense`.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - `TestimonialList`: patient reviews as quotes with the author, the rating in words, source and date, in a grid or a carousel; default/muted/plain looks and a dense mode. For clinic websites.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - Theme presets: `@joemark0008/medkit/themes/teal.css`, `navy.css`, `warm.css` and `slate.css`, whole base palettes for light and dark generated from the registry's `theme-*` items. Import one instead of `theme.css`; the clinical status tokens are unchanged.
+
+- [#8](https://github.com/joemark0008/medical-ui-kit/pull/8) [`00d800d`](https://github.com/joemark0008/medical-ui-kit/commit/00d800d745ade03f6632ff105f56f968ab513009) Thanks [@joemark0008](https://github.com/joemark0008)! - vitals-entry: form for recording a set of vital signs with one input per vital, its unit and usual range, blood pressure as a systolic and diastolic pair, when they were taken and a note; checks numbers and limits on submit, moves focus to the first problem, warns in words about a value outside the usual range without blocking it, and reports saved or failed.
+
 ## 0.4.0
 
 ### Minor Changes
