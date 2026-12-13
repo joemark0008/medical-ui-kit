@@ -2869,15 +2869,7 @@ export function formatMoney(amount: number, currency: string, locale = 'en-US'):
 }
 
 export type AuditAction =
-  | 'view'
-  | 'create'
-  | 'update'
-  | 'delete'
-  | 'print'
-  | 'export'
-  | 'sign-in'
-  | 'sign-out'
-  | 'denied'
+  'view' | 'create' | 'update' | 'delete' | 'print' | 'export' | 'sign-in' | 'sign-out' | 'denied'
 
 export const auditActionLabel: Record<AuditAction, string> = {
   view: 'Viewed',

@@ -1393,8 +1393,24 @@ describe('phase 6 and 7 records', () => {
       payerShare: 100,
       paid: 20,
     })
-    expect(totals).toEqual({ subtotal: 151, payerShare: 100, patientShare: 51, paid: 20, balance: 31 })
-    expect(invoiceTotals({ number: '1', status: 'paid', currency: 'USD', issuedAt: '2026-12-14', lines: [{ description: 'x', quantity: 1, unitAmount: 10 }], payerShare: 50, paid: 10 }).balance).toBe(0)
+    expect(totals).toEqual({
+      subtotal: 151,
+      payerShare: 100,
+      patientShare: 51,
+      paid: 20,
+      balance: 31,
+    })
+    expect(
+      invoiceTotals({
+        number: '1',
+        status: 'paid',
+        currency: 'USD',
+        issuedAt: '2026-12-14',
+        lines: [{ description: 'x', quantity: 1, unitAmount: 10 }],
+        payerShare: 50,
+        paid: 10,
+      }).balance,
+    ).toBe(0)
     expect(formatMoney(1234.5, 'USD')).toBe('$1,234.50')
     expect(invoiceStatusLabel['partially-paid']).toBe('Partially paid')
     expect(auditActionLabel.denied).toBe('Access denied')
