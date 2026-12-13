@@ -116,6 +116,7 @@ export const docsCategories: DocsCategory[] = [
   { id: 'patient', title: 'Patient' },
   { id: 'clinical', title: 'Clinical data' },
   { id: 'workflow', title: 'Workflow' },
+  { id: 'site', title: 'Website' },
   { id: 'foundation', title: 'Foundation' },
   { id: 'theme', title: 'Themes' },
 ]

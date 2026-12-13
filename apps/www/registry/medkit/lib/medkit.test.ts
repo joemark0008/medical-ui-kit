@@ -84,6 +84,31 @@ import {
   trendOf,
   formatStatDelta,
   formatStatValue,
+  formatAddress,
+  groupFaq,
+  groupInsurers,
+  groupServices,
+  hoursOn,
+  localClock,
+  matchInsurers,
+  matchPractitioners,
+  minutesOf,
+  formatClock,
+  formatHoursRange,
+  formatHoursRanges,
+  openState,
+  practitionerFacets,
+  ratingLabel,
+  readingMinutes,
+  sortLocations,
+  ungroupedDepartment,
+  ungroupedFaqTopic,
+  ungroupedInsurerGroup,
+  type Address,
+  type Insurer,
+  type OpeningHours,
+  type Practitioner,
+  type Service,
 } from './medkit'
 
 const now = new Date('2026-12-12T00:00:00Z')
@@ -932,5 +957,182 @@ describe('app shell records', () => {
     expect(formatStatValue(1234)).toBe('1,234')
     expect(formatStatValue(12.345)).toBe('12.35')
     expect(formatStatValue('12 min')).toBe('12 min')
+  })
+})
+
+describe('website records', () => {
+  const hours: OpeningHours = {
+    timeZone: 'Asia/Manila',
+    regular: [
+      {
+        day: 1,
+        ranges: [
+          { open: '08:00', close: '12:00' },
+          { open: '13:00', close: '17:00' },
+        ],
+      },
+      { day: 2, ranges: [{ open: '08:00', close: '17:00' }] },
+      { day: 3, ranges: [{ open: '08:00', close: '17:00' }] },
+      { day: 4, ranges: [{ open: '08:00', close: '17:00' }] },
+      { day: 5, ranges: [{ open: '08:00', close: '17:00' }] },
+      { day: 6, ranges: [{ open: '09:00', close: '12:00' }], note: 'Walk-in only' },
+    ],
+    exceptions: [{ date: '2026-12-25', label: 'Christmas Day', ranges: [] }],
+  }
+
+  it('formats addresses inline and in lines', () => {
+    const address: Address = {
+      line1: '12 Rizal Ave',
+      city: 'Quezon City',
+      region: 'Metro Manila',
+      postalCode: '1100',
+      country: 'Philippines',
+    }
+    expect(formatAddress(address)).toBe('12 Rizal Ave, Quezon City, Metro Manila 1100, Philippines')
+    expect(formatAddress({ line1: '1 Main St', city: 'Cebu' }, 'lines')).toBe('1 Main St\nCebu')
+  })
+
+  it('formats clock times and ranges', () => {
+    expect(minutesOf('08:30')).toBe(510)
+    expect(minutesOf('24:00')).toBe(1440)
+    expect(minutesOf('8am')).toBeNaN()
+    expect(formatClock('8:05')).toBe('08:05')
+    expect(formatHoursRange({ open: '08:00', close: '17:00' })).toBe('08:00–17:00')
+    expect(formatHoursRanges(hours.regular[0]!.ranges)).toBe('08:00–12:00, 13:00–17:00')
+    expect(formatHoursRanges([])).toBe('Closed')
+  })
+
+  it('reads the local clock in the hours time zone', () => {
+    // 2026-12-14 is a Monday; 01:30Z is 09:30 in Manila.
+    expect(localClock('2026-12-14T01:30:00Z', 'Asia/Manila')).toEqual({
+      day: 1,
+      date: '2026-12-14',
+      minutes: 570,
+    })
+  })
+
+  it('says open with the closing time inside a range', () => {
+    expect(openState(hours, '2026-12-14T01:30:00Z')).toEqual({ open: true, closes: '12:00' })
+  })
+
+  it('says closed with the next opening later today, tomorrow or after a weekend', () => {
+    // Monday 12:30 Manila: lunch break.
+    expect(openState(hours, '2026-12-14T04:30:00Z')).toEqual({
+      open: false,
+      opens: '13:00',
+      opensDay: 1,
+      opensToday: true,
+    })
+    // Monday 18:00 Manila: opens Tuesday.
+    expect(openState(hours, '2026-12-14T10:00:00Z')).toMatchObject({
+      open: false,
+      opens: '08:00',
+      opensDay: 2,
+    })
+    // Sunday 10:00 Manila: opens Monday.
+    expect(openState(hours, '2026-12-13T02:00:00Z')).toMatchObject({
+      open: false,
+      opens: '08:00',
+      opensDay: 1,
+    })
+  })
+
+  it('honours an exception for today and names it', () => {
+    // Friday 25 Dec 2026, 10:00 Manila: closed for Christmas, opens Saturday.
+    const state = openState(hours, '2026-12-25T02:00:00Z')
+    expect(state.open).toBe(false)
+    expect(state.exception?.label).toBe('Christmas Day')
+    expect(state.opensDay).toBe(6)
+    expect(hoursOn(hours, '2026-12-19', 6)).toEqual({
+      ranges: hours.regular[5]!.ranges,
+      note: 'Walk-in only',
+    })
+  })
+
+  it('never opens when every day is closed', () => {
+    expect(openState({ regular: [] }, '2026-12-14T01:30:00Z')).toEqual({ open: false })
+  })
+
+  it('sorts primary locations first and groups services and insurers', () => {
+    expect(sortLocations([{ id: 'a' }, { id: 'b', primary: true }]).map((l) => l.id)).toEqual([
+      'b',
+      'a',
+    ])
+    const services: Service[] = [
+      { id: 's1', name: 'Echocardiography', department: 'Diagnostics' },
+      { id: 's2', name: 'Vaccinations' },
+      { id: 's3', name: 'Ultrasound', department: 'Diagnostics' },
+      { id: 's4', name: 'Dermatology', department: 'Clinics' },
+    ]
+    expect(groupServices(services).map((g) => [g.department, g.services.length])).toEqual([
+      ['Diagnostics', 2],
+      ['Clinics', 1],
+      [ungroupedDepartment, 1],
+    ])
+    const insurers: Insurer[] = [
+      { id: 'i1', name: 'Zeta Health', group: 'HMO' },
+      { id: 'i2', name: 'Alpha Care', group: 'HMO', plans: ['Gold', 'Silver'] },
+      { id: 'i3', name: 'National scheme' },
+    ]
+    expect(groupInsurers(insurers).map((g) => [g.group, g.insurers.map((i) => i.name)])).toEqual([
+      ['HMO', ['Alpha Care', 'Zeta Health']],
+      [ungroupedInsurerGroup, ['National scheme']],
+    ])
+    expect(matchInsurers(insurers, 'gold').map((i) => i.id)).toEqual(['i2'])
+    expect(matchInsurers(insurers, '')).toHaveLength(3)
+  })
+
+  it('filters practitioners by every given option and lists facets', () => {
+    const doctors: Practitioner[] = [
+      {
+        id: 'd1',
+        name: 'Dr. Ana Reyes',
+        specialties: ['Cardiology'],
+        languages: ['English', 'Filipino'],
+        gender: 'female',
+        locationIds: ['main'],
+        acceptingNewPatients: true,
+      },
+      {
+        id: 'd2',
+        name: 'Dr. Luis Villanueva',
+        specialties: ['Dermatology', 'Cardiology'],
+        languages: ['English', 'Cebuano'],
+        gender: 'male',
+        locationIds: ['north'],
+        acceptingNewPatients: false,
+      },
+    ]
+    expect(matchPractitioners(doctors, { specialty: 'Cardiology' })).toHaveLength(2)
+    expect(
+      matchPractitioners(doctors, { specialty: 'Cardiology', language: 'Cebuano' }).map(
+        (d) => d.id,
+      ),
+    ).toEqual(['d2'])
+    expect(matchPractitioners(doctors, { query: 'reyes' }).map((d) => d.id)).toEqual(['d1'])
+    expect(
+      matchPractitioners(doctors, { acceptingNewPatients: true, locationId: 'main' }).map(
+        (d) => d.id,
+      ),
+    ).toEqual(['d1'])
+    expect(matchPractitioners(doctors, { gender: 'other' })).toEqual([])
+    expect(practitionerFacets(doctors, 'specialties')).toEqual(['Cardiology', 'Dermatology'])
+    expect(practitionerFacets(doctors, 'languages')).toEqual(['English', 'Filipino', 'Cebuano'])
+  })
+
+  it('groups FAQ entries, labels ratings and estimates reading time', () => {
+    expect(
+      groupFaq([
+        { id: 'q1', question: 'A?', answer: 'a', topic: 'Billing' },
+        { id: 'q2', question: 'B?', answer: 'b' },
+        { id: 'q3', question: 'C?', answer: 'c', topic: 'Billing' },
+      ]).map((g) => [g.topic, g.entries.length]),
+    ).toEqual([
+      ['Billing', 2],
+      [ungroupedFaqTopic, 1],
+    ])
+    expect(ratingLabel(4)).toBe('4 out of 5 stars')
+    expect(readingMinutes('word '.repeat(450))).toBe(3)
+    expect(readingMinutes('')).toBe(1)
   })
 })

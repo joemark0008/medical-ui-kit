@@ -351,7 +351,7 @@
       "name": "medkit-utils",
       "type": "registry:lib",
       "title": "MedKit utilities",
-      "description": "Date, age, time and duration helpers, the Patient record shared by the patient items (with a matchPatients lookup for client-side lists), the Medication, Problem, LabResult and Immunization records shared by the clinical items (with the lab flag and status words, range text and an opt-in flag helper, and the immunization status words, grouping by vaccine and status summary), and the triage level vocabulary, the Appointment record (status and modality words) and the Encounter record (kind and status words, day grouping) shared by the workflow items, and the Bed, Task and CareTeamMember records shared by the workflow items.",
+      "description": "Date, age, time and duration helpers, the Patient record shared by the patient items (with a matchPatients lookup for client-side lists), the Medication, Problem, LabResult and Immunization records shared by the clinical items (with the lab flag and status words, range text and an opt-in flag helper, and the immunization status words, grouping by vaccine and status summary), and the triage level vocabulary, the Appointment record (status and modality words) and the Encounter record (kind and status words, day grouping) shared by the workflow items, and the Bed, Task and CareTeamMember records shared by the workflow items, and the website records shared by the site blocks (SiteBrand, Address, OpeningHours with open-now state, Location, Service, Practitioner with a directory filter, Insurer, Testimonial, FaqEntry, HealthArticle, Accreditation, AppointmentRequest).",
       "files": [
         {
           "path": "registry/medkit/lib/medkit.ts",
@@ -633,7 +633,7 @@
       "name": "immunization-list",
       "type": "registry:component",
       "title": "Immunization List",
-      "description": "A patient's vaccination record grouped by vaccine with a dose count per heading (\"2 of 3\", \"2 doses\", \"None given\"), doses oldest first and pending ones last: each row with its dose label (\"Dose 2 of 3\" or free text), the date given or \"Due <date>\", the record's status word (Given, Due, Overdue in the abnormal tone with an icon, Refused, Contraindicated, Not given muted; never computed from dates), site, route, lot verbatim in mono, manufacturer, administered-by and note; a header summary (\"12 given · 1 due · 1 overdue\"), a flat newest-first mode, an entry cap with \"Show N more\", selectable rows; default/plain/striped looks, dense one-line rows, loading, and explicit \"No immunizations recorded\" and \"Immunization history not available\" states.",
+      "description": "A patient's vaccination record grouped by vaccine with a dose count per heading (\"2 of 3\", \"2 doses\", \"None given\"), doses oldest first and pending ones last: each row with its dose label (\"Dose 2 of 3\" or free text), the date given or \"Due <date>\", the record's status word (Given, Due, Overdue in the abnormal tone with an icon, Refused, Contraindicated, Not given muted; never computed from dates), site, route, lot verbatim in mono, manufacturer, administered-by and note; a header summary (\"12 given \u00b7 1 due \u00b7 1 overdue\"), a flat newest-first mode, an entry cap with \"Show N more\", selectable rows; default/plain/striped looks, dense one-line rows, loading, and explicit \"No immunizations recorded\" and \"Immunization history not available\" states.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "badge",

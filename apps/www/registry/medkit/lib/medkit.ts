@@ -1444,3 +1444,548 @@ export function formatStatValue(value: number | string, locale = 'en-GB'): strin
   if (typeof value === 'string') return value
   return new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value)
 }
+
+// ---------------------------------------------------------------------------------------------
+// Website records shared by the site blocks (header, hero, services, doctors, hours, locations,
+// booking form, insurance, testimonials, FAQ, articles, footer). These describe the clinic, not a
+// patient: marketing and information data only.
+
+/** The organisation a public site belongs to: `AppBrand` plus an optional logo image. */
+export interface SiteBrand extends AppBrand {
+  /** Logo image; when absent, blocks show `icon` or the name. */
+  logoUrl?: string
+  /** Alt text for the logo; defaults to the name. */
+  logoAlt?: string
+}
+
+/** A postal address. Omit what the site does not publish. */
+export interface Address {
+  line1: string
+  line2?: string
+  city: string
+  /** State, province or region. */
+  region?: string
+  postalCode?: string
+  country?: string
+}
+
+/** One line ("12 Rizal Ave, Quezon City 1100") or the lines as given, blanks dropped. */
+export function formatAddress(address: Address, style: 'inline' | 'lines' = 'inline'): string {
+  const locality = [address.city, address.region].filter(Boolean).join(', ')
+  const cityLine = [locality, address.postalCode].filter(Boolean).join(' ')
+  const lines = [address.line1, address.line2, cityLine, address.country].filter(
+    (line): line is string => Boolean(line && line.trim()),
+  )
+  return lines.join(style === 'inline' ? ', ' : '\n')
+}
+
+/** 0 = Sunday … 6 = Saturday, as `Date#getDay`. */
+export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6
+
+/** Monday first, the order a weekly table reads in. Edit for a Sunday-first locale. */
+export const weekdays: readonly Weekday[] = [1, 2, 3, 4, 5, 6, 0]
+
+export const weekdayLabel: Record<Weekday, string> = {
+  0: 'Sunday',
+  1: 'Monday',
+  2: 'Tuesday',
+  3: 'Wednesday',
+  4: 'Thursday',
+  5: 'Friday',
+  6: 'Saturday',
+}
+
+export const weekdayShortLabel: Record<Weekday, string> = {
+  0: 'Sun',
+  1: 'Mon',
+  2: 'Tue',
+  3: 'Wed',
+  4: 'Thu',
+  5: 'Fri',
+  6: 'Sat',
+}
+
+/** A span of local clock time, `HH:MM` 24-hour; `close` of `24:00` means midnight. */
+export interface HoursRange {
+  open: string
+  close: string
+}
+
+/** Hours of one weekday. No ranges means closed that day. */
+export interface DayHours {
+  day: Weekday
+  ranges: HoursRange[]
+  /** Short note for the day ("Walk-in only"). */
+  note?: string
+}
+
+/** A date that departs from the weekly pattern: a holiday, a half day, an extra opening. */
+export interface HoursException {
+  /** `YYYY-MM-DD` in the location's time zone. */
+  date: string
+  /** What the day is ("Christmas Day", "Staff training"). */
+  label: string
+  /** Empty means closed all day. */
+  ranges: HoursRange[]
+}
+
+export interface OpeningHours {
+  /** One entry per weekday the site publishes; missing weekdays count as closed. */
+  regular: DayHours[]
+  exceptions?: HoursException[]
+  /** IANA zone the clock times are in ("Asia/Manila"). Defaults to the viewer's zone. */
+  timeZone?: string
+  /** Hours outside the schedule that always apply ("Emergency department open 24 hours"). */
+  emergency?: string
+  note?: string
+}
+
+/** Minutes since midnight from `HH:MM`; `NaN` for anything else. */
+export function minutesOf(clock: string): number {
+  const match = /^(\d{1,2}):(\d{2})$/.exec(clock.trim())
+  if (!match) return Number.NaN
+  const hours = Number(match[1])
+  const minutes = Number(match[2])
+  if (hours > 24 || minutes > 59 || (hours === 24 && minutes > 0)) return Number.NaN
+  return hours * 60 + minutes
+}
+
+/** `HH:MM` → "08:00"; "24:00" → "00:00"; anything else verbatim. */
+export function formatClock(clock: string, locale = 'en-GB'): string {
+  const minutes = minutesOf(clock)
+  if (Number.isNaN(minutes)) return clock
+  const date = new Date(Date.UTC(2000, 0, 1, Math.floor(minutes / 60) % 24, minutes % 60))
+  return new Intl.DateTimeFormat(locale, {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: 'UTC',
+  }).format(date)
+}
+
+/** "08:00–17:00". */
+export function formatHoursRange(range: HoursRange, locale = 'en-GB'): string {
+  return `${formatClock(range.open, locale)}–${formatClock(range.close, locale)}`
+}
+
+/** "08:00–12:00, 13:00–17:00", or the closed word. */
+export function formatHoursRanges(
+  ranges: HoursRange[],
+  locale = 'en-GB',
+  closedLabel = 'Closed',
+): string {
+  if (ranges.length === 0) return closedLabel
+  return ranges.map((range) => formatHoursRange(range, locale)).join(', ')
+}
+
+/** Weekday, `YYYY-MM-DD` and minutes since midnight of `now` in the hours' zone. */
+export function localClock(
+  now: DateInput,
+  timeZone?: string,
+): { day: Weekday; date: string; minutes: number } {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    weekday: 'short',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(toDate(now))
+  const get = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((p) => p.type === type)?.value ?? ''
+  const dayIndex = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'))
+  const hour = Number(get('hour')) % 24
+  return {
+    day: (dayIndex < 0 ? 0 : dayIndex) as Weekday,
+    date: `${get('year')}-${get('month')}-${get('day')}`,
+    minutes: hour * 60 + Number(get('minute')),
+  }
+}
+
+/** The ranges in force on a date: the exception for that date when there is one, else the weekday's. */
+export function hoursOn(
+  hours: OpeningHours,
+  date: string,
+  day: Weekday,
+): { ranges: HoursRange[]; exception?: HoursException; note?: string } {
+  const exception = hours.exceptions?.find((entry) => entry.date === date)
+  if (exception) return { ranges: exception.ranges, exception }
+  const regular = hours.regular.find((entry) => entry.day === day)
+  return { ranges: regular?.ranges ?? [], note: regular?.note }
+}
+
+export interface OpenState {
+  open: boolean
+  /** When open: the `HH:MM` the current range closes. */
+  closes?: string
+  /** When closed: the next `HH:MM` the site opens, and on which weekday. */
+  opens?: string
+  opensDay?: Weekday
+  /** True when `opens` is later today. */
+  opensToday?: boolean
+  /** The exception in force today, if any. */
+  exception?: HoursException
+}
+
+/**
+ * Open or closed at `now`, with the closing time or the next opening within the coming week.
+ * Exceptions are looked up by date for today only; later days use the weekly pattern.
+ */
+export function openState(hours: OpeningHours, now: DateInput = new Date()): OpenState {
+  const clock = localClock(now, hours.timeZone)
+  const today = hoursOn(hours, clock.date, clock.day)
+  for (const range of today.ranges) {
+    const open = minutesOf(range.open)
+    const close = minutesOf(range.close)
+    if (Number.isNaN(open) || Number.isNaN(close)) continue
+    if (clock.minutes >= open && clock.minutes < close) {
+      return { open: true, closes: range.close, exception: today.exception }
+    }
+  }
+  const later = today.ranges
+    .filter((range) => minutesOf(range.open) > clock.minutes)
+    .sort((a, b) => minutesOf(a.open) - minutesOf(b.open))[0]
+  if (later) {
+    return {
+      open: false,
+      opens: later.open,
+      opensDay: clock.day,
+      opensToday: true,
+      exception: today.exception,
+    }
+  }
+  for (let offset = 1; offset <= 7; offset++) {
+    const day = ((clock.day + offset) % 7) as Weekday
+    const first = (hours.regular.find((entry) => entry.day === day)?.ranges ?? [])
+      .slice()
+      .sort((a, b) => minutesOf(a.open) - minutesOf(b.open))[0]
+    if (first) return { open: false, opens: first.open, opensDay: day, exception: today.exception }
+  }
+  return { open: false, exception: today.exception }
+}
+
+/** A site the organisation receives patients at. */
+export interface Location {
+  id: string
+  name: string
+  address: Address
+  phone?: string
+  fax?: string
+  email?: string
+  /** Link to a map service for directions. */
+  mapUrl?: string
+  /** Embeddable map URL (an iframe source). */
+  mapEmbedUrl?: string
+  hours?: OpeningHours
+  parking?: string
+  /** Public transport notes. */
+  transit?: string
+  /** Access notes ("Step-free entrance on Mabini St"). */
+  accessibility?: string
+  /** Names of services offered here. */
+  services?: string[]
+  /** The main site; listed first. */
+  primary?: boolean
+}
+
+/** Primary first, input order kept otherwise. */
+export function sortLocations<T extends Pick<Location, 'primary'>>(locations: T[]): T[] {
+  return locations
+    .map((location, index) => ({ location, index }))
+    .sort(
+      (a, b) =>
+        Number(Boolean(b.location.primary)) - Number(Boolean(a.location.primary)) ||
+        a.index - b.index,
+    )
+    .map((entry) => entry.location)
+}
+
+/** A service or specialty the organisation offers. */
+export interface Service {
+  id: string
+  name: string
+  /** One or two sentences, no clinical claims. */
+  summary?: string
+  /** Grouping ("Diagnostics", "Women's health"). */
+  department?: string
+  icon?: ComponentType<{ className?: string }>
+  href?: string
+  featured?: boolean
+}
+
+export interface ServiceGroup {
+  department: string
+  services: Service[]
+}
+
+export const ungroupedDepartment = 'Other services'
+
+/** Services by department in first-seen order; those without one last under `ungroupedDepartment`. */
+export function groupServices(services: Service[]): ServiceGroup[] {
+  const groups = new Map<string, Service[]>()
+  for (const service of services) {
+    const key = service.department ?? ungroupedDepartment
+    const list = groups.get(key)
+    if (list) list.push(service)
+    else groups.set(key, [service])
+  }
+  const other = groups.get(ungroupedDepartment)
+  groups.delete(ungroupedDepartment)
+  const out = Array.from(groups, ([department, items]) => ({ department, services: items }))
+  if (other) out.push({ department: ungroupedDepartment, services: other })
+  return out
+}
+
+export type PractitionerGender = 'female' | 'male' | 'other'
+
+export const practitionerGenderLabel: Record<PractitionerGender, string> = {
+  female: 'Female',
+  male: 'Male',
+  other: 'Other',
+}
+
+/** A clinician on the public site. */
+export interface Practitioner {
+  id: string
+  name: string
+  /** Post-nominals ("MD, FPCP"). */
+  credentials?: string
+  /** Role as the site names it ("Consultant cardiologist"). */
+  title?: string
+  specialties: string[]
+  languages?: string[]
+  gender?: PractitionerGender
+  /** Ids of the `Location`s the practitioner sees patients at. */
+  locationIds?: string[]
+  /** Shown as words; omit to say nothing. */
+  acceptingNewPatients?: boolean
+  telehealth?: boolean
+  photoUrl?: string
+  bio?: string
+  profileHref?: string
+  bookHref?: string
+}
+
+export interface MatchPractitionersOptions {
+  /** Free text against name, title, credentials, specialties and languages. */
+  query?: string
+  specialty?: string
+  locationId?: string
+  language?: string
+  gender?: PractitionerGender
+  acceptingNewPatients?: boolean
+}
+
+function fold(value: string): string {
+  return value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+}
+
+/** Client-side filter for a directory; every given option must match. */
+export function matchPractitioners<T extends Practitioner>(
+  practitioners: T[],
+  options: MatchPractitionersOptions,
+): T[] {
+  const query = options.query ? fold(options.query).trim() : ''
+  return practitioners.filter((p) => {
+    if (options.specialty && !p.specialties.includes(options.specialty)) return false
+    if (options.locationId && !(p.locationIds ?? []).includes(options.locationId)) return false
+    if (options.language && !(p.languages ?? []).includes(options.language)) return false
+    if (options.gender && p.gender !== options.gender) return false
+    if (
+      options.acceptingNewPatients !== undefined &&
+      p.acceptingNewPatients !== options.acceptingNewPatients
+    ) {
+      return false
+    }
+    if (!query) return true
+    const haystack = fold(
+      [p.name, p.title, p.credentials, ...p.specialties, ...(p.languages ?? [])]
+        .filter(Boolean)
+        .join(' '),
+    )
+    return query.split(/\s+/).every((term) => haystack.includes(term))
+  })
+}
+
+/** Distinct values of a list field across practitioners, in first-seen order. */
+export function practitionerFacets(
+  practitioners: readonly Practitioner[],
+  field: 'specialties' | 'languages',
+): string[] {
+  const seen = new Set<string>()
+  for (const p of practitioners) for (const value of p[field] ?? []) seen.add(value)
+  return Array.from(seen)
+}
+
+/** An accredited insurer, HMO or scheme the organisation accepts. */
+export interface Insurer {
+  id: string
+  name: string
+  /** Grouping ("HMO", "Government", "International"). */
+  group?: string
+  /** Plans or products accepted, when not all. */
+  plans?: string[]
+  note?: string
+  href?: string
+}
+
+export interface InsurerGroup {
+  group: string
+  insurers: Insurer[]
+}
+
+export const ungroupedInsurerGroup = 'Other'
+
+/** Insurers by group in first-seen order, sorted by name within; ungrouped last. */
+export function groupInsurers(insurers: Insurer[]): InsurerGroup[] {
+  const groups = new Map<string, Insurer[]>()
+  for (const insurer of insurers) {
+    const key = insurer.group ?? ungroupedInsurerGroup
+    const list = groups.get(key)
+    if (list) list.push(insurer)
+    else groups.set(key, [insurer])
+  }
+  const other = groups.get(ungroupedInsurerGroup)
+  groups.delete(ungroupedInsurerGroup)
+  const byName = (a: Insurer, b: Insurer) => a.name.localeCompare(b.name)
+  const out = Array.from(groups, ([group, items]) => ({ group, insurers: items.sort(byName) }))
+  if (other) out.push({ group: ungroupedInsurerGroup, insurers: other.sort(byName) })
+  return out
+}
+
+/** Insurers whose name, group, plans or note contain every word of `query`. */
+export function matchInsurers<T extends Insurer>(insurers: T[], query: string): T[] {
+  const terms = fold(query).split(/\s+/).filter(Boolean)
+  if (terms.length === 0) return insurers
+  return insurers.filter((insurer) => {
+    const haystack = fold(
+      [insurer.name, insurer.group, insurer.note, ...(insurer.plans ?? [])]
+        .filter(Boolean)
+        .join(' '),
+    )
+    return terms.every((term) => haystack.includes(term))
+  })
+}
+
+export type Rating = 1 | 2 | 3 | 4 | 5
+
+/** "4 out of 5 stars". */
+export function ratingLabel(rating: Rating): string {
+  return `${rating} out of 5 stars`
+}
+
+/** A published patient review. Consent to publish is the site's responsibility. */
+export interface Testimonial {
+  id: string
+  quote: string
+  /** How the site credits it ("M. S., Quezon City", "Verified patient"). */
+  author: string
+  rating?: Rating
+  /** Where it came from ("Google", "Patient survey"). */
+  source?: string
+  date?: DateInput
+  /** The service or clinician it concerns. */
+  context?: string
+  href?: string
+}
+
+export interface FaqEntry {
+  id: string
+  question: string
+  answer: string
+  /** Grouping ("Appointments", "Billing"). */
+  topic?: string
+}
+
+export interface FaqGroup {
+  topic: string
+  entries: FaqEntry[]
+}
+
+export const ungroupedFaqTopic = 'General'
+
+/** Entries by topic in first-seen order; those without one last under `ungroupedFaqTopic`. */
+export function groupFaq(entries: FaqEntry[]): FaqGroup[] {
+  const groups = new Map<string, FaqEntry[]>()
+  for (const entry of entries) {
+    const key = entry.topic ?? ungroupedFaqTopic
+    const list = groups.get(key)
+    if (list) list.push(entry)
+    else groups.set(key, [entry])
+  }
+  const other = groups.get(ungroupedFaqTopic)
+  groups.delete(ungroupedFaqTopic)
+  const out = Array.from(groups, ([topic, items]) => ({ topic, entries: items }))
+  if (other) out.push({ topic: ungroupedFaqTopic, entries: other })
+  return out
+}
+
+/** A health-information article teaser. */
+export interface HealthArticle {
+  id: string
+  title: string
+  summary?: string
+  href: string
+  author?: string
+  /** The clinician who reviewed the content, shown with `reviewedAt`. */
+  reviewedBy?: string
+  reviewedAt?: DateInput
+  publishedAt?: DateInput
+  /** Estimated reading time; see `readingMinutes`. */
+  readingMinutes?: number
+  imageUrl?: string
+  imageAlt?: string
+  topic?: string
+}
+
+/** Minutes to read `text` at `wordsPerMinute`, at least 1. */
+export function readingMinutes(text: string, wordsPerMinute = 200): number {
+  const words = text.trim().split(/\s+/).filter(Boolean).length
+  return Math.max(1, Math.ceil(words / wordsPerMinute))
+}
+
+/** A credential the site shows for trust ("DOH licensed", "JCI accredited"). */
+export interface Accreditation {
+  label: string
+  href?: string
+  logoUrl?: string
+}
+
+export type PatientType = 'new' | 'returning'
+
+export const patientTypeLabel: Record<PatientType, string> = {
+  new: 'New patient',
+  returning: 'Returning patient',
+}
+
+export type PreferredTime = 'morning' | 'afternoon' | 'evening' | 'any'
+
+export const preferredTimes: readonly PreferredTime[] = ['morning', 'afternoon', 'evening', 'any']
+
+export const preferredTimeLabel: Record<PreferredTime, string> = {
+  morning: 'Morning',
+  afternoon: 'Afternoon',
+  evening: 'Evening',
+  any: 'Any time',
+}
+
+/** What the appointment request form submits. Not a booking: the clinic confirms separately. */
+export interface AppointmentRequest {
+  name: string
+  phone: string
+  email?: string
+  patientType: PatientType
+  /** Reason for the visit, free text, no clinical detail required. */
+  reason: string
+  serviceId?: string
+  practitionerId?: string
+  locationId?: string
+  /** `YYYY-MM-DD`. */
+  preferredDate?: string
+  preferredTime?: PreferredTime
+  note?: string
+  /** The person agreed to be contacted and to the privacy notice. */
+  consent: boolean
+}
