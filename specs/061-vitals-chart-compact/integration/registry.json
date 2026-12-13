@@ -1,0 +1,23 @@
+{
+  "name": "vitals-chart-compact",
+  "type": "registry:component",
+  "title": "Vitals Chart (compact)",
+  "description": "Compact sparkline-tile design of the vitals chart for dashboards: the same readings and props, the latest value large with its status in words and the change since the reading before, a small trend line on the reference band with flagged readings as dots, min and max over the period, and an sr-only readings table; default/plain/outline looks and dense.",
+  "dependencies": ["class-variance-authority", "recharts"],
+  "registryDependencies": [
+    "chart",
+    "skeleton",
+    "table",
+    "@medkit/vitals-chart",
+    "@medkit/vitals-card",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/vitals-chart-compact/vitals-chart-compact.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["clinical"]
+}

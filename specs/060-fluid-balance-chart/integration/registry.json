@@ -1,0 +1,22 @@
+{
+  "name": "fluid-balance-chart",
+  "type": "registry:component",
+  "title": "Fluid Balance (chart)",
+  "description": "Chart design of the fluid balance on the shadcn chart primitive: the same FluidEntry records and props, intake per hour or shift as bars above zero, output below, a running-balance line, the intake and output totals and the balance in words above, totals by kind, the shared add form and an sr-only table of every bucket; default/plain/striped looks and dense.",
+  "dependencies": ["class-variance-authority", "recharts"],
+  "registryDependencies": [
+    "chart",
+    "skeleton",
+    "table",
+    "@medkit/fluid-balance",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/fluid-balance-chart/fluid-balance-chart.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["clinical"]
+}

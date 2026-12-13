@@ -254,7 +254,8 @@ export interface ScheduleGridProps
   emptyMessage?: string
 }
 
-function deriveResources(appointments: readonly Appointment[]): ScheduleResource[] {
+/** Columns when `resources` is omitted: one per provider name, plus "Unassigned", or "Schedule". */
+export function deriveResources(appointments: readonly Appointment[]): ScheduleResource[] {
   const byName = new Map<string, ScheduleResource>()
   let unassigned = false
   for (const appointment of appointments) {
@@ -276,7 +277,8 @@ function deriveResources(appointments: readonly Appointment[]): ScheduleResource
   return resources
 }
 
-function dayLabel(day: string): string {
+/** "Sat, 12 Dec 2026" for a `YYYY-MM-DD` day. */
+export function dayLabel(day: string): string {
   return new Intl.DateTimeFormat('en-GB', {
     weekday: 'short',
     day: 'numeric',
@@ -628,7 +630,7 @@ function ScheduleBlockView({ block, column, timeZone, dense, onSelect }: Schedul
 }
 
 /** Clock of a timestamp in the zone, or the clamped grid minute when the value is malformed. */
-function timeOf(value: DateInput, timeZone: string | undefined, fallback: number): string {
+export function timeOf(value: DateInput, timeZone: string | undefined, fallback: number): string {
   try {
     return formatTime(value, 'en-GB', timeZone)
   } catch {

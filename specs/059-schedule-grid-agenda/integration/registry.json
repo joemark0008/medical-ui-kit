@@ -1,0 +1,21 @@
+{
+  "name": "schedule-grid-agenda",
+  "type": "registry:component",
+  "title": "Schedule Grid (agenda)",
+  "description": "Agenda design of the schedule grid: the same appointments, resources and props as a list grouped by time slot or by column, one ruled row per appointment with time range, patient, visit type, column, modality and the status in words; rows as buttons with onSelect, free slots as Book buttons with onSlotSelect, a Now marker; stacks on phones; default/plain/striped looks and dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "button",
+    "skeleton",
+    "@medkit/schedule-grid",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/schedule-grid-agenda/schedule-grid-agenda.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["workflow"]
+}

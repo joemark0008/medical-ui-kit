@@ -304,6 +304,15 @@ import invoiceSummaryReceiptSource from '@registry/medkit/invoice-summary-receip
 import { AuditLogTableTimelineDemo } from '@/demos/audit-log-table-timeline'
 import auditLogTableTimelineDemoSource from '@/demos/audit-log-table-timeline.tsx?raw'
 import auditLogTableTimelineSource from '@registry/medkit/audit-log-table-timeline/audit-log-table-timeline.tsx?raw'
+import { ScheduleGridAgendaDemo } from '@/demos/schedule-grid-agenda'
+import scheduleGridAgendaDemoSource from '@/demos/schedule-grid-agenda.tsx?raw'
+import scheduleGridAgendaSource from '@registry/medkit/schedule-grid-agenda/schedule-grid-agenda.tsx?raw'
+import { FluidBalanceChartDemo } from '@/demos/fluid-balance-chart'
+import fluidBalanceChartDemoSource from '@/demos/fluid-balance-chart.tsx?raw'
+import fluidBalanceChartSource from '@registry/medkit/fluid-balance-chart/fluid-balance-chart.tsx?raw'
+import { VitalsChartCompactDemo } from '@/demos/vitals-chart-compact'
+import vitalsChartCompactDemoSource from '@/demos/vitals-chart-compact.tsx?raw'
+import vitalsChartCompactSource from '@registry/medkit/vitals-chart-compact/vitals-chart-compact.tsx?raw'
 
 export interface DocsProp {
   name: string
@@ -3329,6 +3338,7 @@ import { soapSections } from '@/lib/medkit'
     name: 'vitals-chart',
     exportName: 'VitalsChart',
     title: 'Vitals Chart',
+    design: 'Chart',
     type: 'component',
     category: 'clinical',
     description:
@@ -3422,6 +3432,93 @@ import { soapSections } from '@/lib/medkit'
         name: '...props',
         type: "ComponentProps<'figure'>",
         description: 'Forwarded to the root figure; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'vitals-chart-compact',
+    exportName: 'VitalsChartCompact',
+    title: 'Vitals Chart (compact)',
+    designOf: 'vitals-chart',
+    design: 'Compact',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'A dashboard tile for one vital: the latest value large with its status in words and the change since the reading before, a small trend line on the reference band with flagged readings as dots, and the lowest and highest value of the period. A caption and a readings table carry the same for screen readers. Same props as Vitals Chart.',
+    dependsOn: [
+      'chart',
+      'skeleton',
+      'table',
+      'vitals-chart',
+      'vitals-card',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: VitalsChartCompactDemo,
+    demoSource: vitalsChartCompactDemoSource,
+    source: vitalsChartCompactSource,
+    usage: `import { VitalsChartCompact } from '@/components/vitals-chart-compact'
+
+  <VitalsChartCompact
+    kind="heartRate"
+    points={[
+      { at: '2026-12-12T08:00:00Z', value: 72 },
+      { at: '2026-12-12T12:00:00Z', value: 104 },
+      { at: '2026-12-12T16:00:00Z', value: 96 },
+    ]}
+  />`,
+    props: [
+      {
+        name: 'kind',
+        type: 'VitalKind | string',
+        description:
+          'A built-in vital (label, unit, range from vitalDefinitions) or any string with label/unit.',
+        required: true,
+      },
+      {
+        name: 'points',
+        type: 'VitalPoint[]',
+        description: 'The same readings as Vitals Chart: at, value, optional status override.',
+        required: true,
+      },
+      { name: 'label', type: 'string', description: 'Overrides the vital name.' },
+      { name: 'unit', type: 'string', description: 'Overrides the unit.' },
+      {
+        name: 'range',
+        type: 'VitalRange',
+        description:
+          'Overrides the reference range; the band, the statuses and "Ref" come from it.',
+      },
+      { name: 'fractionDigits', type: 'number', description: 'Digits after the decimal point.' },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: 'IANA zone of the times in words and the table.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: "Tile heading; the vital's label by default.",
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Buttons at the right of the heading.' },
+      {
+        name: 'showTable',
+        type: 'boolean',
+        description:
+          'Show the readings table under the tile (it is always there for screen readers).',
+      },
+      { name: 'loading', type: 'boolean', description: 'Placeholders instead of the tile.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed tile, no frame, or ring only. Classes are exported as vitalsChartCompactVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller value and a shorter trend line.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'figure'>",
+        description: 'Forwarded to the root figure.',
       },
     ],
   },
@@ -6051,6 +6148,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'schedule-grid',
     exportName: 'ScheduleGrid',
     title: 'Schedule Grid',
+    design: 'Grid',
     type: 'component',
     category: 'workflow',
     description:
@@ -6157,6 +6255,134 @@ import { AppSidebar } from '@/components/app-sidebar'
         name: 'dense',
         type: 'boolean',
         description: 'Shorter rows, 15-minute slots, one-line blocks.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'schedule-grid-agenda',
+    exportName: 'ScheduleGridAgenda',
+    title: 'Schedule Grid (agenda)',
+    designOf: 'schedule-grid',
+    design: 'Agenda',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'The day as a list: appointments under time-slot headings (or under each clinician, room or device), one ruled row each with time range, patient, visit type, column, modality and the status in words. Same props as Schedule Grid; rows stack on a phone.',
+    dependsOn: ['button', 'skeleton', 'schedule-grid', 'medkit-utils', 'medkit-theme'],
+    demo: ScheduleGridAgendaDemo,
+    demoSource: scheduleGridAgendaDemoSource,
+    source: scheduleGridAgendaSource,
+    usage: `import { ScheduleGridAgenda } from '@/components/schedule-grid-agenda'
+
+  <ScheduleGridAgenda
+    date="2026-12-12"
+    timeZone="Asia/Manila"
+    dayStart="08:00"
+    dayEnd="17:00"
+    resources={[
+      { id: 'reyes', name: 'Dr. A. Reyes', kind: 'Cardiologist' },
+      { id: 'echo', name: 'Echo room', kind: 'Room' },
+    ]}
+    appointments={appointments}
+    groupBy="time"
+    now={new Date()}
+    onSelect={(appointment) => open(appointment)}
+  />`,
+    props: [
+      {
+        name: 'appointments',
+        type: 'Appointment[]',
+        description: 'Appointments on the shown day are listed; others are left out.',
+        required: true,
+      },
+      {
+        name: 'date',
+        type: 'DateInput',
+        description: 'The day shown, read in timeZone.',
+        required: true,
+      },
+      {
+        name: 'groupBy',
+        type: "'time' | 'resource'",
+        description: 'Group rows by time slot (default) or by column.',
+      },
+      {
+        name: 'resources',
+        type: 'ScheduleResource[]',
+        description:
+          'The columns (id, name, kind). Omitted: one per provider name, plus "Unassigned" when needed, or a single "Schedule".',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "IANA zone the day and the times are read in; the viewer's by default.",
+      },
+      {
+        name: 'title',
+        type: 'string',
+        description:
+          'Heading; "Schedule" by default. The section is named by the title and the day.',
+      },
+      {
+        name: 'dayStart',
+        type: 'string',
+        description:
+          'First hour as "HH:MM"; "08:00" by default. Earlier appointments are left out.',
+      },
+      {
+        name: 'dayEnd',
+        type: 'string',
+        description: 'Last hour as "HH:MM"; "18:00" by default.',
+      },
+      {
+        name: 'slotMinutes',
+        type: 'number',
+        description: 'Minutes per time group and per bookable slot; 60 by default.',
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description:
+          'Puts a "Now <time>" marker before the next row when it falls on the shown day.',
+      },
+      {
+        name: 'onSelect',
+        type: '(appointment) => void',
+        description: 'Makes every row a button (click, Enter, Space).',
+      },
+      {
+        name: 'onSlotSelect',
+        type: '(resource, start: string) => void',
+        description:
+          'Lists every slot and offers free ones as buttons named "Book <resource> at <time>"; start is an ISO instant.',
+      },
+      {
+        name: 'resourceOf',
+        type: '(appointment) => string | undefined',
+        description:
+          'Column id for an appointment; by default the provider name matched against a column id or name.',
+      },
+      { name: 'loading', type: 'boolean', description: 'Placeholders instead of the agenda.' },
+      {
+        name: 'emptyMessage',
+        type: 'string',
+        description: 'Replaces "No appointments on <date>".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'striped'",
+        description:
+          'Framed card, no frame, or framed with alternate rows tinted. Classes are exported as scheduleGridAgendaVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Tighter rows; the type joins the patient line.',
       },
       {
         name: '...props',
@@ -6328,6 +6554,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'fluid-balance',
     exportName: 'FluidBalance',
     title: 'Fluid Balance',
+    design: 'Table',
     type: 'component',
     category: 'clinical',
     description:
@@ -6425,6 +6652,104 @@ import { AppSidebar } from '@/components/app-sidebar'
         type: 'boolean',
         description: 'Tighter rows, smaller type, no note column.',
       },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'fluid-balance-chart',
+    exportName: 'FluidBalanceChart',
+    title: 'Fluid Balance (chart)',
+    designOf: 'fluid-balance',
+    design: 'Chart',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'Intake and output on the shadcn chart: intake per hour (or per shift) as bars above zero, output below, and a running-balance line. The intake and output totals and the balance as a signed number and a word sit above; a table of every bucket is there for screen readers. Same props as Fluid Balance.',
+    dependsOn: ['chart', 'skeleton', 'table', 'fluid-balance', 'medkit-utils', 'medkit-theme'],
+    demo: FluidBalanceChartDemo,
+    demoSource: fluidBalanceChartDemoSource,
+    source: fluidBalanceChartSource,
+    usage: `import { FluidBalanceChart } from '@/components/fluid-balance-chart'
+
+  <FluidBalanceChart
+    entries={[
+      { at: '2026-12-12T08:00:00Z', kind: 'iv', label: '0.9% NaCl', volumeMl: 500 },
+      { at: '2026-12-12T10:00:00Z', kind: 'urine', volumeMl: 300 },
+    ]}
+    periodStart="2026-12-12T07:00:00Z"
+    periodEnd="2026-12-13T07:00:00Z"
+    groupBy="none"
+  />`,
+    props: [
+      {
+        name: 'entries',
+        type: 'FluidEntry[]',
+        description:
+          'The same records as Fluid Balance: at, kind, direction, label, route, volumeMl.',
+        required: true,
+      },
+      {
+        name: 'periodStart',
+        type: 'DateInput',
+        description: 'Entries before it are ignored; the hourly axis starts at its hour.',
+      },
+      {
+        name: 'periodEnd',
+        type: 'DateInput',
+        description: 'Entries at or after it are ignored; the hourly axis ends there.',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "IANA zone of the hours and shifts; the viewer's by default.",
+      },
+      { name: 'locale', type: 'string', description: 'Locale for times and volumes.' },
+      {
+        name: 'groupBy',
+        type: "'none' | 'shift'",
+        description: 'One bar position per hour (default) or per shift.',
+      },
+      {
+        name: 'shifts',
+        type: 'string[]',
+        description: 'Shift boundaries as HH:MM; ["07:00", "19:00"] by default.',
+      },
+      { name: 'shiftNames', type: 'string[]', description: 'Names of the shifts, in order.' },
+      {
+        name: 'onAdd',
+        type: '(entry: FluidEntry) => void',
+        description: 'Shows the add form under the chart; receives the new entry once valid.',
+      },
+      {
+        name: 'onSelect',
+        type: '(entry: FluidEntry) => void',
+        description: 'Accepted so the designs swap freely; the chart has no entry rows.',
+      },
+      {
+        name: 'showTotalsByKind',
+        type: 'boolean',
+        description: 'Totals per kind under the chart (default true).',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Heading; defaults to "Fluid balance".' },
+      { name: 'actions', type: 'ReactNode', description: 'Buttons at the right of the heading.' },
+      { name: 'now', type: 'Date', description: 'Default time of the add form; defaults to now.' },
+      { name: 'loading', type: 'boolean', description: 'Busy skeleton.' },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description: 'Shown instead of the plot when nothing is recorded.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'striped'",
+        description:
+          'Framed card, no frame, or framed with tinted value bands. Classes are exported as fluidBalanceChartVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Shorter plot, smaller totals.' },
       {
         name: '...props',
         type: "ComponentProps<'section'>",
