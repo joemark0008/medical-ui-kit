@@ -1,0 +1,19 @@
+{
+  "name": "forgot-password-form-split",
+  "type": "registry:component",
+  "title": "Forgot Password Form (split)",
+  "description": "Split design of the forgot-password page: the forgot-password-form itself (same props, fields, states and values) beside the full-height brand panel of login-form-split (name, tagline, optional decorative image, free content and a bottom line); the panel sits at the start or the end and hides on small screens, where the brand moves above the form; default (primary panel)/plain (muted panel)/outline (bordered panel) looks, dense padding.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "@medkit/forgot-password-form",
+    "@medkit/login-form-split",
+    "@medkit/medkit-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/forgot-password-form-split/forgot-password-form-split.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["account"]
+}

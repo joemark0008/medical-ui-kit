@@ -1,0 +1,19 @@
+{
+  "name": "reset-password-form-split",
+  "type": "registry:component",
+  "title": "Reset Password Form (split)",
+  "description": "Split design of the reset-password page: the reset-password-form itself (same props, fields, states and values) beside the full-height brand panel of login-form-split (name, tagline, optional decorative image, free content and a bottom line); the panel sits at the start or the end and hides on small screens, where the brand moves above the form; default (primary panel)/plain (muted panel)/outline (bordered panel) looks, dense padding.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "@medkit/reset-password-form",
+    "@medkit/login-form-split",
+    "@medkit/medkit-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/reset-password-form-split/reset-password-form-split.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["account"]
+}

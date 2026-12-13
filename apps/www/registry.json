@@ -2192,6 +2192,25 @@
       "categories": ["account"]
     },
     {
+      "name": "forgot-password-form-split",
+      "type": "registry:component",
+      "title": "Forgot Password Form (split)",
+      "description": "Split design of the forgot-password page: the forgot-password-form itself (same props, fields, states and values) beside the full-height brand panel of login-form-split (name, tagline, optional decorative image, free content and a bottom line); the panel sits at the start or the end and hides on small screens, where the brand moves above the form; default (primary panel)/plain (muted panel)/outline (bordered panel) looks, dense padding.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "@medkit/forgot-password-form",
+        "@medkit/login-form-split",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/forgot-password-form-split/forgot-password-form-split.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
       "name": "reset-password-form",
       "type": "registry:component",
       "title": "Reset Password Form",
@@ -2207,6 +2226,25 @@
       "files": [
         {
           "path": "registry/medkit/reset-password-form/reset-password-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
+      "name": "reset-password-form-split",
+      "type": "registry:component",
+      "title": "Reset Password Form (split)",
+      "description": "Split design of the reset-password page: the reset-password-form itself (same props, fields, states and values) beside the full-height brand panel of login-form-split (name, tagline, optional decorative image, free content and a bottom line); the panel sits at the start or the end and hides on small screens, where the brand moves above the form; default (primary panel)/plain (muted panel)/outline (bordered panel) looks, dense padding.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "@medkit/reset-password-form",
+        "@medkit/login-form-split",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/reset-password-form-split/reset-password-form-split.tsx",
           "type": "registry:component"
         }
       ],
@@ -2234,6 +2272,25 @@
       "categories": ["account"]
     },
     {
+      "name": "otp-form-split",
+      "type": "registry:component",
+      "title": "OTP Form (split)",
+      "description": "Split design of the verification-code page: the otp-form itself (same props, fields, states and values) beside the full-height brand panel of login-form-split (name, tagline, optional decorative image, free content and a bottom line); the panel sits at the start or the end and hides on small screens, where the brand moves above the form; default (primary panel)/plain (muted panel)/outline (bordered panel) looks, dense padding.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "@medkit/otp-form",
+        "@medkit/login-form-split",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/otp-form-split/otp-form-split.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
       "name": "two-factor-setup",
       "type": "registry:component",
       "title": "Two-Factor Setup",
@@ -2249,6 +2306,27 @@
       "files": [
         {
           "path": "registry/medkit/two-factor-setup/two-factor-setup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
+      "name": "two-factor-setup-wizard",
+      "type": "registry:component",
+      "title": "Two-Factor Setup (wizard)",
+      "description": "Wizard design of the two-step sign-in setup: only the current step visible under \"Step 2 of 3\" and a labelled progress bar, with Back and the step's forward action (Continue, Verify, Done) in a footer; the same steps, QR code and key with copy, code check on input-otp (incomplete and wrong-code states in words, code cleared), recovery codes shown once with copy all and a .txt download, focus on each step's heading, and the same callbacks as two-factor-setup, whose hook and parts it reuses; default/plain/outline looks, dense size.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "progress",
+        "@medkit/two-factor-setup",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/two-factor-setup-wizard/two-factor-setup-wizard.tsx",
           "type": "registry:component"
         }
       ],
@@ -2273,6 +2351,25 @@
       "files": [
         {
           "path": "registry/medkit/account-setup-form/account-setup-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
+      "name": "account-setup-form-split",
+      "type": "registry:component",
+      "title": "Account Setup Form (split)",
+      "description": "Split design of the invitation (account setup) page: the account-setup-form itself (same props, fields, states and values) beside the full-height brand panel of login-form-split (name, tagline, optional decorative image, free content and a bottom line); the panel sits at the start or the end and hides on small screens, where the brand moves above the form; default (primary panel)/plain (muted panel)/outline (bordered panel) looks, dense padding.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "@medkit/account-setup-form",
+        "@medkit/login-form-split",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/account-setup-form-split/account-setup-form-split.tsx",
           "type": "registry:component"
         }
       ],

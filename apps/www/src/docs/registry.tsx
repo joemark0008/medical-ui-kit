@@ -322,6 +322,21 @@ import patientRegistrationFormStepsSource from '@registry/medkit/patient-registr
 import { AppointmentRequestStepsDemo } from '@/demos/appointment-request-steps'
 import appointmentRequestStepsDemoSource from '@/demos/appointment-request-steps.tsx?raw'
 import appointmentRequestStepsSource from '@registry/medkit/appointment-request-steps/appointment-request-steps.tsx?raw'
+import { ForgotPasswordFormSplitDemo } from '@/demos/forgot-password-form-split'
+import forgotPasswordFormSplitDemoSource from '@/demos/forgot-password-form-split.tsx?raw'
+import forgotPasswordFormSplitSource from '@registry/medkit/forgot-password-form-split/forgot-password-form-split.tsx?raw'
+import { ResetPasswordFormSplitDemo } from '@/demos/reset-password-form-split'
+import resetPasswordFormSplitDemoSource from '@/demos/reset-password-form-split.tsx?raw'
+import resetPasswordFormSplitSource from '@registry/medkit/reset-password-form-split/reset-password-form-split.tsx?raw'
+import { OtpFormSplitDemo } from '@/demos/otp-form-split'
+import otpFormSplitDemoSource from '@/demos/otp-form-split.tsx?raw'
+import otpFormSplitSource from '@registry/medkit/otp-form-split/otp-form-split.tsx?raw'
+import { AccountSetupFormSplitDemo } from '@/demos/account-setup-form-split'
+import accountSetupFormSplitDemoSource from '@/demos/account-setup-form-split.tsx?raw'
+import accountSetupFormSplitSource from '@registry/medkit/account-setup-form-split/account-setup-form-split.tsx?raw'
+import { TwoFactorSetupWizardDemo } from '@/demos/two-factor-setup-wizard'
+import twoFactorSetupWizardDemoSource from '@/demos/two-factor-setup-wizard.tsx?raw'
+import twoFactorSetupWizardSource from '@registry/medkit/two-factor-setup-wizard/two-factor-setup-wizard.tsx?raw'
 
 export interface DocsProp {
   name: string
@@ -7835,6 +7850,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'forgot-password-form',
     exportName: 'ForgotPasswordForm',
     title: 'Forgot Password Form',
+    design: 'Card',
     type: 'component',
     category: 'account',
     description:
@@ -7889,9 +7905,68 @@ import { AppSidebar } from '@/components/app-sidebar'
     ],
   },
   {
+    name: 'forgot-password-form-split',
+    exportName: 'ForgotPasswordFormSplit',
+    title: 'Forgot Password Form (split)',
+    type: 'component',
+    category: 'account',
+    designOf: 'forgot-password-form',
+    design: 'Split',
+    previewHeight: 600,
+    description:
+      'Split design of the forgot-password page: the product in a full-height brand panel with its tagline and an optional image beside the forgot-password form, which keeps the same fields, states and values. The panel hides on small screens.',
+    dependsOn: ['forgot-password-form', 'login-form-split', 'medkit-utils'],
+    demo: ForgotPasswordFormSplitDemo,
+    demoSource: forgotPasswordFormSplitDemoSource,
+    source: forgotPasswordFormSplitSource,
+    usage: `import { ForgotPasswordFormSplit } from '@/components/forgot-password-form-split'
+
+  <ForgotPasswordFormSplit
+    brand={{ name: 'San Lorenzo Clinic', icon: Stethoscope, tagline: 'Back to your patients in a minute.' }}
+    form={{ hrefs: { signIn: '/sign-in' }, onSubmit: sendLink }}
+  >
+    We send the link to the address your administrator registered.
+  </ForgotPasswordFormSplit>`,
+    props: [
+      {
+        name: 'brand',
+        type: 'AppBrand',
+        description: 'The product, large in the panel (with its tagline) and small above the form.',
+        required: true,
+      },
+      {
+        name: 'form',
+        type: "Omit<ForgotPasswordFormProps, 'variant' | 'dense' | 'brand'>",
+        description:
+          'Props of the forgot-password-form (onSubmit at least), passed through unchanged.',
+        required: true,
+      },
+      { name: 'image', type: 'string', description: 'Decorative image behind the panel.' },
+      { name: 'children', type: 'ReactNode', description: 'Content under the tagline.' },
+      {
+        name: 'aside',
+        type: 'ReactNode',
+        description: 'Bottom line of the panel (legal links, a version).',
+      },
+      {
+        name: 'panel',
+        type: "'start' | 'end'",
+        description: 'Side of the panel on wide screens. Defaults to start.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from forgotPasswordFormSplitVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Less padding and a smaller tagline.' },
+      { name: '...props', type: "ComponentProps<'div'>", description: 'Forwarded to the root.' },
+    ],
+  },
+  {
     name: 'reset-password-form',
     exportName: 'ResetPasswordForm',
     title: 'Reset Password Form',
+    design: 'Card',
     type: 'component',
     category: 'account',
     description:
@@ -7952,9 +8027,68 @@ import { AppSidebar } from '@/components/app-sidebar'
     ],
   },
   {
+    name: 'reset-password-form-split',
+    exportName: 'ResetPasswordFormSplit',
+    title: 'Reset Password Form (split)',
+    type: 'component',
+    category: 'account',
+    designOf: 'reset-password-form',
+    design: 'Split',
+    previewHeight: 600,
+    description:
+      'Split design of the reset-password page: the product in a full-height brand panel with its tagline and an optional image beside the reset-password form, which keeps the same fields, states and values. The panel hides on small screens.',
+    dependsOn: ['reset-password-form', 'login-form-split', 'medkit-utils'],
+    demo: ResetPasswordFormSplitDemo,
+    demoSource: resetPasswordFormSplitDemoSource,
+    source: resetPasswordFormSplitSource,
+    usage: `import { ResetPasswordFormSplit } from '@/components/reset-password-form-split'
+
+  <ResetPasswordFormSplit
+    brand={{ name: 'San Lorenzo Clinic', icon: Stethoscope, tagline: 'A strong password keeps patient records safe.' }}
+    form={{ hrefs: { signIn: '/sign-in' }, onSubmit: changePassword }}
+  >
+    Use a password you do not use for any other service.
+  </ResetPasswordFormSplit>`,
+    props: [
+      {
+        name: 'brand',
+        type: 'AppBrand',
+        description: 'The product, large in the panel (with its tagline) and small above the form.',
+        required: true,
+      },
+      {
+        name: 'form',
+        type: "Omit<ResetPasswordFormProps, 'variant' | 'dense' | 'brand'>",
+        description:
+          'Props of the reset-password-form (onSubmit at least), passed through unchanged.',
+        required: true,
+      },
+      { name: 'image', type: 'string', description: 'Decorative image behind the panel.' },
+      { name: 'children', type: 'ReactNode', description: 'Content under the tagline.' },
+      {
+        name: 'aside',
+        type: 'ReactNode',
+        description: 'Bottom line of the panel (legal links, a version).',
+      },
+      {
+        name: 'panel',
+        type: "'start' | 'end'",
+        description: 'Side of the panel on wide screens. Defaults to start.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from resetPasswordFormSplitVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Less padding and a smaller tagline.' },
+      { name: '...props', type: "ComponentProps<'div'>", description: 'Forwarded to the root.' },
+    ],
+  },
+  {
     name: 'otp-form',
     exportName: 'OtpForm',
     title: 'OTP Form',
+    design: 'Card',
     type: 'component',
     category: 'account',
     description:
@@ -8024,9 +8158,67 @@ import { AppSidebar } from '@/components/app-sidebar'
     ],
   },
   {
+    name: 'otp-form-split',
+    exportName: 'OtpFormSplit',
+    title: 'OTP Form (split)',
+    type: 'component',
+    category: 'account',
+    designOf: 'otp-form',
+    design: 'Split',
+    previewHeight: 600,
+    description:
+      'Split design of the verification-code page: the product in a full-height brand panel with its tagline and an optional image beside the verification-code form, which keeps the same fields, states and values. The panel hides on small screens.',
+    dependsOn: ['otp-form', 'login-form-split', 'medkit-utils'],
+    demo: OtpFormSplitDemo,
+    demoSource: otpFormSplitDemoSource,
+    source: otpFormSplitSource,
+    usage: `import { OtpFormSplit } from '@/components/otp-form-split'
+
+  <OtpFormSplit
+    brand={{ name: 'San Lorenzo Clinic', icon: Stethoscope, tagline: 'One more step to keep the ward safe.' }}
+    form={{ sentTo: 'maria@example.com', onResend: resend, onSubmit: verify }}
+  >
+    The code expires after ten minutes.
+  </OtpFormSplit>`,
+    props: [
+      {
+        name: 'brand',
+        type: 'AppBrand',
+        description: 'The product, large in the panel (with its tagline) and small above the form.',
+        required: true,
+      },
+      {
+        name: 'form',
+        type: "Omit<OtpFormProps, 'variant' | 'dense'>",
+        description: 'Props of the otp-form (onSubmit at least), passed through unchanged.',
+        required: true,
+      },
+      { name: 'image', type: 'string', description: 'Decorative image behind the panel.' },
+      { name: 'children', type: 'ReactNode', description: 'Content under the tagline.' },
+      {
+        name: 'aside',
+        type: 'ReactNode',
+        description: 'Bottom line of the panel (legal links, a version).',
+      },
+      {
+        name: 'panel',
+        type: "'start' | 'end'",
+        description: 'Side of the panel on wide screens. Defaults to start.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from otpFormSplitVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Less padding and a smaller tagline.' },
+      { name: '...props', type: "ComponentProps<'div'>", description: 'Forwarded to the root.' },
+    ],
+  },
+  {
     name: 'two-factor-setup',
     exportName: 'TwoFactorSetupForm',
     title: 'Two-Factor Setup',
+    design: 'Stepper',
     type: 'component',
     category: 'account',
     description:
@@ -8098,9 +8290,86 @@ import { AppSidebar } from '@/components/app-sidebar'
     ],
   },
   {
+    name: 'two-factor-setup-wizard',
+    exportName: 'TwoFactorSetupWizard',
+    title: 'Two-Factor Setup (wizard)',
+    type: 'component',
+    category: 'account',
+    designOf: 'two-factor-setup',
+    design: 'Wizard',
+    description:
+      'The two-step sign-in setup one step at a time: "Step 2 of 3" and a progress bar above the current step only, Back and Continue (Verify, Done) in a footer. Same steps, QR code and key, code check, recovery codes and callbacks as Two-Factor Setup.',
+    dependsOn: ['button', 'progress', 'two-factor-setup', 'medkit-utils', 'medkit-theme'],
+    demo: TwoFactorSetupWizardDemo,
+    demoSource: twoFactorSetupWizardDemoSource,
+    source: twoFactorSetupWizardSource,
+    usage: `import { TwoFactorSetupWizard } from '@/components/two-factor-setup-wizard'
+
+  <TwoFactorSetupWizard
+    setup={{
+      secret: enrolment.secret,
+      qrCodeUrl: enrolment.qrCodeDataUrl,
+      account: 'Clinic (dr.santos)',
+      recoveryCodes: enrolment.recoveryCodes,
+    }}
+    onVerify={async (code) => {
+      const res = await fetch('/api/2fa/verify', { method: 'POST', body: JSON.stringify({ code }) })
+      if (!res.ok) throw new Error('wrong code')
+    }}
+    onDone={() => navigate('/settings/security')}
+  />`,
+    props: [
+      {
+        name: 'setup',
+        type: 'TwoFactorSetup (secret, qrCodeUrl?, account?, recoveryCodes)',
+        description:
+          'What the authenticator app needs and the recovery codes, as the application generated them.',
+        required: true,
+      },
+      {
+        name: 'onVerify',
+        type: '(code: string) => void | Promise<void>',
+        description: 'Checks a code from the app; a rejected promise means it was wrong.',
+        required: true,
+      },
+      {
+        name: 'onDone',
+        type: '() => void',
+        description: 'Called when the person confirms they saved the recovery codes.',
+      },
+      {
+        name: 'onCopy',
+        type: '(text: string) => void',
+        description: 'Called with what was copied; a fallback when the clipboard is blocked.',
+      },
+      { name: 'codeLength', type: 'number', description: 'Digits in a code. Defaults to 6.' },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "Turn on two-step sign-in".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from twoFactorSetupWizardVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Smaller QR code and slots, tighter spacing.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section (except onCopy).',
+      },
+    ],
+  },
+  {
     name: 'account-setup-form',
     exportName: 'AccountSetupForm',
     title: 'Account Setup Form',
+    design: 'Card',
     type: 'component',
     category: 'account',
     description:
@@ -8187,6 +8456,64 @@ import { AppSidebar } from '@/components/app-sidebar'
         description: 'Name and email side by side, roles two to a row, tighter spacing.',
       },
       { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'account-setup-form-split',
+    exportName: 'AccountSetupFormSplit',
+    title: 'Account Setup Form (split)',
+    type: 'component',
+    category: 'account',
+    designOf: 'account-setup-form',
+    design: 'Split',
+    previewHeight: 600,
+    description:
+      'Split design of the invitation (account setup) page: the product in a full-height brand panel with its tagline and an optional image beside the account-setup form, which keeps the same fields, states and values. The panel hides on small screens.',
+    dependsOn: ['account-setup-form', 'login-form-split', 'medkit-utils'],
+    demo: AccountSetupFormSplitDemo,
+    demoSource: accountSetupFormSplitDemoSource,
+    source: accountSetupFormSplitSource,
+    usage: `import { AccountSetupFormSplit } from '@/components/account-setup-form-split'
+
+  <AccountSetupFormSplit
+    brand={{ name: 'San Lorenzo Clinic', icon: Stethoscope, tagline: 'Welcome to the team.' }}
+    form={{ initial: { email: 'l.magsaysay@example.com' }, roles, hrefs: { terms: '/terms' }, onSubmit: createAccount }}
+  >
+    Your administrator invited you. It takes a minute.
+  </AccountSetupFormSplit>`,
+    props: [
+      {
+        name: 'brand',
+        type: 'AppBrand',
+        description: 'The product, large in the panel (with its tagline) and small above the form.',
+        required: true,
+      },
+      {
+        name: 'form',
+        type: "Omit<AccountSetupFormProps, 'variant' | 'dense' | 'brand'>",
+        description:
+          'Props of the account-setup-form (onSubmit at least), passed through unchanged.',
+        required: true,
+      },
+      { name: 'image', type: 'string', description: 'Decorative image behind the panel.' },
+      { name: 'children', type: 'ReactNode', description: 'Content under the tagline.' },
+      {
+        name: 'aside',
+        type: 'ReactNode',
+        description: 'Bottom line of the panel (legal links, a version).',
+      },
+      {
+        name: 'panel',
+        type: "'start' | 'end'",
+        description: 'Side of the panel on wide screens. Defaults to start.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from accountSetupFormSplitVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Less padding and a smaller tagline.' },
+      { name: '...props', type: "ComponentProps<'div'>", description: 'Forwarded to the root.' },
     ],
   },
   {

@@ -1,4 +1,12 @@
-import { useId, useRef, useState, type ComponentProps, type FormEvent, type ReactNode } from 'react'
+import {
+  useId,
+  useRef,
+  useState,
+  type ComponentProps,
+  type FormEvent,
+  type ReactNode,
+  type Ref,
+} from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { CheckCircle2, Copy, Download, TriangleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -71,12 +79,20 @@ export type TwoFactorSetupVariant = NonNullable<
 
 export type TwoFactorSetupStep = 'scan' | 'verify' | 'recovery' | 'done'
 
-const stepOrder: Exclude<TwoFactorSetupStep, 'done'>[] = ['scan', 'verify', 'recovery']
-const stepLabel: Record<Exclude<TwoFactorSetupStep, 'done'>, string> = {
+/** The three steps, in order (`done` follows the last). */
+export const twoFactorSetupSteps: Exclude<TwoFactorSetupStep, 'done'>[] = [
+  'scan',
+  'verify',
+  'recovery',
+]
+/** Name of each step, from the vocabulary. */
+export const twoFactorSetupStepLabel: Record<Exclude<TwoFactorSetupStep, 'done'>, string> = {
   scan: twoFactorSetupLabel.stepScan,
   verify: twoFactorSetupLabel.stepVerify,
   recovery: twoFactorSetupLabel.stepRecovery,
 }
+const stepOrder = twoFactorSetupSteps
+const stepLabel = twoFactorSetupStepLabel
 
 export interface TwoFactorSetupFormProps
   extends
@@ -105,26 +121,23 @@ async function copyText(text: string, onCopy?: (text: string) => void): Promise<
   }
 }
 
+export type UseTwoFactorSetupOptions = Pick<
+  TwoFactorSetupFormProps,
+  'setup' | 'onVerify' | 'onDone' | 'onCopy' | 'codeLength'
+>
+
 /**
- * Two-step sign-in setup in three steps: add the account to an authenticator app (QR code
- * and the key for manual entry, with copy), verify a code from the app, and save the
- * recovery codes, shown once, with copy and download. The application generates every value.
+ * State and actions of the setup, shared by every design of it (`TwoFactorSetupForm`,
+ * `two-factor-setup-wizard`): the current step, copying, the code and its verification, and
+ * the focus move to the step heading (`headingRef`) after each step change.
  */
-export function TwoFactorSetupForm({
+export function useTwoFactorSetup({
   setup,
   onVerify,
   onDone,
   onCopy,
   codeLength = 6,
-  title = twoFactorSetupLabel.title,
-  variant,
-  dense,
-  className,
-  ...props
-}: TwoFactorSetupFormProps) {
-  const look: TwoFactorSetupVariant = variant ?? 'default'
-  const isDense = dense ?? false
-  const id = useId()
+}: UseTwoFactorSetupOptions) {
   const [step, setStep] = useState<TwoFactorSetupStep>('scan')
   const [copied, setCopied] = useState<'secret' | 'codes'>()
   const [code, setCode] = useState('')
@@ -143,6 +156,11 @@ export function TwoFactorSetupForm({
   async function copy(kind: 'secret' | 'codes') {
     const text = kind === 'secret' ? setup.secret : setup.recoveryCodes.join('\n')
     if (await copyText(text, onCopy)) setCopied(kind)
+  }
+
+  function changeCode(value: string) {
+    setCode(value)
+    if (error) setError(undefined)
   }
 
   async function verify(event?: FormEvent<HTMLFormElement>) {
@@ -167,10 +185,225 @@ export function TwoFactorSetupForm({
     }
   }
 
+  function finish() {
+    go('done')
+    onDone?.()
+  }
+
   const downloadHref = `data:text/plain;charset=utf-8,${encodeURIComponent(
     setup.recoveryCodes.join('\n') + '\n',
   )}`
   const current = stepOrder.indexOf(step as (typeof stepOrder)[number])
+
+  return {
+    step,
+    current,
+    go,
+    copied,
+    copy,
+    code,
+    changeCode,
+    verifying,
+    error,
+    verify,
+    finish,
+    codeLength,
+    downloadHref,
+    inputRef,
+    headingRef,
+  }
+}
+
+/** The QR code, the account and the setup key with its copy button. */
+export function TwoFactorSetupScan({
+  setup,
+  copied,
+  onCopy,
+  dense = false,
+}: {
+  setup: TwoFactorSetupRecord
+  /** The key was copied: shows "Copied." next to the button. */
+  copied?: boolean
+  onCopy: () => void
+  dense?: boolean
+}) {
+  return (
+    <div className={cn('flex flex-wrap items-start gap-6', dense && 'gap-4')}>
+      {setup.qrCodeUrl ? (
+        <img
+          src={setup.qrCodeUrl}
+          alt={twoFactorSetupLabel.qrAlt}
+          className={cn('rounded-md border bg-white p-2', dense ? 'size-32' : 'size-44')}
+        />
+      ) : null}
+      <dl className="flex min-w-0 flex-1 flex-col gap-3 text-sm">
+        {setup.account ? (
+          <div className="flex flex-col gap-0.5">
+            <dt className="text-muted-foreground">{twoFactorSetupLabel.account}</dt>
+            <dd>{setup.account}</dd>
+          </div>
+        ) : null}
+        <div className="flex flex-col gap-1">
+          <dt className="text-muted-foreground">{twoFactorSetupLabel.secret}</dt>
+          <dd className="flex flex-wrap items-center gap-2">
+            <code className="bg-muted rounded px-2 py-1 font-mono text-sm break-all">
+              {setup.secret}
+            </code>
+            <Button type="button" variant="outline" size="sm" onClick={onCopy}>
+              <Copy aria-hidden="true" />
+              {twoFactorSetupLabel.copy}
+            </Button>
+            {copied ? (
+              <span role="status" className="text-muted-foreground">
+                {twoFactorSetupLabel.copied}
+              </span>
+            ) : null}
+          </dd>
+        </div>
+      </dl>
+    </div>
+  )
+}
+
+/** The code field: one slot per digit, the error in words. `id` is the input's id. */
+export function TwoFactorSetupCodeField({
+  id,
+  inputRef,
+  code,
+  onCodeChange,
+  codeLength,
+  verifying,
+  error,
+  dense = false,
+}: {
+  id: string
+  inputRef: Ref<HTMLInputElement>
+  code: string
+  onCodeChange: (value: string) => void
+  codeLength: number
+  verifying: boolean
+  error?: string
+  dense?: boolean
+}) {
+  return (
+    <Field data-invalid={Boolean(error)}>
+      <FieldLabel htmlFor={id}>{twoFactorSetupLabel.code}</FieldLabel>
+      <InputOTP
+        id={id}
+        ref={inputRef}
+        name="code"
+        maxLength={codeLength}
+        value={code}
+        onChange={onCodeChange}
+        autoComplete="one-time-code"
+        inputMode="numeric"
+        pattern="^\d*$"
+        disabled={verifying}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
+        containerClassName="justify-start"
+      >
+        <InputOTPGroup>
+          {Array.from({ length: codeLength }, (_, index) => (
+            <InputOTPSlot key={index} index={index} className={dense ? 'size-8' : 'size-10'} />
+          ))}
+        </InputOTPGroup>
+      </InputOTP>
+      <FieldError id={`${id}-error`}>
+        {error ? (
+          <span className="flex items-start gap-2">
+            <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+            {error}
+          </span>
+        ) : null}
+      </FieldError>
+    </Field>
+  )
+}
+
+/** The recovery codes, shown once, with Copy all and Download. */
+export function TwoFactorSetupRecovery({
+  setup,
+  downloadHref,
+  copied,
+  onCopy,
+  dense = false,
+}: {
+  setup: TwoFactorSetupRecord
+  downloadHref: string
+  /** The codes were copied: shows "Copied." next to the buttons. */
+  copied?: boolean
+  onCopy: () => void
+  dense?: boolean
+}) {
+  return (
+    <>
+      <ol
+        aria-label={twoFactorSetupLabel.recoveryCodes}
+        className={cn(
+          'bg-muted grid grid-cols-2 gap-x-6 gap-y-1 rounded-md font-mono text-sm',
+          dense ? 'p-3' : 'p-4',
+        )}
+      >
+        {setup.recoveryCodes.map((c) => (
+          <li key={c}>{c}</li>
+        ))}
+      </ol>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button type="button" variant="outline" onClick={onCopy}>
+          <Copy aria-hidden="true" />
+          {twoFactorSetupLabel.copyAll}
+        </Button>
+        <Button asChild variant="outline">
+          <a href={downloadHref} download={twoFactorSetupLabel.fileName}>
+            <Download aria-hidden="true" />
+            {twoFactorSetupLabel.download}
+          </a>
+        </Button>
+        {copied ? (
+          <span role="status" className="text-muted-foreground text-sm">
+            {twoFactorSetupLabel.copied}
+          </span>
+        ) : null}
+      </div>
+    </>
+  )
+}
+
+/** The finished line; `headingRef` takes focus when it appears. */
+export function TwoFactorSetupFinished({ headingRef }: { headingRef: Ref<HTMLSpanElement> }) {
+  return (
+    <p role="status" className="flex items-start gap-2">
+      <CheckCircle2 aria-hidden="true" className="text-medkit-normal mt-0.5 size-5 shrink-0" />
+      <span ref={headingRef} tabIndex={-1} className="outline-none">
+        {twoFactorSetupLabel.finished}
+      </span>
+    </p>
+  )
+}
+
+/**
+ * Two-step sign-in setup in three steps: add the account to an authenticator app (QR code
+ * and the key for manual entry, with copy), verify a code from the app, and save the
+ * recovery codes, shown once, with copy and download. The application generates every value.
+ */
+export function TwoFactorSetupForm({
+  setup,
+  onVerify,
+  onDone,
+  onCopy,
+  codeLength = 6,
+  title = twoFactorSetupLabel.title,
+  variant,
+  dense,
+  className,
+  ...props
+}: TwoFactorSetupFormProps) {
+  const look: TwoFactorSetupVariant = variant ?? 'default'
+  const isDense = dense ?? false
+  const id = useId()
+  const flow = useTwoFactorSetup({ setup, onVerify, onDone, onCopy, codeLength })
+  const { step, current, headingRef } = flow
 
   return (
     <section
@@ -232,47 +465,14 @@ export function TwoFactorSetupForm({
             {twoFactorSetupLabel.stepScan}
           </h3>
           <p className="text-muted-foreground text-sm">{twoFactorSetupLabel.scanIntro}</p>
-          <div className={cn('flex flex-wrap items-start gap-6', isDense && 'gap-4')}>
-            {setup.qrCodeUrl ? (
-              <img
-                src={setup.qrCodeUrl}
-                alt={twoFactorSetupLabel.qrAlt}
-                className={cn('rounded-md border bg-white p-2', isDense ? 'size-32' : 'size-44')}
-              />
-            ) : null}
-            <dl className="flex min-w-0 flex-1 flex-col gap-3 text-sm">
-              {setup.account ? (
-                <div className="flex flex-col gap-0.5">
-                  <dt className="text-muted-foreground">{twoFactorSetupLabel.account}</dt>
-                  <dd>{setup.account}</dd>
-                </div>
-              ) : null}
-              <div className="flex flex-col gap-1">
-                <dt className="text-muted-foreground">{twoFactorSetupLabel.secret}</dt>
-                <dd className="flex flex-wrap items-center gap-2">
-                  <code className="bg-muted rounded px-2 py-1 font-mono text-sm break-all">
-                    {setup.secret}
-                  </code>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => void copy('secret')}
-                  >
-                    <Copy aria-hidden="true" />
-                    {twoFactorSetupLabel.copy}
-                  </Button>
-                  {copied === 'secret' ? (
-                    <span role="status" className="text-muted-foreground">
-                      {twoFactorSetupLabel.copied}
-                    </span>
-                  ) : null}
-                </dd>
-              </div>
-            </dl>
-          </div>
+          <TwoFactorSetupScan
+            setup={setup}
+            copied={flow.copied === 'secret'}
+            onCopy={() => void flow.copy('secret')}
+            dense={isDense}
+          />
           <div>
-            <Button type="button" onClick={() => go('verify')}>
+            <Button type="button" onClick={() => flow.go('verify')}>
               {twoFactorSetupLabel.next}
             </Button>
           </div>
@@ -280,55 +480,35 @@ export function TwoFactorSetupForm({
       ) : null}
 
       {step === 'verify' ? (
-        <form noValidate onSubmit={(event) => void verify(event)} className="flex flex-col gap-4">
+        <form
+          noValidate
+          onSubmit={(event) => void flow.verify(event)}
+          className="flex flex-col gap-4"
+        >
           <h3 ref={headingRef} tabIndex={-1} className="font-medium outline-none">
             {twoFactorSetupLabel.stepVerify}
           </h3>
           <p className="text-muted-foreground text-sm">{twoFactorSetupLabel.verifyIntro}</p>
-          <Field data-invalid={Boolean(error)}>
-            <FieldLabel htmlFor={`${id}-code`}>{twoFactorSetupLabel.code}</FieldLabel>
-            <InputOTP
-              id={`${id}-code`}
-              ref={inputRef}
-              name="code"
-              maxLength={codeLength}
-              value={code}
-              onChange={(value) => {
-                setCode(value)
-                if (error) setError(undefined)
-              }}
-              autoComplete="one-time-code"
-              inputMode="numeric"
-              pattern="^\d*$"
-              disabled={verifying}
-              aria-invalid={error ? true : undefined}
-              aria-describedby={error ? `${id}-code-error` : undefined}
-              containerClassName="justify-start"
-            >
-              <InputOTPGroup>
-                {Array.from({ length: codeLength }, (_, index) => (
-                  <InputOTPSlot
-                    key={index}
-                    index={index}
-                    className={isDense ? 'size-8' : 'size-10'}
-                  />
-                ))}
-              </InputOTPGroup>
-            </InputOTP>
-            <FieldError id={`${id}-code-error`}>
-              {error ? (
-                <span className="flex items-start gap-2">
-                  <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-                  {error}
-                </span>
-              ) : null}
-            </FieldError>
-          </Field>
+          <TwoFactorSetupCodeField
+            id={`${id}-code`}
+            inputRef={flow.inputRef}
+            code={flow.code}
+            onCodeChange={flow.changeCode}
+            codeLength={codeLength}
+            verifying={flow.verifying}
+            error={flow.error}
+            dense={isDense}
+          />
           <div className="flex flex-wrap gap-3">
-            <Button type="submit" disabled={verifying} aria-busy={verifying || undefined}>
-              {verifying ? twoFactorSetupLabel.verifying : twoFactorSetupLabel.verify}
+            <Button type="submit" disabled={flow.verifying} aria-busy={flow.verifying || undefined}>
+              {flow.verifying ? twoFactorSetupLabel.verifying : twoFactorSetupLabel.verify}
             </Button>
-            <Button type="button" variant="ghost" onClick={() => go('scan')} disabled={verifying}>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => flow.go('scan')}
+              disabled={flow.verifying}
+            >
               {twoFactorSetupLabel.back}
             </Button>
           </div>
@@ -341,56 +521,22 @@ export function TwoFactorSetupForm({
             {twoFactorSetupLabel.stepRecovery}
           </h3>
           <p className="text-muted-foreground text-sm">{twoFactorSetupLabel.recoveryIntro}</p>
-          <ol
-            aria-label={twoFactorSetupLabel.recoveryCodes}
-            className={cn(
-              'bg-muted grid grid-cols-2 gap-x-6 gap-y-1 rounded-md font-mono text-sm',
-              isDense ? 'p-3' : 'p-4',
-            )}
-          >
-            {setup.recoveryCodes.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ol>
-          <div className="flex flex-wrap items-center gap-3">
-            <Button type="button" variant="outline" onClick={() => void copy('codes')}>
-              <Copy aria-hidden="true" />
-              {twoFactorSetupLabel.copyAll}
-            </Button>
-            <Button asChild variant="outline">
-              <a href={downloadHref} download={twoFactorSetupLabel.fileName}>
-                <Download aria-hidden="true" />
-                {twoFactorSetupLabel.download}
-              </a>
-            </Button>
-            {copied === 'codes' ? (
-              <span role="status" className="text-muted-foreground text-sm">
-                {twoFactorSetupLabel.copied}
-              </span>
-            ) : null}
-          </div>
+          <TwoFactorSetupRecovery
+            setup={setup}
+            downloadHref={flow.downloadHref}
+            copied={flow.copied === 'codes'}
+            onCopy={() => void flow.copy('codes')}
+            dense={isDense}
+          />
           <div>
-            <Button
-              type="button"
-              onClick={() => {
-                go('done')
-                onDone?.()
-              }}
-            >
+            <Button type="button" onClick={flow.finish}>
               {twoFactorSetupLabel.done}
             </Button>
           </div>
         </div>
       ) : null}
 
-      {step === 'done' ? (
-        <p role="status" className="flex items-start gap-2">
-          <CheckCircle2 aria-hidden="true" className="text-medkit-normal mt-0.5 size-5 shrink-0" />
-          <span ref={headingRef} tabIndex={-1} className="outline-none">
-            {twoFactorSetupLabel.finished}
-          </span>
-        </p>
-      ) : null}
+      {step === 'done' ? <TwoFactorSetupFinished headingRef={headingRef} /> : null}
     </section>
   )
 }
