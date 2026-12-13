@@ -117,7 +117,8 @@ export interface PrescriptionFormProps
   submitLabel?: ReactNode
 }
 
-type Values = {
+/** The form's working values (strings as typed); shared with the other prescription-form designs. */
+export type PrescriptionFormDraft = {
   medication: string
   dose: string
   route: string
@@ -130,9 +131,11 @@ type Values = {
   substitutionAllowed: boolean
   asNeeded: boolean
 }
+type Values = PrescriptionFormDraft
 export type PrescriptionFormErrors = Partial<Record<keyof PrescriptionValues, string>>
 
-function initialValues(initial?: Partial<PrescriptionValues>): Values {
+/** The starting draft from `initial`; refills default to 0 and substitution to allowed. */
+export function initialPrescriptionFormDraft(initial?: Partial<PrescriptionValues>): Values {
   return {
     medication: initial?.medication ?? '',
     dose: initial?.dose ?? '',
@@ -196,7 +199,8 @@ export function prescriptionSig(
   return values.asNeeded ? `${line}, ${prescriptionFormLabel.asNeeded.toLowerCase()}` : line
 }
 
-const fieldOrder: (keyof PrescriptionValues)[] = [
+/** The order problems are focused in. */
+export const prescriptionFormFieldOrder: (keyof PrescriptionValues)[] = [
   'medication',
   'dose',
   'route',
@@ -207,6 +211,29 @@ const fieldOrder: (keyof PrescriptionValues)[] = [
 
 function trimmed(value: string): string | undefined {
   return value.trim() || undefined
+}
+
+/** The duration as a whole number of days, or undefined while it is empty or not whole. */
+export function prescriptionFormDuration(values: Pick<Values, 'durationDays'>): number | undefined {
+  const duration = values.durationDays.trim()
+  return WHOLE.test(duration) ? Number(duration) : undefined
+}
+
+/** The submitted record from a valid draft: text trimmed, empty optional fields left out. */
+export function prescriptionFormRecord(values: Values): PrescriptionValues {
+  return {
+    medication: values.medication.trim(),
+    dose: values.dose.trim(),
+    route: values.route.trim(),
+    frequency: values.frequency.trim(),
+    durationDays: prescriptionFormDuration(values),
+    quantity: trimmed(values.quantity),
+    refills: Number(values.refills.trim()),
+    instructions: trimmed(values.instructions),
+    indication: trimmed(values.indication),
+    substitutionAllowed: values.substitutionAllowed,
+    asNeeded: values.asNeeded,
+  }
 }
 
 /**
@@ -231,7 +258,7 @@ export function PrescriptionForm({
   const look: PrescriptionFormVariant = variant ?? 'default'
   const isDense = dense ?? false
   const id = useId()
-  const [values, setValues] = useState<Values>(() => initialValues(initial))
+  const [values, setValues] = useState<Values>(() => initialPrescriptionFormDraft(initial))
   const [errors, setErrors] = useState<PrescriptionFormErrors>({})
   const [status, setStatus] = useState<PrescriptionFormStatus>('idle')
   const refs = useRef<Partial<Record<keyof PrescriptionValues, HTMLElement | null>>>({})
@@ -243,9 +270,7 @@ export function PrescriptionForm({
     if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }))
   }
 
-  const durationNumber = WHOLE.test(values.durationDays.trim())
-    ? Number(values.durationDays.trim())
-    : undefined
+  const durationNumber = prescriptionFormDuration(values)
   const sig = prescriptionSig({
     medication: values.medication,
     dose: values.dose,
@@ -259,24 +284,12 @@ export function PrescriptionForm({
     event.preventDefault()
     const found = validatePrescriptionForm(values, { maxRefills })
     setErrors(found)
-    const first = fieldOrder.find((key) => found[key])
+    const first = prescriptionFormFieldOrder.find((key) => found[key])
     if (first) {
       refs.current[first]?.focus()
       return
     }
-    const record: PrescriptionValues = {
-      medication: values.medication.trim(),
-      dose: values.dose.trim(),
-      route: values.route.trim(),
-      frequency: values.frequency.trim(),
-      durationDays: durationNumber,
-      quantity: trimmed(values.quantity),
-      refills: Number(values.refills.trim()),
-      instructions: trimmed(values.instructions),
-      indication: trimmed(values.indication),
-      substitutionAllowed: values.substitutionAllowed,
-      asNeeded: values.asNeeded,
-    }
+    const record = prescriptionFormRecord(values)
     setStatus('submitting')
     try {
       await onSubmit(record)
@@ -287,7 +300,7 @@ export function PrescriptionForm({
   }
 
   function reset() {
-    setValues(initialValues(initial))
+    setValues(initialPrescriptionFormDraft(initial))
     setErrors({})
     setStatus('idle')
   }

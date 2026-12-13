@@ -1,0 +1,27 @@
+{
+  "name": "referral-form-compact",
+  "type": "registry:component",
+  "title": "Referral Form (compact)",
+  "description": "Compact design of the referral form for a side sheet or a narrow panel: the same props, ReferralValues, validation and onSubmit as referral-form (validateReferralForm, referralFormRecord). Labels sit left of their inputs in a two-column grid on wide containers and above them on narrow ones; specialty as a select or text, clinician or clinic, the priority as a segmented Routine / Urgent / STAT toggle group in words that always keeps one chosen, see-by date, reason, clinical summary and question, and the patient-informed confirmation; the base messages in words with focus on the first problem, sending and failed states, send button in a footer row. Default (no frame), card and muted looks, dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "button",
+    "checkbox",
+    "field",
+    "input",
+    "select",
+    "separator",
+    "textarea",
+    "toggle-group",
+    "@medkit/referral-form",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/referral-form-compact/referral-form-compact.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["workflow"]
+}

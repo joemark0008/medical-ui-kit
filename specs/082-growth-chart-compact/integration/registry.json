@@ -1,0 +1,23 @@
+{
+  "name": "growth-chart-compact",
+  "type": "registry:component",
+  "title": "Growth Chart (compact)",
+  "description": "Summary design of the growth chart: the same props and reference data as growth-chart as one tile per measure (weight, length/height, head circumference, BMI) with the latest value and age, the percentile in words (\"55th percentile\", \"Below 3rd percentile\"), the change since the previous visit with the earlier percentile, and a small percentile sparkline named in words; every reading in a screen-reader table (shown on request); the chosen measure first, a View button per tile with onSelect, empty and loading states; default/plain/outline looks, dense. MedKit ships no reference data.",
+  "dependencies": ["class-variance-authority", "recharts"],
+  "registryDependencies": [
+    "button",
+    "chart",
+    "skeleton",
+    "table",
+    "@medkit/growth-chart",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/growth-chart-compact/growth-chart-compact.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["clinical"]
+}

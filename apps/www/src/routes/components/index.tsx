@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { Badge } from '@/components/ui/badge'
-import { docsCategories, docsItems } from '@/docs/registry'
+import { designsOf, docsCategories, pageItems } from '@/docs/registry'
 
 export const Route = createFileRoute('/components/')({ component: ComponentsIndex })
 
@@ -15,7 +15,7 @@ function ComponentsIndex() {
         </p>
       </header>
       {docsCategories.map((category) => {
-        const items = docsItems.filter((item) => item.category === category.id)
+        const items = pageItems.filter((item) => item.category === category.id)
         if (items.length === 0) return null
         return (
           <section key={category.id} className="flex flex-col gap-3">
@@ -31,7 +31,9 @@ function ComponentsIndex() {
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="font-semibold">{item.title}</h3>
                       <Badge variant="outline">
-                        {item.designOf ? `${item.design ?? 'design'} design` : item.type}
+                        {designsOf(item.name).length > 0
+                          ? `${designsOf(item.name).length + 1} designs`
+                          : item.type}
                       </Badge>
                     </div>
                     <p className="text-muted-foreground text-sm">{item.description}</p>

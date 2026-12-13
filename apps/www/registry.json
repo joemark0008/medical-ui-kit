@@ -374,6 +374,26 @@
       "categories": ["patient"]
     },
     {
+      "name": "patient-banner-bar",
+      "type": "registry:component",
+      "title": "Patient Banner (bar)",
+      "description": "Bar design of the patient banner: the same Patient record as one slim line for the top of a chart, an order screen or a sticky header. Name, sex and age, date of birth, MRN and status left to right, the allergies in one labelled chip in words, actions at the end; wraps under the name on narrow containers. Default, header and muted looks, dense, loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/patient-banner-bar/patient-banner-bar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
       "name": "patient-card",
       "type": "registry:component",
       "title": "Patient Card",
@@ -389,6 +409,27 @@
       "files": [
         {
           "path": "registry/medkit/patient-card/patient-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
+      "name": "patient-card-wristband",
+      "type": "registry:component",
+      "title": "Patient Card (wristband)",
+      "description": "Wristband design of the patient card for positive identification at the bedside, in worklists and on labels: the same PatientCardPatient as a horizontal ID band, name large, MRN, date of birth with age and sex on one line, and the safety flags (code status, allergies, isolation, alerts) as coloured end segments with a heading and the value in words, from patient-card's flag rules; segments move under the identity on narrow containers; a slot for your own barcode, actions, clickable, default/plain looks, dense and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "skeleton",
+        "@medkit/patient-card",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/patient-card-wristband/patient-card-wristband.tsx",
           "type": "registry:component"
         }
       ],
@@ -435,11 +476,32 @@
       "name": "vitals-card",
       "type": "registry:component",
       "title": "Vitals Card",
-      "description": "Latest vital signs as a ruled chart: value, unit, change from the previous reading, a reference-range bar with the normal band, sparkline, and a Normal/Low/High/Critical word against overridable ranges.",
+      "description": "Latest vital signs as a ruled chart: value, unit, change from the previous reading, a reference-range bar with the normal band and its limits printed under it (Sys/Dia bars for blood pressure), sparkline, and a Normal/Low/High/Critical word against overridable ranges.",
       "registryDependencies": ["card", "skeleton", "@medkit/medkit-utils", "@medkit/medkit-theme"],
       "files": [
         {
           "path": "registry/medkit/vitals-card/vitals-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "vitals-card-list",
+      "type": "registry:component",
+      "title": "Vitals Card (list)",
+      "description": "List design of the vitals card for sidebars and narrow panels: the same VitalReading[] as vitals-card, one compact row per vital with label and time, value and unit, a reference-range bar with its normal limits printed under it, the signed change, a sparkline and a Normal/Low/High/Critical word from the same assessment; rows reflow on narrow containers; default/flush looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "card",
+        "skeleton",
+        "@medkit/vitals-card",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/vitals-card-list/vitals-card-list.tsx",
           "type": "registry:component"
         }
       ],
@@ -467,6 +529,27 @@
       "categories": ["patient"]
     },
     {
+      "name": "allergy-list-table",
+      "type": "registry:component",
+      "title": "Allergy List (table)",
+      "description": "Table design of the allergy list for reconciliation screens: the same AllergyEntry[] as allergy-list in columns (Allergen with the note, Type, Reaction, Severity in words, Recorded/onset, Status as the verification word), sorted like the list with highest severity first and refuted last; life-threatening rows tinted, severe rows edged; Type and Recorded fold under the allergen on narrow containers; selectable rows, an actions column, explicit \"No known allergies\" / \"Allergy status not assessed\" states; default/plain/striped looks, dense and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "skeleton",
+        "table",
+        "@medkit/allergy-list",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/allergy-list-table/allergy-list-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
       "name": "triage-badge",
       "type": "registry:component",
       "title": "Triage Badge",
@@ -476,6 +559,25 @@
       "files": [
         {
           "path": "registry/medkit/triage-badge/triage-badge.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
+      "name": "triage-badge-scale",
+      "type": "registry:component",
+      "title": "Triage Badge (scale)",
+      "description": "Scale design of the triage badge: the same level and scale props drawn as the whole five-level scale. The current level's segment is filled in its tone and carries its number, the other levels stay muted, and the word follows (\"3 Urgent\"); one image named \"Triage level 3 of 5, Urgent\" for assistive technology, the scale name in the tooltip. ESI words by default, any five-level scale by override; default/soft/outline looks, dense, hidden-label mode for table cells.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "@medkit/triage-badge",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/triage-badge-scale/triage-badge-scale.tsx",
           "type": "registry:component"
         }
       ],
@@ -548,6 +650,27 @@
       "categories": ["clinical"]
     },
     {
+      "name": "problem-list-table",
+      "type": "registry:component",
+      "title": "Problem List (table)",
+      "description": "Table design of the problem list for admission, handover and coding review: the same Problem[] as problem-list in columns (Problem with severity in words, Code with its system verbatim, Status, Onset as a date or free text with \"N ago\", Recorded / note), one row group per status with a heading row and count, newest onset first inside a group; Code and Recorded / note fold under the name on narrow containers; selectable rows, an actions column, explicit \"No active problems\" / \"Problems not assessed\" states; default/plain/grid looks, dense and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "skeleton",
+        "table",
+        "@medkit/problem-list",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/problem-list-table/problem-list-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
       "name": "lab-result-table",
       "type": "registry:component",
       "title": "Lab Result Table",
@@ -608,6 +731,28 @@
       "categories": ["workflow"]
     },
     {
+      "name": "appointment-card-row",
+      "type": "registry:component",
+      "title": "Appointment Card (row)",
+      "description": "Row design of the appointment card for dense worklists: the same Appointment record as one ticket-like row, a bold time column on the left (start, end, duration) and the patient with triage badge, type, modality, location, provider and reason on one line that wraps on narrow containers; the schedule's status word and actions at the end. Clickable as a whole, hidePatient, default/plain/outline looks, dense and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "skeleton",
+        "@medkit/appointment-card",
+        "@medkit/triage-badge",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/appointment-card-row/appointment-card-row.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
       "name": "encounter-timeline",
       "type": "registry:component",
       "title": "Encounter Timeline",
@@ -630,6 +775,30 @@
       "categories": ["workflow"]
     },
     {
+      "name": "encounter-timeline-table",
+      "type": "registry:component",
+      "title": "Encounter Timeline (table)",
+      "description": "Table design of the encounter timeline: the same Encounter record as a compact ruled table for audit-heavy review. One row per event with the time, the kind (icon and word), the title with summary and tags, the clinician and location, and the record's status in words plus a \"Needs attention\" flag; grouped under a row header per day, newest or oldest first, undated events last. Kind filter, \"Show N more\" cap, selectable titles; default/plain/striped looks, dense rows, loading and empty states.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "skeleton",
+        "table",
+        "@medkit/encounter-timeline",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/encounter-timeline-table/encounter-timeline-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
       "name": "immunization-list",
       "type": "registry:component",
       "title": "Immunization List",
@@ -646,6 +815,30 @@
       "files": [
         {
           "path": "registry/medkit/immunization-list/immunization-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "immunization-list-grid",
+      "type": "registry:component",
+      "title": "Immunization List (grid)",
+      "description": "Grid design of the immunization list: the same Immunization record laid out like a printed vaccination card. One row per vaccine with its dose count, one column per dose (Dose 1, Dose 2, ...) plus a Booster column; each cell holds the date given (with lot), or the record's own word (Due, Overdue in the abnormal tone with an icon, Refused, Contraindicated, Not given) with its date, never computed from dates. Selectable doses, default/plain/ledger looks, dense, loading and explicit \"No immunizations recorded\" and \"Immunization history not available\" states.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "skeleton",
+        "table",
+        "@medkit/immunization-list",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/immunization-list-grid/immunization-list-grid.tsx",
           "type": "registry:component"
         }
       ],
@@ -689,6 +882,31 @@
       "categories": ["workflow"]
     },
     {
+      "name": "bed-board-table",
+      "type": "registry:component",
+      "title": "Bed Board (table)",
+      "description": "Table design of the bed board for a nurse station on desktop: the same Bed records as one row per bed under bay row headers with their own counts. Bed, status as an icon and a word, patient with sex, age and MRN, triage badge, length of stay, flags and note; selectable bed labels; default/plain/striped looks, dense and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "skeleton",
+        "table",
+        "@medkit/bed-board",
+        "@medkit/triage-badge",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/bed-board-table/bed-board-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
       "name": "task-list",
       "type": "registry:component",
       "title": "Task List",
@@ -706,6 +924,30 @@
       "files": [
         {
           "path": "registry/medkit/task-list/task-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
+      "name": "task-list-board",
+      "type": "registry:component",
+      "title": "Task List (board)",
+      "description": "Board design of the task list: the same Task records, clock and actions with the groups (overdue, due now, later, done, cancelled) as columns side by side and each task as a small card with title, kind, patient and bed, priority and due time in words, assignee and a done checkbox. Columns stack on narrow containers and scroll sideways on wide ones; a per-column cap, default/plain/outline looks, dense and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "checkbox",
+        "skeleton",
+        "@medkit/task-list",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/task-list-board/task-list-board.tsx",
           "type": "registry:component"
         }
       ],
@@ -735,6 +977,28 @@
       "categories": ["workflow"]
     },
     {
+      "name": "care-team-card-list",
+      "type": "registry:component",
+      "title": "Care Team Card (list)",
+      "description": "List design of the care team card for side panels: the same CareTeamMember records as a compact avatar list, each row with name, role and service, Primary and On call in words, an inline call link and a page button (or the pager number); primary members first, a cap behind Show N more, selectable names; default/plain/muted looks, dense, empty and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "skeleton",
+        "@medkit/care-team-card",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/care-team-card-list/care-team-card-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
       "name": "order-list",
       "type": "registry:component",
       "title": "Order List",
@@ -751,6 +1015,28 @@
       "files": [
         {
           "path": "registry/medkit/order-list/order-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "order-list-table",
+      "type": "registry:component",
+      "title": "Order List (table)",
+      "description": "Table design of the order list for order review on rounds and pharmacy verification: the same Order[] as order-list in columns (Order with detail and note, Kind, Priority in words with STAT and Urgent badges, Status in words with Held flagged, Ordered at/by, Due), grouped by status (default), by kind or not at all with a heading row and count, STAT first in each group; Kind and Ordered fold under the name on narrow containers; selectable rows, an actions column; default/plain/striped looks, dense and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "skeleton",
+        "table",
+        "@medkit/order-list",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/order-list-table/order-list-table.tsx",
           "type": "registry:component"
         }
       ],
@@ -778,6 +1064,28 @@
       "categories": ["clinical"]
     },
     {
+      "name": "clinical-note-compact",
+      "type": "registry:component",
+      "title": "Clinical Note (compact)",
+      "description": "Compact design of the clinical note for note lists and side panels: the same ClinicalNoteRecord and props as clinical-note. One header line with title or kind, author and role, time and the status as a word (Draft, Signed, Amended); the sections as a summary, each heading with its first line, that \"Show full note\" expands in place; signing and cosigning lines and tags at the end. Headings sit beside their text on wide containers and stack on narrow ones. Default, plain and muted looks, dense, loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "skeleton",
+        "@medkit/clinical-note",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/clinical-note-compact/clinical-note-compact.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
       "name": "vitals-chart",
       "type": "registry:component",
       "title": "Vitals Chart",
@@ -794,6 +1102,29 @@
       "files": [
         {
           "path": "registry/medkit/vitals-chart/vitals-chart.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "vitals-chart-compact",
+      "type": "registry:component",
+      "title": "Vitals Chart (compact)",
+      "description": "Compact sparkline-tile design of the vitals chart for dashboards: the same readings and props, the latest value large with its status in words and the change since the reading before, a small trend line on the reference band with flagged readings as dots, min and max over the period, and an sr-only readings table; default/plain/outline looks and dense.",
+      "dependencies": ["class-variance-authority", "recharts"],
+      "registryDependencies": [
+        "chart",
+        "skeleton",
+        "table",
+        "@medkit/vitals-chart",
+        "@medkit/vitals-card",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/vitals-chart-compact/vitals-chart-compact.tsx",
           "type": "registry:component"
         }
       ],
@@ -925,18 +1256,33 @@
       "name": "stat-card",
       "type": "registry:component",
       "title": "Stat Card",
-      "description": "One KPI figure for a dashboard tile: label, value with unit, the change since a reference with a trend icon and word, a tone in words when it needs attention, a hint; clickable; default/plain/outline looks, dense, loading.",
+      "description": "One KPI figure for a dashboard tile read against what it should be: label and tone word, the figure with its unit, the change as a chip with its period, a meter against capacity (max) or a labelled target, and a hint; tiles that need attention get a top rule in the tone colour; clickable; default/plain/outline looks, dense, loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["card", "skeleton", "@medkit/medkit-utils", "@medkit/medkit-theme"],
+      "files": [
+        {
+          "path": "registry/medkit/stat-card/stat-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["shell"]
+    },
+    {
+      "name": "stat-card-strip",
+      "type": "registry:component",
+      "title": "Stat Card (strip)",
+      "description": "Strip design of the stat card: several Stat figures in one card divided by hairline rules (one row wide, three or two columns narrow), each cell with the tile's label and tone word, figure, change chip, meter against capacity or target and hint, built from stat-card's parts; selectable cells, default/plain looks, dense, loading.",
       "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "card",
-        "badge",
         "skeleton",
+        "@medkit/stat-card",
         "@medkit/medkit-utils",
         "@medkit/medkit-theme"
       ],
       "files": [
         {
-          "path": "registry/medkit/stat-card/stat-card.tsx",
+          "path": "registry/medkit/stat-card-strip/stat-card-strip.tsx",
           "type": "registry:component"
         }
       ],
@@ -964,6 +1310,27 @@
       "categories": ["site"]
     },
     {
+      "name": "site-header-centered",
+      "type": "registry:component",
+      "title": "Site Header (centred)",
+      "description": "Centred design of the site header: the brand centred on its own row with the phone (as a call link) on one side and the emergency line in words, an actions slot and the \"Book an appointment\" call to action on the other; the main navigation centred on a second row with the same one-level dropdowns and current-page marking; below md the same drawer behind an \"Open menu\" button. Same props as site-header; sticky; default/muted/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "navigation-menu",
+        "sheet",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/site-header-centered/site-header-centered.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
       "name": "clinic-hero",
       "type": "registry:component",
       "title": "Clinic Hero",
@@ -973,6 +1340,21 @@
       "files": [
         {
           "path": "registry/medkit/clinic-hero/clinic-hero.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "clinic-hero-centered",
+      "type": "registry:component",
+      "title": "Clinic Hero (centred)",
+      "description": "Centred, full-bleed design of the clinic hero: eyebrow, headline (h1, or h2 with headingLevel), copy, primary and secondary call-to-action links, facts as a framed description list and the trust line of accreditations in one centred column; an image becomes the backdrop of the whole section behind a scrim in the surface colour, other media sits full width under the copy; align start or centre. Same props as clinic-hero; default/muted/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["button", "@medkit/clinic-hero", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/clinic-hero-centered/clinic-hero-centered.tsx",
           "type": "registry:component"
         }
       ],
@@ -994,6 +1376,21 @@
       "categories": ["site"]
     },
     {
+      "name": "site-footer-compact",
+      "type": "registry:component",
+      "title": "Site Footer (compact)",
+      "description": "Compact design of the site footer in two lines: the brand, every link group as one inline navigation and the social links with accessible names; then contact as call and mail links with the emergency line in words and the address inline, the hours summary (or the weekly hours as runs of equal days) with the emergency hours, copyright, the legal navigation and the note. Still the contentinfo landmark with named navigations. Same props as site-footer; default/plain/inverted looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@medkit/medkit-utils", "@medkit/medkit-theme"],
+      "files": [
+        {
+          "path": "registry/medkit/site-footer-compact/site-footer-compact.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
       "name": "service-grid",
       "type": "registry:component",
       "title": "Service Grid",
@@ -1003,6 +1400,26 @@
       "files": [
         {
           "path": "registry/medkit/service-grid/service-grid.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "service-grid-list",
+      "type": "registry:component",
+      "title": "Service Grid (list)",
+      "description": "List design of the service grid: the same Service records and props as a ruled list, one row per service with icon, name, summary, Featured in words and a link arrow, grouped under department sub-headings when asked; department filter, Show all cap, rows as buttons with onSelect; default/muted/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "toggle-group",
+        "@medkit/service-grid",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/service-grid-list/service-grid-list.tsx",
           "type": "registry:component"
         }
       ],
@@ -1025,6 +1442,28 @@
       "files": [
         {
           "path": "registry/medkit/doctor-card/doctor-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "doctor-card-row",
+      "type": "registry:component",
+      "title": "Doctor Card (row)",
+      "description": "Row design of the doctor card for directories and search results: the same Practitioner record and props as one horizontal row, photo left, name with credentials, title and availability in words, then specialties, languages and sites as labelled lines and the booking and profile links at the end; wraps under the name on narrow containers; whole row clickable with onSelect, actions slot, loading; default/plain/outline looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "skeleton",
+        "@medkit/doctor-card",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/doctor-card-row/doctor-card-row.tsx",
           "type": "registry:component"
         }
       ],
@@ -1054,6 +1493,30 @@
       "categories": ["site"]
     },
     {
+      "name": "doctor-directory-sidebar",
+      "type": "registry:component",
+      "title": "Doctor Directory (sidebar)",
+      "description": "Sidebar design of the doctor directory: the same Practitioner records, props and filtering (the base's useDoctorDirectory) as a results page, the search box and the specialty, location, language, gender and accepting-new-patients filters stacked in a left column (above on narrow containers), a live count and the matching doctors as doctor-card-row rows with Show more paging and Clear filters; default/muted/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "input",
+        "label",
+        "select",
+        "@medkit/doctor-directory",
+        "@medkit/doctor-card-row",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/doctor-directory-sidebar/doctor-directory-sidebar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
       "name": "opening-hours",
       "type": "registry:component",
       "title": "Opening Hours",
@@ -1063,6 +1526,25 @@
       "files": [
         {
           "path": "registry/medkit/opening-hours/opening-hours.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "opening-hours-compact",
+      "type": "registry:component",
+      "title": "Opening Hours (compact)",
+      "description": "Compact design of the opening hours: the same OpeningHours record and props, with today's hours large and the open-now line, the week as a small seven-day strip (day initial and the hours, or \"Closed\" in words, today marked), and holiday and special hours, day notes, the emergency line and the note below. Default, outline and muted looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "@medkit/opening-hours",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/opening-hours-compact/opening-hours-compact.tsx",
           "type": "registry:component"
         }
       ],
@@ -1084,6 +1566,29 @@
       "files": [
         {
           "path": "registry/medkit/location-card/location-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "location-card-compact",
+      "type": "registry:component",
+      "title": "Location Card (compact)",
+      "description": "Compact row design of the location card for lists of many sites: the same Location record and props as one row with the name and the main-location word, the address on one line, the open state in words with today's hours, and Call and Directions buttons; the name selects with onSelect; LocationListCompact lists every site with the main one first. Default, outline and flush looks, dense, loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "skeleton",
+        "@medkit/location-card",
+        "@medkit/opening-hours",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/location-card-compact/location-card-compact.tsx",
           "type": "registry:component"
         }
       ],
@@ -1115,6 +1620,32 @@
       "categories": ["site"]
     },
     {
+      "name": "appointment-request-steps",
+      "type": "registry:component",
+      "title": "Appointment Request (steps)",
+      "description": "Mobile-first step-by-step design of the appointment request: the same AppointmentRequest, validation rules and onSubmit in four steps, who (name, phone, optional email, new or returning), when (optional location, doctor, date not in the past, time), why (reason with a counter, optional service and note) and a review with the consent; a bar indicator whose current step carries aria-current=\"step\" and whose states are in words; Back and Next full width on a phone, each step validated before moving on with focus on the first problem; Edit per step on the review; emergency line; sending, sent and failed states in words; default/plain/outline looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "radio-group",
+        "select",
+        "textarea",
+        "@medkit/appointment-request",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/appointment-request-steps/appointment-request-steps.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
       "name": "insurance-list",
       "type": "registry:component",
       "title": "Insurance List",
@@ -1124,6 +1655,27 @@
       "files": [
         {
           "path": "registry/medkit/insurance-list/insurance-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "insurance-list-grid",
+      "type": "registry:component",
+      "title": "Insurance List (grid)",
+      "description": "Grid design of the insurance list: the same Insurer[] and props as tiles grouped by scheme, each with the logo or the insurer's initials, the name, the scheme and a plans summary; the same live search, results line, payment options and note. Default, muted and plain looks, dense; \"No insurers listed\" when empty.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "input",
+        "@medkit/insurance-list",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/insurance-list-grid/insurance-list-grid.tsx",
           "type": "registry:component"
         }
       ],
@@ -1145,6 +1697,26 @@
       "categories": ["site"]
     },
     {
+      "name": "testimonial-list-carousel",
+      "type": "registry:component",
+      "title": "Testimonial List (carousel)",
+      "description": "Carousel design of the testimonial list: the same Testimonial records one to three per view (one on narrow containers) on the shadcn carousel, with previous/next buttons and a dot per position under the slides, arrow keys on the focusable region and a polite status line; never auto-advances; each review a figure with the quote, the author as cite and the rating in words; a cap, default/muted/plain looks and dense; \"No reviews yet\" when empty.",
+      "dependencies": ["class-variance-authority", "embla-carousel-react"],
+      "registryDependencies": [
+        "carousel",
+        "button",
+        "@medkit/testimonial-list",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/testimonial-list-carousel/testimonial-list-carousel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
       "name": "faq-list",
       "type": "registry:component",
       "title": "FAQ List",
@@ -1160,6 +1732,27 @@
       "categories": ["site"]
     },
     {
+      "name": "faq-list-tabs",
+      "type": "registry:component",
+      "title": "FAQ List (tabs)",
+      "description": "Tabs design of the FAQ list: the same FaqEntry records with the topics as shadcn tabs (or a side list on wide containers with orientation vertical) carrying a count each, and the chosen topic's questions as an accordion; #id in the address, defaultOpenId or openId selects the topic and opens the entry; search over every topic drops topics without matches; one or several answers open; default/plain/card looks and dense; \"No questions yet\" when empty.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "tabs",
+        "accordion",
+        "input",
+        "@medkit/faq-list",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/faq-list-tabs/faq-list-tabs.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
       "name": "health-article-card",
       "type": "registry:component",
       "title": "Health Article Card",
@@ -1169,6 +1762,26 @@
       "files": [
         {
           "path": "registry/medkit/health-article-card/health-article-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "health-article-card-featured",
+      "type": "registry:component",
+      "title": "Health Article Card (featured)",
+      "description": "Featured design of the health article card: the same HealthArticle as a large image with the topic badge, the title as a link covering the card, the summary and the meta line (author, \"Medically reviewed by \u2026 on \u2026\", updated date, reading time) on a scrim of the card's own surface token, so text contrast holds over any photo in light and dark; a solid surface without an image; tall or banner layout, selectable as a whole, default/inverse/plain looks, dense and loading; plus HealthArticleListFeatured, a wide lead then a grid, with a cap, placeholders and \"No articles yet\".",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "skeleton",
+        "@medkit/health-article-card",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/health-article-card-featured/health-article-card-featured.tsx",
           "type": "registry:component"
         }
       ],
@@ -1204,6 +1817,27 @@
       "categories": ["workflow"]
     },
     {
+      "name": "schedule-grid-agenda",
+      "type": "registry:component",
+      "title": "Schedule Grid (agenda)",
+      "description": "Agenda design of the schedule grid: the same appointments, resources and props as a list grouped by time slot or by column, one ruled row per appointment with time range, patient, visit type, column, modality and the status in words; rows as buttons with onSelect, free slots as Book buttons with onSlotSelect, a Now marker; stacks on phones; default/plain/striped looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "skeleton",
+        "@medkit/schedule-grid",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/schedule-grid-agenda/schedule-grid-agenda.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
       "name": "discharge-summary",
       "type": "registry:component",
       "title": "Discharge Summary",
@@ -1220,6 +1854,28 @@
       "files": [
         {
           "path": "registry/medkit/discharge-summary/discharge-summary.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "discharge-summary-patient",
+      "type": "registry:component",
+      "title": "Discharge Summary (patient)",
+      "description": "Patient-facing design of the discharge summary: the same DischargeSummaryRecord as large plain-language cards for the patient and family. \"Come back or get help if\" first with the return precautions in words, then what happened (reason, other conditions, tests, the stay, condition when leaving, where you went), your medicines grouped as start, change, keep and stop taking, follow-up appointments, things to do at home, results still to come and who looked after you with a contact slot. Only the record's words under friendly headings; a draft says so in words. Print button, default/soft/plain looks, dense, loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "card",
+        "skeleton",
+        "@medkit/discharge-summary",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/discharge-summary-patient/discharge-summary-patient.tsx",
           "type": "registry:component"
         }
       ],
@@ -1250,6 +1906,28 @@
       "categories": ["clinical"]
     },
     {
+      "name": "fluid-balance-chart",
+      "type": "registry:component",
+      "title": "Fluid Balance (chart)",
+      "description": "Chart design of the fluid balance on the shadcn chart primitive: the same FluidEntry records and props, intake per hour or shift as bars above zero, output below, a running-balance line, the intake and output totals and the balance in words above, totals by kind, the shared add form and an sr-only table of every bucket; default/plain/striped looks and dense.",
+      "dependencies": ["class-variance-authority", "recharts"],
+      "registryDependencies": [
+        "chart",
+        "skeleton",
+        "table",
+        "@medkit/fluid-balance",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/fluid-balance-chart/fluid-balance-chart.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
       "name": "growth-chart",
       "type": "registry:component",
       "title": "Growth Chart",
@@ -1265,6 +1943,29 @@
       "files": [
         {
           "path": "registry/medkit/growth-chart/growth-chart.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "growth-chart-compact",
+      "type": "registry:component",
+      "title": "Growth Chart (compact)",
+      "description": "Summary design of the growth chart: the same props and reference data as growth-chart as one tile per measure (weight, length/height, head circumference, BMI) with the latest value and age, the percentile in words (\"55th percentile\", \"Below 3rd percentile\"), the change since the previous visit with the earlier percentile, and a small percentile sparkline named in words; every reading in a screen-reader table (shown on request); the chosen measure first, a View button per tile with onSelect, empty and loading states; default/plain/outline looks, dense. MedKit ships no reference data.",
+      "dependencies": ["class-variance-authority", "recharts"],
+      "registryDependencies": [
+        "button",
+        "chart",
+        "skeleton",
+        "table",
+        "@medkit/growth-chart",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/growth-chart-compact/growth-chart-compact.tsx",
           "type": "registry:component"
         }
       ],
@@ -1288,6 +1989,31 @@
       "files": [
         {
           "path": "registry/medkit/vitals-entry/vitals-entry.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "vitals-entry-compact",
+      "type": "registry:component",
+      "title": "Vitals Entry (compact)",
+      "description": "Compact one-row design of the vitals entry form for a bedside or a flowsheet: the same props, values, vital definitions, validation and onSubmit as vitals-entry; every vital as a small labelled input in a single wrapping row with its unit as a suffix and its usual range on hover and as the input's description, blood pressure as a systolic/diastolic pair, values outside the usual range flagged inline in words (\"High\", \"Critical low\") without blocking, base messages and focus on the first problem, one Save button with saving, recorded and failed states; default/plain/muted looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input",
+        "input-group",
+        "tooltip",
+        "@medkit/vitals-entry",
+        "@medkit/vitals-card",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/vitals-entry-compact/vitals-entry-compact.tsx",
           "type": "registry:component"
         }
       ],
@@ -1318,6 +2044,31 @@
       "categories": ["workflow"]
     },
     {
+      "name": "intake-form-steps",
+      "type": "registry:component",
+      "title": "Intake Form (steps)",
+      "description": "Step-by-step design of the intake form: the same IntakeFormValues, validation rules and onSubmit with one section per step (about you, contact, emergency contact, insurance, your visit, agreements) under a step indicator whose current step carries aria-current=\"step\" and whose states are in words; Back and Next, each step validated before moving on with focus on the first problem and the next step's heading focused; reached steps reopen from the indicator; a review step lists every answer with Edit per section before sending; sending, sent and failed states in words; default/plain/outline looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "radio-group",
+        "textarea",
+        "@medkit/intake-form",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/intake-form-steps/intake-form-steps.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
       "name": "consent-form",
       "type": "registry:component",
       "title": "Consent Form",
@@ -1336,6 +2087,32 @@
       "files": [
         {
           "path": "registry/medkit/consent-form/consent-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
+      "name": "consent-form-document",
+      "type": "registry:component",
+      "title": "Consent Form (document)",
+      "description": "Document design of the consent form: the same props, ConsentFormValues, validation and onSubmit as consent-form, laid out like a printed consent. A centred title block, the procedure and clinician as facts, the description as body text, each statement as a numbered paragraph with its own \"I acknowledge paragraph n\" box (optional ones marked in words), the consent-or-decline choice and a signature block at the end with the typed name and date on lines, relationship, witness, interpreter and a note. Problems named in words with focus on the first; saved and failed in words; optional Print button; buttons hidden on paper; paper/outline/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "radio-group",
+        "separator",
+        "textarea",
+        "@medkit/consent-form",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/consent-form-document/consent-form-document.tsx",
           "type": "registry:component"
         }
       ],
@@ -1365,6 +2142,30 @@
       "categories": ["patient"]
     },
     {
+      "name": "patient-registration-form-steps",
+      "type": "registry:component",
+      "title": "Patient Registration Form (steps)",
+      "description": "Step-by-step design of the patient registration form: the same PatientRegistration, validation rules and onSubmit with one section per step (identity, contact, address, emergency contact, insurance, care, consents) under a step indicator whose current step carries aria-current=\"step\" and whose states are in words; Back and Next, each step validated before moving on with focus on the first problem and the next step's heading focused; reached steps reopen from the indicator; a review step lists the record (address as one block) with Edit per section before saving; optional record number; saving, saved and failed states in words; default/plain/outline looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "radio-group",
+        "@medkit/patient-registration-form",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/patient-registration-form-steps/patient-registration-form-steps.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
       "name": "emergency-contact-card",
       "type": "registry:component",
       "title": "Emergency Contact Card",
@@ -1386,6 +2187,27 @@
       "categories": ["patient"]
     },
     {
+      "name": "emergency-contact-card-list",
+      "type": "registry:component",
+      "title": "Emergency Contact Card (list)",
+      "description": "List design of the emergency contact card for side panels and handover sheets: the same EmergencyContact records as one ruled row per contact, name and relationship, the call link prominent with the number in full, \"Call first\" in words on the primary (listed first), alternate phone and language under the name; selectable names, default/plain/muted looks, dense, empty and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "skeleton",
+        "@medkit/emergency-contact-card",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/emergency-contact-card-list/emergency-contact-card-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
       "name": "insurance-card",
       "type": "registry:component",
       "title": "Insurance Card",
@@ -1401,6 +2223,29 @@
       "files": [
         {
           "path": "registry/medkit/insurance-card/insurance-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
+      "name": "insurance-card-member",
+      "type": "registry:component",
+      "title": "Insurance Card (member card)",
+      "description": "Member-card design of the insurance card: the same InsuranceCoverage records and props as insurance-card, each plan drawn like the physical member card. Payer and plan on a header band in theme colours with the priority word, the member's name, member and group numbers in mono, policy holder and relationship, the effective period and note, then copay, the payer phone as a call link and the status in words with an icon (active, pending verification, inactive, expired). Primary first, two cards per row on wide containers; summary, actions, selectable payers, \"Self-pay\" when empty and loading cards. InsuranceMemberCard renders one plan standalone; default/muted/outline looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "card",
+        "skeleton",
+        "@medkit/insurance-card",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/insurance-card-member/insurance-card-member.tsx",
           "type": "registry:component"
         }
       ],
@@ -1466,6 +2311,25 @@
       "categories": ["account"]
     },
     {
+      "name": "forgot-password-form-split",
+      "type": "registry:component",
+      "title": "Forgot Password Form (split)",
+      "description": "Split design of the forgot-password page: the forgot-password-form itself (same props, fields, states and values) beside the full-height brand panel of login-form-split (name, tagline, optional decorative image, free content and a bottom line); the panel sits at the start or the end and hides on small screens, where the brand moves above the form; default (primary panel)/plain (muted panel)/outline (bordered panel) looks, dense padding.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "@medkit/forgot-password-form",
+        "@medkit/login-form-split",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/forgot-password-form-split/forgot-password-form-split.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
       "name": "reset-password-form",
       "type": "registry:component",
       "title": "Reset Password Form",
@@ -1481,6 +2345,25 @@
       "files": [
         {
           "path": "registry/medkit/reset-password-form/reset-password-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
+      "name": "reset-password-form-split",
+      "type": "registry:component",
+      "title": "Reset Password Form (split)",
+      "description": "Split design of the reset-password page: the reset-password-form itself (same props, fields, states and values) beside the full-height brand panel of login-form-split (name, tagline, optional decorative image, free content and a bottom line); the panel sits at the start or the end and hides on small screens, where the brand moves above the form; default (primary panel)/plain (muted panel)/outline (bordered panel) looks, dense padding.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "@medkit/reset-password-form",
+        "@medkit/login-form-split",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/reset-password-form-split/reset-password-form-split.tsx",
           "type": "registry:component"
         }
       ],
@@ -1508,6 +2391,25 @@
       "categories": ["account"]
     },
     {
+      "name": "otp-form-split",
+      "type": "registry:component",
+      "title": "OTP Form (split)",
+      "description": "Split design of the verification-code page: the otp-form itself (same props, fields, states and values) beside the full-height brand panel of login-form-split (name, tagline, optional decorative image, free content and a bottom line); the panel sits at the start or the end and hides on small screens, where the brand moves above the form; default (primary panel)/plain (muted panel)/outline (bordered panel) looks, dense padding.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "@medkit/otp-form",
+        "@medkit/login-form-split",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/otp-form-split/otp-form-split.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
       "name": "two-factor-setup",
       "type": "registry:component",
       "title": "Two-Factor Setup",
@@ -1523,6 +2425,27 @@
       "files": [
         {
           "path": "registry/medkit/two-factor-setup/two-factor-setup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
+      "name": "two-factor-setup-wizard",
+      "type": "registry:component",
+      "title": "Two-Factor Setup (wizard)",
+      "description": "Wizard design of the two-step sign-in setup: only the current step visible under \"Step 2 of 3\" and a labelled progress bar, with Back and the step's forward action (Continue, Verify, Done) in a footer; the same steps, QR code and key with copy, code check on input-otp (incomplete and wrong-code states in words, code cleared), recovery codes shown once with copy all and a .txt download, focus on each step's heading, and the same callbacks as two-factor-setup, whose hook and parts it reuses; default/plain/outline looks, dense size.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "progress",
+        "@medkit/two-factor-setup",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/two-factor-setup-wizard/two-factor-setup-wizard.tsx",
           "type": "registry:component"
         }
       ],
@@ -1553,6 +2476,25 @@
       "categories": ["account"]
     },
     {
+      "name": "account-setup-form-split",
+      "type": "registry:component",
+      "title": "Account Setup Form (split)",
+      "description": "Split design of the invitation (account setup) page: the account-setup-form itself (same props, fields, states and values) beside the full-height brand panel of login-form-split (name, tagline, optional decorative image, free content and a bottom line); the panel sits at the start or the end and hides on small screens, where the brand moves above the form; default (primary panel)/plain (muted panel)/outline (bordered panel) looks, dense padding.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "@medkit/account-setup-form",
+        "@medkit/login-form-split",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/account-setup-form-split/account-setup-form-split.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
       "name": "session-timeout-dialog",
       "type": "registry:component",
       "title": "Session Timeout Dialog",
@@ -1562,6 +2504,26 @@
       "files": [
         {
           "path": "registry/medkit/session-timeout-dialog/session-timeout-dialog.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
+      "name": "session-timeout-dialog-banner",
+      "type": "registry:component",
+      "title": "Session Timeout Dialog (banner)",
+      "description": "Non-modal banner design of the session timeout warning: the same props as session-timeout-dialog as a sticky strip at the top of the page with the title, the time left in words in a polite live region (5-second steps over a minute, every second under, from the dialog's shared useSessionCountdown hook), \"Stay signed in\" and \"Sign out\"; focus is not moved; onExpire fires once at zero and the banner says the session has ended; keeps its own clock or takes `now`; default/card/plain looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "@medkit/session-timeout-dialog",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/session-timeout-dialog-banner/session-timeout-dialog-banner.tsx",
           "type": "registry:component"
         }
       ],
@@ -1583,6 +2545,29 @@
       "files": [
         {
           "path": "registry/medkit/questionnaire/questionnaire.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "questionnaire-stepper",
+      "type": "registry:component",
+      "title": "Questionnaire (stepper)",
+      "description": "Stepper design of the questionnaire: the same Questionnaire record, initial answers, showScore and onSubmit as questionnaire, asked one question at a time for a phone or a kiosk. Title, instructions and source; \"Question 3 of 9\" with a labelled progress bar and the running score; the question as a heading that takes focus on each step; large answer choices as choice cards, two by two on wide containers; Back and Next (Enter advances), an unanswered required question stops Next with \"Choose one answer.\", optional ones can be skipped; the last step submits the same QuestionnaireResponse, and the thank-you screen shows the score out of the maximum and the band in words, scored with scoreQuestionnaire. Failed send in words; default/outline/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "field",
+        "progress",
+        "radio-group",
+        "@medkit/questionnaire",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/questionnaire-stepper/questionnaire-stepper.tsx",
           "type": "registry:component"
         }
       ],
@@ -1614,6 +2599,33 @@
       "categories": ["workflow"]
     },
     {
+      "name": "referral-form-compact",
+      "type": "registry:component",
+      "title": "Referral Form (compact)",
+      "description": "Compact design of the referral form for a side sheet or a narrow panel: the same props, ReferralValues, validation and onSubmit as referral-form (validateReferralForm, referralFormRecord). Labels sit left of their inputs in a two-column grid on wide containers and above them on narrow ones; specialty as a select or text, clinician or clinic, the priority as a segmented Routine / Urgent / STAT toggle group in words that always keeps one chosen, see-by date, reason, clinical summary and question, and the patient-informed confirmation; the base messages in words with focus on the first problem, sending and failed states, send button in a footer row. Default (no frame), card and muted looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "select",
+        "separator",
+        "textarea",
+        "toggle-group",
+        "@medkit/referral-form",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/referral-form-compact/referral-form-compact.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
       "name": "prescription-form",
       "type": "registry:component",
       "title": "Prescription Form",
@@ -1632,6 +2644,32 @@
       "files": [
         {
           "path": "registry/medkit/prescription-form/prescription-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "prescription-form-sig",
+      "type": "registry:component",
+      "title": "Prescription Form (sig)",
+      "description": "Sig-builder design of the prescription form: the same props, PrescriptionValues, validation and onSubmit as prescription-form (validatePrescriptionForm, prescriptionFormRecord). The medication on its own line, then the directions as one sentence of inline blanks, \"Take [1] [tablet] [by mouth] [twice daily] [as needed] for [7] days, dispense [14], refills [0]\", each blank labelled for screen readers, the dose amount and unit joined into one dose string; the directions read back live in plain language (prescriptionPlainSig, route phrases editable); instructions, indication and generic substitution below. Base messages in words with focus on the first problem, sending and failed states. No drug data, no interaction checks. Default/outline/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "select",
+        "separator",
+        "textarea",
+        "@medkit/prescription-form",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/prescription-form-sig/prescription-form-sig.tsx",
           "type": "registry:component"
         }
       ],
@@ -1659,6 +2697,28 @@
       "categories": ["workflow"]
     },
     {
+      "name": "message-thread-compact",
+      "type": "registry:component",
+      "title": "Message Thread (compact)",
+      "description": "Compact, email-style design of the message thread: the same Message records and props as message-thread. Messages are stacked full width instead of left/right bubbles, grouped by day in time order; each has a header line with the author (\"You\" for the viewer's own), role, time and status in words (sending, sent, delivered, read, not sent) and the body under it with line breaks kept, attachments as links with detail. The base's composer: Enter sends, Shift+Enter breaks a line, busy while pending, a failure reported in words. Empty state, scrolling maximum height; default/plain/muted looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "textarea",
+        "@medkit/message-thread",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/message-thread-compact/message-thread-compact.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
       "name": "queue-board",
       "type": "registry:component",
       "title": "Queue Board",
@@ -1674,6 +2734,26 @@
       "categories": ["workflow"]
     },
     {
+      "name": "queue-board-list",
+      "type": "registry:component",
+      "title": "Queue Board (list)",
+      "description": "List design of the queue board for a reception desk monitor rather than a wall: the same QueueTicket records as a compact table of stations with the ticket now being served, its status and priority lane in words (a polite live region), then the waiting tickets in issue order with position and lane, the waiting count by the title, finished tickets on request; idle stations and empty queues in words; numbers only, never names; default/plain/outline looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "table",
+        "@medkit/queue-board",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/queue-board-list/queue-board-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
       "name": "invoice-summary",
       "type": "registry:component",
       "title": "Invoice Summary",
@@ -1683,6 +2763,26 @@
       "files": [
         {
           "path": "registry/medkit/invoice-summary/invoice-summary.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["billing"]
+    },
+    {
+      "name": "invoice-summary-receipt",
+      "type": "registry:component",
+      "title": "Invoice Summary (receipt)",
+      "description": "Receipt design of the invoice summary: the same InvoiceRecord as a narrow till receipt that prints at 80 mm. Centred header with an optional clinic slot, number, issued and due dates and payer; each charge as a two-column row (description, amount) with quantity \u00d7 unit price and code under it; subtotal, covered by payer, patient share, payments and the balance due or \"Nothing owed\" in monospaced figures from invoiceTotals; the status in words with its icon at the foot, then the note. Print button and actions hidden on paper; default/outline/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "@medkit/invoice-summary",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/invoice-summary-receipt/invoice-summary-receipt.tsx",
           "type": "registry:component"
         }
       ],
@@ -1706,6 +2806,29 @@
       "files": [
         {
           "path": "registry/medkit/audit-log-table/audit-log-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["billing"]
+    },
+    {
+      "name": "audit-log-table-timeline",
+      "type": "registry:component",
+      "title": "Audit Log Table (timeline)",
+      "description": "Timeline design of the audit log: the same AuditEvent records and props as audit-log-table, grouped by day in the given time zone as a vertical timeline. Each entry shows the time, the action in words with its icon on the rule (access denied spelled out with a critical cue), the subject, who with role, the detail and the source. The base's toolbar and filter logic: an action filter listing only the actions present, a search over subject and person with a live count, plus newest/oldest first; entries become buttons with onSelect; \"No events match\" state; default/muted/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "select",
+        "@medkit/audit-log-table",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/audit-log-table-timeline/audit-log-table-timeline.tsx",
           "type": "registry:component"
         }
       ],

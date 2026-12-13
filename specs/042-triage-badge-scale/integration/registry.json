@@ -1,0 +1,15 @@
+{
+  "name": "triage-badge-scale",
+  "type": "registry:component",
+  "title": "Triage Badge (scale)",
+  "description": "Scale design of the triage badge: the same level and scale props drawn as the whole five-level scale. The current level's segment is filled in its tone and carries its number, the other levels stay muted, and the word follows (\"3 Urgent\"); one image named \"Triage level 3 of 5, Urgent\" for assistive technology, the scale name in the tooltip. ESI words by default, any five-level scale by override; default/soft/outline looks, dense, hidden-label mode for table cells.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@medkit/triage-badge", "@medkit/medkit-utils", "@medkit/medkit-theme"],
+  "files": [
+    {
+      "path": "registry/medkit/triage-badge-scale/triage-badge-scale.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["workflow"]
+}

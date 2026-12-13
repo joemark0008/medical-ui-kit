@@ -106,7 +106,8 @@ export interface ReferralFormProps
   now?: Date
 }
 
-type Values = {
+/** The form's working values (strings as typed); shared with the other referral-form designs. */
+export type ReferralFormDraft = {
   specialty: string
   recipient: string
   priority: OrderPriority
@@ -116,9 +117,11 @@ type Values = {
   seeBy: string
   patientInformed: boolean
 }
+type Values = ReferralFormDraft
 export type ReferralFormErrors = Partial<Record<keyof ReferralValues, string>>
 
-function initialValues(initial?: Partial<ReferralValues>): Values {
+/** The starting draft from `initial`. */
+export function initialReferralFormDraft(initial?: Partial<ReferralValues>): Values {
   return {
     specialty: initial?.specialty ?? '',
     recipient: initial?.recipient ?? '',
@@ -132,7 +135,7 @@ function initialValues(initial?: Partial<ReferralValues>): Values {
 }
 
 /** `YYYY-MM-DD` of `now` in local time, for the date check. */
-function dayOf(now: Date): string {
+export function referralFormDay(now: Date): string {
   const pad = (n: number) => String(n).padStart(2, '0')
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
 }
@@ -144,17 +147,37 @@ export function validateReferralForm(
   const errors: ReferralFormErrors = {}
   if (!values.specialty.trim()) errors.specialty = referralFormError.specialty
   if (!values.reason.trim()) errors.reason = referralFormError.reason
-  if (values.seeBy && options.now && values.seeBy < dayOf(options.now)) {
+  if (values.seeBy && options.now && values.seeBy < referralFormDay(options.now)) {
     errors.seeBy = referralFormError.seeByPast
   }
   if (!values.patientInformed) errors.patientInformed = referralFormError.patientInformed
   return errors
 }
 
-const fieldOrder: (keyof ReferralValues)[] = ['specialty', 'seeBy', 'reason', 'patientInformed']
+/** The order problems are focused in. */
+export const referralFormFieldOrder: (keyof ReferralValues)[] = [
+  'specialty',
+  'seeBy',
+  'reason',
+  'patientInformed',
+]
 
 function trimmed(value: string): string | undefined {
   return value.trim() || undefined
+}
+
+/** The submitted record from a valid draft: text trimmed, empty optional fields left out. */
+export function referralFormRecord(values: ReferralFormDraft): ReferralValues {
+  return {
+    specialty: values.specialty.trim(),
+    recipient: trimmed(values.recipient),
+    priority: values.priority,
+    reason: values.reason.trim(),
+    clinicalSummary: trimmed(values.clinicalSummary),
+    question: trimmed(values.question),
+    seeBy: values.seeBy || undefined,
+    patientInformed: true,
+  }
 }
 
 /**
@@ -178,7 +201,7 @@ export function ReferralForm({
   const look: ReferralFormVariant = variant ?? 'default'
   const isDense = dense ?? false
   const id = useId()
-  const [values, setValues] = useState<Values>(() => initialValues(initial))
+  const [values, setValues] = useState<Values>(() => initialReferralFormDraft(initial))
   const [errors, setErrors] = useState<ReferralFormErrors>({})
   const [status, setStatus] = useState<ReferralFormStatus>('idle')
   const refs = useRef<Partial<Record<keyof ReferralValues, HTMLElement | null>>>({})
@@ -194,21 +217,12 @@ export function ReferralForm({
     event.preventDefault()
     const found = validateReferralForm(values, { now })
     setErrors(found)
-    const first = fieldOrder.find((key) => found[key])
+    const first = referralFormFieldOrder.find((key) => found[key])
     if (first) {
       refs.current[first]?.focus()
       return
     }
-    const record: ReferralValues = {
-      specialty: values.specialty.trim(),
-      recipient: trimmed(values.recipient),
-      priority: values.priority,
-      reason: values.reason.trim(),
-      clinicalSummary: trimmed(values.clinicalSummary),
-      question: trimmed(values.question),
-      seeBy: values.seeBy || undefined,
-      patientInformed: true,
-    }
+    const record = referralFormRecord(values)
     setStatus('submitting')
     try {
       await onSubmit(record)
@@ -219,7 +233,7 @@ export function ReferralForm({
   }
 
   function reset() {
-    setValues(initialValues(initial))
+    setValues(initialReferralFormDraft(initial))
     setErrors({})
     setStatus('idle')
   }
@@ -407,7 +421,7 @@ export function ReferralForm({
               </FieldSet>
               {textField('seeBy', referralFormLabel.seeBy, {
                 type: 'date',
-                min: now ? dayOf(now) : undefined,
+                min: now ? referralFormDay(now) : undefined,
               })}
             </div>
           </FieldGroup>

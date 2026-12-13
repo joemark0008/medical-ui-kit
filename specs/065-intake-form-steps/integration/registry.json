@@ -1,0 +1,25 @@
+{
+  "name": "intake-form-steps",
+  "type": "registry:component",
+  "title": "Intake Form (steps)",
+  "description": "Step-by-step design of the intake form: the same IntakeFormValues, validation rules and onSubmit with one section per step (about you, contact, emergency contact, insurance, your visit, agreements) under a step indicator whose current step carries aria-current=\"step\" and whose states are in words; Back and Next, each step validated before moving on with focus on the first problem and the next step's heading focused; reached steps reopen from the indicator; a review step lists every answer with Edit per section before sending; sending, sent and failed states in words; default/plain/outline looks and dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "button",
+    "checkbox",
+    "field",
+    "input",
+    "radio-group",
+    "textarea",
+    "@medkit/intake-form",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/intake-form-steps/intake-form-steps.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["workflow"]
+}

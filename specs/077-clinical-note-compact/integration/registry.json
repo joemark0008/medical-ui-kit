@@ -1,0 +1,22 @@
+{
+  "name": "clinical-note-compact",
+  "type": "registry:component",
+  "title": "Clinical Note (compact)",
+  "description": "Compact design of the clinical note for note lists and side panels: the same ClinicalNoteRecord and props as clinical-note. One header line with title or kind, author and role, time and the status as a word (Draft, Signed, Amended); the sections as a summary, each heading with its first line, that \"Show full note\" expands in place; signing and cosigning lines and tags at the end. Headings sit beside their text on wide containers and stack on narrow ones. Default, plain and muted looks, dense, loading.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "skeleton",
+    "@medkit/clinical-note",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/clinical-note-compact/clinical-note-compact.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["clinical"]
+}

@@ -56,7 +56,8 @@ export const bedSexLetter: Record<PatientSex, string> = {
   unknown: '',
 }
 
-const toneClass: Record<BedTone, string> = {
+/** Text classes per tone (shared with the table design). */
+export const bedToneClass: Record<BedTone, string> = {
   neutral: 'text-muted-foreground',
   free: 'text-medkit-normal',
   muted: 'text-muted-foreground',
@@ -119,7 +120,7 @@ export function BedTile({ bed, now, dense = false, onSelect, className, ...props
           data-slot="bed-status"
           className={cn(
             'flex items-center gap-1 text-xs font-medium',
-            toneClass[bedStatusTone[status]],
+            bedToneClass[bedStatusTone[status]],
           )}
         >
           <Icon aria-hidden="true" className="size-3.5" />

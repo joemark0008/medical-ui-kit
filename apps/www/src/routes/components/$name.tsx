@@ -1,24 +1,41 @@
-import { Link, createFileRoute, notFound } from '@tanstack/react-router'
+import { Link, createFileRoute, notFound, redirect } from '@tanstack/react-router'
 import { CodeBlock } from '@/components/code-block'
 import { MarkdownActions } from '@/components/markdown-actions'
 import { ComponentPreview } from '@/components/component-preview'
 import { Badge } from '@/components/ui/badge'
 import { designFamily, docsCategories, findDocsItem } from '@/docs/registry'
+import { cn } from 'cn'
 import { site } from '@/site'
 
+/**
+ * One page per component. Its other designs are on the same page, picked with
+ * `?design=<name>`; a design's own URL (`/components/patient-table-cards`) redirects there.
+ */
 export const Route = createFileRoute('/components/$name')({
-  loader: ({ params }) => {
-    if (!findDocsItem(params.name)) throw notFound()
+  validateSearch: (search: Record<string, unknown>): { design?: string } =>
+    typeof search.design === 'string' ? { design: search.design } : {},
+  beforeLoad: ({ params }) => {
+    const item = findDocsItem(params.name)
+    if (!item) throw notFound()
+    if (item.designOf)
+      throw redirect({
+        to: '/components/$name',
+        params: { name: item.designOf },
+        search: { design: item.name },
+        replace: true,
+      })
   },
   component: ComponentPage,
 })
 
 function ComponentPage() {
   const { name } = Route.useParams()
-  const item = findDocsItem(name)
-  if (!item) return null
+  const { design } = Route.useSearch()
+  const base = findDocsItem(name)
+  if (!base) return null
+  const family = designFamily(base.name)
+  const item = family.find((member) => member.name === design) ?? base
   const category = docsCategories.find((c) => c.id === item.category)
-  const family = designFamily(item.name)
 
   return (
     <article className="flex flex-col gap-10">
@@ -27,7 +44,7 @@ function ComponentPage() {
           {category?.title ?? 'Component'} · {item.type}
         </p>
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <h1 className="type-display">{item.title}</h1>
+          <h1 className="type-display">{base.title}</h1>
           <MarkdownActions name={item.name} />
         </div>
         <p className="text-muted-foreground max-w-prose">{item.description}</p>
@@ -35,18 +52,28 @@ function ComponentPage() {
           <nav aria-label="Designs" className="mt-2 flex flex-wrap items-center gap-2">
             <span className="type-eyebrow">Designs</span>
             <ul className="flex flex-wrap gap-1">
-              {family.map((design) => (
-                <li key={design.name}>
-                  <Link
-                    to="/components/$name"
-                    params={{ name: design.name }}
-                    className="text-muted-foreground hover:text-foreground hover:bg-accent focus-visible:ring-ring/50 rounded-lg border px-2.5 py-1 text-sm transition-colors focus-visible:ring-[3px] focus-visible:outline-none"
-                    activeProps={{ className: 'bg-accent text-accent-foreground border-primary' }}
-                  >
-                    {design.design ?? design.title}
-                  </Link>
-                </li>
-              ))}
+              {family.map((member) => {
+                const current = member.name === item.name
+                return (
+                  <li key={member.name}>
+                    <Link
+                      to="/components/$name"
+                      params={{ name: base.name }}
+                      search={{ design: member.name === base.name ? undefined : member.name }}
+                      activeOptions={{ includeSearch: true, explicitUndefined: true }}
+                      replace
+                      resetScroll={false}
+                      aria-current={current ? 'page' : undefined}
+                      className={cn(
+                        'text-muted-foreground hover:text-foreground hover:bg-accent focus-visible:ring-ring/50 rounded-lg border px-2.5 py-1 text-sm transition-colors focus-visible:ring-[3px] focus-visible:outline-none',
+                        current && 'bg-accent text-accent-foreground border-primary',
+                      )}
+                    >
+                      {member.design ?? member.title}
+                    </Link>
+                  </li>
+                )
+              })}
             </ul>
           </nav>
         ) : null}

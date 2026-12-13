@@ -117,15 +117,18 @@ const rowGrid = 'grid grid-cols-[3.25rem_1.5rem_minmax(0,1fr)] gap-x-2 px-(--car
 const rule =
   "relative before:absolute before:top-0 before:bottom-0 before:left-[calc(var(--card-spacing)+4.5rem)] before:w-px before:bg-border before:content-['']"
 
-interface TimeText {
+export interface EncounterTimeText {
   /** "08:30", or the raw value when `at` is not a date. */
   text: string
   /** ISO instant for the `time` element; absent when `at` is malformed. */
   iso?: string
 }
 
-// Times come from records and may be malformed: show the raw value rather than "Invalid Date".
-function encounterTime(at: DateInput, timeZone?: string): TimeText {
+/**
+ * Time of day ("08:30") with its ISO instant. Times come from records and may be malformed: the
+ * raw value is shown rather than "Invalid Date".
+ */
+export function encounterTime(at: DateInput, timeZone?: string): EncounterTimeText {
   try {
     const date = toDate(at)
     return { text: formatTime(date, 'en-GB', timeZone), iso: date.toISOString() }

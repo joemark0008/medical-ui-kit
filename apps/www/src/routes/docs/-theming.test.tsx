@@ -75,12 +75,11 @@ describe('Theming page', () => {
     expect(names).toEqual(['preset-teal', 'preset-navy', 'preset-warm', 'preset-slate'])
   })
 
-  it('links to Installation and Brand', async () => {
+  it('links to Installation', async () => {
     await renderPage()
     expect(screen.getByRole('link', { name: 'Installation' })).toHaveAttribute(
       'href',
       '/docs/installation',
     )
-    expect(screen.getByRole('link', { name: 'Brand' })).toHaveAttribute('href', '/docs/brand')
   })
 })

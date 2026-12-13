@@ -30,7 +30,7 @@ async function renderPage() {
 }
 
 describe('Starters page', () => {
-  it('lists the four starters with links to their folders and the copy command', async () => {
+  it('lists the four starters, each with its folder link and copyable setup steps', async () => {
     await renderPage()
     expect(starters).toHaveLength(4)
     for (const starter of starters) {
@@ -39,6 +39,12 @@ describe('Starters page', () => {
         expect.stringContaining(`/templates/${starter.name}`),
       )
     }
-    expect(screen.getByText(/npx degit .*\/templates\/clinic-dashboard/)).toBeInTheDocument()
+    for (const starter of starters) {
+      expect(screen.getByRole('region', { name: starter.title })).toBeInTheDocument()
+      expect(
+        screen.getByText(new RegExp(`^npx degit .*/templates/${starter.name} my-app$`)),
+      ).toBeInTheDocument()
+      expect(screen.getByText(`http://localhost:${starter.port}`)).toBeInTheDocument()
+    }
   })
 })

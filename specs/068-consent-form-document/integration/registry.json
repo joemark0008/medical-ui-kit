@@ -1,0 +1,26 @@
+{
+  "name": "consent-form-document",
+  "type": "registry:component",
+  "title": "Consent Form (document)",
+  "description": "Document design of the consent form: the same props, ConsentFormValues, validation and onSubmit as consent-form, laid out like a printed consent. A centred title block, the procedure and clinician as facts, the description as body text, each statement as a numbered paragraph with its own \"I acknowledge paragraph n\" box (optional ones marked in words), the consent-or-decline choice and a signature block at the end with the typed name and date on lines, relationship, witness, interpreter and a note. Problems named in words with focus on the first; saved and failed in words; optional Print button; buttons hidden on paper; paper/outline/plain looks and dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "button",
+    "checkbox",
+    "field",
+    "input",
+    "radio-group",
+    "separator",
+    "textarea",
+    "@medkit/consent-form",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/consent-form-document/consent-form-document.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["workflow"]
+}

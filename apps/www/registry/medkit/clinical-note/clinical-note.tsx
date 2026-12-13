@@ -26,7 +26,8 @@ export const noteStatusTone: Record<NoteStatus, NoteStatusTone> = {
   amended: 'neutral',
 }
 
-const toneClass: Record<NoteStatusTone, string> = {
+/** Badge classes per tone, shared with the compact design. */
+export const noteStatusToneClass: Record<NoteStatusTone, string> = {
   abnormal: 'border-medkit-abnormal/40 bg-medkit-abnormal-soft text-medkit-abnormal',
   normal: 'border-medkit-normal/40 bg-medkit-normal-soft text-medkit-normal',
   neutral: '',
@@ -210,7 +211,7 @@ export function ClinicalNote({
                 data-slot="note-status"
                 className={cn(
                   'h-5 gap-1 px-1.5 text-[11px] font-semibold',
-                  toneClass[noteStatusTone[status]],
+                  noteStatusToneClass[noteStatusTone[status]],
                 )}
               >
                 {status === 'signed' ? (

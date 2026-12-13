@@ -5,9 +5,9 @@ import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
-  designsOf,
   docsCategories,
   docsItems,
+  pageItems,
   type DocsCategory,
   type DocsItem,
 } from '@/docs/registry'
@@ -41,17 +41,14 @@ function matches(item: DocsItem, terms: string[]) {
 }
 
 /**
- * Names of the items a query keeps. A base item stays when it or one of its designs matches;
- * a design stays when it or its base matches, so a hit is never shown without its parent.
+ * Names of the pages a query keeps. Designs share their base item's page, so a base item stays
+ * when it or any of its designs matches.
  */
 function filterItems(terms: string[]): Set<string> {
-  if (terms.length === 0) return new Set(docsItems.map((item) => item.name))
-  const self = new Set(docsItems.filter((item) => matches(item, terms)).map((item) => item.name))
-  const visible = new Set(self)
+  if (terms.length === 0) return new Set(pageItems.map((item) => item.name))
+  const visible = new Set<string>()
   for (const item of docsItems) {
-    if (!item.designOf) continue
-    if (self.has(item.name)) visible.add(item.designOf)
-    if (self.has(item.designOf)) visible.add(item.name)
+    if (matches(item, terms)) visible.add(item.designOf ?? item.name)
   }
   return visible
 }
@@ -169,7 +166,7 @@ export function ComponentsSidebar() {
           <p role="status" className="text-muted-foreground px-2.5 text-xs">
             {visible.size === 0
               ? `No components match “${query.trim()}”.`
-              : `${visible.size} of ${docsItems.length} components`}
+              : `${visible.size} of ${pageItems.length} components`}
           </p>
         ) : (
           <GettingStarted />
@@ -228,11 +225,6 @@ function GettingStarted() {
           </Link>
         </li>
         <li>
-          <Link to="/docs/brand" className={linkClass} activeProps={{ className: activeClass }}>
-            Brand
-          </Link>
-        </li>
-        <li>
           <Link
             to="/components"
             activeOptions={{ exact: true }}
@@ -240,7 +232,7 @@ function GettingStarted() {
             activeProps={{ className: activeClass }}
           >
             All components
-            <span className="text-muted-foreground font-mono text-xs">{docsItems.length}</span>
+            <span className="text-muted-foreground font-mono text-xs">{pageItems.length}</span>
           </Link>
         </li>
       </ul>
@@ -249,9 +241,7 @@ function GettingStarted() {
 }
 
 function CategoryGroup({ category, visible }: { category: DocsCategory; visible: Set<string> }) {
-  const items = docsItems.filter(
-    (item) => item.category === category.id && !item.designOf && visible.has(item.name),
-  )
+  const items = pageItems.filter((item) => item.category === category.id && visible.has(item.name))
   if (items.length === 0) return null
   return (
     <div className="flex flex-col gap-1">
@@ -263,36 +253,14 @@ function CategoryGroup({ category, visible }: { category: DocsCategory; visible:
               to="/components/$name"
               params={{ name: item.name }}
               className={linkClass}
+              activeOptions={{ includeSearch: false }}
               activeProps={{ className: activeClass }}
             >
               {item.title}
             </Link>
-            <DesignLinks name={item.name} visible={visible} />
           </li>
         ))}
       </ul>
     </div>
-  )
-}
-
-/** Alternative designs, indented under the base item. */
-function DesignLinks({ name, visible }: { name: string; visible: Set<string> }) {
-  const designs = designsOf(name).filter((design) => visible.has(design.name))
-  if (designs.length === 0) return null
-  return (
-    <ul className="mt-0.5 ml-3 flex flex-col gap-0.5 border-l pl-1">
-      {designs.map((design) => (
-        <li key={design.name}>
-          <Link
-            to="/components/$name"
-            params={{ name: design.name }}
-            className={linkClass}
-            activeProps={{ className: activeClass }}
-          >
-            {design.design ?? design.title}
-          </Link>
-        </li>
-      ))}
-    </ul>
   )
 }

@@ -59,14 +59,15 @@ export const appointmentSexLabel: Record<PatientSex, string> = {
 /** Accessible name fallback when the patient is hidden or absent and there is no type. */
 export const defaultAppointmentLabel = 'Appointment'
 
-const modalityIcon: Record<AppointmentModality, typeof Video> = {
+/** Icon per modality, always shown next to (or with an sr-only) modality word. */
+export const appointmentModalityIcon: Record<AppointmentModality, typeof Video> = {
   'in-person': Hospital,
   video: Video,
   phone: Phone,
 }
 
 /** Status colours from medkit-theme; the badge always carries the status word. */
-const toneClass: Record<AppointmentStatusTone, string> = {
+export const appointmentStatusToneClass: Record<AppointmentStatusTone, string> = {
   neutral: '',
   active: 'border-medkit-normal/40 bg-medkit-normal-soft text-medkit-normal',
   muted: 'text-muted-foreground',
@@ -184,7 +185,7 @@ export function AppointmentCard({
   const time = appointmentTime(appointment, timeZone)
   const patient = hidePatient ? undefined : appointment.patient
   const who = patient?.name || appointment.type || defaultAppointmentLabel
-  const Modality = appointment.modality ? modalityIcon[appointment.modality] : null
+  const Modality = appointment.modality ? appointmentModalityIcon[appointment.modality] : null
   const modalityWord = appointment.modality ? appointmentModalityLabel[appointment.modality] : ''
   const facts = isDense ? [] : appointmentFacts(appointment)
 
@@ -203,7 +204,7 @@ export function AppointmentCard({
       variant="outline"
       data-slot="appointment-status"
       data-tone={tone}
-      className={cn('shrink-0', toneClass[tone])}
+      className={cn('shrink-0', appointmentStatusToneClass[tone])}
     >
       {appointmentStatusLabel[status]}
     </Badge>
@@ -372,7 +373,7 @@ function appointmentFacts(appointment: Appointment): FactSpec[] {
     facts.push({
       label: 'Modality',
       value: appointmentModalityLabel[appointment.modality],
-      icon: modalityIcon[appointment.modality],
+      icon: appointmentModalityIcon[appointment.modality],
     })
   if (appointment.location)
     facts.push({ label: 'Location', value: appointment.location, icon: MapPin })

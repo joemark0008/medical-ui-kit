@@ -1,0 +1,23 @@
+{
+  "name": "questionnaire-stepper",
+  "type": "registry:component",
+  "title": "Questionnaire (stepper)",
+  "description": "Stepper design of the questionnaire: the same Questionnaire record, initial answers, showScore and onSubmit as questionnaire, asked one question at a time for a phone or a kiosk. Title, instructions and source; \"Question 3 of 9\" with a labelled progress bar and the running score; the question as a heading that takes focus on each step; large answer choices as choice cards, two by two on wide containers; Back and Next (Enter advances), an unanswered required question stops Next with \"Choose one answer.\", optional ones can be skipped; the last step submits the same QuestionnaireResponse, and the thank-you screen shows the score out of the maximum and the band in words, scored with scoreQuestionnaire. Failed send in words; default/outline/plain looks and dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "button",
+    "field",
+    "progress",
+    "radio-group",
+    "@medkit/questionnaire",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/questionnaire-stepper/questionnaire-stepper.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["clinical"]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "opening-hours-compact",
+  "type": "registry:component",
+  "title": "Opening Hours (compact)",
+  "description": "Compact design of the opening hours: the same OpeningHours record and props, with today's hours large and the open-now line, the week as a small seven-day strip (day initial and the hours, or \"Closed\" in words, today marked), and holiday and special hours, day notes, the emergency line and the note below. Default, outline and muted looks, dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@medkit/opening-hours", "@medkit/medkit-utils", "@medkit/medkit-theme"],
+  "files": [
+    {
+      "path": "registry/medkit/opening-hours-compact/opening-hours-compact.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["site"]
+}

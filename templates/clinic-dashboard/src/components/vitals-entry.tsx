@@ -147,6 +147,9 @@ export type VitalsEntryErrors = Partial<Record<string, string>>
 const SYSTOLIC = 'bloodPressure.systolic'
 const DIASTOLIC = 'bloodPressure.diastolic'
 
+/** Keys of the two blood-pressure numbers in `VitalsEntryValues`. */
+export const vitalsEntryBloodPressureKeys = { systolic: SYSTOLIC, diastolic: DIASTOLIC } as const
+
 function text(value: number | undefined): string {
   return value === undefined ? '' : String(value)
 }
@@ -157,7 +160,8 @@ export function localDateTime(now: Date): string {
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`
 }
 
-function initialValues(
+/** The starting text of every input: `initial` filled in, "Taken at" from `now`. */
+export function initialValues(
   kinds: VitalKind[],
   initial: VitalsEntryInitial | undefined,
   now: Date,
@@ -177,7 +181,7 @@ function initialValues(
 }
 
 /** A finite number from the text, or undefined when empty or not a number. */
-function parseNumber(raw: string): number | undefined {
+export function parseNumber(raw: string): number | undefined {
   const trimmed = raw.trim()
   if (!trimmed) return undefined
   const n = Number(trimmed.replace(',', '.'))

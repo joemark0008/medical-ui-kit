@@ -1,0 +1,25 @@
+{
+  "name": "bed-board-table",
+  "type": "registry:component",
+  "title": "Bed Board (table)",
+  "description": "Table design of the bed board for a nurse station on desktop: the same Bed records as one row per bed under bay row headers with their own counts. Bed, status as an icon and a word, patient with sex, age and MRN, triage badge, length of stay, flags and note; selectable bed labels; default/plain/striped looks, dense and loading.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "card",
+    "skeleton",
+    "table",
+    "@medkit/bed-board",
+    "@medkit/triage-badge",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/bed-board-table/bed-board-table.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["workflow"]
+}

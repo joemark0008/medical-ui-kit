@@ -1,0 +1,72 @@
+import { useState } from 'react'
+import { Stethoscope } from 'lucide-react'
+import {
+  OtpFormSplit,
+  type OtpFormSplitVariant,
+} from '@registry/medkit/otp-form-split/otp-form-split'
+import { Toggle } from '@/components/ui/toggle'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+
+const variants: { id: OtpFormSplitVariant; label: string }[] = [
+  { id: 'default', label: 'Default' },
+  { id: 'plain', label: 'Plain' },
+  { id: 'outline', label: 'Outline' },
+]
+
+// Fictional clinic.
+const brand = {
+  name: 'San Lorenzo Clinic',
+  icon: Stethoscope,
+  tagline: 'One more step to keep the ward safe.',
+}
+
+export function OtpFormSplitDemo() {
+  const [variant, setVariant] = useState<OtpFormSplitVariant>('default')
+  const [dense, setDense] = useState(false)
+  const [fail, setFail] = useState(false)
+
+  async function submit() {
+    await new Promise((resolve) => setTimeout(resolve, 700))
+    if (fail) throw new Error('Pretend it failed')
+  }
+
+  return (
+    <div className="flex h-full min-h-0 flex-col">
+      <div className="flex flex-wrap items-center gap-2 border-b p-3">
+        <ToggleGroup
+          type="single"
+          size="sm"
+          variant="outline"
+          spacing={0}
+          aria-label="Page look"
+          value={variant}
+          onValueChange={(value) => {
+            if (value) setVariant(value as OtpFormSplitVariant)
+          }}
+        >
+          {variants.map((v) => (
+            <ToggleGroupItem key={v.id} value={v.id}>
+              {v.label}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+        <Toggle size="sm" variant="outline" pressed={dense} onPressedChange={setDense}>
+          Dense
+        </Toggle>
+        <Toggle size="sm" variant="outline" pressed={fail} onPressedChange={setFail}>
+          Fail
+        </Toggle>
+      </div>
+      <OtpFormSplit
+        variant={variant}
+        dense={dense}
+        brand={brand}
+        className="min-h-0 flex-1"
+        aside="Fictional clinic. For staff use only."
+        form={{ sentTo: 'maria@example.com', onResend: submit, onSubmit: submit }}
+      >
+        The code expires after ten minutes.
+      </OtpFormSplit>
+    </div>
+  )
+}

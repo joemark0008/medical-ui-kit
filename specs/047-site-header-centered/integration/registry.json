@@ -1,0 +1,21 @@
+{
+  "name": "site-header-centered",
+  "type": "registry:component",
+  "title": "Site Header (centred)",
+  "description": "Centred design of the site header: the brand centred on its own row with the phone (as a call link) on one side and the emergency line in words, an actions slot and the \"Book an appointment\" call to action on the other; the main navigation centred on a second row with the same one-level dropdowns and current-page marking; below md the same drawer behind an \"Open menu\" button. Same props as site-header; sticky; default/muted/plain looks and dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "button",
+    "navigation-menu",
+    "sheet",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/site-header-centered/site-header-centered.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["site"]
+}

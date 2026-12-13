@@ -125,7 +125,7 @@ describe('VitalsCard', () => {
     expect(within(hr).getByText('High')).toHaveClass('text-medkit-abnormal')
     expect(hr).toHaveAttribute('data-status', 'abnormal')
     expect(
-      within(hr).getByRole('img', { name: 'Heart rate 110, reference 60–100' }),
+      within(hr).getByRole('img', { name: 'Heart rate 110, normal range 60–100' }),
     ).toBeInTheDocument()
     expect(hr.querySelector('[data-slot="range-marker"]')).toHaveClass('bg-medkit-abnormal')
 
@@ -137,7 +137,14 @@ describe('VitalsCard', () => {
     const bp = tile('Blood pressure')
     expect(within(bp).getByText('Critical high')).toBeInTheDocument()
     expect(within(bp).getAllByRole('img')).toHaveLength(2)
-    expect(within(bp).getByText('Ref 90–139 / 60–89')).toBeInTheDocument()
+    expect(within(bp).getByRole('img', { name: /systolic .*normal range 90–139$/ })).toBeVisible()
+    expect(within(bp).getByRole('img', { name: /diastolic .*normal range 60–89$/ })).toBeVisible()
+    expect(within(bp).getByText('Sys')).toBeInTheDocument()
+    expect(within(bp).getByText('Dia')).toBeInTheDocument()
+    // the normal limits are printed under the band, hidden from screen readers
+    const limits = bp.querySelectorAll('[data-slot="range-limits"]')
+    expect(Array.from(limits).map((l) => l.textContent)).toEqual(['90139', '6089'])
+    expect(limits[0]).toHaveAttribute('aria-hidden', 'true')
 
     expect(screen.getByText('2 critical')).toBeInTheDocument()
     expect(screen.getByText('2 out of range')).toBeInTheDocument()
@@ -190,7 +197,10 @@ describe('VitalsCard', () => {
     expect(within(custom).getByText('38')).toBeInTheDocument()
     expect(within(custom).getByText('mmHg')).toBeInTheDocument()
     expect(custom).toHaveAttribute('data-status', 'unknown')
-    expect(within(tile('Heart rate')).getByText('Ref ≤ 120')).toBeInTheDocument()
+    expect(
+      within(tile('Heart rate')).getByRole('img', { name: /normal range ≤ 120$/ }),
+    ).toBeInTheDocument()
+    expect(tile('Heart rate').querySelector('[data-slot="range-limits"]')?.textContent).toBe('120')
   })
 
   it('shows the empty message and loading placeholders', () => {

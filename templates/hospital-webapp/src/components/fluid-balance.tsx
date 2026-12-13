@@ -246,7 +246,8 @@ export interface FluidBalanceProps
   emptyMessage?: ReactNode
 }
 
-function periodText(
+/** "12 Dec 2026, 07:00 – 13 Dec 2026, 07:00", from the period or the first and last entries. */
+export function periodText(
   entries: FluidEntry[],
   periodStart: DateInput | undefined,
   periodEnd: DateInput | undefined,
@@ -643,7 +644,8 @@ export function validateFluidEntry(
   return errors
 }
 
-function FluidEntryForm({
+/** The inline add form of the chart; renders when `onAdd` is set. */
+export function FluidEntryForm({
   onAdd,
   now,
   dense,

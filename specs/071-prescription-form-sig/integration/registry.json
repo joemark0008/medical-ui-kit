@@ -1,0 +1,26 @@
+{
+  "name": "prescription-form-sig",
+  "type": "registry:component",
+  "title": "Prescription Form (sig)",
+  "description": "Sig-builder design of the prescription form: the same props, PrescriptionValues, validation and onSubmit as prescription-form (validatePrescriptionForm, prescriptionFormRecord). The medication on its own line, then the directions as one sentence of inline blanks, \"Take [1] [tablet] [by mouth] [twice daily] [as needed] for [7] days, dispense [14], refills [0]\", each blank labelled for screen readers, the dose amount and unit joined into one dose string; the directions read back live in plain language (prescriptionPlainSig, route phrases editable); instructions, indication and generic substitution below. Base messages in words with focus on the first problem, sending and failed states. No drug data, no interaction checks. Default/outline/plain looks and dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "button",
+    "checkbox",
+    "field",
+    "input",
+    "select",
+    "separator",
+    "textarea",
+    "@medkit/prescription-form",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/prescription-form-sig/prescription-form-sig.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["clinical"]
+}

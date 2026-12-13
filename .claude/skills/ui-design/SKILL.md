@@ -69,7 +69,7 @@ CLI, registry authoring): follow both; where its commands say `npx shadcn@latest
     consumer swaps designs without reshaping data; each design has its own folder, tests,
     demo, `registry.json` entry, npm export and changeset, plus its own `variant`/`dense`.
     In `src/docs/registry.tsx` set `designOf: '<base>'` and `design: '<Label>'` (and `design`
-    on the base): the docs page then shows a Designs switcher and the sidebar nests them.
+    on the base): the base page then shows a Designs switcher (`/components/<base>?design=<name>`); designs get no page or sidebar entry of their own.
     Reference: `patient-table` + `patient-table-cards`.
 
 ## Review checklist

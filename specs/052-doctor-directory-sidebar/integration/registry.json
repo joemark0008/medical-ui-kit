@@ -1,0 +1,24 @@
+{
+  "name": "doctor-directory-sidebar",
+  "type": "registry:component",
+  "title": "Doctor Directory (sidebar)",
+  "description": "Sidebar design of the doctor directory: the same Practitioner records, props and filtering (the base's useDoctorDirectory) as a results page, the search box and the specialty, location, language, gender and accepting-new-patients filters stacked in a left column (above on narrow containers), a live count and the matching doctors as doctor-card-row rows with Show more paging and Clear filters; default/muted/plain looks and dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "button",
+    "checkbox",
+    "input",
+    "label",
+    "select",
+    "@medkit/doctor-directory",
+    "@medkit/doctor-card-row",
+    "@medkit/medkit-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/doctor-directory-sidebar/doctor-directory-sidebar.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["site"]
+}

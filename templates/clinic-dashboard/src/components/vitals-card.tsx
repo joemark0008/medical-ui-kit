@@ -241,13 +241,19 @@ const wordClass: Record<VitalStatus, string> = {
   critical: 'text-medkit-critical',
 }
 
-/** A reference-range bar: muted track, the normal band in green, a marker at the value. */
+/**
+ * A reference-range bar, read like a small ruler: the muted track spans the critical limits,
+ * the green band is the normal range with its limits printed under its edges, and the marker
+ * sits at the value in the status colour. Screen readers get the value and range as one
+ * sentence; the printed limits are hidden from them.
+ */
 export function RangeBar({
   value,
   range,
   status,
   label,
   fractionDigits,
+  showLimits = true,
   className,
 }: {
   value: number
@@ -255,6 +261,8 @@ export function RangeBar({
   status: VitalStatus
   label: string
   fractionDigits?: number
+  /** Print the normal limits under the band. Defaults to true. */
+  showLimits?: boolean
   className?: string
 }) {
   const domain = rangeDomain(range)
@@ -264,25 +272,52 @@ export function RangeBar({
   const bandStart = (((range?.low ?? domain.min) - domain.min) / span) * 100
   const bandEnd = (((range?.high ?? domain.max) - domain.min) / span) * 100
   const text = formatRange(range, fractionDigits)
+  const limits = [
+    range?.low !== undefined ? { at: bandStart, value: range.low } : null,
+    range?.high !== undefined ? { at: bandEnd, value: range.high } : null,
+  ].filter((limit) => limit !== null)
   return (
     <div
       data-slot="range-bar"
       role="img"
-      aria-label={`${label} ${formatVitalValue(value, fractionDigits)}, reference ${text}`}
-      className={cn('bg-muted relative h-1.5 w-full rounded-full', className)}
+      aria-label={`${label} ${formatVitalValue(value, fractionDigits)}, normal range ${text}`}
+      className={cn('flex w-full flex-col gap-0.5', className)}
     >
-      <div
-        className="bg-medkit-normal/30 absolute inset-y-0 rounded-full"
-        style={{ left: `${bandStart}%`, width: `${Math.max(0, bandEnd - bandStart)}%` }}
-      />
-      <div
-        data-slot="range-marker"
-        className={cn(
-          'absolute top-1/2 h-3 w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full',
-          markerClass[status],
-        )}
-        style={{ left: `${position}%` }}
-      />
+      <div className="bg-muted relative h-1.5 w-full rounded-full">
+        <div
+          className="bg-medkit-normal/30 absolute inset-y-0 rounded-full"
+          style={{ left: `${bandStart}%`, width: `${Math.max(0, bandEnd - bandStart)}%` }}
+        />
+        <div
+          data-slot="range-marker"
+          className={cn(
+            'absolute top-1/2 h-3 w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full',
+            markerClass[status],
+          )}
+          style={{ left: `${position}%` }}
+        />
+      </div>
+      {showLimits && limits.length > 0 ? (
+        <div
+          data-slot="range-limits"
+          aria-hidden="true"
+          className="text-muted-foreground relative h-3 text-[10px] leading-3 tabular-nums"
+        >
+          {limits.map((limit) => (
+            <span
+              key={limit.at}
+              className={cn(
+                'absolute top-0 whitespace-nowrap',
+                // keep the end labels inside the bar
+                limit.at < 8 ? '' : limit.at > 92 ? '-translate-x-full' : '-translate-x-1/2',
+              )}
+              style={{ left: `${limit.at}%` }}
+            >
+              {formatVitalValue(limit.value, fractionDigits)}
+            </span>
+          ))}
+        </div>
+      ) : null}
     </div>
   )
 }
@@ -336,6 +371,60 @@ export function Sparkline({
   )
 }
 
+/** Systolic and diastolic range bars, each named with a short visible label. */
+export function BloodPressureBars({
+  value,
+  definition,
+  range,
+  status,
+  label,
+  fractionDigits,
+  showLimits,
+}: {
+  value: BloodPressureValue
+  definition?: VitalDefinition
+  /** One range for both, overriding the definition's systolic/diastolic ranges. */
+  range?: VitalRange
+  status: VitalStatus
+  label: string
+  fractionDigits?: number
+  showLimits?: boolean
+}) {
+  const parts = [
+    { short: 'Sys', name: 'systolic', value: value.systolic, range: range ?? definition?.systolic },
+    {
+      short: 'Dia',
+      name: 'diastolic',
+      value: value.diastolic,
+      range: range ?? definition?.diastolic,
+    },
+  ]
+  return (
+    <>
+      {parts.map((part) =>
+        rangeDomain(part.range) ? (
+          <div key={part.name} className="flex items-start gap-1.5">
+            <span
+              aria-hidden="true"
+              className="text-muted-foreground w-5 shrink-0 text-[10px] leading-[6px] font-medium"
+            >
+              {part.short}
+            </span>
+            <RangeBar
+              value={part.value}
+              range={part.range}
+              status={status}
+              label={`${label} ${part.name}`}
+              fractionDigits={fractionDigits}
+              showLimits={showLimits}
+            />
+          </div>
+        ) : null,
+      )}
+    </>
+  )
+}
+
 export interface VitalSignProps extends ComponentProps<'div'> {
   reading: VitalReading
   /** Definition to format and assess against; defaults to the built-in one for `reading.kind`. */
@@ -346,7 +435,7 @@ export interface VitalSignProps extends ComponentProps<'div'> {
 
 /**
  * One reading in the chart: label and status word, the value with unit and change, the
- * reference-range bar, then the reference text and time. Renders `dt`/`dd`, so wrap it in a
+ * reference-range bar with the normal limits printed under it, then the time. Renders `dt`/`dd`, so wrap it in a
  * `dl`.
  */
 export function VitalSign({ reading, definition, timeZone, className, ...props }: VitalSignProps) {
@@ -359,14 +448,6 @@ export function VitalSign({ reading, definition, timeZone, className, ...props }
   const value = reading.value
   const delta = formatDelta(value, reading.previous, digits)
   const bp = isBloodPressure(value)
-  const reference = bp
-    ? [
-        formatRange(reading.range ?? def?.systolic, digits),
-        formatRange(reading.range ?? def?.diastolic, digits),
-      ]
-        .filter(Boolean)
-        .join(' / ')
-    : formatRange(reading.range ?? def?.range, digits)
 
   return (
     <div
@@ -416,18 +497,12 @@ export function VitalSign({ reading, definition, timeZone, className, ...props }
       </dd>
       {isBloodPressure(value) ? (
         <dd className="flex flex-col gap-1">
-          <RangeBar
-            value={value.systolic}
-            range={reading.range ?? def?.systolic}
+          <BloodPressureBars
+            value={value}
+            definition={def}
+            range={reading.range}
             status={assessment.status}
-            label={`${label} systolic`}
-            fractionDigits={digits}
-          />
-          <RangeBar
-            value={value.diastolic}
-            range={reading.range ?? def?.diastolic}
-            status={assessment.status}
-            label={`${label} diastolic`}
+            label={label}
             fractionDigits={digits}
           />
         </dd>
@@ -442,12 +517,9 @@ export function VitalSign({ reading, definition, timeZone, className, ...props }
           />
         </dd>
       ) : null}
-      {reference || reading.takenAt ? (
-        <dd className="text-muted-foreground flex items-baseline justify-between gap-2 text-[11px] tabular-nums">
-          <span>{reference ? `Ref ${reference}` : null}</span>
-          {reading.takenAt ? (
-            <span>{formatDateTime(reading.takenAt, 'en-GB', timeZone)}</span>
-          ) : null}
+      {reading.takenAt ? (
+        <dd className="text-muted-foreground text-right text-[11px] tabular-nums">
+          {formatDateTime(reading.takenAt, 'en-GB', timeZone)}
         </dd>
       ) : null}
     </div>

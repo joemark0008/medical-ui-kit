@@ -1,0 +1,20 @@
+{
+  "name": "session-timeout-dialog-banner",
+  "type": "registry:component",
+  "title": "Session Timeout Dialog (banner)",
+  "description": "Non-modal banner design of the session timeout warning: the same props as session-timeout-dialog as a sticky strip at the top of the page with the title, the time left in words in a polite live region (5-second steps over a minute, every second under, from the dialog's shared useSessionCountdown hook), \"Stay signed in\" and \"Sign out\"; focus is not moved; onExpire fires once at zero and the banner says the session has ended; keeps its own clock or takes `now`; default/card/plain looks, dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "button",
+    "@medkit/session-timeout-dialog",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/session-timeout-dialog-banner/session-timeout-dialog-banner.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["account"]
+}

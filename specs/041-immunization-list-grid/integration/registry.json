@@ -1,0 +1,24 @@
+{
+  "name": "immunization-list-grid",
+  "type": "registry:component",
+  "title": "Immunization List (grid)",
+  "description": "Grid design of the immunization list: the same Immunization record laid out like a printed vaccination card. One row per vaccine with its dose count, one column per dose (Dose 1, Dose 2, ...) plus a Booster column; each cell holds the date given (with lot), or the record's own word (Due, Overdue in the abnormal tone with an icon, Refused, Contraindicated, Not given) with its date, never computed from dates. Selectable doses, default/plain/ledger looks, dense, loading and explicit \"No immunizations recorded\" and \"Immunization history not available\" states.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "card",
+    "skeleton",
+    "table",
+    "@medkit/immunization-list",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/immunization-list-grid/immunization-list-grid.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["clinical"]
+}

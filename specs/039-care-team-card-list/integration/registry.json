@@ -1,0 +1,22 @@
+{
+  "name": "care-team-card-list",
+  "type": "registry:component",
+  "title": "Care Team Card (list)",
+  "description": "List design of the care team card for side panels: the same CareTeamMember records as a compact avatar list, each row with name, role and service, Primary and On call in words, an inline call link and a page button (or the pager number); primary members first, a cap behind Show N more, selectable names; default/plain/muted looks, dense, empty and loading.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "avatar",
+    "button",
+    "skeleton",
+    "@medkit/care-team-card",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/care-team-card-list/care-team-card-list.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["workflow"]
+}
