@@ -58,11 +58,25 @@ per item, `variant` + `dense` on every item.
 | 5   | `clinical-note`  | clinical | One note as a document: kind, author, time, status (draft/signed/amended) in words, cosigner; sections (SOAP or any headings) with preserved line breaks; collapsible.                   | `ClinicalNoteRecord`, `NoteSection` | live   |
 | 6   | `vitals-chart`   | clinical | Trend of one vital over time on the shadcn `chart` primitive: line with points, reference range band, critical bounds, flagged points in words in the tooltip; period and `now`.         | `VitalRange` (vitals-card)          | live   |
 
-## Phase 4 - later
+## Phase 4 - clinical workflow and forms (shipped 2026-12-14, spec 028)
 
-Not scheduled. Candidates: `growth-chart`, `fluid-balance`, `schedule-grid`, `discharge-summary`,
-forms (`intake-form`, `consent-form`, `vitals-entry` on shadcn `form` + `react-hook-form`), and
-listing in the shadcn registry directory.
+Records in `medkit-utils` (`ScheduleResource`, `FluidEntry` with intake/output summaries,
+`GrowthReference` with percentile interpolation, `DischargeSummaryRecord`, `IntakeFormValues`,
+`ConsentStatement`/`ConsentFormValues`); every item takes `variant` + `dense`. Forms use plain
+state with the shadcn `field` primitives, no form library. Growth charts take their reference
+curves from the application and name the source; MedKit ships no reference data.
+
+| Item                | Category | Serves                                                                                           | Status |
+| ------------------- | -------- | ------------------------------------------------------------------------------------------------ | ------ |
+| `schedule-grid`     | workflow | A day schedule on a CSS grid: a time axis with hour labels and one column per clinician, room o… | live   |
+| `vitals-entry`      | clinical | Form for recording a set of vital signs: one numeric input per vital labelled with its unit and… | live   |
+| `fluid-balance`     | clinical | Intake and output chart: every recorded volume in time order, optional grouping by shift with s… | live   |
+| `growth-chart`      | clinical | A child's measurements plotted over the percentile curves of a reference the application suppli… | live   |
+| `discharge-summary` | clinical | A discharge document from a DischargeSummaryRecord: status word, admission and discharge times…  | live   |
+| `intake-form`       | workflow | New patient intake form in sections: about you (name, date of birth not in the future, sex, pre… | live   |
+| `consent-form`      | workflow | Consent form: title, procedure and clinician, a description of what the consent covers in the a… | live   |
+
+Still open: listing in the shadcn registry directory (a submission, not code).
 
 ## App shell (live)
 
