@@ -1158,6 +1158,21 @@
         }
       ],
       "categories": ["site"]
+    },
+    {
+      "name": "health-article-card",
+      "type": "registry:component",
+      "title": "Health Article Card",
+      "description": "Article teaser for health-information pages: optional image, topic badge, the title as a link, a clamped summary and a meta line with the author, \"Medically reviewed by \u2026 on \u2026\", the updated date and the reading time; vertical or horizontal, clickable as a whole, default/plain/outline looks, dense and loading; plus HealthArticleList, a grid with a cap, placeholders and \"No articles yet\".",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["badge", "skeleton", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/health-article-card/health-article-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
     }
   ]
 }
