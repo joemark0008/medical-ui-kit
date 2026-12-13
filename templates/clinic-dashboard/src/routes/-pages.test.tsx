@@ -2,11 +2,13 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { RouterProvider, createMemoryHistory, createRouter } from '@tanstack/react-router'
 import { routeTree } from '@/routeTree.gen'
-import { signIn } from '@/lib/session'
+import { authContext } from '@/context/auth'
+import { signIn } from '@/lib/auth-client'
 
 async function renderAt(path: string) {
   const router = createRouter({
     routeTree,
+    context: authContext,
     history: createMemoryHistory({ initialEntries: [path] }),
   })
   render(<RouterProvider router={router} />)

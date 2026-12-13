@@ -1,10 +1,7 @@
 // Fictional appointments and tasks around a fixed "today" so the demo looks the same every day.
 import type { Appointment, Stat, Task } from '@/lib/medkit'
+import { demoDay } from '@/constants/demo'
 import { patients } from './patients'
-
-/** The demo clock: Saturday 12 December 2026, 10:10 in Manila (02:10Z). */
-export const demoNow = new Date('2026-12-12T02:10:00Z')
-export const demoDay = '2026-12-12'
 
 const byId = (id: string) => patients.find((p) => p.id === id)!
 

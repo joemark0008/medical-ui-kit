@@ -101,7 +101,7 @@ TanStack Router) with every page wired to fictional data and the MedKit componen
 `src/components`: `clinic-dashboard` (outpatient web app), `hospital-webapp` (inpatient web
 app), `clinic-site` (practice website), `hospital-site` (hospital website). To start a project,
 copy one (`npx degit joemark0008/medical-ui-kit/templates/<name> my-app`), run `npm install`
-and `npm run dev`, then replace `src/data` and `src/api` with the real backend. Page list and
+and `npm run dev`, then point each `src/feature/*/operations.ts` at the real backend and delete `src/data`. Page list and
 details: {{url}}/docs/starters
 
 ## Where to read more

@@ -2,11 +2,13 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { RouterProvider, createMemoryHistory, createRouter } from '@tanstack/react-router'
 import { routeTree } from '@/routeTree.gen'
-import { signIn, signOut } from '@/lib/session'
+import { authContext } from '@/context/auth'
+import { signIn, signOut } from '@/lib/auth-client'
 
 async function renderAt(path: string) {
   const router = createRouter({
     routeTree,
+    context: authContext,
     history: createMemoryHistory({ initialEntries: [path] }),
   })
   render(<RouterProvider router={router} />)
@@ -105,6 +107,18 @@ describe('signed in', () => {
   it('consent form', async () => {
     await renderAt('/patients/p1/consent')
     expect(await screen.findByRole('form', { name: 'Consent to procedure' })).toBeInTheDocument()
+  })
+
+  it('keeps the patient sidebar when moving between chart sections', async () => {
+    const user = userEvent.setup()
+    const router = await renderAt('/patients/p8/vitals')
+    const chartNav = await screen.findByRole('navigation', { name: 'Chart' }, { timeout: 5000 })
+    await user.click(within(chartNav).getByRole('link', { name: 'Discharge summary' }))
+    await router.load()
+    // Right after navigating, before the patient reloads, the main menu must not flash in.
+    expect(screen.queryByRole('navigation', { name: 'Main' })).not.toBeInTheDocument()
+    expect(screen.getByRole('navigation', { name: 'Chart' })).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe('/patients/p8/discharge')
   })
 
   it('orders by patient', async () => {

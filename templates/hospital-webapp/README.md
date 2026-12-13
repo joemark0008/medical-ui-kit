@@ -23,28 +23,76 @@ current.
 
 ## Folder map
 
-| Path                           | What it is                                                                                 |
-| ------------------------------ | ------------------------------------------------------------------------------------------ |
-| `src/routes/`                  | File-based routes. `_app.tsx` guards the signed-in pages; `_app/*` are the pages.          |
-| `src/routes/_app/patients/`    | Patient list, chart (`$id.tsx`), and the vitals, discharge and consent pages (`$id_.*`).   |
-| `src/api/index.ts`             | The data layer: async functions every page reads through. Replace this to use a backend.   |
-| `src/data/`                    | Fictional records behind the API. Delete once the API talks to a real backend.             |
-| `src/components/app-frame.tsx` | The dashboard shell plus sidebar, wired to the router and the session.                     |
-| `src/components/*.tsx`         | MedKit items, copied from the registry (see below). Yours to edit.                         |
-| `src/components/ui/`           | shadcn/ui primitives the items build on.                                                   |
-| `src/lib/medkit.ts`            | The shared record types (`Patient`, `Bed`, `Task`, `Order`, …) and helpers.                |
-| `src/lib/session.ts`           | Mock sign-in: a flag in local storage and the `AppUser`.                                   |
-| `src/lib/theme.ts`             | Light / dark / system appearance, applied before first paint by `index.html`.              |
-| `src/styles/`                  | `app.css` (Tailwind entry), `tokens.css` (MedKit colours), `theme.css` (Tailwind mapping). |
+```
+src/
+├── components/                 # Shared UI. MedKit items (copied from the registry) + page-state, theme-toggle
+│   └── ui/                     # shadcn/ui primitives the items build on
+├── constants/
+│   └── demo.ts                 # demoNow: the fictional "today" (cross-feature only)
+├── context/
+│   └── auth.ts                 # RouterAuthContext type + authContext passed to createRouter
+├── data/                       # MOCK backend: fictional records + sleep(). Delete once operations hit a real API
+├── feature/                    # One folder per domain; pages never import src/data directly
+│   ├── auth/sign-in/           # SignInPage
+│   ├── wards/                  # multi-page feature → the sub-feature pattern
+│   │   ├── operations.ts       # listWards, getWardOverview, listBeds (shared by the pages below)
+│   │   ├── overview/index.tsx  # → /
+│   │   └── beds/index.tsx      # → /beds
+│   ├── emergency/              # simple, single-page features stay flat
+│   │   ├── index.tsx           # → /emergency
+│   │   └── operations.ts
+│   ├── patients/
+│   │   ├── operations.ts       # listPatients, getPatient (shared)
+│   │   ├── shared/PatientPage.tsx  # loads the patient, renders AppLayout with the chart sidebar
+│   │   ├── list/index.tsx      # → /patients
+│   │   ├── chart/              # → /patients/$id
+│   │   │   ├── index.tsx
+│   │   │   ├── operations.ts   # getChart, addFluidEntry
+│   │   │   └── components/ChartBody.tsx
+│   │   ├── vitals/             # → /patients/$id/vitals   (index.tsx + operations.ts)
+│   │   ├── discharge/          # → /patients/$id/discharge
+│   │   └── consent/            # → /patients/$id/consent
+│   ├── orders/                 # → /orders    (listOrders is also used by the chart)
+│   ├── schedule/               # → /schedule
+│   └── tasks/                  # → /tasks     (setTaskDone is also used by the ward overview)
+├── hooks/
+│   ├── useCurrentUser.ts       # + getCurrentUser() for loaders/beforeLoad
+│   └── use-mobile.ts           # synced from the registry (the sidebar uses it)
+├── layout/
+│   ├── AppLayout.tsx           # DashboardShell + Sidebar + header actions; each page renders it
+│   └── Sidebar/index.tsx       # main menu, or the patient chart sidebar when a patient is open
+├── lib/
+│   ├── auth-client.ts          # mock sign-in: readSession, signIn, signOut, useSession
+│   ├── navigation.ts           # sidebar config: brand, navGroups, userMenu, chartSections
+│   ├── medkit.ts               # shared record types and helpers (synced)
+│   └── utils.ts                # cn() (synced)
+├── routes/                     # TanStack Router file-based routes: thin, they only mount a feature page
+│   ├── __root.tsx              # createRootRouteWithContext<RouterAuthContext>
+│   ├── _protected.tsx          # pathless auth guard (context.auth.getUser())
+│   ├── _protected/             # /, /beds, /emergency, /patients/…, /orders, /schedule, /tasks
+│   ├── _public.tsx             # pathless public layout
+│   ├── _public/sign-in.tsx     # → /sign-in
+│   └── -pages.test.tsx         # route tests
+├── styles/                     # app.css (Tailwind entry); tokens.css + theme.css (synced)
+├── theme/
+│   └── appearance.ts           # light / dark / system, applied before first paint by index.html
+├── test/setup.ts
+├── main.tsx
+└── routeTree.gen.ts            # AUTO-GENERATED by TanStack Router — never edit
+```
+
+Adding a page: put the page and its `operations.ts` in `src/feature/<domain>/` (a sub-folder per
+page once a domain has several), add a thin route file under `src/routes/_protected/` that mounts
+it, and a menu entry in `src/lib/navigation.ts`. Operations used by two or more pages of a domain
+sit at the domain root; page-only helpers go in `shared/` or the page's `components/`.
 
 ## Replacing the data layer
 
-Pages never import `src/data`; they call the functions in `src/api/index.ts`
-(`getWardOverview`, `listPatients`, `getChart`, `recordVitals`, …) and get MedKit record
-types back. To connect a backend, keep the function names and return types and swap the
-bodies for your requests. The comment at the top of that file says how. Replace
-`src/lib/session.ts` with your identity provider the same way: the app only needs an
-`AppUser`.
+Pages never import `src/data`; they call the async functions in each feature's `operations.ts`
+(`getWardOverview`, `listPatients`, `getChart`, `recordVitals`, …) and get MedKit record types
+back. To connect a backend, keep the function names and return types and swap the bodies for
+your requests, then delete `src/data/`. Replace `src/lib/auth-client.ts` with your identity
+provider the same way: the app only needs an `AppUser`.
 
 ## Adding MedKit items
 

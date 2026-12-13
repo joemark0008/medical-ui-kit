@@ -1,8 +1,9 @@
 import { useEffect } from 'react'
-import { Outlet, createRootRoute } from '@tanstack/react-router'
-import { applyTheme } from '@/lib/theme'
+import { Outlet, createRootRouteWithContext } from '@tanstack/react-router'
+import type { RouterAuthContext } from '@/context/auth'
+import { applyTheme } from '@/theme/appearance'
 
-export const Route = createRootRoute({
+export const Route = createRootRouteWithContext<RouterAuthContext>()({
   component: RootLayout,
   notFoundComponent: () => (
     <main className="py-20 text-center">

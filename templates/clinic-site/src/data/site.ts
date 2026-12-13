@@ -1,5 +1,6 @@
 // Everything the site says about the clinic lives here. Replace it with your own content or
-// serve it from a CMS through src/api/site.ts. All of it is fictional.
+// serve it from a CMS through the `operations.ts` files in src/feature/. All of it is fictional.
+// The brand and the header/footer links are in src/lib/navigation.ts.
 import {
   Baby,
   FlaskConical,
@@ -16,69 +17,15 @@ import type {
   HealthArticle,
   Insurer,
   Location,
-  NavGroup,
-  NavItem,
   OpeningHours,
   Practitioner,
   Service,
-  SiteBrand,
   Testimonial,
 } from '@/lib/medkit'
-
-export const brand: SiteBrand = {
-  name: 'Sampaguita Family Clinic',
-  tagline: 'Care for every family',
-  icon: HeartPulse,
-  href: '/',
-}
 
 export const phone = '+63 900 000 0100'
 export const emergencyPhone = '+63 900 000 0911'
 export const email = 'hello@example.org'
-
-export const navigation: NavItem[] = [
-  { id: 'services', label: 'Services', href: '/services' },
-  { id: 'doctors', label: 'Doctors', href: '/doctors' },
-  {
-    id: 'patients',
-    label: 'For patients',
-    items: [
-      { id: 'locations', label: 'Hours and locations', href: '/locations' },
-      { id: 'insurance', label: 'Insurance', href: '/insurance' },
-      { id: 'faq', label: 'Questions', href: '/faq' },
-    ],
-  },
-  { id: 'articles', label: 'Health articles', href: '/articles' },
-  { id: 'contact', label: 'Contact', href: '/contact' },
-]
-
-export const footerGroups: NavGroup[] = [
-  {
-    id: 'services',
-    label: 'Services',
-    items: [
-      { id: 'family', label: 'Family medicine', href: '/services' },
-      { id: 'paediatrics', label: 'Paediatrics', href: '/services' },
-      { id: 'laboratory', label: 'Laboratory', href: '/services' },
-      { id: 'telehealth', label: 'Telehealth', href: '/services' },
-    ],
-  },
-  {
-    id: 'patients',
-    label: 'For patients',
-    items: [
-      { id: 'book', label: 'Book an appointment', href: '/book' },
-      { id: 'insurance', label: 'Insurance accepted', href: '/insurance' },
-      { id: 'faq', label: 'Questions', href: '/faq' },
-      { id: 'articles', label: 'Health articles', href: '/articles' },
-    ],
-  },
-]
-
-export const legalLinks: NavItem[] = [
-  { id: 'privacy', label: 'Privacy', href: '/faq' },
-  { id: 'accessibility', label: 'Accessibility', href: '/contact' },
-]
 
 const weekdayHours: OpeningHours['regular'] = [
   { day: 1, ranges: [{ open: '08:00', close: '17:00' }] },
