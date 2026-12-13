@@ -1248,6 +1248,27 @@
         }
       ],
       "categories": ["clinical"]
+    },
+    {
+      "name": "growth-chart",
+      "type": "registry:component",
+      "title": "Growth Chart",
+      "description": "A child's measurements plotted over the percentile curves of a reference the application supplies, with a measure switch, every reading in a table with its estimated percentile, the latest reading in words and the source named; default/plain/outline looks, dense. MedKit ships no reference data.",
+      "dependencies": ["class-variance-authority", "recharts"],
+      "registryDependencies": [
+        "chart",
+        "skeleton",
+        "table",
+        "toggle-group",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/growth-chart/growth-chart.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
     }
   ]
 }
