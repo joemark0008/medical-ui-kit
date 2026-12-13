@@ -203,6 +203,9 @@ import messageThreadSource from '@registry/medkit/message-thread/message-thread.
 import { QueueBoardDemo } from '@/demos/queue-board'
 import queueBoardDemoSource from '@/demos/queue-board.tsx?raw'
 import queueBoardSource from '@registry/medkit/queue-board/queue-board.tsx?raw'
+import { InvoiceSummaryDemo } from '@/demos/invoice-summary'
+import invoiceSummaryDemoSource from '@/demos/invoice-summary.tsx?raw'
+import invoiceSummarySource from '@registry/medkit/invoice-summary/invoice-summary.tsx?raw'
 import { presetCss } from '@/lib/preset-css'
 import { findPreset, type PresetName } from '@/lib/presets'
 
@@ -5515,6 +5518,62 @@ import { AppSidebar } from '@/components/app-sidebar'
         name: '...props',
         type: "ComponentProps<'section'>",
         description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'invoice-summary',
+    exportName: 'InvoiceSummary',
+    title: 'Invoice Summary',
+    type: 'component',
+    category: 'billing',
+    description:
+      'A bill as a document: number, status in words, dates, payer, charge lines with codes and amounts, and the totals with the balance due emphasised or "Nothing owed". Takes an InvoiceRecord; totals come from invoiceTotals.',
+    dependsOn: ['badge', 'table', 'medkit-utils', 'medkit-theme'],
+    demo: InvoiceSummaryDemo,
+    demoSource: invoiceSummaryDemoSource,
+    source: invoiceSummarySource,
+    usage: `import { InvoiceSummary } from '@/components/invoice-summary'
+
+<InvoiceSummary
+  invoice={{
+    number: 'INV-2026-0142',
+    status: 'issued',
+    currency: 'USD',
+    issuedAt: '2026-12-10',
+    dueAt: '2026-12-24',
+    lines: [{ description: 'Office visit', code: '99213', quantity: 1, unitAmount: 120 }],
+    payerShare: 100,
+  }}
+  actions={<Button variant="outline">Download PDF</Button>}
+/>`,
+    props: [
+      {
+        name: 'invoice',
+        type: 'InvoiceRecord',
+        description: 'Number, status, currency, dates, payer, lines, payer share and amount paid.',
+        required: true,
+      },
+      {
+        name: 'locale',
+        type: 'string',
+        description: 'Locale for amounts and dates; defaults to en-US for money, en-GB for dates.',
+      },
+      {
+        name: 'actions',
+        type: 'ReactNode',
+        description: 'Rendered in the header after the status.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from invoiceSummaryVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller type and tighter rows.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'article'>",
+        description: 'Forwarded to the root article.',
       },
     ],
   },

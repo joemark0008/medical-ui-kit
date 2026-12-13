@@ -1672,6 +1672,21 @@
         }
       ],
       "categories": ["workflow"]
+    },
+    {
+      "name": "invoice-summary",
+      "type": "registry:component",
+      "title": "Invoice Summary",
+      "description": "A bill as a document from an InvoiceRecord: number, status in words with an icon (draft, issued, partially paid, paid, overdue, void), issued and due dates, payer, a table of charge lines with codes, quantities, unit amounts and amounts in the invoice's currency and locale, and the totals from invoiceTotals (subtotal, covered by payer, patient share, paid) with the balance due emphasised or \"Nothing owed\" in words; note and an actions slot; default/plain/outline looks and a dense setting.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["badge", "table", "@medkit/medkit-utils", "@medkit/medkit-theme"],
+      "files": [
+        {
+          "path": "registry/medkit/invoice-summary/invoice-summary.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["billing"]
     }
   ]
 }
