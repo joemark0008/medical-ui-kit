@@ -102,7 +102,7 @@ export function PatientBannerBar({
   return (
     <section aria-label={`Patient ${patient.name}`} {...root} {...props}>
       <div className={cn('flex flex-wrap items-center @2xl/bar:flex-nowrap', pad)}>
-        <div className="flex min-w-0 flex-1 items-center gap-2.5 @2xl/bar:flex-none">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5 @2xl/bar:max-w-[40%] @2xl/bar:flex-none">
           {showAvatar ? (
             <Avatar className={cn('shrink-0', dense ? 'size-6' : 'size-8')}>
               <AvatarImage src={patient.photoUrl} alt="" />
@@ -124,7 +124,7 @@ export function PatientBannerBar({
           <div className="flex shrink-0 items-center gap-1.5 @2xl/bar:order-last">{actions}</div>
         ) : null}
 
-        <dl className="text-muted-foreground flex min-w-0 basis-full flex-wrap items-center gap-x-3 gap-y-1 @2xl/bar:flex-1 @2xl/bar:basis-auto @2xl/bar:flex-nowrap">
+        <dl className="text-muted-foreground flex min-w-0 basis-full flex-wrap items-center gap-x-3 gap-y-1 @2xl/bar:flex-1 @2xl/bar:basis-auto">
           <div className="flex items-center gap-1 whitespace-nowrap">
             <dt className="sr-only">Sex and age</dt>
             <dd className="text-foreground">
@@ -157,14 +157,14 @@ export function PatientBannerBar({
             </div>
           ) : null}
           {allergies ? (
-            <div className="flex min-w-0 items-center @2xl/bar:ml-auto">
+            <div className="flex max-w-full items-center @2xl/bar:ml-auto">
               <dt className="sr-only">Allergies</dt>
               <dd
                 data-slot="patient-banner-bar-allergies"
                 data-tone={allergies.length ? 'critical' : 'neutral'}
                 title={allergies.length ? allergies.join(', ') : undefined}
                 className={cn(
-                  'flex min-w-0 items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium',
+                  'flex max-w-full items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium',
                   allergies.length
                     ? 'bg-medkit-critical-soft text-medkit-critical'
                     : 'bg-muted text-muted-foreground',
@@ -174,7 +174,7 @@ export function PatientBannerBar({
                   <>
                     <ShieldAlert aria-hidden="true" className="size-3.5 shrink-0" />
                     <span className="shrink-0 uppercase">Allergies:</span>
-                    <span className="min-w-0 [overflow-wrap:break-word]">
+                    <span className="min-w-[8ch] [overflow-wrap:break-word]">
                       {allergies.join(', ')}
                     </span>
                   </>
