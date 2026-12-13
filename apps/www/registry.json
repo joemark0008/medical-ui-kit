@@ -1007,6 +1007,28 @@
         }
       ],
       "categories": ["site"]
+    },
+    {
+      "name": "doctor-card",
+      "type": "registry:component",
+      "title": "Doctor Card",
+      "description": "One practitioner on a public site: photo or initials, name with credentials, title, specialties as badges, languages, the sites they see patients at, \"Accepting new patients\" or \"Not accepting new patients\" and \"Telehealth available\" in words with an icon, a clamped bio, Book and View profile links or an actions slot; vertical or horizontal layout, clickable as a whole, default/plain/outline looks, dense and loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/doctor-card/doctor-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
     }
   ]
 }
