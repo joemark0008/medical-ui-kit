@@ -38,7 +38,7 @@ function ChartPage() {
   return (
     <AppShell
       title={patient?.name ?? 'Patient'}
-      crumbs={[{ label: 'Patients', href: '/patients' }, { label: patient?.name ?? '…' }]}
+      crumbs={[{ label: 'Patients', href: '/patients' }]}
       actions={
         <>
           <Button
