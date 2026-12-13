@@ -1143,6 +1143,21 @@
         }
       ],
       "categories": ["site"]
+    },
+    {
+      "name": "faq-list",
+      "type": "registry:component",
+      "title": "FAQ List",
+      "description": "Questions and answers for a clinic website on the shadcn accordion: grouped by topic, one or several answers open, an entry open by default or by #id deep link, controlled or not, a live search over questions and answers with a results line; default/plain/card looks and a dense mode; \"No questions yet\" when empty.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["accordion", "input", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/faq-list/faq-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
     }
   ]
 }
