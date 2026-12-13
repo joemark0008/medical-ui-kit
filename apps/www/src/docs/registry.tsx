@@ -14,6 +14,9 @@ import { PatientTableCardsDemo } from '@/demos/patient-table-cards'
 import vitalsCardSource from '@registry/medkit/vitals-card/vitals-card.tsx?raw'
 import vitalsCardDemoSource from '@/demos/vitals-card.tsx?raw'
 import { VitalsCardDemo } from '@/demos/vitals-card'
+import { VitalsCardListDemo } from '@/demos/vitals-card-list'
+import vitalsCardListDemoSource from '@/demos/vitals-card-list.tsx?raw'
+import vitalsCardListSource from '@registry/medkit/vitals-card-list/vitals-card-list.tsx?raw'
 import { TriageBadgeDemo } from '@/demos/triage-badge'
 import triageBadgeDemoSource from '@/demos/triage-badge.tsx?raw'
 import triageBadgeSource from '@registry/medkit/triage-badge/triage-badge.tsx?raw'
@@ -762,6 +765,7 @@ const results = useSearch(query) // your server search, or matchPatients(directo
     title: 'Vitals Card',
     type: 'component',
     category: 'clinical',
+    design: 'Tiles',
     description:
       'Latest vital signs as a ruled chart: value, unit, change from the previous reading, a reference-range bar with the normal band, sparkline, and a Normal/Low/High/Critical word against overridable ranges.',
     dependsOn: ['card', 'skeleton', 'medkit-utils', 'medkit-theme'],
@@ -812,6 +816,91 @@ const results = useSearch(query) // your server search, or matchPatients(directo
         name: 'loadingTiles',
         type: 'number',
         description: 'Placeholder cells while loading. Defaults to 6.',
+      },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description: 'Shown with no readings. Defaults to "No vitals recorded".',
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "IANA zone for timestamps. Defaults to the viewer's.",
+      },
+      { name: '...props', type: 'ComponentProps<Card>', description: 'Forwarded to the card.' },
+    ],
+  },
+  {
+    name: 'vitals-card-list',
+    exportName: 'VitalsCardList',
+    title: 'Vitals Card (list)',
+    type: 'component',
+    category: 'clinical',
+    designOf: 'vitals-card',
+    design: 'List',
+    description:
+      'List design of the vitals card for patient sidebars, chart side panels and handover lists: the same VitalReading[] as the tile card, one compact row per vital. Each row shows the label and the time taken, the value with its unit, a reference-range bar with the normal band (two stacked bars for blood pressure), the signed change, a sparkline when history is given, and the status as a word (Normal, Low, High, Critical low/high) from the same assessment and overridable ranges as vitals-card, so both designs always agree. Out-of-range rows get an edge in the status tone and critical rows a soft critical surface; the word carries the meaning. On a narrow container a row wraps into three short lines. Same props as VitalsCard, so the designs swap by name.',
+    dependsOn: ['card', 'skeleton', 'vitals-card', 'medkit-utils', 'medkit-theme'],
+    demo: VitalsCardListDemo,
+    demoSource: vitalsCardListDemoSource,
+    source: vitalsCardListSource,
+    usage: `import { VitalsCardList } from '@/components/vitals-card-list'
+
+<VitalsCardList
+  takenAt="2026-12-12T08:30:00Z"
+  vitals={[
+    { kind: 'bloodPressure', value: { systolic: 148, diastolic: 92 } },
+    { kind: 'heartRate', value: 104, previous: 92, history: [78, 82, 88, 92, 104] },
+    { kind: 'spo2', value: 89, previous: 93 },
+    { kind: 'temperature', value: 38.4 },
+  ]}
+  definitions={{ heartRate: { range: { low: 70, high: 120 } } }}
+/>
+
+// inside a sidebar that already has a frame: no card chrome, tight rows
+<VitalsCardList vitals={vitals} variant="flush" dense />`,
+    props: [
+      {
+        name: 'vitals',
+        type: 'VitalReading[]',
+        description:
+          'Readings, the same record as vitals-card: kind (built-in or custom), value (number or { systolic, diastolic }), optional label, unit, takenAt, range, status, previous (shown as a signed change) and history (numbers, oldest first, drawn as a sparkline). Input order is kept.',
+        required: true,
+      },
+      { name: 'title', type: 'ReactNode', description: 'Card title. Defaults to "Vital signs".' },
+      {
+        name: 'takenAt',
+        type: 'string | Date',
+        description: 'When the set was taken; shown under the title.',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the header.' },
+      {
+        name: 'definitions',
+        type: 'Partial<Record<kind, Partial<VitalDefinition>>>',
+        description:
+          'Per-kind overrides (label, unit, range, fractionDigits) merged over the adult defaults.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'flush'",
+        description:
+          'Look: a framed card (default) or no card chrome for embedding in a panel (flush). Rows and behaviour are the same in both. Classes are exported as vitalsCardListVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Tighter rows and a smaller value, no sparkline. The words and changes stay.',
+      },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Shows placeholder rows and marks the card busy.',
+      },
+      {
+        name: 'loadingTiles',
+        type: 'number',
+        description:
+          'Placeholder rows while loading. Defaults to 6 (named as on VitalsCard so the designs swap).',
       },
       {
         name: 'emptyMessage',
@@ -5692,3 +5781,9 @@ export function designFamily(name: string): DocsItem[] {
 export function designsOf(name: string): DocsItem[] {
   return docsItems.filter((item) => item.designOf === name)
 }
+
+/**
+ * Items that get a docs page of their own: every item that is not a design of another. A
+ * design is shown on its base item's page (`/components/<base>?design=<name>`).
+ */
+export const pageItems: DocsItem[] = docsItems.filter((item) => !item.designOf)

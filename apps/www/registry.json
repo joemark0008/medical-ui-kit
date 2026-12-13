@@ -446,6 +446,27 @@
       "categories": ["clinical"]
     },
     {
+      "name": "vitals-card-list",
+      "type": "registry:component",
+      "title": "Vitals Card (list)",
+      "description": "List design of the vitals card for sidebars and narrow panels: the same VitalReading[] as vitals-card, one compact row per vital with label and time, value and unit, a reference-range bar, the signed change, a sparkline and a Normal/Low/High/Critical word from the same assessment; rows reflow on narrow containers; default/flush looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "card",
+        "skeleton",
+        "@medkit/vitals-card",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/vitals-card-list/vitals-card-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
       "name": "allergy-list",
       "type": "registry:component",
       "title": "Allergy List",
