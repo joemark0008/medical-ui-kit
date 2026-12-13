@@ -1527,6 +1527,30 @@
         }
       ],
       "categories": ["account"]
+    },
+    {
+      "name": "account-setup-form",
+      "type": "registry:component",
+      "title": "Account Setup Form",
+      "description": "Account setup form for an invited person: full name, the invited email read-only, a password and its confirmation against rules listed in words and ticked as they are met (defaultPasswordRules unless given), show and hide on both, an optional role choice and the terms with a link; validates on submit with field errors and focus to the first problem, then reports creating, ready (with a sign-in link) or failed in words; submits an AccountSetupValues record; default/plain/outline looks, dense two-column layout.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "input-group",
+        "radio-group",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/account-setup-form/account-setup-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
     }
   ]
 }
