@@ -1949,6 +1949,29 @@
       "categories": ["clinical"]
     },
     {
+      "name": "growth-chart-compact",
+      "type": "registry:component",
+      "title": "Growth Chart (compact)",
+      "description": "Summary design of the growth chart: the same props and reference data as growth-chart as one tile per measure (weight, length/height, head circumference, BMI) with the latest value and age, the percentile in words (\"55th percentile\", \"Below 3rd percentile\"), the change since the previous visit with the earlier percentile, and a small percentile sparkline named in words; every reading in a screen-reader table (shown on request); the chosen measure first, a View button per tile with onSelect, empty and loading states; default/plain/outline looks, dense. MedKit ships no reference data.",
+      "dependencies": ["class-variance-authority", "recharts"],
+      "registryDependencies": [
+        "button",
+        "chart",
+        "skeleton",
+        "table",
+        "@medkit/growth-chart",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/growth-chart-compact/growth-chart-compact.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
       "name": "vitals-entry",
       "type": "registry:component",
       "title": "Vitals Entry",
@@ -1966,6 +1989,31 @@
       "files": [
         {
           "path": "registry/medkit/vitals-entry/vitals-entry.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "vitals-entry-compact",
+      "type": "registry:component",
+      "title": "Vitals Entry (compact)",
+      "description": "Compact one-row design of the vitals entry form for a bedside or a flowsheet: the same props, values, vital definitions, validation and onSubmit as vitals-entry; every vital as a small labelled input in a single wrapping row with its unit as a suffix and its usual range on hover and as the input's description, blood pressure as a systolic/diastolic pair, values outside the usual range flagged inline in words (\"High\", \"Critical low\") without blocking, base messages and focus on the first problem, one Save button with saving, recorded and failed states; default/plain/muted looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input",
+        "input-group",
+        "tooltip",
+        "@medkit/vitals-entry",
+        "@medkit/vitals-card",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/vitals-entry-compact/vitals-entry-compact.tsx",
           "type": "registry:component"
         }
       ],
@@ -2456,6 +2504,26 @@
       "files": [
         {
           "path": "registry/medkit/session-timeout-dialog/session-timeout-dialog.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
+      "name": "session-timeout-dialog-banner",
+      "type": "registry:component",
+      "title": "Session Timeout Dialog (banner)",
+      "description": "Non-modal banner design of the session timeout warning: the same props as session-timeout-dialog as a sticky strip at the top of the page with the title, the time left in words in a polite live region (5-second steps over a minute, every second under, from the dialog's shared useSessionCountdown hook), \"Stay signed in\" and \"Sign out\"; focus is not moved; onExpire fires once at zero and the banner says the session has ended; keeps its own clock or takes `now`; default/card/plain looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "@medkit/session-timeout-dialog",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/session-timeout-dialog-banner/session-timeout-dialog-banner.tsx",
           "type": "registry:component"
         }
       ],

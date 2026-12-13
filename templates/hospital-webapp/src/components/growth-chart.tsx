@@ -182,11 +182,13 @@ export function ageDomain(
 export type GrowthMeasurements =
   GrowthMeasurement[] | Partial<Record<GrowthMeasure, GrowthMeasurement[]>>
 
-interface AssessedMeasurement extends GrowthMeasurement {
+/** A measurement with where it sits against the reference. */
+export interface AssessedMeasurement extends GrowthMeasurement {
   position: PercentilePosition
 }
 
-function measurementsFor(
+/** The readings for one measure: the flat list, or that measure's list. */
+export function measurementsFor(
   measurements: GrowthMeasurements,
   measure: GrowthMeasure,
 ): GrowthMeasurement[] {

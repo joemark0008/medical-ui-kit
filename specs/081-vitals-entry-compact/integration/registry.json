@@ -1,0 +1,25 @@
+{
+  "name": "vitals-entry-compact",
+  "type": "registry:component",
+  "title": "Vitals Entry (compact)",
+  "description": "Compact one-row design of the vitals entry form for a bedside or a flowsheet: the same props, values, vital definitions, validation and onSubmit as vitals-entry; every vital as a small labelled input in a single wrapping row with its unit as a suffix and its usual range on hover and as the input's description, blood pressure as a systolic/diastolic pair, values outside the usual range flagged inline in words (\"High\", \"Critical low\") without blocking, base messages and focus on the first problem, one Save button with saving, recorded and failed states; default/plain/muted looks, dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "button",
+    "field",
+    "input",
+    "input-group",
+    "tooltip",
+    "@medkit/vitals-entry",
+    "@medkit/vitals-card",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/vitals-entry-compact/vitals-entry-compact.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["clinical"]
+}

@@ -358,6 +358,15 @@ import messageThreadCompactSource from '@registry/medkit/message-thread-compact/
 import { InsuranceCardMemberDemo } from '@/demos/insurance-card-member'
 import insuranceCardMemberDemoSource from '@/demos/insurance-card-member.tsx?raw'
 import insuranceCardMemberSource from '@registry/medkit/insurance-card-member/insurance-card-member.tsx?raw'
+import { SessionTimeoutDialogBannerDemo } from '@/demos/session-timeout-dialog-banner'
+import sessionTimeoutDialogBannerDemoSource from '@/demos/session-timeout-dialog-banner.tsx?raw'
+import sessionTimeoutDialogBannerSource from '@registry/medkit/session-timeout-dialog-banner/session-timeout-dialog-banner.tsx?raw'
+import { VitalsEntryCompactDemo } from '@/demos/vitals-entry-compact'
+import vitalsEntryCompactDemoSource from '@/demos/vitals-entry-compact.tsx?raw'
+import vitalsEntryCompactSource from '@registry/medkit/vitals-entry-compact/vitals-entry-compact.tsx?raw'
+import { GrowthChartCompactDemo } from '@/demos/growth-chart-compact'
+import growthChartCompactDemoSource from '@/demos/growth-chart-compact.tsx?raw'
+import growthChartCompactSource from '@registry/medkit/growth-chart-compact/growth-chart-compact.tsx?raw'
 
 export interface DocsProp {
   name: string
@@ -7004,6 +7013,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'growth-chart',
     exportName: 'GrowthChart',
     title: 'Growth Chart',
+    design: 'Chart',
     type: 'component',
     category: 'clinical',
     description:
@@ -7105,9 +7115,109 @@ import { AppSidebar } from '@/components/app-sidebar'
     ],
   },
   {
+    name: 'growth-chart-compact',
+    exportName: 'GrowthChartCompact',
+    title: 'Growth Chart (compact)',
+    type: 'component',
+    category: 'clinical',
+    designOf: 'growth-chart',
+    design: 'Compact',
+    description:
+      'Summary design of the growth chart: one tile per measure the references cover with the latest value and age, the percentile in words ("55th percentile"), the change since the previous visit ("+1.3 kg since 6 m (was 62nd percentile)") and a small sparkline of the percentile over time. Every reading is in a table for screen readers, shown on request. Same props and reference data as the chart; the percentile is an interpolated display aid, not a clinical calculation.',
+    dependsOn: [
+      'button',
+      'chart',
+      'skeleton',
+      'table',
+      'growth-chart',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: GrowthChartCompactDemo,
+    demoSource: growthChartCompactDemoSource,
+    source: growthChartCompactSource,
+    usage: `import { GrowthChartCompact } from '@/components/growth-chart-compact'
+
+  <GrowthChartCompact
+    measurements={{ weight: weightReadings, length: lengthReadings, headCircumference: headReadings }}
+    references={[weightForAge, lengthForAge, headForAge]}
+    measure="weight"
+    onSelect={(m) => openGrowthChart(m)}
+  />`,
+    props: [
+      {
+        name: 'measurements',
+        type: 'GrowthMeasurement[] | Partial<Record<GrowthMeasure, GrowthMeasurement[]>>',
+        description:
+          'Readings (ageMonths, value, takenAt, note); or one list per measure with several references.',
+        required: true,
+      },
+      {
+        name: 'reference',
+        type: 'GrowthReference',
+        description: 'measure, sex, source, curves (percentile, points by age), ageRange.',
+      },
+      {
+        name: 'references',
+        type: 'GrowthReference[]',
+        description: 'Several references: one tile per measure.',
+      },
+      {
+        name: 'measure',
+        type: "'weight' | 'length' | 'headCircumference' | 'bmi'",
+        description: 'The measure whose tile comes first.',
+      },
+      {
+        name: 'ageRange',
+        type: '[number, number]',
+        description: "Age span of the sparklines in months; defaults to the reference's.",
+      },
+      { name: 'locale', type: 'string', description: 'Locale for dates in the table.' },
+      {
+        name: 'height',
+        type: 'number',
+        description: "Sparkline height in pixels; defaults to the variant's.",
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "Growth summary".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Buttons at the right of the heading.' },
+      {
+        name: 'onSelect',
+        type: '(measurement: GrowthMeasurement) => void',
+        description: 'Adds a View button to each tile that hands back its latest reading.',
+      },
+      {
+        name: 'showPercentileTable',
+        type: 'boolean',
+        description: 'Show the readings table under the tiles (always there for screen readers).',
+      },
+      { name: 'loading', type: 'boolean', description: 'Busy skeleton tiles.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Look: framed card (default), plain tiles, or ring only. Classes are exported as growthChartCompactVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Smaller tiles and sparklines, tighter spacing.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section; className is merged.',
+      },
+    ],
+  },
+  {
     name: 'vitals-entry',
     exportName: 'VitalsEntryForm',
     title: 'Vitals Entry',
+    design: 'Form',
     type: 'component',
     category: 'clinical',
     description:
@@ -7184,6 +7294,103 @@ import { AppSidebar } from '@/components/app-sidebar'
       },
       { name: 'dense', type: 'boolean', description: 'Three vitals to a row, tighter spacing.' },
       { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'vitals-entry-compact',
+    exportName: 'VitalsEntryCompact',
+    title: 'Vitals Entry (compact)',
+    type: 'component',
+    category: 'clinical',
+    designOf: 'vitals-entry',
+    design: 'Compact',
+    description:
+      'Compact one-row design of the vitals entry for a bedside or a flowsheet: every vital as a small labelled input in a single wrapping row, the unit as a suffix and the usual range on hover (and as the description for screen readers). A value outside the usual range is flagged inline in words ("High", "Critical low") without blocking. Same props, values, validation and onSubmit as the form; one Save button.',
+    dependsOn: [
+      'button',
+      'field',
+      'input',
+      'input-group',
+      'tooltip',
+      'vitals-entry',
+      'vitals-card',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: VitalsEntryCompactDemo,
+    demoSource: vitalsEntryCompactDemoSource,
+    source: vitalsEntryCompactSource,
+    usage: `import { VitalsEntryCompact } from '@/components/vitals-entry-compact'
+
+  <VitalsEntryCompact
+    title="Bed 4 · 08:00 round"
+    kinds={['bloodPressure', 'heartRate', 'temperature', 'spo2']}
+    onSubmit={async (readings, { takenAt, note }) => {
+      await fetch('/api/vitals', { method: 'POST', body: JSON.stringify({ readings, takenAt, note }) })
+    }}
+  />`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(readings: VitalReading[], meta: { takenAt: string; note?: string }) => void | Promise<void>',
+        description:
+          'Receives the readings entered (each with takenAt); a promise drives the saving and recorded states, a rejection the failed one.',
+        required: true,
+      },
+      {
+        name: 'kinds',
+        type: 'VitalKind[]',
+        description:
+          'Vitals asked for, in order; defaults to blood pressure, heart rate, respiratory rate, temperature, SpO₂ and pain score.',
+      },
+      {
+        name: 'definitions',
+        type: 'Partial<Record<VitalKind, Partial<VitalDefinition>>>',
+        description:
+          'Overrides merged over vitalDefinitions: labels, units, usual ranges and flags.',
+      },
+      {
+        name: 'initial',
+        type: 'Partial<Record<VitalKind, number | BloodPressureValue>>',
+        description: 'Pre-filled values.',
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description: 'Default of "Taken at"; defaults to the time of rendering.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Small heading that names the form; defaults to "Record vital signs".',
+      },
+      { name: 'submitLabel', type: 'ReactNode', description: 'Defaults to "Save".' },
+      {
+        name: 'requireAll',
+        type: 'boolean',
+        description: 'Every vital must be entered. By default one value is enough.',
+      },
+      {
+        name: 'withNote',
+        type: 'boolean',
+        description: 'Offer a one-line note at the end of the row. Default true.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'muted'",
+        description:
+          'Look: framed strip (default), no frame for a flowsheet row, or a muted band. Classes are exported as vitalsEntryCompactVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Shorter inputs, smaller type, tighter gaps.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'form'>",
+        description: 'Forwarded to the form; className is merged.',
+      },
     ],
   },
   {
@@ -8807,6 +9014,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'session-timeout-dialog',
     exportName: 'SessionTimeoutDialog',
     title: 'Session Timeout Dialog',
+    design: 'Dialog',
     type: 'component',
     category: 'account',
     description:
@@ -8869,6 +9077,79 @@ import { AppSidebar } from '@/components/app-sidebar'
         name: '...props',
         type: 'ComponentProps<typeof DialogContent>',
         description: 'Forwarded to the dialog content.',
+      },
+    ],
+  },
+  {
+    name: 'session-timeout-dialog-banner',
+    exportName: 'SessionTimeoutDialogBanner',
+    title: 'Session Timeout Dialog (banner)',
+    type: 'component',
+    category: 'account',
+    designOf: 'session-timeout-dialog',
+    design: 'Banner',
+    description:
+      'Non-modal banner design of the auto-logout warning: a sticky strip at the top of the page with the time left in words in a polite live region, "Stay signed in" and "Sign out". Focus stays where it was and the page stays usable. Same props and timing as the dialog (5-second steps over a minute, every second under); onExpire fires once at zero.',
+    dependsOn: ['button', 'session-timeout-dialog', 'medkit-utils', 'medkit-theme'],
+    demo: SessionTimeoutDialogBannerDemo,
+    demoSource: sessionTimeoutDialogBannerDemoSource,
+    source: sessionTimeoutDialogBannerSource,
+    usage: `import { SessionTimeoutDialogBanner } from '@/components/session-timeout-dialog-banner'
+
+  // first child of the scrolling page or app shell
+  <SessionTimeoutDialogBanner
+    open={warning}
+    expiresAt={session.expiresAt}
+    onStay={() => refreshSession()}
+    onSignOut={() => signOut()}
+    onExpire={() => signOut({ reason: 'timeout' })}
+  />`,
+    props: [
+      {
+        name: 'open',
+        type: 'boolean',
+        description: 'Whether the warning is shown. Closed, nothing renders.',
+        required: true,
+      },
+      {
+        name: 'expiresAt',
+        type: 'Date | string',
+        description: 'When the session ends.',
+        required: true,
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description: 'Reference time. Without it the banner ticks its own clock every second.',
+      },
+      {
+        name: 'onStay',
+        type: '() => void',
+        description: '"Stay signed in".',
+        required: true,
+      },
+      { name: 'onSignOut', type: '() => void', description: '"Sign out".', required: true },
+      {
+        name: 'onExpire',
+        type: '() => void',
+        description: 'Called once when the countdown reaches zero.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Defaults to "Your session is about to end".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'card' | 'plain'",
+        description:
+          'Look: soft warning band (default), card with a warning edge, or plain band. Classes are exported as sessionTimeoutDialogBannerVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Less padding, smaller buttons.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section; className is merged (pass static to unpin).',
       },
     ],
   },

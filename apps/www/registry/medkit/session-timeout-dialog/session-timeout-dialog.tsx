@@ -80,35 +80,30 @@ export function formatRemaining(ms: number): string {
 }
 
 /** The time left as announced: 5-second steps over a minute, every second under. */
-function announced(ms: number): number {
+export function announced(ms: number): number {
   const seconds = Math.max(0, Math.ceil(ms / 1000))
   return seconds > 60 ? Math.floor(seconds / 5) * 5 * 1000 : seconds * 1000
 }
 
+export interface SessionCountdownOptions {
+  /** The countdown runs only while the warning is shown. */
+  open: boolean
+  expiresAt: Date | string
+  /** Reference time. Without it the hook keeps its own clock, ticking every second. */
+  now?: Date
+  /** Called once when the countdown reaches zero (again after `expiresAt` changes). */
+  onExpire?: () => void
+}
+
 /**
- * Auto-logout warning on the shadcn `dialog`: the time left in words, updated live, with
- * "Stay signed in" focused by default and "Sign out now". Calls `onExpire` once when the
- * countdown reaches zero; the application decides what happens then.
+ * The timing logic shared by every session-timeout design: the time left in ms and, while
+ * time is left, the announced words in 5-second steps over a minute and every second under
+ * (`undefined` once expired). Calls `onExpire` once at zero.
  */
-export function SessionTimeoutDialog({
-  open,
-  expiresAt,
-  now,
-  onStay,
-  onSignOut,
-  onExpire,
-  title = sessionTimeoutLabel.title,
-  variant,
-  dense,
-  className,
-  ...props
-}: SessionTimeoutDialogProps) {
-  const look: SessionTimeoutDialogVariant = variant ?? 'default'
-  const isDense = dense ?? false
+export function useSessionCountdown({ open, expiresAt, now, onExpire }: SessionCountdownOptions) {
   const expiry = typeof expiresAt === 'string' ? new Date(expiresAt).getTime() : expiresAt.getTime()
   const [clock, setClock] = useState(() => Date.now())
   const expired = useRef(false)
-  const stayRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     expired.current = false
@@ -134,6 +129,31 @@ export function SessionTimeoutDialog({
   }, [open, remaining, onExpire])
 
   const words = remaining > 0 ? formatRemaining(announced(remaining)) : undefined
+  return { remaining, words }
+}
+
+/**
+ * Auto-logout warning on the shadcn `dialog`: the time left in words, updated live, with
+ * "Stay signed in" focused by default and "Sign out now". Calls `onExpire` once when the
+ * countdown reaches zero; the application decides what happens then.
+ */
+export function SessionTimeoutDialog({
+  open,
+  expiresAt,
+  now,
+  onStay,
+  onSignOut,
+  onExpire,
+  title = sessionTimeoutLabel.title,
+  variant,
+  dense,
+  className,
+  ...props
+}: SessionTimeoutDialogProps) {
+  const look: SessionTimeoutDialogVariant = variant ?? 'default'
+  const isDense = dense ?? false
+  const { words } = useSessionCountdown({ open, expiresAt, now, onExpire })
+  const stayRef = useRef<HTMLButtonElement>(null)
 
   return (
     <Dialog
@@ -156,7 +176,7 @@ export function SessionTimeoutDialog({
       >
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <TimerIcon aria-hidden="true" className="text-medkit-warning size-4 shrink-0" />
+            <TimerIcon aria-hidden="true" className="text-medkit-abnormal size-4 shrink-0" />
             {title}
           </DialogTitle>
           <DialogDescription aria-live="polite" aria-atomic="true">
