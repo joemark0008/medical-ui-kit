@@ -8,6 +8,7 @@ coverage/
 
 # generated
 apps/www/src/routeTree.gen.ts
+templates/*/src/routeTree.gen.ts
 apps/www/public/r/
 apps/www/src/styles/presets.css
 apps/www/public/llms.txt

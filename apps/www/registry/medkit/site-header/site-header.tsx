@@ -273,12 +273,14 @@ function Brand({ brand, dense }: { brand: SiteBrand; dense: boolean }) {
               <Icon aria-hidden="true" className={dense ? 'size-3.5' : 'size-4'} />
             </span>
           ) : null}
-          <span className="flex flex-col leading-tight">
-            <span className={cn('font-semibold', dense ? 'text-sm' : 'text-base')}>
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span className={cn('line-clamp-2 font-semibold', dense ? 'text-sm' : 'text-base')}>
               {brand.name}
             </span>
             {brand.tagline && !dense ? (
-              <span className="text-muted-foreground text-xs">{brand.tagline}</span>
+              <span className="text-muted-foreground hidden truncate text-xs xl:block">
+                {brand.tagline}
+              </span>
             ) : null}
           </span>
         </>
@@ -286,7 +288,7 @@ function Brand({ brand, dense }: { brand: SiteBrand; dense: boolean }) {
     </>
   )
   const className =
-    'flex min-w-0 items-center gap-2 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50'
+    'flex min-w-40 items-center gap-2 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50'
   return brand.href ? (
     <a href={brand.href} className={className}>
       {body}
@@ -348,7 +350,7 @@ function CallLink({ phone, className }: { phone: string; className?: string }) {
         aria-label={`${siteHeaderLabel.call} ${phone}`}
       >
         <Phone aria-hidden="true" data-icon="inline-start" />
-        {phone}
+        <span className="whitespace-nowrap">{phone}</span>
       </a>
     </Button>
   )
@@ -372,8 +374,8 @@ function EmergencyLine({
       )}
     >
       <Siren aria-hidden="true" className="size-4" />
-      <span>{label}</span>
-      <span className="tabular-nums">{emergency.phone}</span>
+      <span className="whitespace-nowrap">{label}</span>
+      <span className="tabular-nums whitespace-nowrap">{emergency.phone}</span>
     </a>
   )
 }

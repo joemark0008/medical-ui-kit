@@ -12,6 +12,8 @@ export default tseslint.config(
       '**/dist/**',
       '**/coverage/**',
       'apps/www/src/routeTree.gen.ts',
+      'templates/*/src/routeTree.gen.ts',
+      'templates/*/dist/**',
       'apps/www/public/**',
       '.specify/**',
       '.claude/skills/**',
@@ -39,7 +41,7 @@ export default tseslint.config(
     languageOptions: { globals: globals.node },
   },
   {
-    files: ['apps/www/**/*.{ts,tsx}'],
+    files: ['apps/www/**/*.{ts,tsx}', 'templates/**/*.{ts,tsx}'],
     languageOptions: { globals: globals.browser },
     plugins: { 'react-hooks': reactHooks },
     rules: { ...reactHooks.configs.recommended.rules },
@@ -71,7 +73,7 @@ export default tseslint.config(
   },
   {
     // Stock shadcn files are copied, not written here: keep them as the CLI emits them.
-    files: ['apps/www/src/components/ui/**/*.tsx'],
+    files: ['apps/www/src/components/ui/**/*.tsx', 'templates/*/src/components/ui/**/*.tsx'],
     rules: { 'react-hooks/set-state-in-effect': 'off' },
   },
   {

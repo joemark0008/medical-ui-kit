@@ -28,6 +28,7 @@ export default defineConfig({
     'lucide-react',
     'class-variance-authority',
     'cmdk',
+    'input-otp',
     'cn',
     'recharts',
   ],

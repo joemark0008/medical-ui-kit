@@ -2,6 +2,7 @@ node_modules
 dist
 coverage
 apps/www/src/routeTree.gen.ts
+templates/*/src/routeTree.gen.ts
 apps/www/public/r
 package-lock.json
 .specify

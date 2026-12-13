@@ -73,7 +73,7 @@ describe('AppointmentRequestForm', () => {
   })
 
   it('marks the required fields invalid on an empty submit and focuses the first one', async () => {
-    const user = userEvent.setup()
+    const user = userEvent.setup({ delay: null })
     const onSubmit = vi.fn()
     render(<AppointmentRequestForm onSubmit={onSubmit} />)
     await user.click(screen.getByRole('button', { name: 'Send request' }))
@@ -97,7 +97,7 @@ describe('AppointmentRequestForm', () => {
   })
 
   it('clears an error as soon as the field changes', async () => {
-    const user = userEvent.setup()
+    const user = userEvent.setup({ delay: null })
     render(<AppointmentRequestForm onSubmit={() => {}} />)
     await user.click(screen.getByRole('button', { name: 'Send request' }))
     await user.type(screen.getByLabelText('Full name'), 'M')
@@ -106,7 +106,7 @@ describe('AppointmentRequestForm', () => {
   })
 
   it('blocks submission without consent and with a bad email or a past date', async () => {
-    const user = userEvent.setup()
+    const user = userEvent.setup({ delay: null })
     const onSubmit = vi.fn()
     render(<AppointmentRequestForm onSubmit={onSubmit} now={now} />)
     await user.type(screen.getByLabelText('Full name'), 'Maria Clara Santos')
@@ -123,7 +123,7 @@ describe('AppointmentRequestForm', () => {
   })
 
   it('submits the validated request and shows the sent state with a way to start again', async () => {
-    const user = userEvent.setup()
+    const user = userEvent.setup({ delay: null })
     const onSubmit = vi.fn().mockResolvedValue(undefined)
     render(
       <AppointmentRequestForm
@@ -160,7 +160,7 @@ describe('AppointmentRequestForm', () => {
   })
 
   it('disables the button while sending', async () => {
-    const user = userEvent.setup()
+    const user = userEvent.setup({ delay: null })
     let resolve: () => void = () => {}
     const onSubmit = vi.fn(() => new Promise<void>((r) => (resolve = r)))
     render(<AppointmentRequestForm onSubmit={onSubmit} />)
@@ -173,7 +173,7 @@ describe('AppointmentRequestForm', () => {
   })
 
   it('reports a failed submission in words and keeps the entries', async () => {
-    const user = userEvent.setup()
+    const user = userEvent.setup({ delay: null })
     const onSubmit = vi.fn().mockRejectedValue(new Error('network'))
     render(<AppointmentRequestForm onSubmit={onSubmit} />)
     await fillRequired(user)
@@ -186,7 +186,7 @@ describe('AppointmentRequestForm', () => {
   })
 
   it('counts the reason length against the limit', async () => {
-    const user = userEvent.setup()
+    const user = userEvent.setup({ delay: null })
     render(<AppointmentRequestForm onSubmit={() => {}} maxReasonLength={20} />)
     await user.type(screen.getByLabelText('Reason for visit'), 'Check-up')
     expect(screen.getByText('8/20')).toBeInTheDocument()

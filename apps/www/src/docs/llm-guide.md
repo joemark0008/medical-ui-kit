@@ -94,6 +94,16 @@ Use `DashboardShellTopnav` or `DashboardShellSplit` for other frames, `AppSideba
 inside a chart, `StatCard` tiles on dashboards, `BedBoard`, `TaskList` and `OrderList` on
 ward screens.
 
+## Starters
+
+Four complete apps live in the repository's `templates/` folder, each standalone (Vite, React,
+TanStack Router) with every page wired to fictional data and the MedKit component code inside
+`src/components`: `clinic-dashboard` (outpatient web app), `hospital-webapp` (inpatient web
+app), `clinic-site` (practice website), `hospital-site` (hospital website). To start a project,
+copy one (`npx degit joemark0008/medical-ui-kit/templates/<name> my-app`), run `npm install`
+and `npm run dev`, then replace `src/data` and `src/api` with the real backend. Page list and
+details: {{url}}/docs/starters
+
 ## Where to read more
 
 - Index of every item: {{url}}/llms.txt

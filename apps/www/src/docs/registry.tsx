@@ -155,6 +155,60 @@ import intakeFormSource from '@registry/medkit/intake-form/intake-form.tsx?raw'
 import { ConsentFormDemo } from '@/demos/consent-form'
 import consentFormDemoSource from '@/demos/consent-form.tsx?raw'
 import consentFormSource from '@registry/medkit/consent-form/consent-form.tsx?raw'
+import { PatientRegistrationFormDemo } from '@/demos/patient-registration-form'
+import patientRegistrationFormDemoSource from '@/demos/patient-registration-form.tsx?raw'
+import patientRegistrationFormSource from '@registry/medkit/patient-registration-form/patient-registration-form.tsx?raw'
+import { EmergencyContactCardDemo } from '@/demos/emergency-contact-card'
+import emergencyContactCardDemoSource from '@/demos/emergency-contact-card.tsx?raw'
+import emergencyContactCardSource from '@registry/medkit/emergency-contact-card/emergency-contact-card.tsx?raw'
+import { InsuranceCardDemo } from '@/demos/insurance-card'
+import insuranceCardDemoSource from '@/demos/insurance-card.tsx?raw'
+import insuranceCardSource from '@registry/medkit/insurance-card/insurance-card.tsx?raw'
+import { LoginFormDemo } from '@/demos/login-form'
+import loginFormDemoSource from '@/demos/login-form.tsx?raw'
+import loginFormSource from '@registry/medkit/login-form/login-form.tsx?raw'
+import { LoginFormSplitDemo } from '@/demos/login-form-split'
+import loginFormSplitDemoSource from '@/demos/login-form-split.tsx?raw'
+import loginFormSplitSource from '@registry/medkit/login-form-split/login-form-split.tsx?raw'
+import { ForgotPasswordFormDemo } from '@/demos/forgot-password-form'
+import forgotPasswordFormDemoSource from '@/demos/forgot-password-form.tsx?raw'
+import forgotPasswordFormSource from '@registry/medkit/forgot-password-form/forgot-password-form.tsx?raw'
+import { ResetPasswordFormDemo } from '@/demos/reset-password-form'
+import resetPasswordFormDemoSource from '@/demos/reset-password-form.tsx?raw'
+import resetPasswordFormSource from '@registry/medkit/reset-password-form/reset-password-form.tsx?raw'
+import { OtpFormDemo } from '@/demos/otp-form'
+import otpFormDemoSource from '@/demos/otp-form.tsx?raw'
+import otpFormSource from '@registry/medkit/otp-form/otp-form.tsx?raw'
+import { TwoFactorSetupDemo } from '@/demos/two-factor-setup'
+import twoFactorSetupDemoSource from '@/demos/two-factor-setup.tsx?raw'
+import twoFactorSetupSource from '@registry/medkit/two-factor-setup/two-factor-setup.tsx?raw'
+import { AccountSetupFormDemo } from '@/demos/account-setup-form'
+import accountSetupFormDemoSource from '@/demos/account-setup-form.tsx?raw'
+import accountSetupFormSource from '@registry/medkit/account-setup-form/account-setup-form.tsx?raw'
+import { SessionTimeoutDialogDemo } from '@/demos/session-timeout-dialog'
+import sessionTimeoutDialogDemoSource from '@/demos/session-timeout-dialog.tsx?raw'
+import sessionTimeoutDialogSource from '@registry/medkit/session-timeout-dialog/session-timeout-dialog.tsx?raw'
+import { QuestionnaireDemo } from '@/demos/questionnaire'
+import questionnaireDemoSource from '@/demos/questionnaire.tsx?raw'
+import questionnaireSource from '@registry/medkit/questionnaire/questionnaire.tsx?raw'
+import { ReferralFormDemo } from '@/demos/referral-form'
+import referralFormDemoSource from '@/demos/referral-form.tsx?raw'
+import referralFormSource from '@registry/medkit/referral-form/referral-form.tsx?raw'
+import { PrescriptionFormDemo } from '@/demos/prescription-form'
+import prescriptionFormDemoSource from '@/demos/prescription-form.tsx?raw'
+import prescriptionFormSource from '@registry/medkit/prescription-form/prescription-form.tsx?raw'
+import { MessageThreadDemo } from '@/demos/message-thread'
+import messageThreadDemoSource from '@/demos/message-thread.tsx?raw'
+import messageThreadSource from '@registry/medkit/message-thread/message-thread.tsx?raw'
+import { QueueBoardDemo } from '@/demos/queue-board'
+import queueBoardDemoSource from '@/demos/queue-board.tsx?raw'
+import queueBoardSource from '@registry/medkit/queue-board/queue-board.tsx?raw'
+import { InvoiceSummaryDemo } from '@/demos/invoice-summary'
+import invoiceSummaryDemoSource from '@/demos/invoice-summary.tsx?raw'
+import invoiceSummarySource from '@registry/medkit/invoice-summary/invoice-summary.tsx?raw'
+import { AuditLogTableDemo } from '@/demos/audit-log-table'
+import auditLogTableDemoSource from '@/demos/audit-log-table.tsx?raw'
+import auditLogTableSource from '@registry/medkit/audit-log-table/audit-log-table.tsx?raw'
 import { presetCss } from '@/lib/preset-css'
 import { findPreset, type PresetName } from '@/lib/presets'
 
@@ -177,6 +231,8 @@ export const docsCategories: DocsCategory[] = [
   { id: 'clinical', title: 'Clinical data' },
   { id: 'workflow', title: 'Workflow' },
   { id: 'site', title: 'Website' },
+  { id: 'account', title: 'Accounts' },
+  { id: 'billing', title: 'Billing and admin' },
   { id: 'foundation', title: 'Foundation' },
   { id: 'theme', title: 'Themes' },
 ]
@@ -4395,6 +4451,1196 @@ import { AppSidebar } from '@/components/app-sidebar'
         description: 'Signer fields two to a row, tighter spacing.',
       },
       { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'patient-registration-form',
+    exportName: 'PatientRegistrationForm',
+    title: 'Patient Registration Form',
+    type: 'component',
+    category: 'patient',
+    description:
+      'Front-desk registration of a new patient: identity, contact with the preferred method, address, emergency contact, insurance, care team and language, and consents. Validates on submit, moves focus to the first problem, lets sections be left out and reports saved or failed in words. Submits a PatientRegistration record; clinical history belongs to the intake form.',
+    dependsOn: [
+      'button',
+      'checkbox',
+      'field',
+      'input',
+      'radio-group',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: PatientRegistrationFormDemo,
+    demoSource: patientRegistrationFormDemoSource,
+    source: patientRegistrationFormSource,
+    usage: `import { PatientRegistrationForm } from '@/components/patient-registration-form'
+
+<PatientRegistrationForm
+  privacyHref="/privacy"
+  now={new Date()}
+  onSubmit={async (registration) => {
+    await fetch('/api/patients', { method: 'POST', body: JSON.stringify(registration) })
+  }}
+/>`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(values: PatientRegistration) => void | Promise<void>',
+        description:
+          'Receives the validated record; a promise drives the saving and saved states, a rejection the failed one.',
+        required: true,
+      },
+      { name: 'initial', type: 'Partial<PatientRegistration>', description: 'Pre-filled values.' },
+      { name: 'title', type: 'ReactNode', description: 'Heading; defaults to "Register patient".' },
+      { name: 'submitLabel', type: 'ReactNode', description: 'Button text.' },
+      {
+        name: 'privacyHref',
+        type: 'string',
+        description: 'Link target of "privacy notice" in the consents.',
+      },
+      {
+        name: 'sections',
+        type: "('identity' | 'contact' | 'address' | 'emergency' | 'insurance' | 'care' | 'consents')[]",
+        description:
+          'Sections shown, in order; defaults to all. Fields of a hidden section are not required.',
+      },
+      {
+        name: 'mrnField',
+        type: 'boolean',
+        description: 'Show an optional "Record number" field for registrars who assign it by hand.',
+      },
+      { name: 'now', type: 'Date', description: 'A date of birth after this day is refused.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from patientRegistrationFormVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Short fields two to a row, tighter spacing.',
+      },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'emergency-contact-card',
+    exportName: 'EmergencyContactCard',
+    title: 'Emergency Contact Card',
+    type: 'component',
+    category: 'patient',
+    description:
+      "The patient's emergency contacts: primary first and marked in words, relationship, phones as call links, email, address, language and note. Empty and loading states, an actions slot and selectable names.",
+    dependsOn: ['badge', 'card', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: EmergencyContactCardDemo,
+    demoSource: emergencyContactCardDemoSource,
+    source: emergencyContactCardSource,
+    usage: `import { EmergencyContactCard } from '@/components/emergency-contact-card'
+
+<EmergencyContactCard
+  contacts={[
+    { name: 'Jose Santos', relationship: 'Spouse', phone: '+63 900 111 1111', primary: true },
+    { name: 'Ana Reyes', relationship: 'Sister', phone: '+63 900 222 2222' },
+  ]}
+  actions={<Button variant="outline" size="sm">Edit</Button>}
+/>`,
+    props: [
+      {
+        name: 'contacts',
+        type: 'EmergencyContact[]',
+        description: 'The contacts, from medkit-utils.',
+        required: true,
+      },
+      {
+        name: 'sort',
+        type: "'primary' | 'none'",
+        description: 'primary (default): the primary contact first. none: the order given.',
+      },
+      {
+        name: 'onSelect',
+        type: '(contact: EmergencyContact) => void',
+        description: 'Makes each name a button that reports the contact.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Card title; defaults to "Emergency contacts".',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered in the card header.' },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Shows skeleton rows instead of the contacts.',
+      },
+      { name: 'loadingRows', type: 'number', description: 'Skeleton rows while loading.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from emergencyContactCardVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'One line per contact: name, relationship and the first phone.',
+      },
+      {
+        name: '...props',
+        type: 'ComponentProps<typeof Card>',
+        description: 'Forwarded to the card.',
+      },
+    ],
+  },
+  {
+    name: 'insurance-card',
+    exportName: 'InsuranceCard',
+    title: 'Insurance Card',
+    type: 'component',
+    category: 'patient',
+    description:
+      'Coverage on file: payer, plan, member and group numbers, policy holder, priority and status in words with an icon, effective period, copay and payer phone. Primary first; empty, loading and selectable states and an actions slot.',
+    dependsOn: ['badge', 'card', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: InsuranceCardDemo,
+    demoSource: insuranceCardDemoSource,
+    source: insuranceCardSource,
+    usage: `import { InsuranceCard } from '@/components/insurance-card'
+
+<InsuranceCard
+  coverage={[
+    { payer: 'Example Health Plan', planName: 'Gold', memberId: 'EHP-000123', status: 'active' },
+    { payer: 'Second Mutual', memberId: 'SM-42', priority: 'secondary', status: 'pending' },
+  ]}
+/>`,
+    props: [
+      {
+        name: 'coverage',
+        type: 'InsuranceCoverage[]',
+        description: 'The plans, from medkit-utils.',
+        required: true,
+      },
+      {
+        name: 'sort',
+        type: "'priority' | 'none'",
+        description: 'priority (default): primary, secondary, tertiary. none: the order given.',
+      },
+      {
+        name: 'onSelect',
+        type: '(coverage: InsuranceCoverage) => void',
+        description: 'Makes each payer a button that reports the plan.',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Card title; defaults to "Insurance".' },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered in the card header.' },
+      {
+        name: 'loading',
+        type: 'boolean',
+        description: 'Shows skeleton rows instead of the plans.',
+      },
+      { name: 'loadingRows', type: 'number', description: 'Skeleton rows while loading.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from insuranceCardVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'One line per plan: payer, member number, priority and status.',
+      },
+      {
+        name: '...props',
+        type: 'ComponentProps<typeof Card>',
+        description: 'Forwarded to the card.',
+      },
+    ],
+  },
+  {
+    name: 'login-form',
+    exportName: 'LoginForm',
+    title: 'Login Form',
+    type: 'component',
+    category: 'account',
+    description:
+      'Sign-in form: brand, email or username, password with show and hide, keep me signed in, forgot-password link, validation with focus to the first problem, busy state, failure in words that never says whether the account exists, and a slot for single sign-on buttons. Submits a LoginValues record.',
+    dependsOn: ['button', 'checkbox', 'field', 'input', 'input-group', 'separator', 'medkit-utils'],
+    demo: LoginFormDemo,
+    demoSource: loginFormDemoSource,
+    source: loginFormSource,
+    usage: `import { LoginForm } from '@/components/login-form'
+
+<LoginForm
+  brand={{ name: 'San Lorenzo Clinic', icon: Stethoscope }}
+  remember
+  hrefs={{ forgotPassword: '/forgot-password' }}
+  onSubmit={async (values) => {
+    const res = await fetch('/api/auth/sign-in', { method: 'POST', body: JSON.stringify(values) })
+    if (!res.ok) throw new Error('sign-in failed')
+  }}
+/>`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(values: LoginValues) => void | Promise<void>',
+        description:
+          'Receives identifier, password and remember; a promise drives the busy state, a rejection the failure message.',
+        required: true,
+      },
+      { name: 'brand', type: 'AppBrand', description: 'Icon and name at the top.' },
+      { name: 'title', type: 'ReactNode', description: 'Heading; defaults to "Sign in".' },
+      {
+        name: 'intro',
+        type: 'ReactNode | null',
+        description: 'Line under the title; null hides it.',
+      },
+      { name: 'error', type: 'ReactNode', description: 'A server error shown above the fields.' },
+      {
+        name: 'showErrorMessage',
+        type: 'boolean',
+        description: "Show the rejected error's own message instead of the generic copy.",
+      },
+      {
+        name: 'identifierLabel',
+        type: 'ReactNode',
+        description: 'Label of the first field; defaults to "Email or username".',
+      },
+      {
+        name: 'identifierType',
+        type: "'email' | 'text'",
+        description: 'Makes the identifier an email field. Defaults to text.',
+      },
+      {
+        name: 'initial',
+        type: "Partial<Pick<LoginValues, 'identifier' | 'remember'>>",
+        description: 'Pre-filled identifier and remember choice.',
+      },
+      { name: 'remember', type: 'boolean', description: 'Show the "keep me signed in" checkbox.' },
+      {
+        name: 'hrefs',
+        type: '{ forgotPassword?: string; register?: string }',
+        description:
+          'Targets of the forgot-password and create-account links; each hidden when absent.',
+      },
+      {
+        name: 'providers',
+        type: 'ReactNode',
+        description: 'Single sign-on buttons under an "or continue with" line.',
+      },
+      { name: 'footer', type: 'ReactNode', description: 'Anything under the form.' },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Button text; defaults to "Sign in".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from loginFormVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing.' },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'login-form-split',
+    exportName: 'LoginFormSplit',
+    title: 'Login Form Split',
+    type: 'component',
+    category: 'account',
+    designOf: 'login-form',
+    design: 'Split',
+    previewHeight: 560,
+    description:
+      'Split design of the sign-in page: the product in a full-height brand panel with its tagline and an optional image beside the login form, which keeps the same fields, states and LoginValues. The panel hides on small screens.',
+    dependsOn: ['login-form', 'medkit-utils'],
+    demo: LoginFormSplitDemo,
+    demoSource: loginFormSplitDemoSource,
+    source: loginFormSplitSource,
+    usage: `import { LoginFormSplit } from '@/components/login-form-split'
+
+<LoginFormSplit
+  brand={{ name: 'San Lorenzo Clinic', icon: Stethoscope, tagline: 'Your patients in one place.' }}
+  form={{ remember: true, hrefs: { forgotPassword: '/forgot-password' }, onSubmit: signIn }}
+>
+  Sign in with the account your administrator gave you.
+</LoginFormSplit>`,
+    props: [
+      {
+        name: 'brand',
+        type: 'AppBrand',
+        description: 'The product, large in the panel (with its tagline) and small above the form.',
+        required: true,
+      },
+      {
+        name: 'form',
+        type: "Omit<LoginFormProps, 'variant' | 'dense' | 'brand'>",
+        description: 'Props of the login form (onSubmit at least).',
+        required: true,
+      },
+      { name: 'image', type: 'string', description: 'Decorative image behind the panel.' },
+      { name: 'children', type: 'ReactNode', description: 'Content under the tagline.' },
+      {
+        name: 'aside',
+        type: 'ReactNode',
+        description: 'Bottom line of the panel (legal links, a version).',
+      },
+      {
+        name: 'panel',
+        type: "'start' | 'end'",
+        description: 'Side of the panel on wide screens. Defaults to start.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from loginFormSplitVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Less padding and a smaller tagline.' },
+      { name: '...props', type: "ComponentProps<'div'>", description: 'Forwarded to the root.' },
+    ],
+  },
+  {
+    name: 'forgot-password-form',
+    exportName: 'ForgotPasswordForm',
+    title: 'Forgot Password Form',
+    type: 'component',
+    category: 'account',
+    description:
+      'Forgot-password form: email in, a neutral "if an account exists we sent a link" out that never reveals whether the account exists, a way to try another address, failure in words and a back-to-sign-in link.',
+    dependsOn: ['button', 'field', 'input', 'medkit-utils', 'medkit-theme'],
+    demo: ForgotPasswordFormDemo,
+    demoSource: forgotPasswordFormDemoSource,
+    source: forgotPasswordFormSource,
+    usage: `import { ForgotPasswordForm } from '@/components/forgot-password-form'
+
+<ForgotPasswordForm
+  hrefs={{ signIn: '/sign-in' }}
+  onSubmit={(email) => fetch('/api/auth/forgot', { method: 'POST', body: JSON.stringify({ email }) })}
+/>`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(email: string) => void | Promise<void>',
+        description:
+          'Receives the email; a promise drives the sending and sent states, a rejection the failed one.',
+        required: true,
+      },
+      { name: 'brand', type: 'AppBrand', description: 'Icon and name at the top.' },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "Reset your password".',
+      },
+      {
+        name: 'intro',
+        type: 'ReactNode | null',
+        description: 'Line under the title; null hides it.',
+      },
+      { name: 'initial', type: '{ email?: string }', description: 'Pre-filled email.' },
+      {
+        name: 'hrefs',
+        type: '{ signIn?: string }',
+        description: 'Target of "Back to sign in"; hidden when absent.',
+      },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Button text; defaults to "Send reset link".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from forgotPasswordFormVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing.' },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'reset-password-form',
+    exportName: 'ResetPasswordForm',
+    title: 'Reset Password Form',
+    type: 'component',
+    category: 'account',
+    description:
+      'Reset-password form: new password and confirmation with show and hide, the rules listed in words and ticked as they are met, validation with focus to the first problem, failure in words and a done state with a sign-in link. Rules are presentation defaults the application replaces.',
+    dependsOn: ['button', 'field', 'input-group', 'medkit-utils', 'medkit-theme'],
+    demo: ResetPasswordFormDemo,
+    demoSource: resetPasswordFormDemoSource,
+    source: resetPasswordFormSource,
+    usage: `import { ResetPasswordForm } from '@/components/reset-password-form'
+
+<ResetPasswordForm
+  hrefs={{ signIn: '/sign-in' }}
+  onSubmit={(password) =>
+    fetch('/api/auth/reset', { method: 'POST', body: JSON.stringify({ token, password }) })
+  }
+/>`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(password: string) => void | Promise<void>',
+        description:
+          'Receives the new password; a promise drives the busy and done states, a rejection the failed one.',
+        required: true,
+      },
+      {
+        name: 'rules',
+        type: 'PasswordRule[]',
+        description: 'Rules shown and checked; defaults to defaultPasswordRules.',
+      },
+      { name: 'brand', type: 'AppBrand', description: 'Icon and name at the top.' },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "Choose a new password".',
+      },
+      {
+        name: 'intro',
+        type: 'ReactNode | null',
+        description: 'Line under the title; null hides it.',
+      },
+      {
+        name: 'hrefs',
+        type: '{ signIn?: string }',
+        description: 'Target of "Go to sign in" in the done state.',
+      },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Button text; defaults to "Change password".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from resetPasswordFormVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing.' },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'otp-form',
+    exportName: 'OtpForm',
+    title: 'OTP Form',
+    type: 'component',
+    category: 'account',
+    description:
+      'Verification code form on the shadcn input-otp primitive: one slot per digit, the masked destination of the code, auto-submit on the last digit or a Verify button, resend behind a countdown, and the wrong-code and verified states in words.',
+    dependsOn: ['button', 'field', 'input-otp', 'medkit-utils', 'medkit-theme'],
+    demo: OtpFormDemo,
+    demoSource: otpFormDemoSource,
+    source: otpFormSource,
+    usage: `import { OtpForm } from '@/components/otp-form'
+
+<OtpForm
+  sentTo="maria@example.com"
+  hrefs={{ other: '/sign-in/methods' }}
+  onSubmit={async (code) => {
+    const res = await fetch('/api/auth/verify', { method: 'POST', body: JSON.stringify({ code }) })
+    if (!res.ok) throw new Error('wrong code')
+  }}
+  onResend={() => fetch('/api/auth/resend', { method: 'POST' })}
+/>`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(code: string) => void | Promise<void>',
+        description:
+          'Receives the complete code; a rejected promise means it was wrong (the code is cleared and focus returns).',
+        required: true,
+      },
+      { name: 'length', type: 'number', description: 'Digits in the code. Defaults to 6.' },
+      {
+        name: 'sentTo',
+        type: 'string',
+        description: 'Where the code went, shown masked through maskContact.',
+      },
+      {
+        name: 'submitOnComplete',
+        type: 'boolean',
+        description: 'Submit as soon as every digit is in. Defaults to true.',
+      },
+      {
+        name: 'onResend',
+        type: '() => void | Promise<void>',
+        description: 'Shows the resend button; enabled once the countdown ends.',
+      },
+      {
+        name: 'resendAfter',
+        type: 'number',
+        description:
+          'Seconds before resend is enabled, on mount and after each resend. Defaults to 30.',
+      },
+      {
+        name: 'hrefs',
+        type: '{ other?: string }',
+        description: 'Link target of "Use another method".',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "Enter the verification code".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from otpFormVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller slots and tighter spacing.' },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'two-factor-setup',
+    exportName: 'TwoFactorSetupForm',
+    title: 'Two-Factor Setup',
+    type: 'component',
+    category: 'account',
+    description:
+      'Authenticator setup in three steps: the QR code and the key for manual entry with copy, a code to verify on the input-otp primitive, and the recovery codes shown once with copy all and download. The application generates the secret, the QR code and the codes.',
+    dependsOn: ['button', 'field', 'input-otp', 'medkit-utils', 'medkit-theme'],
+    demo: TwoFactorSetupDemo,
+    demoSource: twoFactorSetupDemoSource,
+    source: twoFactorSetupSource,
+    usage: `import { TwoFactorSetupForm } from '@/components/two-factor-setup'
+
+<TwoFactorSetupForm
+  setup={{
+    secret: enrolment.secret,
+    qrCodeUrl: enrolment.qrCodeDataUrl,
+    account: 'Clinic (dr.santos)',
+    recoveryCodes: enrolment.recoveryCodes,
+  }}
+  onVerify={async (code) => {
+    const res = await fetch('/api/2fa/verify', { method: 'POST', body: JSON.stringify({ code }) })
+    if (!res.ok) throw new Error('wrong code')
+  }}
+  onDone={() => navigate('/settings/security')}
+/>`,
+    props: [
+      {
+        name: 'setup',
+        type: 'TwoFactorSetup (secret, qrCodeUrl?, account?, recoveryCodes)',
+        description:
+          'What the authenticator app needs and the recovery codes, as the application generated them.',
+        required: true,
+      },
+      {
+        name: 'onVerify',
+        type: '(code: string) => void | Promise<void>',
+        description: 'Checks a code from the app; a rejected promise means it was wrong.',
+        required: true,
+      },
+      {
+        name: 'onDone',
+        type: '() => void',
+        description: 'Called when the person confirms they saved the recovery codes.',
+      },
+      {
+        name: 'onCopy',
+        type: '(text: string) => void',
+        description: 'Called with what was copied; a fallback when the clipboard is blocked.',
+      },
+      { name: 'codeLength', type: 'number', description: 'Digits in a code. Defaults to 6.' },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "Turn on two-step sign-in".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from twoFactorSetupVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Smaller QR code and slots, tighter spacing.',
+      },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section (except onCopy).',
+      },
+    ],
+  },
+  {
+    name: 'account-setup-form',
+    exportName: 'AccountSetupForm',
+    title: 'Account Setup Form',
+    type: 'component',
+    category: 'account',
+    description:
+      'Invitation acceptance: full name, the invited email read-only, a password with its rules listed in words and ticked as they are met, confirmation, an optional role and the terms. Validates on submit, moves focus to the first problem and reports ready or failed in words. Submits an AccountSetupValues record.',
+    dependsOn: [
+      'button',
+      'checkbox',
+      'field',
+      'input',
+      'input-group',
+      'radio-group',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: AccountSetupFormDemo,
+    demoSource: accountSetupFormDemoSource,
+    source: accountSetupFormSource,
+    usage: `import { AccountSetupForm } from '@/components/account-setup-form'
+
+<AccountSetupForm
+  initial={{ name: invite.name, email: invite.email }}
+  roles={[
+    { value: 'nurse', label: 'Nurse' },
+    { value: 'physician', label: 'Physician' },
+  ]}
+  hrefs={{ terms: '/terms', signIn: '/sign-in' }}
+  onSubmit={async (values) => {
+    const res = await fetch(\`/api/invites/\${token}\`, { method: 'POST', body: JSON.stringify(values) })
+    if (!res.ok) throw new Error('setup failed')
+  }}
+/>`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(values: AccountSetupValues) => void | Promise<void>',
+        description:
+          'Receives the validated values; a promise drives the creating and ready states, a rejection the failed one.',
+        required: true,
+      },
+      {
+        name: 'initial',
+        type: "Partial<Pick<AccountSetupValues, 'name' | 'email' | 'role'>>",
+        description: 'Pre-filled values; email is the invited address and is read-only.',
+      },
+      {
+        name: 'roles',
+        type: '{ value: string; label: string }[]',
+        description: 'Roles to choose from; when given, one is required.',
+      },
+      {
+        name: 'rules',
+        type: 'PasswordRule[]',
+        description: 'Password rules shown and checked; defaults to defaultPasswordRules.',
+      },
+      { name: 'brand', type: 'AppBrand', description: 'Icon and name above the title.' },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "Set up your account".',
+      },
+      {
+        name: 'intro',
+        type: 'ReactNode | null',
+        description: 'Line under the title; null hides it.',
+      },
+      {
+        name: 'hrefs',
+        type: '{ terms?: string; signIn?: string }',
+        description: 'Link targets of "terms of use" and, in the ready state, "Go to sign in".',
+      },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Button text; defaults to "Create account".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from accountSetupFormVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Name and email side by side, roles two to a row, tighter spacing.',
+      },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'session-timeout-dialog',
+    exportName: 'SessionTimeoutDialog',
+    title: 'Session Timeout Dialog',
+    type: 'component',
+    category: 'account',
+    description:
+      'Auto-logout warning: the time left in words, updated live, with "Stay signed in" focused and "Sign out now". Dismissing counts as staying; onExpire fires once at zero.',
+    dependsOn: ['button', 'dialog', 'medkit-theme'],
+    demo: SessionTimeoutDialogDemo,
+    demoSource: sessionTimeoutDialogDemoSource,
+    source: sessionTimeoutDialogSource,
+    usage: `import { SessionTimeoutDialog } from '@/components/session-timeout-dialog'
+
+<SessionTimeoutDialog
+  open={warning}
+  expiresAt={session.expiresAt}
+  onStay={() => refreshSession()}
+  onSignOut={() => signOut()}
+  onExpire={() => signOut({ reason: 'timeout' })}
+/>`,
+    props: [
+      {
+        name: 'open',
+        type: 'boolean',
+        description: 'Whether the warning is shown.',
+        required: true,
+      },
+      {
+        name: 'expiresAt',
+        type: 'Date | string',
+        description: 'When the session ends.',
+        required: true,
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description: 'Reference time. Without it the dialog ticks its own clock every second.',
+      },
+      {
+        name: 'onStay',
+        type: '() => void',
+        description: 'The person wants to continue; also called when the dialog is dismissed.',
+        required: true,
+      },
+      { name: 'onSignOut', type: '() => void', description: '"Sign out now".', required: true },
+      {
+        name: 'onExpire',
+        type: '() => void',
+        description: 'Called once when the countdown reaches zero.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Defaults to "Your session is about to end".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look of the content, from sessionTimeoutDialogVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing, smaller buttons.' },
+      {
+        name: '...props',
+        type: 'ComponentProps<typeof DialogContent>',
+        description: 'Forwarded to the dialog content.',
+      },
+    ],
+  },
+  {
+    name: 'questionnaire',
+    exportName: 'QuestionnaireForm',
+    title: 'Questionnaire',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'A scored screening questionnaire the application defines: one radio group per question, a running score, unanswered questions marked on submit, and the score with its band in words. The export is QuestionnaireForm; MedKit ships no instrument, the bands and their words come from the application.',
+    dependsOn: ['button', 'field', 'radio-group', 'medkit-utils', 'medkit-theme'],
+    demo: QuestionnaireDemo,
+    demoSource: questionnaireDemoSource,
+    source: questionnaireSource,
+    usage: `import { QuestionnaireForm } from '@/components/questionnaire'
+
+<QuestionnaireForm
+  questionnaire={myQuestionnaire}
+  now={new Date()}
+  onSubmit={async (response) => {
+    await fetch('/api/responses', { method: 'POST', body: JSON.stringify(response) })
+  }}
+/>`,
+    props: [
+      {
+        name: 'questionnaire',
+        type: 'Questionnaire',
+        description: 'Questions, answer choices, score bands and source, from the application.',
+        required: true,
+      },
+      {
+        name: 'onSubmit',
+        type: '(response: QuestionnaireResponse) => void | Promise<void>',
+        description:
+          'Receives the answers with their score and band; a promise drives the sending and sent states.',
+        required: true,
+      },
+      {
+        name: 'initial',
+        type: 'Record<string, number>',
+        description: 'Answers already given, by question id.',
+      },
+      {
+        name: 'showScore',
+        type: 'boolean',
+        description: 'Show the running and final score. Defaults to true.',
+      },
+      { name: 'now', type: 'Date', description: 'Stamped on the response as answeredAt.' },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Button text; defaults to "Submit answers".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from questionnaireVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Answer choices in a row, tighter spacing.' },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'referral-form',
+    exportName: 'ReferralForm',
+    title: 'Referral Form',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'Referral to a specialty or service: recipient, priority in words, reason, clinical summary, the question to answer, a see-by date and the patient-informed confirmation. Validates on submit and reports sent or failed in words. Submits a ReferralValues record.',
+    dependsOn: [
+      'button',
+      'checkbox',
+      'field',
+      'input',
+      'radio-group',
+      'select',
+      'textarea',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: ReferralFormDemo,
+    demoSource: referralFormDemoSource,
+    source: referralFormSource,
+    usage: `import { ReferralForm } from '@/components/referral-form'
+
+<ReferralForm
+  specialties={['Cardiology', 'Dermatology', 'Neurology']}
+  now={new Date()}
+  onSubmit={async (referral) => {
+    await fetch('/api/referrals', { method: 'POST', body: JSON.stringify(referral) })
+  }}
+/>`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(values: ReferralValues) => void | Promise<void>',
+        description:
+          'Receives the validated values; a promise drives the sending and sent states, a rejection the failed one.',
+        required: true,
+      },
+      { name: 'initial', type: 'Partial<ReferralValues>', description: 'Pre-filled values.' },
+      {
+        name: 'specialties',
+        type: 'string[]',
+        description: 'Specialties to choose from; without them the specialty is typed.',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Heading; defaults to "Referral".' },
+      { name: 'submitLabel', type: 'ReactNode', description: 'Button text.' },
+      { name: 'now', type: 'Date', description: 'A see-by date before this day is refused.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from referralFormVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Short fields two to a row, tighter spacing.',
+      },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'prescription-form',
+    exportName: 'PrescriptionForm',
+    title: 'Prescription Form',
+    type: 'component',
+    category: 'clinical',
+    description:
+      'Prescription: medication, dose, route, frequency, as needed, duration, quantity, refills, substitution, instructions and indication, with the directions read back in one line as you type. No drug data and no interaction checks; the prescribing system owns those. Submits a PrescriptionValues record.',
+    dependsOn: [
+      'button',
+      'checkbox',
+      'field',
+      'input',
+      'select',
+      'textarea',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: PrescriptionFormDemo,
+    demoSource: prescriptionFormDemoSource,
+    source: prescriptionFormSource,
+    usage: `import { PrescriptionForm } from '@/components/prescription-form'
+
+<PrescriptionForm
+  maxRefills={5}
+  onSubmit={async (prescription) => {
+    await fetch('/api/prescriptions', { method: 'POST', body: JSON.stringify(prescription) })
+  }}
+/>`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(values: PrescriptionValues) => void | Promise<void>',
+        description:
+          'Receives the validated values; a promise drives the sending and sent states, a rejection the failed one.',
+        required: true,
+      },
+      { name: 'initial', type: 'Partial<PrescriptionValues>', description: 'Pre-filled values.' },
+      {
+        name: 'routes',
+        type: 'string[]',
+        description: 'Routes offered; defaults to prescriptionRoutes.',
+      },
+      {
+        name: 'maxRefills',
+        type: 'number',
+        description: 'Highest number of refills accepted; defaults to 11.',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Heading; defaults to "Prescription".' },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Button text; defaults to "Sign and send".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from prescriptionFormVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Short fields two to a row, tighter spacing.',
+      },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'message-thread',
+    exportName: 'MessageThread',
+    title: 'Message Thread',
+    type: 'component',
+    category: 'workflow',
+    description:
+      "Secure messaging between a patient and the clinic: messages grouped by day, the viewer's own on the right with their status in words, attachments as links, and a composer where Enter sends. Takes Message records.",
+    dependsOn: ['avatar', 'button', 'textarea', 'medkit-utils', 'medkit-theme'],
+    demo: MessageThreadDemo,
+    demoSource: messageThreadDemoSource,
+    source: messageThreadSource,
+    usage: `import { MessageThread } from '@/components/message-thread'
+
+<MessageThread
+  messages={messages}
+  maxHeight={400}
+  onSend={async (body) => {
+    await fetch('/api/messages', { method: 'POST', body: JSON.stringify({ body }) })
+  }}
+/>`,
+    props: [
+      {
+        name: 'messages',
+        type: 'Message[]',
+        description: 'The conversation, in any order; grouped by day and sorted by time.',
+        required: true,
+      },
+      {
+        name: 'onSend',
+        type: '(body: string) => void | Promise<void>',
+        description:
+          'Shows the composer; a promise drives the sending state, a rejection the failed one.',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Heading; defaults to "Messages".' },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "Zone of the day headings and times; defaults to the viewer's.",
+      },
+      { name: 'locale', type: 'string', description: 'Locale of the dates and times.' },
+      {
+        name: 'maxHeight',
+        type: 'string | number',
+        description: 'Height of the scrolling message area.',
+      },
+      {
+        name: 'emptyMessage',
+        type: 'ReactNode',
+        description: 'Shown when there are no messages; defaults to "No messages yet".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from messageThreadVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller type and tighter bubbles.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'queue-board',
+    exportName: 'QueueBoard',
+    title: 'Queue Board',
+    type: 'component',
+    category: 'workflow',
+    description:
+      'Waiting-room display: now serving per station in large type with status and lane in words, the waiting numbers in order with a count, finished tickets on request. Numbers only, never names. Takes QueueTicket records.',
+    dependsOn: ['medkit-utils', 'medkit-theme'],
+    demo: QueueBoardDemo,
+    demoSource: queueBoardDemoSource,
+    source: queueBoardSource,
+    usage: `import { QueueBoard } from '@/components/queue-board'
+
+<QueueBoard
+  title="Pharmacy"
+  stations={['Window 1', 'Window 2']}
+  tickets={[
+    { number: 'A-041', status: 'called', station: 'Window 1', calledAt: '2026-12-14T09:10:00Z' },
+    { number: 'A-042', status: 'waiting', issuedAt: '2026-12-14T09:01:00Z' },
+  ]}
+/>`,
+    props: [
+      {
+        name: 'tickets',
+        type: 'QueueTicket[]',
+        description: 'The queue, in any order; sorted with sortQueue.',
+        required: true,
+      },
+      {
+        name: 'stations',
+        type: 'string[]',
+        description:
+          'Stations to show a now-serving panel for, in order; defaults to those of the called tickets.',
+      },
+      { name: 'showDone', type: 'boolean', description: 'Also list done and skipped tickets.' },
+      { name: 'title', type: 'ReactNode', description: 'Heading; defaults to "Queue".' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from queueBoardVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller numbers and tighter spacing.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'invoice-summary',
+    exportName: 'InvoiceSummary',
+    title: 'Invoice Summary',
+    type: 'component',
+    category: 'billing',
+    description:
+      'A bill as a document: number, status in words, dates, payer, charge lines with codes and amounts, and the totals with the balance due emphasised or "Nothing owed". Takes an InvoiceRecord; totals come from invoiceTotals.',
+    dependsOn: ['badge', 'table', 'medkit-utils', 'medkit-theme'],
+    demo: InvoiceSummaryDemo,
+    demoSource: invoiceSummaryDemoSource,
+    source: invoiceSummarySource,
+    usage: `import { InvoiceSummary } from '@/components/invoice-summary'
+
+<InvoiceSummary
+  invoice={{
+    number: 'INV-2026-0142',
+    status: 'issued',
+    currency: 'USD',
+    issuedAt: '2026-12-10',
+    dueAt: '2026-12-24',
+    lines: [{ description: 'Office visit', code: '99213', quantity: 1, unitAmount: 120 }],
+    payerShare: 100,
+  }}
+  actions={<Button variant="outline">Download PDF</Button>}
+/>`,
+    props: [
+      {
+        name: 'invoice',
+        type: 'InvoiceRecord',
+        description: 'Number, status, currency, dates, payer, lines, payer share and amount paid.',
+        required: true,
+      },
+      {
+        name: 'locale',
+        type: 'string',
+        description: 'Locale for amounts and dates; defaults to en-US for money, en-GB for dates.',
+      },
+      {
+        name: 'actions',
+        type: 'ReactNode',
+        description: 'Rendered in the header after the status.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from invoiceSummaryVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller type and tighter rows.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'article'>",
+        description: 'Forwarded to the root article.',
+      },
+    ],
+  },
+  {
+    name: 'audit-log-table',
+    exportName: 'AuditLogTable',
+    title: 'Audit Log Table',
+    type: 'component',
+    category: 'billing',
+    description:
+      'Who viewed or changed a record, when: the access log with the action in words and an icon, access denied marked, an action filter and text search, sorting by time or person, and selectable rows. Takes AuditEvent records.',
+    dependsOn: ['button', 'input', 'label', 'select', 'table', 'medkit-utils', 'medkit-theme'],
+    demo: AuditLogTableDemo,
+    demoSource: auditLogTableDemoSource,
+    source: auditLogTableSource,
+    usage: `import { AuditLogTable } from '@/components/audit-log-table'
+
+<AuditLogTable
+  events={events}
+  timeZone="Asia/Manila"
+  onSelect={(event) => openEvent(event.id)}
+/>`,
+    props: [
+      {
+        name: 'events',
+        type: 'AuditEvent[]',
+        description: 'The log entries, in any order.',
+        required: true,
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "Zone the times are shown in; defaults to the viewer's.",
+      },
+      { name: 'locale', type: 'string', description: 'Locale of the dates and times.' },
+      {
+        name: 'caption',
+        type: 'ReactNode',
+        description: 'Table caption; also names the region when a string.',
+      },
+      {
+        name: 'onSelect',
+        type: '(event: AuditEvent) => void',
+        description: 'Makes rows interactive (click, Enter, Space).',
+      },
+      { name: 'selectedId', type: 'string', description: 'Row marked as selected.' },
+      {
+        name: 'defaultSort',
+        type: "{ key: 'at' | 'actor'; direction: 'asc' | 'desc' }",
+        description: 'Initial sort; defaults to newest first.',
+      },
+      { name: 'defaultAction', type: 'AuditAction', description: 'Initial action filter.' },
+      { name: 'hideToolbar', type: 'boolean', description: 'Hide the filter toolbar.' },
+      {
+        name: 'variant',
+        type: "'default' | 'striped' | 'plain'",
+        description: 'Look, from auditLogTableVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller type and tighter cells.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
     ],
   },
 ]

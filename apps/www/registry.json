@@ -351,7 +351,7 @@
       "name": "medkit-utils",
       "type": "registry:lib",
       "title": "MedKit utilities",
-      "description": "Date, age, time and duration helpers, the Patient record shared by the patient items (with a matchPatients lookup for client-side lists), the Medication, Problem, LabResult and Immunization records shared by the clinical items (with the lab flag and status words, range text and an opt-in flag helper, and the immunization status words, grouping by vaccine and status summary), and the triage level vocabulary, the Appointment record (status and modality words) and the Encounter record (kind and status words, day grouping) shared by the workflow items, and the Bed, Task and CareTeamMember records shared by the workflow items, and the website records shared by the site blocks (SiteBrand, Address, OpeningHours with open-now state, Location, Service, Practitioner with a directory filter, Insurer, Testimonial, FaqEntry, HealthArticle, Accreditation, AppointmentRequest), and the Phase 4 records (ScheduleResource, FluidEntry with intake/output summaries, GrowthMeasurement and GrowthReference with percentile interpolation, DischargeSummaryRecord, IntakeFormValues, ConsentStatement and ConsentFormValues).",
+      "description": "Date, age, time and duration helpers, the Patient record shared by the patient items (with a matchPatients lookup for client-side lists), the Medication, Problem, LabResult and Immunization records shared by the clinical items (with the lab flag and status words, range text and an opt-in flag helper, and the immunization status words, grouping by vaccine and status summary), and the triage level vocabulary, the Appointment record (status and modality words) and the Encounter record (kind and status words, day grouping) shared by the workflow items, and the Bed, Task and CareTeamMember records shared by the workflow items, and the website records shared by the site blocks (SiteBrand, Address, OpeningHours with open-now state, Location, Service, Practitioner with a directory filter, Insurer, Testimonial, FaqEntry, HealthArticle, Accreditation, AppointmentRequest), and the Phase 4 records (ScheduleResource, FluidEntry with intake/output summaries, GrowthMeasurement and GrowthReference with percentile interpolation, DischargeSummaryRecord, IntakeFormValues, ConsentStatement and ConsentFormValues), the Phase 6 records (PatientRegistration with patientFromRegistration, ContactMethod, LoginValues, PasswordRule with default rules and passwordRuleFailures, maskContact) and the Phase 7 records (AccountSetupValues, TwoFactorSetup, EmergencyContact, InsuranceCoverage with status and priority words, Questionnaire and QuestionnaireResponse with scoreQuestionnaire, ReferralValues, PrescriptionValues with default routes, Message with groupMessagesByDay, QueueTicket with sortQueue, InvoiceRecord with invoiceTotals and formatMoney, AuditEvent with action words).",
       "files": [
         {
           "path": "registry/medkit/lib/medkit.ts",
@@ -1340,6 +1340,376 @@
         }
       ],
       "categories": ["workflow"]
+    },
+    {
+      "name": "patient-registration-form",
+      "type": "registry:component",
+      "title": "Patient Registration Form",
+      "description": "Front-desk patient registration form in sections: identity (family, given and middle names, date of birth not in the future, sex, optional record number and national ID), contact (phone, optional email, preferred contact method), address, emergency contact, insurance (insurer, member and group number, policy holder), care (primary clinician, preferred language, interpreter) and consents (privacy notice, appointment reminders); validates on submit, marks fields invalid with messages and moves focus to the first problem, lets sections be left out, disables the button while saving and reports saved (with a way to register another) or failed in words; submits a PatientRegistration; default/plain/outline looks, dense two-column layout.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "radio-group",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/patient-registration-form/patient-registration-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
+      "name": "emergency-contact-card",
+      "type": "registry:component",
+      "title": "Emergency Contact Card",
+      "description": "The patient's emergency contacts on a card: primary first and marked \"Call first\" in words, relationship, phone and alternate phone as call links, email, address, language and note; a count in the header, \"No emergency contacts on file\" when empty, loading rows, an actions slot and selectable names; EmergencyContactItem renders one contact standalone; default/plain/outline looks, dense one-line rows.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "card",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/emergency-contact-card/emergency-contact-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
+      "name": "insurance-card",
+      "type": "registry:component",
+      "title": "Insurance Card",
+      "description": "The coverage on file on a card: primary, secondary, tertiary in order, each with payer, plan, member and group numbers, policy holder and relationship, priority and status in words with an icon (active, pending verification, inactive, expired), the effective period, copay, payer phone as a call link and note; a summary in the header, \"Self-pay\" and \"No coverage on file\" when empty, loading rows, an actions slot and selectable plans; InsuranceCoverageItem renders one plan standalone; default/plain/outline looks, dense one-line rows.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "card",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/insurance-card/insurance-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
+      "name": "login-form",
+      "type": "registry:component",
+      "title": "Login Form",
+      "description": "Sign-in form: the product (icon and name) at the top, an email or username field and a password field with a show/hide button (aria-pressed), an optional \"keep me signed in\" checkbox, a \"Forgot your password?\" link, validation on submit with field errors and focus to the first problem, a busy state while signing in, server errors and failures in words that never say whether the account exists, single sign-on buttons under an \"or continue with\" line and a footer slot; default/plain/outline looks, dense spacing.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "input-group",
+        "separator",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/login-form/login-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
+      "name": "login-form-split",
+      "type": "registry:component",
+      "title": "Login Form Split",
+      "description": "Split design of the sign-in page: a full-height brand panel (name, tagline, optional decorative image, free content and a bottom line) beside the login-form, which keeps its fields, states and values; the panel sits at the start or the end and hides on small screens, where the brand moves above the form; default (primary panel)/plain (muted panel)/outline (bordered panel) looks, dense padding.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@medkit/login-form", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/login-form-split/login-form-split.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
+      "name": "forgot-password-form",
+      "type": "registry:component",
+      "title": "Forgot Password Form",
+      "description": "Forgot-password form: an email field validated on submit with focus back to it, a busy state while sending, then a neutral sent state (\"If an account exists for that address, we sent a link\") that never says whether the account exists, with a way to use a different address; failure in words and a \"Back to sign in\" link; default/plain/outline looks, dense spacing.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/forgot-password-form/forgot-password-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
+      "name": "reset-password-form",
+      "type": "registry:component",
+      "title": "Reset Password Form",
+      "description": "Reset-password form: new password and confirmation with show/hide buttons and autocomplete new-password, the password rules listed in words and ticked as they are met (icon plus \"Met\"/\"Not met\" for assistive technology, part of the field description), validation on submit (every rule met, both match) with focus to the first problem, busy state, failure in words, and a done state with a sign-in link; rules default to defaultPasswordRules from medkit-utils; default/plain/outline looks, dense spacing.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input-group",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/reset-password-form/reset-password-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
+      "name": "otp-form",
+      "type": "registry:component",
+      "title": "OTP Form",
+      "description": "Verification code form on the shadcn input-otp primitive: one slot per digit (6 by default), the masked destination of the code (\"m\u2022\u2022\u2022@example.com\", \"\u2022\u2022\u2022 1234\"), auto-submit on the last digit or a Verify button, a resend button that counts down before it is enabled and restarts after each resend, \"Use another method\" link, and the incomplete, wrong-code (code cleared, focus back), resent and verified states in words; default/plain/outline looks, dense size.",
+      "dependencies": ["class-variance-authority", "input-otp"],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input-otp",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/otp-form/otp-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
+      "name": "two-factor-setup",
+      "type": "registry:component",
+      "title": "Two-Factor Setup",
+      "description": "Two-step sign-in setup in three ordered steps with the current one marked (aria-current=\"step\"): add the account to an authenticator app (the QR code image the application supplies and the key for manual entry, with copy), verify a code from the app on the shadcn input-otp primitive (incomplete and wrong-code states in words, code cleared, back), and save the recovery codes, shown once, with copy all and a .txt download, then a done state; focus moves to each step's heading; the application generates every value; default/plain/outline looks, dense size.",
+      "dependencies": ["class-variance-authority", "input-otp"],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input-otp",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/two-factor-setup/two-factor-setup.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
+      "name": "account-setup-form",
+      "type": "registry:component",
+      "title": "Account Setup Form",
+      "description": "Account setup form for an invited person: full name, the invited email read-only, a password and its confirmation against rules listed in words and ticked as they are met (defaultPasswordRules unless given), show and hide on both, an optional role choice and the terms with a link; validates on submit with field errors and focus to the first problem, then reports creating, ready (with a sign-in link) or failed in words; submits an AccountSetupValues record; default/plain/outline looks, dense two-column layout.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "input-group",
+        "radio-group",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/account-setup-form/account-setup-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
+      "name": "session-timeout-dialog",
+      "type": "registry:component",
+      "title": "Session Timeout Dialog",
+      "description": "Auto-logout warning on the shadcn dialog: the time left in words (\"1 minute 30 seconds\") updated live in a polite live region, in 5-second steps over a minute and every second under, with \"Stay signed in\" focused by default and \"Sign out now\"; dismissing counts as staying; onExpire fires once when the countdown reaches zero and the body says the session has ended; keeps its own clock or takes `now`; default/plain/outline looks, dense size.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["button", "dialog", "@medkit/medkit-theme"],
+      "files": [
+        {
+          "path": "registry/medkit/session-timeout-dialog/session-timeout-dialog.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:component",
+      "title": "Questionnaire",
+      "description": "Scored screening questionnaire from a Questionnaire record the application supplies (questions, shared or per-question answer choices, score bands, source): the source named, one radio group per numbered question, a running \"Score so far\" line announced politely, unanswered required questions marked on submit with focus to the first, and the score with its band in words once sent; QuestionnaireForm is the export (Questionnaire is the record type); MedKit ships no instrument and makes no clinical claim; default/plain/outline looks, dense layout with the choices in a row.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "field",
+        "radio-group",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/questionnaire/questionnaire.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "referral-form",
+      "type": "registry:component",
+      "title": "Referral Form",
+      "description": "Referral form: specialty or service (a select when the application gives a list, typed otherwise), a named recipient, priority routine/urgent/stat as a radio group in words, reason, clinical summary, the question to answer, a see-by date not before today and the patient-informed confirmation; validates on submit, marks fields invalid with messages and moves focus to the first problem, disables the button while sending and reports sent (with a way to write another) or failed in words; submits ReferralValues; default/plain/outline looks, dense two-column layout.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "radio-group",
+        "select",
+        "textarea",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/referral-form/referral-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
+      "name": "prescription-form",
+      "type": "registry:component",
+      "title": "Prescription Form",
+      "description": "Prescription form: medication, dose, route from an editable list (prescriptionRoutes by default), frequency, as needed, duration in days, quantity, refills from 0 to a presentation maximum, generic substitution (allowed by default), instructions and indication, with the directions read back in one line (\"Amoxicillin 500 mg Oral three times daily for 7 days, as needed\") in a polite live region as the form is filled in; no drug data and no interaction checks; validates on submit, marks fields invalid with messages and moves focus to the first problem, disables the button while sending and reports sent (with a way to write another) or failed in words; submits PrescriptionValues; default/plain/outline looks, dense two-column layout.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "select",
+        "textarea",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/prescription-form/prescription-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
+    },
+    {
+      "name": "message-thread",
+      "type": "registry:component",
+      "title": "Message Thread",
+      "description": "Secure messaging thread: messages grouped by day in time order, the viewer's own on the right with their status in words (sending, sent, delivered, read, not sent), author name and role, times, preserved line breaks and attachments as links with detail; an optional composer shown when onSend is given, where Enter sends and Shift+Enter breaks a line, the button is disabled while empty, busy while the promise is pending and a failure is reported in words; empty state and a scrolling maximum height; default/plain/outline looks and a dense setting.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "button",
+        "textarea",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/message-thread/message-thread.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
+      "name": "queue-board",
+      "type": "registry:component",
+      "title": "Queue Board",
+      "description": "Waiting-room display: the ticket now being served at each station in large type with its status and priority lane in words (a polite live region), then the waiting numbers in issue order with a count, finished tickets on request, and explicit states when no ticket is called or nobody is waiting; stations can be listed so an idle counter still shows; numbers only, never names; default/plain/outline looks and a dense setting for a side panel.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@medkit/medkit-utils", "@medkit/medkit-theme"],
+      "files": [
+        {
+          "path": "registry/medkit/queue-board/queue-board.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
+    },
+    {
+      "name": "invoice-summary",
+      "type": "registry:component",
+      "title": "Invoice Summary",
+      "description": "A bill as a document from an InvoiceRecord: number, status in words with an icon (draft, issued, partially paid, paid, overdue, void), issued and due dates, payer, a table of charge lines with codes, quantities, unit amounts and amounts in the invoice's currency and locale, and the totals from invoiceTotals (subtotal, covered by payer, patient share, paid) with the balance due emphasised or \"Nothing owed\" in words; note and an actions slot; default/plain/outline looks and a dense setting.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["badge", "table", "@medkit/medkit-utils", "@medkit/medkit-theme"],
+      "files": [
+        {
+          "path": "registry/medkit/invoice-summary/invoice-summary.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["billing"]
+    },
+    {
+      "name": "audit-log-table",
+      "type": "registry:component",
+      "title": "Audit Log Table",
+      "description": "The access log as a table of AuditEvent records: when, who with role, the action in words with an icon (viewed, created, updated, deleted, printed, exported, signed in, signed out, access denied with a warning cue), subject, detail and source; a toolbar with an action filter listing only the actions present and a text search over subject and person with a live count; sorting by time (newest first) and by person through header buttons with aria-sort; selectable rows by click, Enter and Space; \"no events match\" state; default/striped/plain looks and a dense setting.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "select",
+        "table",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/audit-log-table/audit-log-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["billing"]
     }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "items": [
+    "site-header",
+    "clinic-hero",
+    "service-grid",
+    "doctor-card",
+    "doctor-directory",
+    "opening-hours",
+    "location-card",
+    "appointment-request",
+    "insurance-list",
+    "testimonial-list",
+    "faq-list",
+    "health-article-card",
+    "site-footer"
+  ]
+}

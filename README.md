@@ -121,6 +121,24 @@ import { PatientBanner, PatientTable, VitalsCard } from '@joemark0008/medkit'
 | `discharge-summary`                                     | component | A discharge document from a DischargeSummaryRecord: status word, admission and discharge times with the length of stay, attending, service and dispos…                                                                                                         |
 | `intake-form`                                           | component | New patient intake form in sections: about you (name, date of birth not in the future, sex, preferred language, interpreter), contact (phone, optiona…                                                                                                         |
 | `consent-form`                                          | component | Consent form: title, procedure and clinician, a description of what the consent covers in the application's words, statements to acknowledge as check…                                                                                                         |
+| `patient-registration-form`                             | component | Front-desk patient registration form in sections: identity (family, given and middle names, date of birth not in the future, sex, optional record…                                                                                                             |
+| `emergency-contact-card`                                | component | The patient's emergency contacts on a card: primary first and marked "Call first" in words, relationship, phone and alternate phone as call links…                                                                                                             |
+| `insurance-card`                                        | component | The coverage on file on a card: primary, secondary, tertiary in order, each with payer, plan, member and group numbers, policy holder and…                                                                                                                     |
+| `login-form`                                            | component | Sign-in form: the product (icon and name) at the top, an email or username field and a password field with a show/hide button (aria-pressed), an…                                                                                                              |
+| `login-form-split`                                      | component | Split design of the sign-in page: a full-height brand panel (name, tagline, optional decorative image, free content and a bottom line) beside the…                                                                                                             |
+| `forgot-password-form`                                  | component | Forgot-password form: an email field validated on submit with focus back to it, a busy state while sending, then a neutral sent state ("If an account…                                                                                                         |
+| `reset-password-form`                                   | component | Reset-password form: new password and confirmation with show/hide buttons and autocomplete new-password, the password rules listed in words and…                                                                                                               |
+| `otp-form`                                              | component | Verification code form on the shadcn input-otp primitive: one slot per digit (6 by default), the masked destination of the code ("m•••@example.com"…                                                                                                           |
+| `two-factor-setup`                                      | component | Two-step sign-in setup in three ordered steps with the current one marked (aria-current="step"): add the account to an authenticator app (the QR code…                                                                                                         |
+| `account-setup-form`                                    | component | Account setup form for an invited person: full name, the invited email read-only, a password and its confirmation against rules listed in words and…                                                                                                           |
+| `session-timeout-dialog`                                | component | Auto-logout warning on the shadcn dialog: the time left in words ("1 minute 30 seconds") updated live in a polite live region, in 5-second steps over…                                                                                                         |
+| `questionnaire`                                         | component | Scored screening questionnaire from a Questionnaire record the application supplies (questions, shared or per-question answer choices, score bands…                                                                                                            |
+| `referral-form`                                         | component | Referral form: specialty or service (a select when the application gives a list, typed otherwise), a named recipient, priority routine/urgent/stat as…                                                                                                         |
+| `prescription-form`                                     | component | Prescription form: medication, dose, route from an editable list (prescriptionRoutes by default), frequency, as needed, duration in days, quantity…                                                                                                            |
+| `message-thread`                                        | component | Secure messaging thread: messages grouped by day in time order, the viewer's own on the right with their status in words (sending, sent, delivered…                                                                                                            |
+| `queue-board`                                           | component | Waiting-room display: the ticket now being served at each station in large type with its status and priority lane in words (a polite live region)…                                                                                                             |
+| `invoice-summary`                                       | component | A bill as a document from an InvoiceRecord: number, status in words with an icon (draft, issued, partially paid, paid, overdue, void), issued and due…                                                                                                         |
+| `audit-log-table`                                       | component | The access log as a table of AuditEvent records: when, who with role, the action in words with an icon (viewed, created, updated, deleted, printed…                                                                                                            |
 
 ## Looks and designs
 
@@ -135,6 +153,22 @@ See [ROADMAP.md](ROADMAP.md). Phase 2 (the clinical core) is live. Phase 3, in o
 `bed-board`, `task-list`, `care-team-card`, `order-list`, `clinical-note`, `vitals-chart`.
 Phase 5 adds building blocks for medical **websites** (clinic headers, heroes, services, doctor
 directories, opening hours, locations, appointment requests), not only web applications.
+
+## Starters
+
+Four complete apps to copy and make your own, in [`templates/`](templates/): `clinic-dashboard`
+(outpatient web app), `hospital-webapp` (inpatient web app), `clinic-site` (practice website)
+and `hospital-site` (hospital website). Each is a standalone Vite + React + TanStack Router
+project with every page wired to fictional data and the MedKit component code inside
+`src/components`. Copy one and run it:
+
+```sh
+npx degit joemark0008/medical-ui-kit/templates/clinic-dashboard my-app
+cd my-app && npm install && npm run dev
+```
+
+`npm run templates:sync` keeps the copied components identical to the registry sources; CI
+fails when they drift. Details: https://medical-ui-kit.joemarkgimeno.com/docs/starters
 
 ## Develop
 

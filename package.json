@@ -6,7 +6,8 @@
   "license": "MIT",
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "templates/*"
   ],
   "engines": {
     "node": ">=22.0.0"
@@ -23,7 +24,9 @@
     "build:package": "npm run build -w packages/react",
     "changeset": "changeset",
     "version": "changeset version",
-    "release": "npm run build -w packages/react && changeset publish"
+    "release": "npm run build -w packages/react && changeset publish",
+    "templates:sync": "node scripts/sync-templates.mjs",
+    "templates:check": "node scripts/sync-templates.mjs --check"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^0.5.2",
