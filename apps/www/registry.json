@@ -1088,6 +1088,31 @@
         }
       ],
       "categories": ["site"]
+    },
+    {
+      "name": "appointment-request",
+      "type": "registry:component",
+      "title": "Appointment Request",
+      "description": "Appointment request form for a public site: full name, phone, optional email, new or returning, reason with a length counter, optional service, doctor, location, preferred date and time, a note and consent with a privacy-notice link; validates on submit, marks fields invalid with messages and moves focus to the first problem, disables the button while sending and reports sent (with a way to start again) or failed in words; default/plain/outline looks, dense two-column layout.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "radio-group",
+        "select",
+        "textarea",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/appointment-request/appointment-request.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
     }
   ]
 }

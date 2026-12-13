@@ -119,6 +119,9 @@ import openingHoursSource from '@registry/medkit/opening-hours/opening-hours.tsx
 import { LocationCardDemo } from '@/demos/location-card'
 import locationCardDemoSource from '@/demos/location-card.tsx?raw'
 import locationCardSource from '@registry/medkit/location-card/location-card.tsx?raw'
+import { AppointmentRequestDemo } from '@/demos/appointment-request'
+import appointmentRequestDemoSource from '@/demos/appointment-request.tsx?raw'
+import appointmentRequestSource from '@registry/medkit/appointment-request/appointment-request.tsx?raw'
 import { presetCss } from '@/lib/preset-css'
 import { findPreset, type PresetName } from '@/lib/presets'
 
@@ -3285,6 +3288,108 @@ import { AppSidebar } from '@/components/app-sidebar'
         description:
           'A list of cards sorted with the main location first; "No locations listed" when empty.',
       },
+    ],
+  },
+  {
+    name: 'appointment-request',
+    exportName: 'AppointmentRequestForm',
+    title: 'Appointment Request',
+    type: 'component',
+    category: 'site',
+    description:
+      'Appointment request form for a public site: contact, new or returning, reason, optional service, doctor, location, date and time, and consent. Validates on submit, moves focus to the first problem and reports sent or failed in words. A request, not a booking: the clinic confirms.',
+    dependsOn: [
+      'button',
+      'checkbox',
+      'field',
+      'input',
+      'radio-group',
+      'select',
+      'textarea',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: AppointmentRequestDemo,
+    demoSource: appointmentRequestDemoSource,
+    source: appointmentRequestSource,
+    usage: `import { AppointmentRequest } from '@/components/appointment-request'
+
+<AppointmentRequest
+  services={services}
+  practitioners={practitioners}
+  locations={locations}
+  emergencyPhone="+63 900 911 0000"
+  privacyHref="/privacy"
+  now={new Date()}
+  onSubmit={async (request) => {
+    await fetch('/api/appointment-requests', { method: 'POST', body: JSON.stringify(request) })
+  }}
+/>`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(request: AppointmentRequest) => void | Promise<void>',
+        description:
+          'Receives the validated request; a promise drives the sending and sent states, a rejection the failed one.',
+        required: true,
+      },
+      {
+        name: 'services',
+        type: 'Service[]',
+        description: 'Service choices; the select is omitted when empty.',
+      },
+      {
+        name: 'practitioners',
+        type: 'Practitioner[]',
+        description: 'Doctor choices; omitted when empty.',
+      },
+      {
+        name: 'locations',
+        type: 'Location[]',
+        description: 'Location choices; omitted when empty.',
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "Request an appointment".',
+      },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Button text; defaults to "Send request".',
+      },
+      {
+        name: 'privacyHref',
+        type: 'string',
+        description: 'Link target of "privacy notice" in the consent line.',
+      },
+      {
+        name: 'emergencyPhone',
+        type: 'string',
+        description: 'Shown as "For emergencies call …" under the title.',
+      },
+      {
+        name: 'initial',
+        type: 'Partial<AppointmentRequest>',
+        description: 'Pre-filled values, such as a chosen doctor.',
+      },
+      { name: 'now', type: 'Date', description: 'Preferred dates before this day are refused.' },
+      {
+        name: 'maxReasonLength',
+        type: 'number',
+        description: 'Longest reason accepted (default 500).',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from appointmentRequestVariants.',
+      },
+      {
+        name: 'dense',
+        type: 'boolean',
+        description: 'Short fields two to a row, tighter spacing.',
+      },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
     ],
   },
 ]
