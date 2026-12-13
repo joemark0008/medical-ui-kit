@@ -15,17 +15,75 @@ npm run dev
 Open the address Vite prints. `npm run build` writes a static site to `dist/`; `npm test` runs
 the route tests; `npm run typecheck` checks the types.
 
-## Folders
+## Folder map
 
-| Path                 | What it is                                                                                                                                                                                                                                |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/data/site.ts`   | All content: brand, navigation, locations and hours, services, doctors, insurers, FAQ, news, visitor information. Replace this with yours.                                                                                                |
-| `src/api/site.ts`    | The data layer the pages read through (async functions with a small delay). Point these at your CMS or API and the pages stay the same.                                                                                                   |
-| `src/routes/`        | One file per page (TanStack Router file routes). `_site.tsx` is the layout with the emergency strip, header and footer.                                                                                                                   |
-| `src/components/`    | MedKit items copied from the registry (`site-header.tsx`, `doctor-directory.tsx`, ...) and the few page helpers of this starter (`page-header.tsx`, `section.tsx`, `emergency-banner.tsx`, `prose.tsx`, `not-found.tsx`, `use-async.ts`). |
-| `src/components/ui/` | shadcn/ui primitives.                                                                                                                                                                                                                     |
-| `src/lib/medkit.ts`  | The record types and helpers the items share (`Location`, `Practitioner`, `OpeningHours`, ...).                                                                                                                                           |
-| `src/styles/`        | `app.css` (entry), `tokens.css` (colours, light and dark) and `theme.css` (Tailwind registrations).                                                                                                                                       |
+```
+src/
+├── components/                 # Shared UI. MedKit items (copied from the registry) + not-found, prose, section, theme-toggle
+│   └── ui/                     # shadcn/ui primitives the items build on
+├── data/                       # MOCK backend: fictional content + sleep(). Delete once operations hit a real API
+│   ├── site.ts                 # brand, contact details, locations and hours, services, doctors, insurers, FAQ, news
+│   └── delay.ts                # sleep(): mock network latency
+├── feature/                    # One folder per domain; pages never import src/data directly
+│   ├── home/                   # → /   (index.tsx + operations.ts: getTestimonials, getAccreditations, getBrand)
+│   ├── departments/            # multi-page feature → the sub-feature pattern
+│   │   ├── operations.ts       # getServices, getDepartments, getDepartment, departmentSlug (shared)
+│   │   ├── list/index.tsx      # → /departments
+│   │   └── detail/index.tsx    # → /departments/$slug
+│   ├── doctors/
+│   │   ├── operations.ts       # getPractitioners, getPractitioner (shared)
+│   │   ├── list/index.tsx      # → /doctors
+│   │   └── detail/index.tsx    # → /doctors/$slug
+│   ├── news/
+│   │   ├── operations.ts       # getArticles, getArticle, NewsArticle type (shared)
+│   │   ├── list/index.tsx      # → /news
+│   │   └── detail/index.tsx    # → /news/$slug
+│   ├── locations/              # simple, single-page features stay flat
+│   │   ├── index.tsx           # → /locations
+│   │   └── operations.ts       # getLocations, getLocation (used by most pages)
+│   ├── appointments/           # → /appointments   (submitAppointmentRequest)
+│   ├── contact/                # → /contact
+│   ├── emergency/              # → /emergency
+│   ├── faq/                    # → /faq
+│   ├── insurance/              # → /insurance
+│   ├── patients-visitors/      # → /patients-visitors
+│   └── not-found/index.tsx     # the 404 page for unknown paths
+├── hooks/
+│   └── useAsync.ts             # loads a value from an operation once per key
+├── layout/
+│   ├── SiteLayout.tsx          # emergency strip + SiteHeader + page + SiteFooter
+│   ├── EmergencyBanner/index.tsx   # the red strip above the header
+│   └── PageHeader/index.tsx    # title block at the top of every inner page
+├── lib/
+│   ├── navigation.ts           # header nav, footer groups, legal links, currentNavId, useInternalLinks
+│   ├── seo.ts                  # useDocumentTitle, siteName
+│   ├── medkit.ts               # shared record types and helpers (synced)
+│   └── utils.ts                # cn() (synced)
+├── routes/                     # TanStack Router file-based routes: thin, they only mount a feature page
+│   ├── __root.tsx              # applies the theme, root 404
+│   ├── _public.tsx             # pathless public layout (SiteLayout)
+│   ├── _public/                # /, /departments/…, /doctors/…, /news/…, /appointments, … and the $ catch-all
+│   ├── -pages.test.tsx         # route tests
+│   └── -smoke.test.tsx
+├── styles/                     # app.css (Tailwind entry); tokens.css + theme.css (synced)
+├── theme/
+│   └── appearance.ts           # light / dark / system, applied before first paint by index.html
+├── test/setup.ts
+├── main.tsx
+└── routeTree.gen.ts            # AUTO-GENERATED by TanStack Router — never edit
+```
+
+Adding a page: put the page and its `operations.ts` in `src/feature/<domain>/` (a sub-folder per
+page once a domain has several), add a thin route file under `src/routes/_public/` that mounts
+it, and a menu entry in `src/lib/navigation.ts`. Operations used by two or more pages of a domain
+sit at the domain root. The detail routes keep their loaders and pass the loaded records to the
+page as props.
+
+## Replacing the data layer
+
+The pages read through the `operations.ts` files: async functions with a small delay over the
+fictional records in `src/data/`. Point their bodies at your CMS or API, keep the names and return
+types, and the pages stay the same. Then delete `src/data/`.
 
 ## Pages
 
@@ -35,13 +93,14 @@ the route tests; `npm run typecheck` checks the types.
 
 ## Make it yours
 
-- **Content**: edit `src/data/site.ts`. Every phone number, address, doctor and review there is
-  invented. Keep the shapes (they are the MedKit records) and the pages adapt.
-- **Appointment form**: `submitAppointmentRequest` in `src/api/site.ts` only logs the request.
-  Replace its body with a request to your booking system; the form shows "sent" when the
-  promise resolves and an error message when it rejects.
+- **Content**: edit `src/data/site.ts` (the menus are in `src/lib/navigation.ts`). Every phone
+  number, address, doctor and review there is invented. Keep the shapes (they are the MedKit
+  records) and the pages adapt.
+- **Appointment form**: `submitAppointmentRequest` in `src/feature/appointments/operations.ts`
+  only logs the request. Replace its body with a request to your booking system; the form shows
+  "sent" when the promise resolves and an error message when it rejects.
 - **Links**: MedKit blocks render plain `<a href>` from the records. `useInternalLinks` in
-  `src/lib/links.ts` routes clicks on internal links through the router, so no full reloads.
+  `src/lib/navigation.ts` routes clicks on internal links through the router, so no full reloads.
 - **Theme**: `src/styles/tokens.css` holds the palette for light and dark. Pick a preset or
   design your own on the [customizer](https://medical-ui-kit.joemarkgimeno.com/docs/customizer)
   and paste the CSS it gives you. The header has a light/dark/system toggle.

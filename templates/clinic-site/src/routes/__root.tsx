@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { Outlet, createRootRoute } from '@tanstack/react-router'
-import { SiteLayout } from '@/components/site-layout'
+import { SiteLayout } from '@/layout/SiteLayout'
 import { NotFound } from '@/components/not-found'
-import { applyTheme } from '@/lib/theme'
+import { applyTheme } from '@/theme/appearance'
 
 export const Route = createRootRoute({
   component: RootLayout,

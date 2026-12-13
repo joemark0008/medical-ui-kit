@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Outlet, createRootRoute } from '@tanstack/react-router'
-import { applyTheme } from '@/lib/theme'
+import { applyTheme } from '@/theme/appearance'
 
 export const Route = createRootRoute({
   component: RootLayout,

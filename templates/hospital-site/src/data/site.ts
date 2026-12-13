@@ -1,5 +1,6 @@
 // Fictional hospital content. Everything here is invented: names, numbers, addresses,
-// doctors, reviews. Replace it with your own content or load it from a CMS in src/api/site.ts.
+// doctors, reviews. Replace it with your own content or load it from a CMS in the feature
+// operations (src/feature/*/operations.ts).
 import {
   Activity,
   Baby,
@@ -19,8 +20,6 @@ import type {
   HealthArticle,
   Insurer,
   Location,
-  NavGroup,
-  NavItem,
   OpeningHours,
   Practitioner,
   Service,
@@ -38,56 +37,6 @@ export const brand: SiteBrand = {
 export const phone = '+63 900 100 2000'
 export const emergencyPhone = '+63 900 100 2911'
 export const email = 'hello@example.org'
-
-export const nav: NavItem[] = [
-  { id: 'departments', label: 'Departments', href: '/departments' },
-  { id: 'doctors', label: 'Find a doctor', href: '/doctors' },
-  {
-    id: 'patients',
-    label: 'Patients & visitors',
-    items: [
-      { id: 'visiting', label: 'Visiting hours & admissions', href: '/patients-visitors' },
-      { id: 'insurance', label: 'Insurance', href: '/insurance' },
-      { id: 'faq', label: 'Questions', href: '/faq' },
-      { id: 'emergency', label: 'Emergency', href: '/emergency' },
-    ],
-  },
-  { id: 'locations', label: 'Locations', href: '/locations' },
-  { id: 'news', label: 'News', href: '/news' },
-]
-
-export const footerGroups: NavGroup[] = [
-  {
-    label: 'Care',
-    items: [
-      { id: 'departments', label: 'Departments', href: '/departments' },
-      { id: 'doctors', label: 'Find a doctor', href: '/doctors' },
-      { id: 'emergency', label: 'Emergency', href: '/emergency' },
-      { id: 'appointments', label: 'Request an appointment', href: '/appointments' },
-    ],
-  },
-  {
-    label: 'Patients & visitors',
-    items: [
-      { id: 'visiting', label: 'Visiting hours & admissions', href: '/patients-visitors' },
-      { id: 'insurance', label: 'Insurance accepted', href: '/insurance' },
-      { id: 'faq', label: 'Questions', href: '/faq' },
-      { id: 'locations', label: 'Locations', href: '/locations' },
-    ],
-  },
-  {
-    label: 'About',
-    items: [
-      { id: 'news', label: 'News', href: '/news' },
-      { id: 'contact', label: 'Contact', href: '/contact' },
-    ],
-  },
-]
-
-export const legal: NavItem[] = [
-  { id: 'privacy', label: 'Privacy', href: '/privacy' },
-  { id: 'accessibility', label: 'Accessibility', href: '/accessibility' },
-]
 
 const weekdayHours: OpeningHours['regular'] = [1, 2, 3, 4, 5].map((day) => ({
   day: day as 1 | 2 | 3 | 4 | 5,

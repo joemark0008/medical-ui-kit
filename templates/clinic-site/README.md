@@ -17,23 +17,74 @@ npm test           # page tests (Vitest + Testing Library)
 Copy this folder out of the MedKit repository to start your own project; it has no imports from
 outside the folder.
 
-## Where things are
+## Folder map
 
-| Path                | What                                                                                                                                                                                                                    |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/data/site.ts`  | Everything the site says: brand, navigation, locations, hours, services, doctors, insurers, testimonials, questions, articles. Edit this first.                                                                         |
-| `src/api/site.ts`   | The data layer the pages read through. Swap its bodies for `fetch` calls to a CMS or API; keep the signatures. `submitAppointmentRequest` is where the booking form posts.                                              |
-| `src/routes/`       | One file per page (TanStack file routes). `_site.tsx` is the layout with header and footer; `__root.tsx` applies the theme.                                                                                             |
-| `src/components/`   | MedKit blocks (`site-header`, `clinic-hero`, `doctor-directory`, ...) and shadcn primitives under `ui/`. Yours to edit. `site-layout.tsx`, `section.tsx`, `not-found.tsx` and `theme-toggle.tsx` belong to the starter. |
-| `src/lib/medkit.ts` | The record types and helpers the blocks share (`Location`, `Practitioner`, `OpeningHours`, ...).                                                                                                                        |
-| `src/styles/`       | `app.css` (Tailwind entry), `tokens.css` (colours), `theme.css` (Tailwind registrations).                                                                                                                               |
+```
+src/
+├── components/                 # Shared UI. MedKit items (copied from the registry) + not-found, section, theme-toggle
+│   └── ui/                     # shadcn/ui primitives the items build on
+├── data/                       # MOCK backend: fictional content + sleep(). Delete once operations hit a real API or CMS
+│   ├── site.ts                 # clinic facts: phone, hours, locations, services, doctors, insurers, testimonials, questions, articles
+│   └── delay.ts                # sleep() for the mock latency
+├── feature/                    # One folder per domain; pages never import src/data directly
+│   ├── home/                   # → /    (index.tsx + operations.ts: getTestimonials, getAccreditations)
+│   ├── services/               # → /services    (getServices is also used by home and booking)
+│   │   ├── index.tsx
+│   │   └── operations.ts
+│   ├── doctors/                # multi-page feature → the sub-feature pattern
+│   │   ├── operations.ts       # getPractitioners, getPractitioner (shared by the pages below)
+│   │   ├── list/index.tsx      # → /doctors
+│   │   └── detail/index.tsx    # → /doctors/$slug
+│   ├── locations/              # → /locations   (getLocations is also used by home, doctors, booking, contact)
+│   ├── insurance/              # → /insurance
+│   ├── book/                   # → /book        (operations.ts: submitAppointmentRequest)
+│   ├── faq/                    # → /faq
+│   ├── articles/
+│   │   ├── operations.ts       # getArticles, getArticle, Article type (shared)
+│   │   ├── list/index.tsx      # → /articles
+│   │   └── detail/index.tsx    # → /articles/$slug
+│   └── contact/                # → /contact     (operations.ts re-exports the contact details)
+├── layout/
+│   ├── SiteLayout.tsx          # Header + main + Footer; turns plain internal links into client-side navigations
+│   ├── Header/index.tsx        # SiteHeader with the menu, booking button and theme toggle
+│   └── Footer/index.tsx        # SiteFooter with link groups, contact details and hours
+├── lib/
+│   ├── navigation.ts           # header/footer config: brand, navigation, footerGroups, legalLinks
+│   ├── seo.ts                  # useDocumentTitle()
+│   ├── medkit.ts               # shared record types and helpers (synced)
+│   └── utils.ts                # cn() (synced)
+├── routes/                     # TanStack Router file-based routes: thin, they only mount a feature page
+│   ├── __root.tsx              # applies the theme; 404 for unknown paths inside the layout
+│   ├── _public.tsx             # pathless public layout (SiteLayout)
+│   ├── _public/                # /, /services, /doctors/…, /locations, /insurance, /book, /faq, /articles/…, /contact
+│   └── -pages.test.tsx         # route tests
+├── styles/                     # app.css (Tailwind entry); tokens.css + theme.css (synced)
+├── theme/
+│   └── appearance.ts           # light / dark / system, applied before first paint by index.html
+├── test/setup.ts
+├── main.tsx
+└── routeTree.gen.ts            # AUTO-GENERATED by TanStack Router — never edit
+```
+
+Adding a page: put the page and its `operations.ts` in `src/feature/<domain>/` (a sub-folder per
+page once a domain has several), add a thin route file under `src/routes/_public/` that loads its
+data and mounts it, and a menu entry in `src/lib/navigation.ts`. Operations used by two or more
+pages sit at the domain root; page-only helpers go in `shared/` or the page's `components/`.
+
+## Replacing the data layer
+
+Pages never import `src/data`; the route loaders call the async functions in each feature's
+`operations.ts` (`getServices`, `getPractitioners`, `getArticle`, …) and pass the results to the
+page. To connect a CMS or API, keep the function names and return types and swap the bodies for
+your requests, then delete `src/data/`. Edit `src/data/site.ts` first to make the site your own.
 
 ## Connecting the booking form
 
 `/book` renders `AppointmentRequestForm` and calls `submitAppointmentRequest(request)` in
-`src/api/site.ts`. Replace the body with a request to your endpoint and throw on failure; the
-form shows its sending, sent and failed states by itself. The address `/book?doctor=<id>` or
-`?service=<id>` pre-fills the selects, which is how the doctor profile links in.
+`src/feature/book/operations.ts`. Replace the body with a request to your endpoint and throw on
+failure; the form shows its sending, sent and failed states by itself. The address
+`/book?doctor=<id>` or `?service=<id>` pre-fills the selects, which is how the doctor profile
+links in.
 
 ## Adding more MedKit items
 
@@ -52,7 +103,7 @@ takes. Do not edit the synced files inside the repository: edit the registry.
 
 ## Theme
 
-`src/lib/theme.ts` stores light / dark / system in `localStorage` and `index.html` applies it
+`src/theme/appearance.ts` stores light / dark / system in `localStorage` and `index.html` applies it
 before the first paint. To change colours, edit `src/styles/tokens.css` or paste the CSS from
 the [theme customizer](https://medical-ui-kit.joemarkgimeno.com/docs/customizer).
 
@@ -72,5 +123,5 @@ Any static host works too: upload `dist/` and route every path to `index.html`.
 - The site is a single-page app: search engines that run JavaScript index it, and each page
   sets its own title. Prerendering (a static HTML file per route) can be added later if you
   need it.
-- Internal links inside the MedKit blocks are plain anchors; `SiteLayout` turns clicks on them
+- Internal links inside the MedKit blocks are plain anchors; `SiteLayout` (`src/layout/`) turns clicks on them
   into client-side navigations, so pages change without a reload.

@@ -97,10 +97,12 @@ function Starters() {
         <h2 className="type-title">What is inside</h2>
         <ul className="flex flex-col gap-2 text-sm">
           <li>
-            <strong>Data behind an API module.</strong> Records live in{' '}
-            <code className="font-mono">src/data</code> and pages read them through async functions
-            in <code className="font-mono">src/api</code>. Point those functions at your backend and
-            the pages do not change.
+            <strong>Feature folders with their own operations.</strong> Each domain lives in{' '}
+            <code className="font-mono">src/feature/&lt;domain&gt;</code>: its pages plus an{' '}
+            <code className="font-mono">operations.ts</code> of async functions over the fictional
+            records in <code className="font-mono">src/data</code>. Point those functions at your
+            backend and the pages do not change; routes in{' '}
+            <code className="font-mono">src/routes</code> only mount the pages.
           </li>
           <li>
             <strong>Mock sign-in in the web apps.</strong> A flag in local storage, no real
