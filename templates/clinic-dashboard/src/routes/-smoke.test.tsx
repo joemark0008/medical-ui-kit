@@ -9,9 +9,13 @@ async function renderAt(path: string) {
   })
   render(<RouterProvider router={router} />)
   await router.load()
+  return router
 }
 
-it('renders the home page', async () => {
-  await renderAt('/')
-  expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument()
+beforeEach(() => localStorage.clear())
+
+it('sends a visitor without a session to the sign-in page', async () => {
+  const router = await renderAt('/')
+  expect(await screen.findByRole('heading', { level: 1, name: /sign in/i })).toBeInTheDocument()
+  expect(router.state.location.pathname).toBe('/sign-in')
 })

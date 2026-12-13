@@ -1,3 +1,27 @@
 {
-  "items": ["dashboard-shell", "app-sidebar", "stat-card", "patient-table"]
+  "items": [
+    "dashboard-shell",
+    "app-sidebar",
+    "stat-card",
+    "patient-table",
+    "patient-search",
+    "patient-banner",
+    "vitals-card",
+    "vitals-chart",
+    "allergy-list",
+    "medication-list",
+    "problem-list",
+    "lab-result-table",
+    "immunization-list",
+    "clinical-note",
+    "encounter-timeline",
+    "order-list",
+    "care-team-card",
+    "task-list",
+    "appointment-card",
+    "schedule-grid",
+    "intake-form",
+    "vitals-entry",
+    "consent-form"
+  ]
 }
