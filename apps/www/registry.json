@@ -1566,6 +1566,27 @@
         }
       ],
       "categories": ["account"]
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:component",
+      "title": "Questionnaire",
+      "description": "Scored screening questionnaire from a Questionnaire record the application supplies (questions, shared or per-question answer choices, score bands, source): the source named, one radio group per numbered question, a running \"Score so far\" line announced politely, unanswered required questions marked on submit with focus to the first, and the score with its band in words once sent; QuestionnaireForm is the export (Questionnaire is the record type); MedKit ships no instrument and makes no clinical claim; default/plain/outline looks, dense layout with the choices in a row.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "field",
+        "radio-group",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/questionnaire/questionnaire.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
     }
   ]
 }
