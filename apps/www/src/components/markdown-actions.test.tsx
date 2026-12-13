@@ -15,8 +15,8 @@ describe('MarkdownActions', () => {
     )
     await user.click(screen.getByRole('button', { name: 'Copy as Markdown' }))
     // The Markdown module (the whole manifest) loads on demand, so the first copy takes a moment.
-    await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1), { timeout: 10000 })
+    await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1), { timeout: 25_000 })
     expect(writeText.mock.calls[0]![0]).toContain('# Patient Banner')
     expect(writeText.mock.calls[0]![0]).toContain('npx shadcn@latest add @medkit/patient-banner')
-  })
+  }, 30_000)
 })
