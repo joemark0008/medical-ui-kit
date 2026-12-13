@@ -274,9 +274,7 @@ function Brand({ brand, dense }: { brand: SiteBrand; dense: boolean }) {
             </span>
           ) : null}
           <span className="flex min-w-0 flex-col leading-tight">
-            <span
-              className={cn('font-semibold whitespace-nowrap', dense ? 'text-sm' : 'text-base')}
-            >
+            <span className={cn('line-clamp-2 font-semibold', dense ? 'text-sm' : 'text-base')}>
               {brand.name}
             </span>
             {brand.tagline && !dense ? (
@@ -290,7 +288,7 @@ function Brand({ brand, dense }: { brand: SiteBrand; dense: boolean }) {
     </>
   )
   const className =
-    'flex min-w-0 items-center gap-2 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50'
+    'flex min-w-40 items-center gap-2 rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50'
   return brand.href ? (
     <a href={brand.href} className={className}>
       {body}

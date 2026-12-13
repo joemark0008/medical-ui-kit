@@ -46,7 +46,7 @@ function SiteLayout() {
         brand={brand}
         items={nav}
         phone={phone}
-        emergency={{ phone: emergencyPhone }}
+        // The red strip above already carries the emergency number at every width.
         cta={{ label: 'Request an appointment', href: '/appointments' }}
         currentId={currentNavId(pathname)}
         actions={<ThemeToggle />}
