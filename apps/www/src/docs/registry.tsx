@@ -167,6 +167,9 @@ import insuranceCardSource from '@registry/medkit/insurance-card/insurance-card.
 import { LoginFormDemo } from '@/demos/login-form'
 import loginFormDemoSource from '@/demos/login-form.tsx?raw'
 import loginFormSource from '@registry/medkit/login-form/login-form.tsx?raw'
+import { LoginFormSplitDemo } from '@/demos/login-form-split'
+import loginFormSplitDemoSource from '@/demos/login-form-split.tsx?raw'
+import loginFormSplitSource from '@registry/medkit/login-form-split/login-form-split.tsx?raw'
 import { presetCss } from '@/lib/preset-css'
 import { findPreset, type PresetName } from '@/lib/presets'
 
@@ -4694,6 +4697,63 @@ import { AppSidebar } from '@/components/app-sidebar'
       },
       { name: 'dense', type: 'boolean', description: 'Tighter spacing.' },
       { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'login-form-split',
+    exportName: 'LoginFormSplit',
+    title: 'Login Form Split',
+    type: 'component',
+    category: 'account',
+    designOf: 'login-form',
+    design: 'Split',
+    previewHeight: 560,
+    description:
+      'Split design of the sign-in page: the product in a full-height brand panel with its tagline and an optional image beside the login form, which keeps the same fields, states and LoginValues. The panel hides on small screens.',
+    dependsOn: ['login-form', 'medkit-utils'],
+    demo: LoginFormSplitDemo,
+    demoSource: loginFormSplitDemoSource,
+    source: loginFormSplitSource,
+    usage: `import { LoginFormSplit } from '@/components/login-form-split'
+
+<LoginFormSplit
+  brand={{ name: 'San Lorenzo Clinic', icon: Stethoscope, tagline: 'Your patients in one place.' }}
+  form={{ remember: true, hrefs: { forgotPassword: '/forgot-password' }, onSubmit: signIn }}
+>
+  Sign in with the account your administrator gave you.
+</LoginFormSplit>`,
+    props: [
+      {
+        name: 'brand',
+        type: 'AppBrand',
+        description: 'The product, large in the panel (with its tagline) and small above the form.',
+        required: true,
+      },
+      {
+        name: 'form',
+        type: "Omit<LoginFormProps, 'variant' | 'dense' | 'brand'>",
+        description: 'Props of the login form (onSubmit at least).',
+        required: true,
+      },
+      { name: 'image', type: 'string', description: 'Decorative image behind the panel.' },
+      { name: 'children', type: 'ReactNode', description: 'Content under the tagline.' },
+      {
+        name: 'aside',
+        type: 'ReactNode',
+        description: 'Bottom line of the panel (legal links, a version).',
+      },
+      {
+        name: 'panel',
+        type: "'start' | 'end'",
+        description: 'Side of the panel on wide screens. Defaults to start.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from loginFormSplitVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Less padding and a smaller tagline.' },
+      { name: '...props', type: "ComponentProps<'div'>", description: 'Forwarded to the root.' },
     ],
   },
 ]

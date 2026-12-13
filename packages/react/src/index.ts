@@ -54,3 +54,4 @@ export * from '@registry/medkit/patient-registration-form/patient-registration-f
 export * from '@registry/medkit/emergency-contact-card/emergency-contact-card'
 export * from '@registry/medkit/insurance-card/insurance-card'
 export * from '@registry/medkit/login-form/login-form'
+export * from '@registry/medkit/login-form-split/login-form-split'

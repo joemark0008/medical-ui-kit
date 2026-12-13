@@ -1428,6 +1428,21 @@
         }
       ],
       "categories": ["account"]
+    },
+    {
+      "name": "login-form-split",
+      "type": "registry:component",
+      "title": "Login Form Split",
+      "description": "Split design of the sign-in page: a full-height brand panel (name, tagline, optional decorative image, free content and a bottom line) beside the login-form, which keeps its fields, states and values; the panel sits at the start or the end and hides on small screens, where the brand moves above the form; default (primary panel)/plain (muted panel)/outline (bordered panel) looks, dense padding.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@medkit/login-form", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/login-form-split/login-form-split.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
     }
   ]
 }
