@@ -273,12 +273,16 @@ function Brand({ brand, dense }: { brand: SiteBrand; dense: boolean }) {
               <Icon aria-hidden="true" className={dense ? 'size-3.5' : 'size-4'} />
             </span>
           ) : null}
-          <span className="flex flex-col leading-tight">
-            <span className={cn('font-semibold', dense ? 'text-sm' : 'text-base')}>
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span
+              className={cn('font-semibold whitespace-nowrap', dense ? 'text-sm' : 'text-base')}
+            >
               {brand.name}
             </span>
             {brand.tagline && !dense ? (
-              <span className="text-muted-foreground text-xs">{brand.tagline}</span>
+              <span className="text-muted-foreground hidden truncate text-xs xl:block">
+                {brand.tagline}
+              </span>
             ) : null}
           </span>
         </>
