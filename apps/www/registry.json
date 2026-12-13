@@ -1292,6 +1292,30 @@
         }
       ],
       "categories": ["clinical"]
+    },
+    {
+      "name": "intake-form",
+      "type": "registry:component",
+      "title": "Intake Form",
+      "description": "New patient intake form in sections: about you (name, date of birth not in the future, sex, preferred language, interpreter), contact (phone, optional email, address), emergency contact, optional insurance (insurer, member number), the visit (reason, allergies or a no-known-allergies tick that disables the field, medicines, conditions) and agreements (consent to treat, privacy notice with a link); validates on submit, marks fields invalid with messages and moves focus to the first problem, lets sections be left out, disables the button while sending and reports received (with a way to start again) or failed in words; default/plain/outline looks, dense two-column layout.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "radio-group",
+        "textarea",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/intake-form/intake-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
     }
   ]
 }
