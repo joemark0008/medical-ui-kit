@@ -1587,6 +1587,31 @@
         }
       ],
       "categories": ["clinical"]
+    },
+    {
+      "name": "referral-form",
+      "type": "registry:component",
+      "title": "Referral Form",
+      "description": "Referral form: specialty or service (a select when the application gives a list, typed otherwise), a named recipient, priority routine/urgent/stat as a radio group in words, reason, clinical summary, the question to answer, a see-by date not before today and the patient-informed confirmation; validates on submit, marks fields invalid with messages and moves focus to the first problem, disables the button while sending and reports sent (with a way to write another) or failed in words; submits ReferralValues; default/plain/outline looks, dense two-column layout.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "radio-group",
+        "select",
+        "textarea",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/referral-form/referral-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
     }
   ]
 }
