@@ -1187,6 +1187,21 @@
         }
       ],
       "categories": ["site"]
+    },
+    {
+      "name": "schedule-grid",
+      "type": "registry:component",
+      "title": "Schedule Grid",
+      "description": "A day schedule on a CSS grid: a time axis with hour labels and one column per clinician, room or device; appointments as blocks named by patient, type, time range and status word, overlapping blocks split into lanes, free slots bookable as \"Book <resource> at <time>\", a Now line on the shown day, cancelled and no-show blocks muted with the word; horizontally scrollable, default/plain/striped looks, dense (15-minute slots) and loading. Exports the pure slot and lane maths.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["skeleton", "@medkit/medkit-utils", "@medkit/medkit-theme"],
+      "files": [
+        {
+          "path": "registry/medkit/schedule-grid/schedule-grid.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["workflow"]
     }
   ]
 }
