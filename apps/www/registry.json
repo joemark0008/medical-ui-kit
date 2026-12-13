@@ -1265,6 +1265,27 @@
       "categories": ["site"]
     },
     {
+      "name": "site-header-centered",
+      "type": "registry:component",
+      "title": "Site Header (centred)",
+      "description": "Centred design of the site header: the brand centred on its own row with the phone (as a call link) on one side and the emergency line in words, an actions slot and the \"Book an appointment\" call to action on the other; the main navigation centred on a second row with the same one-level dropdowns and current-page marking; below md the same drawer behind an \"Open menu\" button. Same props as site-header; sticky; default/muted/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "navigation-menu",
+        "sheet",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/site-header-centered/site-header-centered.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
       "name": "clinic-hero",
       "type": "registry:component",
       "title": "Clinic Hero",
@@ -1280,6 +1301,21 @@
       "categories": ["site"]
     },
     {
+      "name": "clinic-hero-centered",
+      "type": "registry:component",
+      "title": "Clinic Hero (centred)",
+      "description": "Centred, full-bleed design of the clinic hero: eyebrow, headline (h1, or h2 with headingLevel), copy, primary and secondary call-to-action links, facts as a framed description list and the trust line of accreditations in one centred column; an image becomes the backdrop of the whole section behind a scrim in the surface colour, other media sits full width under the copy; align start or centre. Same props as clinic-hero; default/muted/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["button", "@medkit/clinic-hero", "@medkit/medkit-utils"],
+      "files": [
+        {
+          "path": "registry/medkit/clinic-hero-centered/clinic-hero-centered.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
       "name": "site-footer",
       "type": "registry:component",
       "title": "Site Footer",
@@ -1289,6 +1325,21 @@
       "files": [
         {
           "path": "registry/medkit/site-footer/site-footer.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "site-footer-compact",
+      "type": "registry:component",
+      "title": "Site Footer (compact)",
+      "description": "Compact design of the site footer in two lines: the brand, every link group as one inline navigation and the social links with accessible names; then contact as call and mail links with the emergency line in words and the address inline, the hours summary (or the weekly hours as runs of equal days) with the emergency hours, copyright, the legal navigation and the note. Still the contentinfo landmark with named navigations. Same props as site-footer; default/plain/inverted looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["@medkit/medkit-utils", "@medkit/medkit-theme"],
+      "files": [
+        {
+          "path": "registry/medkit/site-footer-compact/site-footer-compact.tsx",
           "type": "registry:component"
         }
       ],
@@ -1436,6 +1487,25 @@
       "categories": ["site"]
     },
     {
+      "name": "opening-hours-compact",
+      "type": "registry:component",
+      "title": "Opening Hours (compact)",
+      "description": "Compact design of the opening hours: the same OpeningHours record and props, with today's hours large and the open-now line, the week as a small seven-day strip (day initial and the hours, or \"Closed\" in words, today marked), and holiday and special hours, day notes, the emergency line and the note below. Default, outline and muted looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "@medkit/opening-hours",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/opening-hours-compact/opening-hours-compact.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
       "name": "location-card",
       "type": "registry:component",
       "title": "Location Card",
@@ -1451,6 +1521,29 @@
       "files": [
         {
           "path": "registry/medkit/location-card/location-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "location-card-compact",
+      "type": "registry:component",
+      "title": "Location Card (compact)",
+      "description": "Compact row design of the location card for lists of many sites: the same Location record and props as one row with the name and the main-location word, the address on one line, the open state in words with today's hours, and Call and Directions buttons; the name selects with onSelect; LocationListCompact lists every site with the main one first. Default, outline and flush looks, dense, loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "button",
+        "skeleton",
+        "@medkit/location-card",
+        "@medkit/opening-hours",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/location-card-compact/location-card-compact.tsx",
           "type": "registry:component"
         }
       ],
@@ -1491,6 +1584,27 @@
       "files": [
         {
           "path": "registry/medkit/insurance-list/insurance-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["site"]
+    },
+    {
+      "name": "insurance-list-grid",
+      "type": "registry:component",
+      "title": "Insurance List (grid)",
+      "description": "Grid design of the insurance list: the same Insurer[] and props as tiles grouped by scheme, each with the logo or the insurer's initials, the name, the scheme and a plans summary; the same live search, results line, payment options and note. Default, muted and plain looks, dense; \"No insurers listed\" when empty.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "input",
+        "@medkit/insurance-list",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/insurance-list-grid/insurance-list-grid.tsx",
           "type": "registry:component"
         }
       ],

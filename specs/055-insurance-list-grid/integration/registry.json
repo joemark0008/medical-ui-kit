@@ -1,0 +1,21 @@
+{
+  "name": "insurance-list-grid",
+  "type": "registry:component",
+  "title": "Insurance List (grid)",
+  "description": "Grid design of the insurance list: the same Insurer[] and props as tiles grouped by scheme, each with the logo or the insurer's initials, the name, the scheme and a plans summary; the same live search, results line, payment options and note. Default, muted and plain looks, dense; \"No insurers listed\" when empty.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "avatar",
+    "badge",
+    "input",
+    "@medkit/insurance-list",
+    "@medkit/medkit-utils"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/insurance-list-grid/insurance-list-grid.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["site"]
+}

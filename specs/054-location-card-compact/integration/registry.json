@@ -1,0 +1,23 @@
+{
+  "name": "location-card-compact",
+  "type": "registry:component",
+  "title": "Location Card (compact)",
+  "description": "Compact row design of the location card for lists of many sites: the same Location record and props as one row with the name and the main-location word, the address on one line, the open state in words with today's hours, and Call and Directions buttons; the name selects with onSelect; LocationListCompact lists every site with the main one first. Default, outline and flush looks, dense, loading.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "skeleton",
+    "@medkit/location-card",
+    "@medkit/opening-hours",
+    "@medkit/medkit-utils",
+    "@medkit/medkit-theme"
+  ],
+  "files": [
+    {
+      "path": "registry/medkit/location-card-compact/location-card-compact.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["site"]
+}

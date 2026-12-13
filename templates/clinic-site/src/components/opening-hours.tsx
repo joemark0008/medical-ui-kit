@@ -137,7 +137,7 @@ export interface OpeningHoursProps
 }
 
 /** "25 Dec" from `YYYY-MM-DD`. */
-function formatExceptionDate(date: string, locale = 'en-GB'): string {
+export function formatExceptionDate(date: string, locale = 'en-GB'): string {
   const parsed = new Date(`${date}T00:00:00Z`)
   if (Number.isNaN(parsed.getTime())) return date
   return new Intl.DateTimeFormat(locale, {

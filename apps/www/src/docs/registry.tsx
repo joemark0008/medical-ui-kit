@@ -268,6 +268,24 @@ import doctorCardRowSource from '@registry/medkit/doctor-card-row/doctor-card-ro
 import { DoctorDirectorySidebarDemo } from '@/demos/doctor-directory-sidebar'
 import doctorDirectorySidebarDemoSource from '@/demos/doctor-directory-sidebar.tsx?raw'
 import doctorDirectorySidebarSource from '@registry/medkit/doctor-directory-sidebar/doctor-directory-sidebar.tsx?raw'
+import { SiteHeaderCenteredDemo } from '@/demos/site-header-centered'
+import siteHeaderCenteredDemoSource from '@/demos/site-header-centered.tsx?raw'
+import siteHeaderCenteredSource from '@registry/medkit/site-header-centered/site-header-centered.tsx?raw'
+import { ClinicHeroCenteredDemo } from '@/demos/clinic-hero-centered'
+import clinicHeroCenteredDemoSource from '@/demos/clinic-hero-centered.tsx?raw'
+import clinicHeroCenteredSource from '@registry/medkit/clinic-hero-centered/clinic-hero-centered.tsx?raw'
+import { SiteFooterCompactDemo } from '@/demos/site-footer-compact'
+import siteFooterCompactDemoSource from '@/demos/site-footer-compact.tsx?raw'
+import siteFooterCompactSource from '@registry/medkit/site-footer-compact/site-footer-compact.tsx?raw'
+import { OpeningHoursCompactDemo } from '@/demos/opening-hours-compact'
+import openingHoursCompactDemoSource from '@/demos/opening-hours-compact.tsx?raw'
+import openingHoursCompactSource from '@registry/medkit/opening-hours-compact/opening-hours-compact.tsx?raw'
+import { LocationCardCompactDemo } from '@/demos/location-card-compact'
+import locationCardCompactDemoSource from '@/demos/location-card-compact.tsx?raw'
+import locationCardCompactSource from '@registry/medkit/location-card-compact/location-card-compact.tsx?raw'
+import { InsuranceListGridDemo } from '@/demos/insurance-list-grid'
+import insuranceListGridDemoSource from '@/demos/insurance-list-grid.tsx?raw'
+import insuranceListGridSource from '@registry/medkit/insurance-list-grid/insurance-list-grid.tsx?raw'
 
 export interface DocsProp {
   name: string
@@ -3937,6 +3955,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'site-header',
     exportName: 'SiteHeader',
     title: 'Site Header',
+    design: 'Bar',
     type: 'component',
     category: 'site',
     description:
@@ -4023,9 +4042,107 @@ import { AppSidebar } from '@/components/app-sidebar'
     ],
   },
   {
+    name: 'site-header-centered',
+    exportName: 'SiteHeaderCentered',
+    title: 'Site Header (centered)',
+    designOf: 'site-header',
+    design: 'Centered',
+    type: 'component',
+    category: 'site',
+    description:
+      'Centred design of the site header: the brand centred on its own row with the phone on one side and the emergency line and call to action on the other, the main navigation centred on a row below with the same dropdowns. Below the md breakpoint it collapses into the same drawer behind an "Open menu" button. Same props as Site Header.',
+    dependsOn: ['button', 'navigation-menu', 'sheet', 'medkit-utils', 'medkit-theme'],
+    demo: SiteHeaderCenteredDemo,
+    demoSource: siteHeaderCenteredDemoSource,
+    source: siteHeaderCenteredSource,
+    usage: `import { SiteHeaderCentered } from '@/components/site-header-centered'
+
+  <SiteHeaderCentered
+    sticky
+    brand={{ name: 'Sampaguita Medical Center', tagline: 'Care for every family', icon: HeartPulse, href: '/' }}
+    items={[
+      { id: 'services', label: 'Services', href: '/services' },
+      { id: 'doctors', label: 'Doctors', href: '/doctors' },
+      {
+        id: 'patients',
+        label: 'For patients',
+        items: [
+          { id: 'hours', label: 'Hours and locations', href: '/locations' },
+          { id: 'insurance', label: 'Insurance', href: '/insurance' },
+        ],
+      },
+    ]}
+    phone="+63 900 000 0000"
+    emergency={{ phone: '+63 900 000 0911' }}
+    cta={{ label: 'Book an appointment', href: '/book' }}
+    currentId="doctors"
+  />`,
+    props: [
+      {
+        name: 'brand',
+        type: 'SiteBrand',
+        description:
+          'name, tagline, icon, href, logoUrl, logoAlt. Centred on the top row; a logo image replaces the icon and name.',
+        required: true,
+      },
+      {
+        name: 'items',
+        type: 'NavItem[]',
+        description:
+          'Main navigation, centred below the brand; an item with items opens a dropdown.',
+        required: true,
+      },
+      {
+        name: 'phone',
+        type: 'string',
+        description: 'Main number, a "Call" link on the start side.',
+      },
+      {
+        name: 'emergency',
+        type: '{ label?, phone }',
+        description:
+          'A separate emergency line on the end side, with the word "Emergency" (or label) in the critical tone.',
+      },
+      {
+        name: 'cta',
+        type: '{ label, href }',
+        description: 'The call to action, a link styled as the primary button.',
+      },
+      {
+        name: 'currentId',
+        type: 'string',
+        description: 'Id of the current page, marked with aria-current.',
+      },
+      {
+        name: 'sticky',
+        type: 'boolean',
+        description: 'Keep the header at the top while the page scrolls.',
+      },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered before the call to action.' },
+      {
+        name: 'onNavigate',
+        type: '(item, event) => void',
+        description: 'Called when an item is chosen; preventDefault to route client-side.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'muted' | 'plain'",
+        description:
+          'Look, from siteHeaderCenteredVariants; plain also drops the rule between the rows.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Shorter rows, smaller brand.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'header'>",
+        description: 'Forwarded to the root header.',
+      },
+    ],
+  },
+  {
     name: 'clinic-hero',
     exportName: 'ClinicHero',
     title: 'Clinic Hero',
+    design: 'Split',
     type: 'component',
     category: 'site',
     description:
@@ -4101,9 +4218,91 @@ import { AppSidebar } from '@/components/app-sidebar'
     ],
   },
   {
+    name: 'clinic-hero-centered',
+    exportName: 'ClinicHeroCentered',
+    title: 'Clinic Hero (centered)',
+    designOf: 'clinic-hero',
+    design: 'Centered',
+    type: 'component',
+    category: 'site',
+    description:
+      'Centred, full-bleed design of the clinic hero: the copy, calls to action, facts and trust line in one centred column across the page. An image becomes the backdrop of the whole section behind a scrim in the surface colour; other media sits full width under the copy. Same props as Clinic Hero.',
+    dependsOn: ['button', 'clinic-hero', 'medkit-utils'],
+    demo: ClinicHeroCenteredDemo,
+    demoSource: clinicHeroCenteredDemoSource,
+    source: clinicHeroCenteredSource,
+    usage: `import { ClinicHeroCentered } from '@/components/clinic-hero-centered'
+
+  <ClinicHeroCentered
+    eyebrow="Family medicine in Quezon City"
+    headline="Care for every family, close to home"
+    copy="Same-week appointments, extended hours and doctors who take time to listen."
+    primaryAction={{ label: 'Book an appointment', href: '/book', icon: CalendarCheck }}
+    secondaryAction={{ label: 'Call +63 900 000 0000', href: 'tel:+639000000000', icon: Phone }}
+    facts={[{ label: 'Open today', value: '08:00–17:00' }, { label: 'Walk-ins', value: 'Welcome' }]}
+    accreditations={[{ label: 'DOH licensed' }, { label: 'PhilHealth accredited' }]}
+    image={{ src: '/lobby.jpg', alt: '' }}
+  />`,
+    props: [
+      { name: 'headline', type: 'string', description: 'The heading.', required: true },
+      {
+        name: 'headingLevel',
+        type: '1 | 2',
+        description: 'h1 on a landing page (default), h2 further down.',
+      },
+      { name: 'eyebrow', type: 'string', description: 'Short line above the headline.' },
+      { name: 'copy', type: 'string', description: 'Supporting paragraph.' },
+      {
+        name: 'primaryAction',
+        type: '{ label, href, icon? }',
+        description: 'Primary call to action, a link styled as the primary button.',
+      },
+      {
+        name: 'secondaryAction',
+        type: '{ label, href, icon? }',
+        description: 'Secondary call to action, an outline button link.',
+      },
+      {
+        name: 'facts',
+        type: '{ label, value }[]',
+        description: 'Short facts in a framed description list.',
+      },
+      {
+        name: 'accreditations',
+        type: 'Accreditation[]',
+        description: 'Trust line: logos or names, linked when href is given.',
+      },
+      {
+        name: 'image',
+        type: '{ src, alt }',
+        description:
+          'Full-bleed backdrop behind a scrim; alt "" marks it decorative. Ignored when media is given.',
+      },
+      { name: 'media', type: 'ReactNode', description: 'Any media, full width under the copy.' },
+      {
+        name: 'align',
+        type: "'center' | 'start'",
+        description: 'Alignment of the column. Default: center.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'muted' | 'plain'",
+        description:
+          'Surface and scrim: page (default), muted band, or none with a lighter scrim. Classes are exported as clinicHeroCenteredVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing and a smaller headline.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
     name: 'site-footer',
     exportName: 'SiteFooter',
     title: 'Site Footer',
+    design: 'Columns',
     type: 'component',
     category: 'site',
     description:
@@ -4167,6 +4366,85 @@ import { AppSidebar } from '@/components/app-sidebar'
         name: 'variant',
         type: "'default' | 'plain' | 'inverted'",
         description: 'Look, from siteFooterVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing and smaller type.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'footer'>",
+        description: 'Forwarded to the root footer.',
+      },
+    ],
+  },
+  {
+    name: 'site-footer-compact',
+    exportName: 'SiteFooterCompact',
+    title: 'Site Footer (compact)',
+    designOf: 'site-footer',
+    design: 'Compact',
+    type: 'component',
+    category: 'site',
+    description:
+      'Compact design of the site footer in two lines: the brand, every link group as one inline navigation and the social links; then contact as call and mail links with the emergency line in words, hours, copyright, the legal links and the note. Still the contentinfo landmark with named navigations. Same props as Site Footer.',
+    dependsOn: ['medkit-utils', 'medkit-theme'],
+    demo: SiteFooterCompactDemo,
+    demoSource: siteFooterCompactDemoSource,
+    source: siteFooterCompactSource,
+    usage: `import { SiteFooterCompact } from '@/components/site-footer-compact'
+
+  <SiteFooterCompact
+    brand={{ name: 'Sampaguita Medical Center', icon: HeartPulse, href: '/' }}
+    groups={[
+      { label: 'Services', items: [{ id: 'family', label: 'Family medicine', href: '/services/family' }] },
+      { label: 'About', items: [{ id: 'doctors', label: 'Our doctors', href: '/doctors' }] },
+    ]}
+    contact={{ phone: '+63 900 000 0000', emergencyPhone: '+63 900 000 0911', email: 'hello@example.org' }}
+    hoursSummary="Mon–Fri 08:00–17:00, Sat 09:00–12:00"
+    legal={[{ id: 'privacy', label: 'Privacy', href: '/privacy' }]}
+    copyright="© 2026 Sampaguita Medical Center"
+  />`,
+    props: [
+      {
+        name: 'brand',
+        type: 'SiteBrand',
+        description: 'name, icon, href, logoUrl, logoAlt. The tagline is not shown in this design.',
+        required: true,
+      },
+      {
+        name: 'description',
+        type: 'string',
+        description: 'Accepted for parity with Site Footer; not shown in this design.',
+      },
+      {
+        name: 'groups',
+        type: 'NavGroup[]',
+        description: 'Their items join one inline navigation named "Footer", each link once.',
+      },
+      {
+        name: 'contact',
+        type: '{ phone?, emergencyPhone?, email?, address? }',
+        description:
+          'Call and mail links, the emergency line in words and the address on one line.',
+      },
+      { name: 'hoursSummary', type: 'string', description: 'One line of hours; wins over hours.' },
+      {
+        name: 'hours',
+        type: 'OpeningHours',
+        description:
+          'Weekly hours, summarised as runs of equal days ("Mon–Fri 08:00–17:00 · Sun Closed"), plus hours.emergency.',
+      },
+      {
+        name: 'social',
+        type: '{ label, href, icon? }[]',
+        description: 'Icon links named by label.',
+      },
+      { name: 'legal', type: 'NavItem[]', description: 'Legal links, a navigation named "Legal".' },
+      { name: 'copyright', type: 'string', description: 'Copyright line.' },
+      { name: 'note', type: 'string', description: 'Shown last, muted.' },
+      { name: 'children', type: 'ReactNode', description: 'Rendered after the social links.' },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'inverted'",
+        description: 'Look, from siteFooterCompactVariants.',
       },
       { name: 'dense', type: 'boolean', description: 'Tighter spacing and smaller type.' },
       {
@@ -4700,6 +4978,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'opening-hours',
     exportName: 'OpeningHoursCard',
     title: 'Opening Hours',
+    design: 'Table',
     type: 'component',
     category: 'site',
     description:
@@ -4766,9 +5045,78 @@ import { AppSidebar } from '@/components/app-sidebar'
     ],
   },
   {
+    name: 'opening-hours-compact',
+    exportName: 'OpeningHoursCompact',
+    title: 'Opening Hours (compact)',
+    designOf: 'opening-hours',
+    design: 'Compact',
+    type: 'component',
+    category: 'site',
+    description:
+      "Today's hours large with the open-now line, and the week as a small seven-day strip: the day initial and the hours, or Closed in words. Holiday and special hours, day notes, the emergency line and the note sit below. Same record, props and time-zone logic as the table design.",
+    dependsOn: ['opening-hours', 'medkit-utils', 'medkit-theme'],
+    demo: OpeningHoursCompactDemo,
+    demoSource: openingHoursCompactDemoSource,
+    source: openingHoursCompactSource,
+    usage: `import { OpeningHoursCompact } from '@/components/opening-hours-compact'
+
+  <OpeningHoursCompact
+    hours={{
+      timeZone: 'Asia/Manila',
+      regular: [
+        { day: 1, ranges: [{ open: '08:00', close: '12:00' }, { open: '13:00', close: '17:00' }] },
+        { day: 2, ranges: [{ open: '08:00', close: '17:00' }] },
+        { day: 6, ranges: [{ open: '09:00', close: '12:00' }], note: 'Walk-in only' },
+      ],
+      exceptions: [{ date: '2026-12-25', label: 'Christmas Day', ranges: [] }],
+      emergency: 'Emergency department open 24 hours',
+    }}
+  />`,
+    props: [
+      {
+        name: 'hours',
+        type: 'OpeningHours',
+        description:
+          'regular (day 0–6 with HH:MM ranges and a note), exceptions (date, label, ranges), timeZone, emergency, note.',
+        required: true,
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description: 'Reference time for today and the status; defaults to now.',
+      },
+      { name: 'title', type: 'ReactNode', description: 'Heading; defaults to "Opening hours".' },
+      {
+        name: 'showStatus',
+        type: 'boolean',
+        description: "Open-now line under today's hours (default true).",
+      },
+      {
+        name: 'showExceptions',
+        type: 'boolean',
+        description: 'List exceptions on or after today (default true).',
+      },
+      { name: 'weekStart', type: "'monday' | 'sunday'", description: 'First day of the strip.' },
+      { name: 'locale', type: 'string', description: 'Locale for times and dates.' },
+      { name: 'closedLabel', type: 'string', description: 'Word for a day with no hours.' },
+      {
+        name: 'variant',
+        type: "'default' | 'outline' | 'muted'",
+        description: 'Look, from openingHoursCompactVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing and smaller type.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
     name: 'location-card',
     exportName: 'LocationCard',
     title: 'Location Card',
+    design: 'Card',
     type: 'component',
     category: 'site',
     description:
@@ -4851,6 +5199,97 @@ import { AppSidebar } from '@/components/app-sidebar'
         type: '{ locations, emptyMessage, ...card props }',
         description:
           'A list of cards sorted with the main location first; "No locations listed" when empty.',
+      },
+    ],
+  },
+  {
+    name: 'location-card-compact',
+    exportName: 'LocationCardCompact',
+    title: 'Location Card (compact)',
+    designOf: 'location-card',
+    design: 'Compact',
+    type: 'component',
+    category: 'site',
+    description:
+      "One row per site for lists of many locations: the name with the main-location word, the address on one line, the open state in words with today's hours, and Call and Directions buttons. Wraps under the name on narrow containers. LocationListCompact lists every site with the main one first.",
+    dependsOn: [
+      'badge',
+      'button',
+      'skeleton',
+      'location-card',
+      'opening-hours',
+      'medkit-utils',
+      'medkit-theme',
+    ],
+    demo: LocationCardCompactDemo,
+    demoSource: locationCardCompactDemoSource,
+    source: locationCardCompactSource,
+    usage: `import { LocationCardCompact, LocationListCompact } from '@/components/location-card-compact'
+
+  <LocationCardCompact
+    location={{
+      id: 'main',
+      name: 'Rizal Avenue Clinic',
+      primary: true,
+      address: { line1: '12 Rizal Ave', city: 'Quezon City', postalCode: '1100' },
+      phone: '+63 900 000 0100',
+      mapUrl: 'https://maps.example.org/rizal',
+      hours: { timeZone: 'Asia/Manila', regular: [{ day: 1, ranges: [{ open: '08:00', close: '17:00' }] }] },
+    }}
+  />
+
+  // every site, main one first
+  <LocationListCompact locations={locations} onSelect={(l) => navigate(l.id)} />`,
+    props: [
+      {
+        name: 'location',
+        type: 'Location',
+        description:
+          'id, name, address, phone, mapUrl, hours, primary (the other fields are kept for the card design).',
+        required: true,
+      },
+      {
+        name: 'now',
+        type: 'Date',
+        description: "Reference time for today's hours; defaults to now.",
+      },
+      {
+        name: 'showHours',
+        type: 'boolean',
+        description: "Open state and today's hours (default true).",
+      },
+      {
+        name: 'showMap / layout',
+        type: 'boolean / string',
+        description: 'Accepted so the designs swap without changes; the row has no map.',
+      },
+      {
+        name: 'actions',
+        type: 'ReactNode',
+        description: 'Rendered after the Call and Directions buttons.',
+      },
+      {
+        name: 'onSelect',
+        type: '(location) => void',
+        description: 'Makes the site name a button (click, Enter, Space).',
+      },
+      { name: 'loading', type: 'boolean', description: 'Placeholders instead of the location.' },
+      { name: 'locale', type: 'string', description: 'Locale for times.' },
+      {
+        name: 'variant',
+        type: "'default' | 'outline' | 'flush'",
+        description: 'Framed row, border only, or a bottom rule for edge-to-edge lists.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Less padding.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+      {
+        name: 'LocationListCompact',
+        type: '{ locations, emptyMessage, ...row props }',
+        description: 'Every site as a row, main location first; "No locations listed" when empty.',
       },
     ],
   },
@@ -4960,6 +5399,7 @@ import { AppSidebar } from '@/components/app-sidebar'
     name: 'insurance-list',
     exportName: 'InsuranceList',
     title: 'Insurance List',
+    design: 'List',
     type: 'component',
     category: 'site',
     description:
@@ -5021,6 +5461,84 @@ import { AppSidebar } from '@/components/app-sidebar'
         description: 'Look, from insuranceListVariants.',
       },
       { name: 'dense', type: 'boolean', description: 'Tighter rows; insurer notes hidden.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'insurance-list-grid',
+    exportName: 'InsuranceListGrid',
+    title: 'Insurance List (grid)',
+    designOf: 'insurance-list',
+    design: 'Grid',
+    type: 'component',
+    category: 'site',
+    description:
+      'Accepted insurers as tiles grouped by scheme: the logo or the initials, the name, the scheme and a plans summary. The same live search, payment options and note as the list design. Says "No insurers listed" when empty.',
+    dependsOn: ['avatar', 'badge', 'input', 'insurance-list', 'medkit-utils'],
+    demo: InsuranceListGridDemo,
+    demoSource: insuranceListGridDemoSource,
+    source: insuranceListGridSource,
+    usage: `import { InsuranceListGrid } from '@/components/insurance-list-grid'
+
+  <InsuranceListGrid
+    insurers={[
+      { id: 'i1', name: 'Lakambini HealthPlan', group: 'HMO', plans: ['Gold', 'Silver'] },
+      { id: 'i2', name: 'National health scheme', group: 'Government', note: 'Bring your member ID.' },
+    ]}
+    logos={{ i1: '/logos/lakambini.svg' }}
+    paymentOptions={['Cash', 'Cards', 'GCash']}
+    searchable
+  />`,
+    props: [
+      {
+        name: 'insurers',
+        type: 'Insurer[]',
+        description:
+          'id, name, group, plans, note, href. Grouped with groupInsurers, searched with matchInsurers.',
+        required: true,
+      },
+      {
+        name: 'logos',
+        type: 'Record<string, string>',
+        description: "Logo image URLs keyed by insurer id; others show the insurer's initials.",
+      },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "Insurance and payment".',
+      },
+      { name: 'note', type: 'ReactNode', description: 'Short line under the heading.' },
+      {
+        name: 'paymentOptions',
+        type: 'string[]',
+        description: 'Ways to pay, listed after the insurers.',
+      },
+      { name: 'searchable', type: 'boolean', description: 'Adds a live search box.' },
+      {
+        name: 'grouped',
+        type: 'boolean',
+        description: 'Group tiles under their scheme heading (default true).',
+      },
+      {
+        name: 'columns',
+        type: '1 | 2 | 3',
+        description: 'Tile density on wide containers: up to 2, 3 or 4 tiles a row (default 2).',
+      },
+      {
+        name: 'headingLevel',
+        type: '2 | 3 | 4',
+        description: 'Level of the title; scheme headings are one below.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'muted' | 'plain'",
+        description: 'Look, from insuranceListGridVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller tiles, no notes.' },
       {
         name: '...props',
         type: "ComponentProps<'section'>",

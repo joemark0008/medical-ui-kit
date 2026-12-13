@@ -1,0 +1,15 @@
+{
+  "name": "site-footer-compact",
+  "type": "registry:component",
+  "title": "Site Footer (compact)",
+  "description": "Compact design of the site footer in two lines: the brand, every link group as one inline navigation and the social links with accessible names; then contact as call and mail links with the emergency line in words and the address inline, the hours summary (or the weekly hours as runs of equal days) with the emergency hours, copyright, the legal navigation and the note. Still the contentinfo landmark with named navigations. Same props as site-footer; default/plain/inverted looks and dense.",
+  "dependencies": ["class-variance-authority"],
+  "registryDependencies": ["@medkit/medkit-utils", "@medkit/medkit-theme"],
+  "files": [
+    {
+      "path": "registry/medkit/site-footer-compact/site-footer-compact.tsx",
+      "type": "registry:component"
+    }
+  ],
+  "categories": ["site"]
+}
