@@ -1384,6 +1384,27 @@
         }
       ],
       "categories": ["patient"]
+    },
+    {
+      "name": "insurance-card",
+      "type": "registry:component",
+      "title": "Insurance Card",
+      "description": "The coverage on file on a card: primary, secondary, tertiary in order, each with payer, plan, member and group numbers, policy holder and relationship, priority and status in words with an icon (active, pending verification, inactive, expired), the effective period, copay, payer phone as a call link and note; a summary in the header, \"Self-pay\" and \"No coverage on file\" when empty, loading rows, an actions slot and selectable plans; InsuranceCoverageItem renders one plan standalone; default/plain/outline looks, dense one-line rows.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "badge",
+        "card",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/insurance-card/insurance-card.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
     }
   ]
 }
