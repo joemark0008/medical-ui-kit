@@ -1340,6 +1340,29 @@
         }
       ],
       "categories": ["workflow"]
+    },
+    {
+      "name": "patient-registration-form",
+      "type": "registry:component",
+      "title": "Patient Registration Form",
+      "description": "Front-desk patient registration form in sections: identity (family, given and middle names, date of birth not in the future, sex, optional record number and national ID), contact (phone, optional email, preferred contact method), address, emergency contact, insurance (insurer, member and group number, policy holder), care (primary clinician, preferred language, interpreter) and consents (privacy notice, appointment reminders); validates on submit, marks fields invalid with messages and moves focus to the first problem, lets sections be left out, disables the button while saving and reports saved (with a way to register another) or failed in words; submits a PatientRegistration; default/plain/outline looks, dense two-column layout.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "radio-group",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/patient-registration-form/patient-registration-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
     }
   ]
 }
