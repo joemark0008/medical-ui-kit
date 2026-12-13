@@ -1,14 +1,16 @@
 import { useEffect } from 'react'
 import { Outlet, createRootRoute } from '@tanstack/react-router'
+import { SiteLayout } from '@/components/site-layout'
+import { NotFound } from '@/components/not-found'
 import { applyTheme } from '@/lib/theme'
 
 export const Route = createRootRoute({
   component: RootLayout,
+  // Unknown paths keep the header and footer.
   notFoundComponent: () => (
-    <main className="py-20 text-center">
-      <p className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">404</p>
-      <h1 className="mt-2 text-xl font-semibold">Page not found</h1>
-    </main>
+    <SiteLayout>
+      <NotFound />
+    </SiteLayout>
   ),
 })
 
