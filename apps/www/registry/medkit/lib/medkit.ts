@@ -1989,3 +1989,399 @@ export interface AppointmentRequest {
   /** The person agreed to be contacted and to the privacy notice. */
   consent: boolean
 }
+
+// ---------------------------------------------------------------------------------------------
+// Phase 4 records: schedule resources, fluid balance, growth measurements against a reference
+// the application supplies, discharge summaries and the intake and consent forms. Presentation
+// data only: the application validates every clinical value.
+
+/** A column of a schedule: a clinician, a room or a device appointments are booked against. */
+export interface ScheduleResource {
+  id: string
+  name: string
+  /** "Clinician", "Room", ... */
+  kind?: string
+  /** Hex or token-free colour hint is deliberately absent: columns are told apart by label. */
+  note?: string
+}
+
+/** `YYYY-MM-DD` of a timestamp in a zone (defaults to the viewer's). */
+export function dayKey(value: DateInput, timeZone?: string): string {
+  return localClock(value, timeZone).date
+}
+
+/** Minutes since local midnight of a timestamp in a zone. */
+export function minutesSinceMidnight(value: DateInput, timeZone?: string): number {
+  return localClock(value, timeZone).minutes
+}
+
+export type FluidDirection = 'intake' | 'output'
+
+export const fluidDirectionLabel: Record<FluidDirection, string> = {
+  intake: 'Intake',
+  output: 'Output',
+}
+
+export type FluidIntakeKind = 'oral' | 'iv' | 'enteral' | 'blood' | 'other-intake'
+export type FluidOutputKind = 'urine' | 'stool' | 'emesis' | 'drain' | 'blood-loss' | 'other-output'
+export type FluidKind = FluidIntakeKind | FluidOutputKind
+
+export const fluidKindLabel: Record<FluidKind, string> = {
+  oral: 'Oral',
+  iv: 'IV fluids',
+  enteral: 'Enteral',
+  blood: 'Blood products',
+  'other-intake': 'Other intake',
+  urine: 'Urine',
+  stool: 'Stool',
+  emesis: 'Emesis',
+  drain: 'Drain',
+  'blood-loss': 'Blood loss',
+  'other-output': 'Other output',
+}
+
+export const fluidKindDirection: Record<FluidKind, FluidDirection> = {
+  oral: 'intake',
+  iv: 'intake',
+  enteral: 'intake',
+  blood: 'intake',
+  'other-intake': 'intake',
+  urine: 'output',
+  stool: 'output',
+  emesis: 'output',
+  drain: 'output',
+  'blood-loss': 'output',
+  'other-output': 'output',
+}
+
+/** One recorded volume. `kind` decides the direction unless `direction` is given (custom kinds). */
+export interface FluidEntry {
+  id?: string
+  at: DateInput
+  kind: FluidKind | (string & {})
+  direction?: FluidDirection
+  /** Shown instead of the kind's word, e.g. "0.9% NaCl". */
+  label?: string
+  volumeMl: number
+  route?: string
+  recordedBy?: string
+  note?: string
+}
+
+export function fluidDirectionOf(entry: Pick<FluidEntry, 'kind' | 'direction'>): FluidDirection {
+  if (entry.direction) return entry.direction
+  return (fluidKindDirection as Record<string, FluidDirection | undefined>)[entry.kind] ?? 'intake'
+}
+
+export interface FluidSummary {
+  intakeMl: number
+  outputMl: number
+  /** intake minus output */
+  balanceMl: number
+}
+
+export function summarizeFluids(entries: readonly FluidEntry[]): FluidSummary {
+  let intakeMl = 0
+  let outputMl = 0
+  for (const entry of entries) {
+    if (fluidDirectionOf(entry) === 'intake') intakeMl += entry.volumeMl
+    else outputMl += entry.volumeMl
+  }
+  return { intakeMl, outputMl, balanceMl: intakeMl - outputMl }
+}
+
+export interface FluidKindTotal {
+  kind: string
+  label: string
+  direction: FluidDirection
+  volumeMl: number
+  count: number
+}
+
+/** Totals per kind, intake kinds first, in first-seen order. */
+export function fluidsByKind(entries: readonly FluidEntry[]): FluidKindTotal[] {
+  const totals = new Map<string, FluidKindTotal>()
+  for (const entry of entries) {
+    const key = String(entry.kind)
+    const existing = totals.get(key)
+    if (existing) {
+      existing.volumeMl += entry.volumeMl
+      existing.count += 1
+    } else {
+      totals.set(key, {
+        kind: key,
+        label: (fluidKindLabel as Record<string, string | undefined>)[key] ?? entry.label ?? key,
+        direction: fluidDirectionOf(entry),
+        volumeMl: entry.volumeMl,
+        count: 1,
+      })
+    }
+  }
+  const list = Array.from(totals.values())
+  return [
+    ...list.filter((t) => t.direction === 'intake'),
+    ...list.filter((t) => t.direction === 'output'),
+  ]
+}
+
+/** "+350 mL", "−120 mL", "0 mL" with a real minus sign. */
+export function formatMl(volumeMl: number, signed = false, locale = 'en-GB'): string {
+  const abs = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(Math.abs(volumeMl))
+  const sign = !signed ? (volumeMl < 0 ? '−' : '') : volumeMl > 0 ? '+' : volumeMl < 0 ? '−' : ''
+  return `${sign}${abs} mL`
+}
+
+export type GrowthMeasure = 'weight' | 'length' | 'headCircumference' | 'bmi'
+
+export const growthMeasureLabel: Record<GrowthMeasure, string> = {
+  weight: 'Weight',
+  length: 'Length / height',
+  headCircumference: 'Head circumference',
+  bmi: 'BMI',
+}
+
+export const growthMeasureUnit: Record<GrowthMeasure, string> = {
+  weight: 'kg',
+  length: 'cm',
+  headCircumference: 'cm',
+  bmi: 'kg/m²',
+}
+
+/** One measurement of a child, by age in months (fractions allowed). */
+export interface GrowthMeasurement {
+  ageMonths: number
+  value: number
+  takenAt?: DateInput
+  note?: string
+}
+
+export interface GrowthCurvePoint {
+  ageMonths: number
+  value: number
+}
+
+/** One percentile line of a reference, points by increasing age. */
+export interface GrowthCurve {
+  /** 3, 15, 50, 85, 97 ... */
+  percentile: number
+  points: GrowthCurvePoint[]
+}
+
+/**
+ * A reference chart the application supplies (WHO, CDC or local tables). MedKit ships none:
+ * demo references are illustrative shapes, never clinical data.
+ */
+export interface GrowthReference {
+  measure: GrowthMeasure
+  sex: PatientSex
+  /** Shown on the chart ("WHO 2006", "Illustrative demo curves"). */
+  source: string
+  curves: GrowthCurve[]
+  /** Age span the reference covers, in months. */
+  ageRange?: [number, number]
+}
+
+/** Linear interpolation of a curve at an age; undefined outside the curve's span. */
+export function interpolateCurve(curve: GrowthCurve, ageMonths: number): number | undefined {
+  const points = curve.points
+  if (points.length === 0) return undefined
+  if (ageMonths < points[0]!.ageMonths || ageMonths > points[points.length - 1]!.ageMonths) {
+    return undefined
+  }
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1]!
+    const b = points[i]!
+    if (ageMonths <= b.ageMonths) {
+      if (b.ageMonths === a.ageMonths) return b.value
+      const t = (ageMonths - a.ageMonths) / (b.ageMonths - a.ageMonths)
+      return a.value + (b.value - a.value) * t
+    }
+  }
+  return points[points.length - 1]!.value
+}
+
+/**
+ * Approximate percentile of a value at an age, interpolated between the reference's curves;
+ * clamped to the lowest and highest curve. A display aid, not a clinical calculation.
+ */
+export function percentileOf(
+  reference: Pick<GrowthReference, 'curves'>,
+  ageMonths: number,
+  value: number,
+): number | undefined {
+  const curves = reference.curves
+    .map((curve) => ({ percentile: curve.percentile, value: interpolateCurve(curve, ageMonths) }))
+    .filter((entry): entry is { percentile: number; value: number } => entry.value !== undefined)
+    .sort((a, b) => a.percentile - b.percentile)
+  if (curves.length === 0) return undefined
+  if (value <= curves[0]!.value) return curves[0]!.percentile
+  const last = curves[curves.length - 1]!
+  if (value >= last.value) return last.percentile
+  for (let i = 1; i < curves.length; i++) {
+    const a = curves[i - 1]!
+    const b = curves[i]!
+    if (value <= b.value) {
+      const t = (value - a.value) / (b.value - a.value)
+      return Math.round(a.percentile + (b.percentile - a.percentile) * t)
+    }
+  }
+  return last.percentile
+}
+
+/** "2 y 3 m", "7 m", "3 w" for infants under two months. */
+export function formatAgeMonths(ageMonths: number): string {
+  if (ageMonths < 2) return `${Math.round((ageMonths * 52) / 12)} w`
+  const years = Math.floor(ageMonths / 12)
+  const months = Math.round(ageMonths - years * 12)
+  if (years === 0) return `${months} m`
+  return months === 0 ? `${years} y` : `${years} y ${months} m`
+}
+
+export type DischargeDisposition =
+  | 'home'
+  | 'home-with-services'
+  | 'rehabilitation'
+  | 'nursing-facility'
+  | 'transfer'
+  | 'against-advice'
+  | 'deceased'
+
+export const dischargeDispositions: readonly DischargeDisposition[] = [
+  'home',
+  'home-with-services',
+  'rehabilitation',
+  'nursing-facility',
+  'transfer',
+  'against-advice',
+  'deceased',
+]
+
+export const dischargeDispositionLabel: Record<DischargeDisposition, string> = {
+  home: 'Home',
+  'home-with-services': 'Home with services',
+  rehabilitation: 'Rehabilitation facility',
+  'nursing-facility': 'Nursing facility',
+  transfer: 'Transferred to another hospital',
+  'against-advice': 'Left against medical advice',
+  deceased: 'Deceased',
+}
+
+export type DischargeMedicationChange = 'new' | 'continued' | 'changed' | 'stopped'
+
+export const dischargeMedicationChangeLabel: Record<DischargeMedicationChange, string> = {
+  new: 'New',
+  continued: 'Continue',
+  changed: 'Changed',
+  stopped: 'Stop',
+}
+
+export interface DischargeMedication {
+  name: string
+  /** "500 mg twice daily for 5 days" */
+  instructions?: string
+  change: DischargeMedicationChange
+  reason?: string
+}
+
+export interface FollowUp {
+  /** "Dr. A. Reyes, Cardiology" or "Family doctor" */
+  with: string
+  /** "In 2 weeks", or a date. */
+  when: string | DateInput
+  note?: string
+}
+
+export interface DischargeSummaryRecord {
+  id?: string
+  patient?: Patient
+  admittedAt: DateInput
+  dischargedAt: DateInput
+  attending: string
+  service?: string
+  disposition: DischargeDisposition
+  primaryDiagnosis: string
+  secondaryDiagnoses?: string[]
+  procedures?: string[]
+  /** Plain text; blank lines separate paragraphs. */
+  hospitalCourse: string
+  conditionAtDischarge?: string
+  medications?: DischargeMedication[]
+  followUp?: FollowUp[]
+  /** Patient instructions, one per line item. */
+  instructions?: string[]
+  /** Results still outstanding at discharge. */
+  pendingResults?: string[]
+  /** Reasons to seek care, in words. */
+  returnPrecautions?: string[]
+  status?: NoteStatus
+  signedAt?: DateInput
+  cosigner?: string
+}
+
+/** Medications grouped by change, new first, stopped last. */
+export function groupDischargeMedications(
+  medications: readonly DischargeMedication[],
+): { change: DischargeMedicationChange; label: string; medications: DischargeMedication[] }[] {
+  const order: DischargeMedicationChange[] = ['new', 'changed', 'continued', 'stopped']
+  return order
+    .map((change) => ({
+      change,
+      label: dischargeMedicationChangeLabel[change],
+      medications: medications.filter((m) => m.change === change),
+    }))
+    .filter((group) => group.medications.length > 0)
+}
+
+/** What the intake form collects. Free text for history: no coded clinical data is required. */
+export interface IntakeFormValues {
+  name: string
+  dateOfBirth: string
+  sex?: PatientSex
+  phone: string
+  email?: string
+  address?: string
+  emergencyContactName: string
+  emergencyContactRelationship?: string
+  emergencyContactPhone: string
+  payer?: string
+  memberId?: string
+  reasonForVisit: string
+  allergies?: string
+  medications?: string
+  conditions?: string
+  /** True when the person states they have no known allergies. */
+  noKnownAllergies?: boolean
+  preferredLanguage?: string
+  interpreterNeeded?: boolean
+  consentToTreat: boolean
+  privacyAcknowledged: boolean
+}
+
+/** One statement the person must acknowledge on a consent form. */
+export interface ConsentStatement {
+  id: string
+  text: string
+  /** Defaults to true. */
+  required?: boolean
+}
+
+export type ConsentDecision = 'consent' | 'decline'
+
+export const consentDecisionLabel: Record<ConsentDecision, string> = {
+  consent: 'I consent',
+  decline: 'I decline',
+}
+
+/** What the consent form submits. */
+export interface ConsentFormValues {
+  decision: ConsentDecision
+  /** Ids of the statements acknowledged. */
+  acknowledged: string[]
+  signatureName: string
+  /** The person signing when not the patient ("Parent", "Legal guardian"). */
+  signerRelationship?: string
+  interpreterName?: string
+  witnessName?: string
+  signedAt: string
+  note?: string
+}

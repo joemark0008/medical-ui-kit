@@ -109,6 +109,20 @@ import {
   type OpeningHours,
   type Practitioner,
   type Service,
+  dayKey,
+  minutesSinceMidnight,
+  summarizeFluids,
+  fluidsByKind,
+  fluidDirectionOf,
+  formatMl,
+  interpolateCurve,
+  percentileOf,
+  formatAgeMonths,
+  groupDischargeMedications,
+  dischargeDispositionLabel,
+  consentDecisionLabel,
+  type FluidEntry,
+  type GrowthReference,
 } from './medkit'
 
 const now = new Date('2026-12-12T00:00:00Z')
@@ -1134,5 +1148,93 @@ describe('website records', () => {
     expect(ratingLabel(4)).toBe('4 out of 5 stars')
     expect(readingMinutes('word '.repeat(450))).toBe(3)
     expect(readingMinutes('')).toBe(1)
+  })
+})
+
+describe('phase 4 records', () => {
+  it('reads day keys and minutes in a zone', () => {
+    expect(dayKey('2026-12-14T01:30:00Z', 'Asia/Manila')).toBe('2026-12-14')
+    expect(minutesSinceMidnight('2026-12-14T01:30:00Z', 'Asia/Manila')).toBe(570)
+  })
+
+  it('sums fluids by direction and kind and formats volumes', () => {
+    const entries: FluidEntry[] = [
+      { at: '2026-12-14T08:00:00Z', kind: 'oral', volumeMl: 200 },
+      { at: '2026-12-14T09:00:00Z', kind: 'iv', volumeMl: 500, label: '0.9% NaCl' },
+      { at: '2026-12-14T10:00:00Z', kind: 'urine', volumeMl: 350 },
+      { at: '2026-12-14T11:00:00Z', kind: 'oral', volumeMl: 150 },
+      { at: '2026-12-14T12:00:00Z', kind: 'chest tube', direction: 'output', volumeMl: 40 },
+    ]
+    expect(summarizeFluids(entries)).toEqual({ intakeMl: 850, outputMl: 390, balanceMl: 460 })
+    expect(fluidsByKind(entries).map((t) => [t.kind, t.direction, t.volumeMl, t.count])).toEqual([
+      ['oral', 'intake', 350, 2],
+      ['iv', 'intake', 500, 1],
+      ['urine', 'output', 350, 1],
+      ['chest tube', 'output', 40, 1],
+    ])
+    expect(fluidDirectionOf({ kind: 'mystery' })).toBe('intake')
+    expect(formatMl(460, true)).toBe('+460 mL')
+    expect(formatMl(-120, true)).toBe('−120 mL')
+    expect(formatMl(0, true)).toBe('0 mL')
+    expect(formatMl(1250)).toBe('1,250 mL')
+  })
+
+  it('interpolates growth curves and estimates a percentile', () => {
+    const reference: GrowthReference = {
+      measure: 'weight',
+      sex: 'female',
+      source: 'Illustrative',
+      curves: [
+        {
+          percentile: 3,
+          points: [
+            { ageMonths: 0, value: 2.5 },
+            { ageMonths: 12, value: 7 },
+          ],
+        },
+        {
+          percentile: 50,
+          points: [
+            { ageMonths: 0, value: 3.3 },
+            { ageMonths: 12, value: 9 },
+          ],
+        },
+        {
+          percentile: 97,
+          points: [
+            { ageMonths: 0, value: 4.2 },
+            { ageMonths: 12, value: 11.5 },
+          ],
+        },
+      ],
+    }
+    expect(interpolateCurve(reference.curves[1]!, 6)).toBeCloseTo(6.15, 5)
+    expect(interpolateCurve(reference.curves[1]!, 13)).toBeUndefined()
+    expect(percentileOf(reference, 6, 6.15)).toBe(50)
+    expect(percentileOf(reference, 6, 2)).toBe(3)
+    expect(percentileOf(reference, 6, 20)).toBe(97)
+    expect(percentileOf(reference, 6, 7)).toBeGreaterThan(50)
+    expect(percentileOf(reference, 24, 10)).toBeUndefined()
+    expect(formatAgeMonths(0.5)).toBe('2 w')
+    expect(formatAgeMonths(7)).toBe('7 m')
+    expect(formatAgeMonths(27)).toBe('2 y 3 m')
+    expect(formatAgeMonths(24)).toBe('2 y')
+  })
+
+  it('groups discharge medications by change in a fixed order', () => {
+    const groups = groupDischargeMedications([
+      { name: 'Amlodipine', change: 'continued' },
+      { name: 'Apixaban', change: 'new' },
+      { name: 'Ibuprofen', change: 'stopped' },
+      { name: 'Metformin', change: 'changed' },
+    ])
+    expect(groups.map((g) => [g.label, g.medications.map((m) => m.name)])).toEqual([
+      ['New', ['Apixaban']],
+      ['Changed', ['Metformin']],
+      ['Continue', ['Amlodipine']],
+      ['Stop', ['Ibuprofen']],
+    ])
+    expect(dischargeDispositionLabel.home).toBe('Home')
+    expect(consentDecisionLabel.decline).toBe('I decline')
   })
 })
