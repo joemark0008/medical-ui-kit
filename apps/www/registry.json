@@ -1687,6 +1687,29 @@
         }
       ],
       "categories": ["billing"]
+    },
+    {
+      "name": "audit-log-table",
+      "type": "registry:component",
+      "title": "Audit Log Table",
+      "description": "The access log as a table of AuditEvent records: when, who with role, the action in words with an icon (viewed, created, updated, deleted, printed, exported, signed in, signed out, access denied with a warning cue), subject, detail and source; a toolbar with an action filter listing only the actions present and a text search over subject and person with a live count; sorting by time (newest first) and by person through header buttons with aria-sort; selectable rows by click, Enter and Space; \"no events match\" state; default/striped/plain looks and a dense setting.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "select",
+        "table",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/audit-log-table/audit-log-table.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["billing"]
     }
   ]
 }

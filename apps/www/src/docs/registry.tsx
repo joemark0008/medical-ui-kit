@@ -206,6 +206,9 @@ import queueBoardSource from '@registry/medkit/queue-board/queue-board.tsx?raw'
 import { InvoiceSummaryDemo } from '@/demos/invoice-summary'
 import invoiceSummaryDemoSource from '@/demos/invoice-summary.tsx?raw'
 import invoiceSummarySource from '@registry/medkit/invoice-summary/invoice-summary.tsx?raw'
+import { AuditLogTableDemo } from '@/demos/audit-log-table'
+import auditLogTableDemoSource from '@/demos/audit-log-table.tsx?raw'
+import auditLogTableSource from '@registry/medkit/audit-log-table/audit-log-table.tsx?raw'
 import { presetCss } from '@/lib/preset-css'
 import { findPreset, type PresetName } from '@/lib/presets'
 
@@ -5574,6 +5577,69 @@ import { AppSidebar } from '@/components/app-sidebar'
         name: '...props',
         type: "ComponentProps<'article'>",
         description: 'Forwarded to the root article.',
+      },
+    ],
+  },
+  {
+    name: 'audit-log-table',
+    exportName: 'AuditLogTable',
+    title: 'Audit Log Table',
+    type: 'component',
+    category: 'billing',
+    description:
+      'Who viewed or changed a record, when: the access log with the action in words and an icon, access denied marked, an action filter and text search, sorting by time or person, and selectable rows. Takes AuditEvent records.',
+    dependsOn: ['button', 'input', 'label', 'select', 'table', 'medkit-utils', 'medkit-theme'],
+    demo: AuditLogTableDemo,
+    demoSource: auditLogTableDemoSource,
+    source: auditLogTableSource,
+    usage: `import { AuditLogTable } from '@/components/audit-log-table'
+
+<AuditLogTable
+  events={events}
+  timeZone="Asia/Manila"
+  onSelect={(event) => openEvent(event.id)}
+/>`,
+    props: [
+      {
+        name: 'events',
+        type: 'AuditEvent[]',
+        description: 'The log entries, in any order.',
+        required: true,
+      },
+      {
+        name: 'timeZone',
+        type: 'string',
+        description: "Zone the times are shown in; defaults to the viewer's.",
+      },
+      { name: 'locale', type: 'string', description: 'Locale of the dates and times.' },
+      {
+        name: 'caption',
+        type: 'ReactNode',
+        description: 'Table caption; also names the region when a string.',
+      },
+      {
+        name: 'onSelect',
+        type: '(event: AuditEvent) => void',
+        description: 'Makes rows interactive (click, Enter, Space).',
+      },
+      { name: 'selectedId', type: 'string', description: 'Row marked as selected.' },
+      {
+        name: 'defaultSort',
+        type: "{ key: 'at' | 'actor'; direction: 'asc' | 'desc' }",
+        description: 'Initial sort; defaults to newest first.',
+      },
+      { name: 'defaultAction', type: 'AuditAction', description: 'Initial action filter.' },
+      { name: 'hideToolbar', type: 'boolean', description: 'Hide the filter toolbar.' },
+      {
+        name: 'variant',
+        type: "'default' | 'striped' | 'plain'",
+        description: 'Look, from auditLogTableVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller type and tighter cells.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
       },
     ],
   },
