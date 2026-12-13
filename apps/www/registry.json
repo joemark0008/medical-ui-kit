@@ -1464,6 +1464,27 @@
         }
       ],
       "categories": ["account"]
+    },
+    {
+      "name": "reset-password-form",
+      "type": "registry:component",
+      "title": "Reset Password Form",
+      "description": "Reset-password form: new password and confirmation with show/hide buttons and autocomplete new-password, the password rules listed in words and ticked as they are met (icon plus \"Met\"/\"Not met\" for assistive technology, part of the field description), validation on submit (every rule met, both match) with focus to the first problem, busy state, failure in words, and a done state with a sign-in link; rules default to defaultPasswordRules from medkit-utils; default/plain/outline looks, dense spacing.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input-group",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/reset-password-form/reset-password-form.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["account"]
     }
   ]
 }

@@ -173,6 +173,9 @@ import loginFormSplitSource from '@registry/medkit/login-form-split/login-form-s
 import { ForgotPasswordFormDemo } from '@/demos/forgot-password-form'
 import forgotPasswordFormDemoSource from '@/demos/forgot-password-form.tsx?raw'
 import forgotPasswordFormSource from '@registry/medkit/forgot-password-form/forgot-password-form.tsx?raw'
+import { ResetPasswordFormDemo } from '@/demos/reset-password-form'
+import resetPasswordFormDemoSource from '@/demos/reset-password-form.tsx?raw'
+import resetPasswordFormSource from '@registry/medkit/reset-password-form/reset-password-form.tsx?raw'
 import { presetCss } from '@/lib/preset-css'
 import { findPreset, type PresetName } from '@/lib/presets'
 
@@ -4811,6 +4814,69 @@ import { AppSidebar } from '@/components/app-sidebar'
         name: 'variant',
         type: "'default' | 'plain' | 'outline'",
         description: 'Look, from forgotPasswordFormVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter spacing.' },
+      { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
+    ],
+  },
+  {
+    name: 'reset-password-form',
+    exportName: 'ResetPasswordForm',
+    title: 'Reset Password Form',
+    type: 'component',
+    category: 'account',
+    description:
+      'Reset-password form: new password and confirmation with show and hide, the rules listed in words and ticked as they are met, validation with focus to the first problem, failure in words and a done state with a sign-in link. Rules are presentation defaults the application replaces.',
+    dependsOn: ['button', 'field', 'input-group', 'medkit-utils', 'medkit-theme'],
+    demo: ResetPasswordFormDemo,
+    demoSource: resetPasswordFormDemoSource,
+    source: resetPasswordFormSource,
+    usage: `import { ResetPasswordForm } from '@/components/reset-password-form'
+
+<ResetPasswordForm
+  hrefs={{ signIn: '/sign-in' }}
+  onSubmit={(password) =>
+    fetch('/api/auth/reset', { method: 'POST', body: JSON.stringify({ token, password }) })
+  }
+/>`,
+    props: [
+      {
+        name: 'onSubmit',
+        type: '(password: string) => void | Promise<void>',
+        description:
+          'Receives the new password; a promise drives the busy and done states, a rejection the failed one.',
+        required: true,
+      },
+      {
+        name: 'rules',
+        type: 'PasswordRule[]',
+        description: 'Rules shown and checked; defaults to defaultPasswordRules.',
+      },
+      { name: 'brand', type: 'AppBrand', description: 'Icon and name at the top.' },
+      {
+        name: 'title',
+        type: 'ReactNode',
+        description: 'Heading; defaults to "Choose a new password".',
+      },
+      {
+        name: 'intro',
+        type: 'ReactNode | null',
+        description: 'Line under the title; null hides it.',
+      },
+      {
+        name: 'hrefs',
+        type: '{ signIn?: string }',
+        description: 'Target of "Go to sign in" in the done state.',
+      },
+      {
+        name: 'submitLabel',
+        type: 'ReactNode',
+        description: 'Button text; defaults to "Change password".',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description: 'Look, from resetPasswordFormVariants.',
       },
       { name: 'dense', type: 'boolean', description: 'Tighter spacing.' },
       { name: '...props', type: "ComponentProps<'form'>", description: 'Forwarded to the form.' },
