@@ -1,4 +1,24 @@
 import {
+  contactMethodLabel,
+  contactMethods,
+  registrationDisplayName,
+  patientFromRegistration,
+  passwordRuleFailures,
+  maskContact,
+  sortEmergencyContacts,
+  sortCoverage,
+  coverageStatusLabel,
+  coveragePriorityLabel,
+  scoreQuestionnaire,
+  groupMessagesByDay,
+  messageStatusLabel,
+  sortQueue,
+  queueStatusLabel,
+  invoiceTotals,
+  formatMoney,
+  invoiceStatusLabel,
+  auditActionLabel,
+  prescriptionRoutes,
   noteKindLabel,
   noteKinds,
   noteStatusLabel,
@@ -123,7 +143,10 @@ import {
   consentDecisionLabel,
   type FluidEntry,
   type GrowthReference,
+  isAllDay,
+  weekdays,
 } from './medkit'
+import type { PatientRegistration } from './medkit'
 
 const now = new Date('2026-12-12T00:00:00Z')
 
@@ -1236,5 +1259,145 @@ describe('phase 4 records', () => {
     ])
     expect(dischargeDispositionLabel.home).toBe('Home')
     expect(consentDecisionLabel.decline).toBe('I decline')
+  })
+})
+
+describe('all-day hours', () => {
+  it('words a whole-day range and reports it in the open state', () => {
+    expect(isAllDay({ open: '00:00', close: '24:00' })).toBe(true)
+    expect(isAllDay({ open: '00:00', close: '00:00' })).toBe(true)
+    expect(isAllDay({ open: '08:00', close: '17:00' })).toBe(false)
+    expect(formatHoursRange({ open: '00:00', close: '24:00' })).toBe('Open 24 hours')
+    expect(formatHoursRanges([{ open: '00:00', close: '24:00' }])).toBe('Open 24 hours')
+    const hours: OpeningHours = {
+      timeZone: 'Asia/Manila',
+      regular: weekdays.map((day) => ({ day, ranges: [{ open: '00:00', close: '24:00' }] })),
+    }
+    const state = openState(hours, '2026-12-13T15:00:00Z')
+    expect(state.open).toBe(true)
+    expect(state.allDay).toBe(true)
+    const office: OpeningHours = {
+      timeZone: 'Asia/Manila',
+      regular: [{ day: 0, ranges: [{ open: '08:00', close: '17:00' }] }],
+    }
+    expect(openState(office, '2026-12-13T01:00:00Z').allDay).toBeUndefined()
+  })
+})
+
+describe('phase 6 and 7 records', () => {
+  it('names and converts a registration', () => {
+    const registration: PatientRegistration = {
+      familyName: 'Santos',
+      givenName: 'Maria Clara',
+      middleName: ' ',
+      dateOfBirth: '1990-04-12',
+      sex: 'female',
+      phone: '+63 900 000 0000',
+      emergencyContactName: 'Jose Santos',
+      emergencyContactPhone: '+63 900 111 1111',
+      privacyAcknowledged: true,
+    }
+    expect(registrationDisplayName(registration)).toBe('Maria Clara Santos')
+    expect(patientFromRegistration(registration, 'MRN-00042')).toEqual({
+      name: 'Maria Clara Santos',
+      mrn: 'MRN-00042',
+      dateOfBirth: '1990-04-12',
+      sex: 'female',
+    })
+    expect(patientFromRegistration({ ...registration, mrn: 'X-1' }).mrn).toBe('X-1')
+    expect(contactMethodLabel.sms).toBe('Text message')
+    expect(contactMethods).toHaveLength(4)
+  })
+
+  it('checks password rules and masks contacts', () => {
+    expect(passwordRuleFailures('short1').map((r) => r.id)).toEqual(['length'])
+    expect(passwordRuleFailures('123456789012').map((r) => r.id)).toEqual(['letter'])
+    expect(passwordRuleFailures('correct horse battery 9')).toEqual([])
+    expect(passwordRuleFailures('x', [{ id: 'a', label: 'a', test: () => true }])).toEqual([])
+    expect(maskContact('maria@example.com')).toBe('m•••@example.com')
+    expect(maskContact('+63 900 000 1234')).toBe('••• 1234')
+    expect(maskContact('1234')).toBe('1234')
+  })
+
+  it('sorts emergency contacts and coverage', () => {
+    expect(
+      sortEmergencyContacts([
+        { name: 'B', phone: '1' },
+        { name: 'A', phone: '2', primary: true },
+      ]).map((c) => c.name),
+    ).toEqual(['A', 'B'])
+    expect(
+      sortCoverage([
+        { payer: 'T', memberId: '1', priority: 'tertiary' },
+        { payer: 'P', memberId: '2' },
+        { payer: 'S', memberId: '3', priority: 'secondary' },
+      ]).map((c) => c.payer),
+    ).toEqual(['P', 'S', 'T'])
+    expect(coverageStatusLabel.pending).toBe('Pending verification')
+    expect(coveragePriorityLabel.primary).toBe('Primary')
+  })
+
+  it('scores a questionnaire into a band', () => {
+    const bands = [
+      { min: 0, max: 4, label: 'Minimal' },
+      { min: 5, max: 9, label: 'Mild' },
+    ]
+    expect(scoreQuestionnaire({ bands }, { q1: 2, q2: 3, q3: undefined })).toEqual({
+      score: 5,
+      band: 'Mild',
+    })
+    expect(scoreQuestionnaire({}, { q1: 1 })).toEqual({ score: 1, band: undefined })
+    expect(scoreQuestionnaire({ bands }, { q1: 20 }).band).toBeUndefined()
+  })
+
+  it('groups messages by day in time order', () => {
+    const groups = groupMessagesByDay(
+      [
+        { id: 'b', author: { name: 'A' }, sentAt: '2026-12-14T10:00:00Z', body: 'second' },
+        { id: 'a', author: { name: 'A' }, sentAt: '2026-12-13T10:00:00Z', body: 'first' },
+        { id: 'c', author: { name: 'A' }, sentAt: '2026-12-14T11:00:00Z', body: 'third' },
+      ],
+      'UTC',
+    )
+    expect(groups.map((g) => [g.day, g.messages.map((m) => m.id)])).toEqual([
+      ['2026-12-13', ['a']],
+      ['2026-12-14', ['b', 'c']],
+    ])
+    expect(messageStatusLabel.failed).toBe('Not sent')
+  })
+
+  it('sorts the queue: called first, then waiting, done and skipped last', () => {
+    const sorted = sortQueue([
+      { number: 'A-3', status: 'done' },
+      { number: 'A-5', status: 'waiting', issuedAt: '2026-12-14T09:05:00Z' },
+      { number: 'A-4', status: 'waiting', issuedAt: '2026-12-14T09:04:00Z' },
+      { number: 'A-1', status: 'called', calledAt: '2026-12-14T09:10:00Z' },
+      { number: 'A-2', status: 'called', calledAt: '2026-12-14T09:12:00Z' },
+      { number: 'A-0', status: 'skipped' },
+      { number: 'B-1', status: 'in-progress' },
+    ])
+    expect(sorted.map((t) => t.number)).toEqual(['A-2', 'A-1', 'B-1', 'A-4', 'A-5', 'A-3', 'A-0'])
+    expect(queueStatusLabel.called).toBe('Now serving')
+  })
+
+  it('totals an invoice and formats money', () => {
+    const totals = invoiceTotals({
+      number: 'INV-1',
+      status: 'issued',
+      currency: 'USD',
+      issuedAt: '2026-12-14',
+      lines: [
+        { description: 'Consultation', quantity: 1, unitAmount: 120 },
+        { description: 'Blood count', quantity: 2, unitAmount: 15.5 },
+      ],
+      payerShare: 100,
+      paid: 20,
+    })
+    expect(totals).toEqual({ subtotal: 151, payerShare: 100, patientShare: 51, paid: 20, balance: 31 })
+    expect(invoiceTotals({ number: '1', status: 'paid', currency: 'USD', issuedAt: '2026-12-14', lines: [{ description: 'x', quantity: 1, unitAmount: 10 }], payerShare: 50, paid: 10 }).balance).toBe(0)
+    expect(formatMoney(1234.5, 'USD')).toBe('$1,234.50')
+    expect(invoiceStatusLabel['partially-paid']).toBe('Partially paid')
+    expect(auditActionLabel.denied).toBe('Access denied')
+    expect(prescriptionRoutes).toContain('Oral')
   })
 })

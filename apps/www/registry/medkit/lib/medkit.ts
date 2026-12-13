@@ -1563,8 +1563,19 @@ export function formatClock(clock: string, locale = 'en-GB'): string {
   }).format(date)
 }
 
-/** "08:00–17:00". */
+/** True for a range that covers the whole day (`00:00`–`24:00` or `00:00`–`00:00`). */
+export function isAllDay(range: HoursRange): boolean {
+  const open = minutesOf(range.open)
+  const close = minutesOf(range.close)
+  return open === 0 && (close === 24 * 60 || close === 0)
+}
+
+/** The words for a whole-day range. Edit here to change them everywhere. */
+export const allDayLabel = 'Open 24 hours'
+
+/** "08:00–17:00", or the all-day words for a whole-day range. */
 export function formatHoursRange(range: HoursRange, locale = 'en-GB'): string {
+  if (isAllDay(range)) return allDayLabel
   return `${formatClock(range.open, locale)}–${formatClock(range.close, locale)}`
 }
 
@@ -1620,6 +1631,8 @@ export interface OpenState {
   open: boolean
   /** When open: the `HH:MM` the current range closes. */
   closes?: string
+  /** When open: the current range covers the whole day, so nothing closes today. */
+  allDay?: boolean
   /** When closed: the next `HH:MM` the site opens, and on which weekday. */
   opens?: string
   opensDay?: Weekday
@@ -1641,7 +1654,12 @@ export function openState(hours: OpeningHours, now: DateInput = new Date()): Ope
     const close = minutesOf(range.close)
     if (Number.isNaN(open) || Number.isNaN(close)) continue
     if (clock.minutes >= open && clock.minutes < close) {
-      return { open: true, closes: range.close, exception: today.exception }
+      return {
+        open: true,
+        closes: range.close,
+        allDay: isAllDay(range) || undefined,
+        exception: today.exception,
+      }
     }
   }
   const later = today.ranges
@@ -2384,4 +2402,504 @@ export interface ConsentFormValues {
   witnessName?: string
   signedAt: string
   note?: string
+}
+
+// ---------------------------------------------------------------------------------------------
+// Phase 6 records: patient registration and the sign-in pages. Presentation data only: the
+// application owns identity, sessions and password policy; these shapes are what the forms
+// submit and the rules they can show.
+
+/** How a person prefers to be reached. */
+export type ContactMethod = 'phone' | 'sms' | 'email' | 'mail'
+
+export const contactMethods: ContactMethod[] = ['phone', 'sms', 'email', 'mail']
+
+export const contactMethodLabel: Record<ContactMethod, string> = {
+  phone: 'Phone call',
+  sms: 'Text message',
+  email: 'Email',
+  mail: 'Post',
+}
+
+/**
+ * What the patient registration form submits: the administrative record the front desk
+ * creates. Clinical history is the intake form's job (`IntakeFormValues`).
+ */
+export interface PatientRegistration {
+  familyName: string
+  givenName: string
+  middleName?: string
+  /** `YYYY-MM-DD`. */
+  dateOfBirth: string
+  sex: PatientSex
+  /** Record number when the registrar assigns it; left out when the system does. */
+  mrn?: string
+  /** Any other identifier shown verbatim (national ID, health card number). */
+  nationalId?: string
+  phone: string
+  email?: string
+  preferredContact?: ContactMethod
+  address?: Address
+  emergencyContactName: string
+  emergencyContactRelationship?: string
+  emergencyContactPhone: string
+  payer?: string
+  memberId?: string
+  groupNumber?: string
+  /** The person the policy is in the name of, when not the patient. */
+  policyHolderName?: string
+  primaryClinician?: string
+  preferredLanguage?: string
+  interpreterNeeded?: boolean
+  privacyAcknowledged: boolean
+  /** Consent to appointment reminders by the preferred method. */
+  reminderConsent?: boolean
+}
+
+/** "Given Middle Family" with blanks dropped. */
+export function registrationDisplayName(
+  registration: Pick<PatientRegistration, 'givenName' | 'middleName' | 'familyName'>,
+): string {
+  return [registration.givenName, registration.middleName, registration.familyName]
+    .map((part) => part?.trim())
+    .filter(Boolean)
+    .join(' ')
+}
+
+/** The `Patient` record the list items show, from a registration and the record number. */
+export function patientFromRegistration(registration: PatientRegistration, mrn?: string): Patient {
+  return {
+    name: registrationDisplayName(registration),
+    mrn: mrn ?? registration.mrn ?? '',
+    dateOfBirth: registration.dateOfBirth,
+    sex: registration.sex,
+  }
+}
+
+/** What the sign-in form submits. */
+export interface LoginValues {
+  /** Email or username, as typed. */
+  identifier: string
+  password: string
+  remember: boolean
+}
+
+/** One rule a new password must meet; `test` says whether it does. */
+export interface PasswordRule {
+  id: string
+  /** The rule in words ("At least 12 characters"). */
+  label: string
+  test: (password: string) => boolean
+}
+
+/** Presentation defaults: the application's policy decides. */
+export const defaultPasswordRules: PasswordRule[] = [
+  { id: 'length', label: 'At least 12 characters', test: (p) => p.length >= 12 },
+  { id: 'letter', label: 'A letter', test: (p) => /\p{L}/u.test(p) },
+  { id: 'number', label: 'A number', test: (p) => /\d/.test(p) },
+]
+
+/** The rules a password does not meet, in the order given. */
+export function passwordRuleFailures(
+  password: string,
+  rules: PasswordRule[] = defaultPasswordRules,
+): PasswordRule[] {
+  return rules.filter((rule) => !rule.test(password))
+}
+
+/**
+ * A contact to show without giving it away: an email keeps its first letter and domain
+ * ("m•••@example.com"), anything else keeps its last four characters ("••• 1234").
+ */
+export function maskContact(value: string): string {
+  const trimmed = value.trim()
+  const at = trimmed.indexOf('@')
+  if (at > 0) return `${trimmed[0]}•••${trimmed.slice(at)}`
+  const digits = trimmed.replace(/\s+/g, '')
+  return digits.length > 4 ? `••• ${digits.slice(-4)}` : trimmed
+}
+
+// ---------------------------------------------------------------------------------------------
+// Phase 7 records: account setup and two-factor, emergency contacts and coverage, scored
+// questionnaires, referrals and prescriptions, messaging, the waiting room queue, invoices
+// and the audit log. Scores and totals are arithmetic on what the application supplies.
+
+/** What the account setup form (invite acceptance) submits. */
+export interface AccountSetupValues {
+  name: string
+  email: string
+  password: string
+  /** Chosen from the roles offered, when any are. */
+  role?: string
+  termsAccepted: boolean
+}
+
+/** What an authenticator app needs, as the application generates it. */
+export interface TwoFactorSetup {
+  /** The shared secret, shown for manual entry. */
+  secret: string
+  /** `otpauth://` URI or any image URL the QR code renders. */
+  qrCodeUrl?: string
+  /** Account label shown next to the QR code ("MedKit (dr.santos)"). */
+  account?: string
+  /** One-time recovery codes, shown once. */
+  recoveryCodes: string[]
+}
+
+/** Someone to call about the patient. */
+export interface EmergencyContact {
+  id?: string
+  name: string
+  relationship?: string
+  phone: string
+  alternatePhone?: string
+  email?: string
+  address?: Address
+  /** Call this one first. */
+  primary?: boolean
+  /** Preferred language, when it differs from the patient's. */
+  language?: string
+  note?: string
+}
+
+/** Primary first, then the order given. */
+export function sortEmergencyContacts(contacts: EmergencyContact[]): EmergencyContact[] {
+  return [...contacts].sort((a, b) => Number(Boolean(b.primary)) - Number(Boolean(a.primary)))
+}
+
+export type CoverageStatus = 'active' | 'pending' | 'inactive' | 'expired'
+
+export const coverageStatusLabel: Record<CoverageStatus, string> = {
+  active: 'Active',
+  pending: 'Pending verification',
+  inactive: 'Inactive',
+  expired: 'Expired',
+}
+
+export type CoveragePriority = 'primary' | 'secondary' | 'tertiary'
+
+export const coveragePriorityLabel: Record<CoveragePriority, string> = {
+  primary: 'Primary',
+  secondary: 'Secondary',
+  tertiary: 'Tertiary',
+}
+
+/** One insurance plan the patient is covered by. */
+export interface InsuranceCoverage {
+  id?: string
+  payer: string
+  planName?: string
+  memberId: string
+  groupNumber?: string
+  policyHolderName?: string
+  /** "Self", "Spouse", "Parent". */
+  policyHolderRelationship?: string
+  /** Defaults to `active`. */
+  status?: CoverageStatus
+  /** Defaults to `primary`. */
+  priority?: CoveragePriority
+  effectiveFrom?: DateInput
+  effectiveTo?: DateInput
+  /** Copay text as the card states it ("$25 office visit"). */
+  copay?: string
+  payerPhone?: string
+  note?: string
+}
+
+const coveragePriorityOrder: CoveragePriority[] = ['primary', 'secondary', 'tertiary']
+
+/** Primary, secondary, tertiary; stable within a priority. */
+export function sortCoverage(coverage: InsuranceCoverage[]): InsuranceCoverage[] {
+  return [...coverage].sort(
+    (a, b) =>
+      coveragePriorityOrder.indexOf(a.priority ?? 'primary') -
+      coveragePriorityOrder.indexOf(b.priority ?? 'primary'),
+  )
+}
+
+/** One answer choice of a questionnaire question. */
+export interface QuestionnaireOption {
+  value: number
+  label: string
+}
+
+export interface QuestionnaireQuestion {
+  id: string
+  text: string
+  /** Defaults to the questionnaire's `options`. */
+  options?: QuestionnaireOption[]
+  /** Defaults to true. */
+  required?: boolean
+}
+
+/** A score range in words ("10–14: moderate"). The application supplies the bands. */
+export interface ScoreBand {
+  min: number
+  max: number
+  label: string
+}
+
+/** A scored screening questionnaire as the application defines it. */
+export interface Questionnaire {
+  id: string
+  title: string
+  instructions?: string
+  /** Answer choices shared by every question (a Likert scale). */
+  options: QuestionnaireOption[]
+  questions: QuestionnaireQuestion[]
+  /** Bands the total score is described by; without them, only the number is shown. */
+  bands?: ScoreBand[]
+  /** Who it is attributed to, named on the form. */
+  source?: string
+}
+
+export interface QuestionnaireResponse {
+  questionnaireId: string
+  /** Question id to the chosen option value. */
+  answers: Record<string, number>
+  score: number
+  /** The band the score falls in, when bands were given. */
+  band?: string
+  answeredAt?: string
+}
+
+/** Sum of the answers given and the band it falls in. */
+export function scoreQuestionnaire(
+  questionnaire: Pick<Questionnaire, 'bands'>,
+  answers: Record<string, number | undefined>,
+): { score: number; band?: string } {
+  const score = Object.values(answers).reduce<number>((sum, v) => sum + (v ?? 0), 0)
+  const band = questionnaire.bands?.find((b) => score >= b.min && score <= b.max)?.label
+  return { score, band }
+}
+
+/** What the referral form submits. */
+export interface ReferralValues {
+  /** Specialty or service referred to. */
+  specialty: string
+  /** A named clinician or clinic, when known. */
+  recipient?: string
+  priority: OrderPriority
+  reason: string
+  clinicalSummary?: string
+  /** Questions the referrer wants answered. */
+  question?: string
+  /** `YYYY-MM-DD` the patient should be seen by, when one applies. */
+  seeBy?: string
+  /** Patient has been told and agrees. */
+  patientInformed: boolean
+}
+
+/** What the prescription form submits. */
+export interface PrescriptionValues {
+  medication: string
+  dose: string
+  /** As chosen from the routes offered. */
+  route: string
+  frequency: string
+  /** Duration in days, when the course is fixed. */
+  durationDays?: number
+  quantity?: string
+  refills: number
+  instructions?: string
+  indication?: string
+  substitutionAllowed: boolean
+  asNeeded: boolean
+}
+
+/** Routes offered by default; the application edits the list. */
+export const prescriptionRoutes: string[] = [
+  'Oral',
+  'Sublingual',
+  'Topical',
+  'Inhaled',
+  'Intranasal',
+  'Ophthalmic',
+  'Otic',
+  'Rectal',
+  'Subcutaneous',
+  'Intramuscular',
+  'Intravenous',
+]
+
+export type MessageStatus = 'sending' | 'sent' | 'delivered' | 'read' | 'failed'
+
+export const messageStatusLabel: Record<MessageStatus, string> = {
+  sending: 'Sending',
+  sent: 'Sent',
+  delivered: 'Delivered',
+  read: 'Read',
+  failed: 'Not sent',
+}
+
+export interface MessageAttachment {
+  name: string
+  href?: string
+  /** "PDF, 240 KB". */
+  detail?: string
+}
+
+/** One message of a secure thread. */
+export interface Message {
+  id: string
+  author: { name: string; role?: string; avatarUrl?: string }
+  sentAt: DateInput
+  body: string
+  /** Sent by the viewer: shown on the other side. */
+  mine?: boolean
+  status?: MessageStatus
+  attachments?: MessageAttachment[]
+}
+
+/** Messages grouped by day in time order, for day separators. */
+export function groupMessagesByDay(
+  messages: Message[],
+  timeZone?: string,
+): { day: string; messages: Message[] }[] {
+  const groups: { day: string; messages: Message[] }[] = []
+  for (const message of [...messages].sort(
+    (a, b) => new Date(a.sentAt).getTime() - new Date(b.sentAt).getTime(),
+  )) {
+    const day = dayKey(message.sentAt, timeZone)
+    const last = groups[groups.length - 1]
+    if (last && last.day === day) last.messages.push(message)
+    else groups.push({ day, messages: [message] })
+  }
+  return groups
+}
+
+export type QueueStatus = 'waiting' | 'called' | 'in-progress' | 'done' | 'skipped'
+
+export const queueStatusLabel: Record<QueueStatus, string> = {
+  waiting: 'Waiting',
+  called: 'Now serving',
+  'in-progress': 'In progress',
+  done: 'Done',
+  skipped: 'Skipped',
+}
+
+/** One ticket in a waiting room queue. Tickets carry numbers, never patient names. */
+export interface QueueTicket {
+  id?: string
+  /** "A-042". */
+  number: string
+  status: QueueStatus
+  /** Counter, room or window the ticket is called to. */
+  station?: string
+  issuedAt?: DateInput
+  calledAt?: DateInput
+  /** Priority lane ("Senior", "PWD", "Emergency"), shown in words. */
+  lane?: string
+}
+
+/** Called tickets first (latest call first), then waiting in issue order; done and skipped last. */
+export function sortQueue(tickets: QueueTicket[]): QueueTicket[] {
+  const rank: Record<QueueStatus, number> = {
+    called: 0,
+    'in-progress': 1,
+    waiting: 2,
+    done: 3,
+    skipped: 4,
+  }
+  const time = (v?: DateInput) => (v ? new Date(v).getTime() : 0)
+  return [...tickets].sort((a, b) => {
+    const r = rank[a.status] - rank[b.status]
+    if (r !== 0) return r
+    if (a.status === 'called') return time(b.calledAt) - time(a.calledAt)
+    return time(a.issuedAt) - time(b.issuedAt)
+  })
+}
+
+export type InvoiceStatus = 'draft' | 'issued' | 'partially-paid' | 'paid' | 'overdue' | 'void'
+
+export const invoiceStatusLabel: Record<InvoiceStatus, string> = {
+  draft: 'Draft',
+  issued: 'Issued',
+  'partially-paid': 'Partially paid',
+  paid: 'Paid',
+  overdue: 'Overdue',
+  void: 'Void',
+}
+
+export interface InvoiceLine {
+  id?: string
+  description: string
+  /** Billing code shown verbatim. */
+  code?: string
+  quantity: number
+  /** Price of one, in the invoice's currency. */
+  unitAmount: number
+}
+
+/** A bill for a visit or a period. Amounts are numbers in `currency`. */
+export interface InvoiceRecord {
+  number: string
+  status: InvoiceStatus
+  /** ISO 4217 code, for formatting. */
+  currency: string
+  issuedAt: DateInput
+  dueAt?: DateInput
+  lines: InvoiceLine[]
+  /** Amount the payer covers. */
+  payerShare?: number
+  /** Payments received so far. */
+  paid?: number
+  payerName?: string
+  note?: string
+}
+
+export interface InvoiceTotals {
+  subtotal: number
+  payerShare: number
+  patientShare: number
+  paid: number
+  balance: number
+}
+
+export function invoiceTotals(invoice: InvoiceRecord): InvoiceTotals {
+  const subtotal = invoice.lines.reduce((sum, l) => sum + l.quantity * l.unitAmount, 0)
+  const payerShare = Math.min(invoice.payerShare ?? 0, subtotal)
+  const patientShare = subtotal - payerShare
+  const paid = invoice.paid ?? 0
+  return { subtotal, payerShare, patientShare, paid, balance: Math.max(patientShare - paid, 0) }
+}
+
+export function formatMoney(amount: number, currency: string, locale = 'en-US'): string {
+  return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(amount)
+}
+
+export type AuditAction =
+  | 'view'
+  | 'create'
+  | 'update'
+  | 'delete'
+  | 'print'
+  | 'export'
+  | 'sign-in'
+  | 'sign-out'
+  | 'denied'
+
+export const auditActionLabel: Record<AuditAction, string> = {
+  view: 'Viewed',
+  create: 'Created',
+  update: 'Updated',
+  delete: 'Deleted',
+  print: 'Printed',
+  export: 'Exported',
+  'sign-in': 'Signed in',
+  'sign-out': 'Signed out',
+  denied: 'Access denied',
+}
+
+/** One entry of the access log. */
+export interface AuditEvent {
+  id: string
+  at: DateInput
+  actor: { name: string; role?: string }
+  action: AuditAction
+  /** What was touched ("Patient MRN-00042", "Lab result 8812"). */
+  subject: string
+  detail?: string
+  /** Where from, as the application records it. */
+  source?: string
 }

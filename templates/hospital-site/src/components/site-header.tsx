@@ -348,7 +348,7 @@ function CallLink({ phone, className }: { phone: string; className?: string }) {
         aria-label={`${siteHeaderLabel.call} ${phone}`}
       >
         <Phone aria-hidden="true" data-icon="inline-start" />
-        {phone}
+        <span className="whitespace-nowrap">{phone}</span>
       </a>
     </Button>
   )
@@ -372,8 +372,8 @@ function EmergencyLine({
       )}
     >
       <Siren aria-hidden="true" className="size-4" />
-      <span>{label}</span>
-      <span className="tabular-nums">{emergency.phone}</span>
+      <span className="whitespace-nowrap">{label}</span>
+      <span className="tabular-nums whitespace-nowrap">{emergency.phone}</span>
     </a>
   )
 }

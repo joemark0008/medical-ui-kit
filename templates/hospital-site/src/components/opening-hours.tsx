@@ -4,6 +4,7 @@ import { CalendarX, Clock, DoorClosed, DoorOpen, Siren } from 'lucide-react'
 import { Table, TableBody, TableCaption, TableCell, TableRow } from '@/components/ui/table'
 import {
   formatClock,
+  allDayLabel,
   formatHoursRanges,
   hoursOn,
   localClock,
@@ -79,7 +80,9 @@ export function OpeningHoursStatus({
   const state = openState(hours, now ?? new Date())
   const Icon = state.open ? DoorOpen : state.exception ? CalendarX : DoorClosed
   let detail: string | undefined
-  if (state.open && state.closes) {
+  if (state.open && state.allDay) {
+    detail = allDayLabel.toLowerCase()
+  } else if (state.open && state.closes) {
     detail = `${openingHoursLabel.closes} ${formatClock(state.closes, locale)}`
   } else if (!state.open && state.opens) {
     const when = state.opensToday
