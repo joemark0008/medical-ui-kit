@@ -2,6 +2,9 @@ import type { ComponentType } from 'react'
 import patientBannerSource from '@registry/medkit/patient-banner/patient-banner.tsx?raw'
 import patientBannerDemoSource from '@/demos/patient-banner.tsx?raw'
 import { PatientBannerDemo } from '@/demos/patient-banner'
+import { PatientBannerBarDemo } from '@/demos/patient-banner-bar'
+import patientBannerBarDemoSource from '@/demos/patient-banner-bar.tsx?raw'
+import patientBannerBarSource from '@registry/medkit/patient-banner-bar/patient-banner-bar.tsx?raw'
 import { PatientCardDemo } from '@/demos/patient-card'
 import patientCardDemoSource from '@/demos/patient-card?raw'
 import patientCardSource from '@registry/medkit/patient-card/patient-card.tsx?raw'
@@ -278,6 +281,7 @@ export const docsItems: DocsItem[] = [
     name: 'patient-banner',
     exportName: 'PatientBanner',
     title: 'Patient Banner',
+    design: 'Header',
     type: 'component',
     category: 'patient',
     description:
@@ -307,6 +311,62 @@ export const docsItems: DocsItem[] = [
       },
       { name: 'now', type: 'Date', description: 'Reference date for the age. Defaults to today.' },
       { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the banner.' },
+      {
+        name: '...props',
+        type: "ComponentProps<'section'>",
+        description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'patient-banner-bar',
+    exportName: 'PatientBannerBar',
+    title: 'Patient Banner (bar)',
+    designOf: 'patient-banner',
+    design: 'Bar',
+    type: 'component',
+    category: 'patient',
+    description:
+      'The patient banner as one slim line for the top of a chart or a sticky header: name, sex and age, date of birth, MRN and status left to right, the allergies in one labelled chip, actions at the end. Wraps under the name on narrow containers.',
+    dependsOn: ['avatar', 'skeleton', 'medkit-utils', 'medkit-theme'],
+    demo: PatientBannerBarDemo,
+    demoSource: patientBannerBarDemoSource,
+    source: patientBannerBarSource,
+    usage: `import { PatientBannerBar } from '@/components/patient-banner-bar'
+
+<PatientBannerBar
+  variant="header"
+  className="sticky top-0 z-10"
+  patient={{
+    name: 'Maria Clara Santos',
+    mrn: 'MRN-00042',
+    dateOfBirth: '1990-04-12',
+    sex: 'female',
+    allergies: ['Penicillin', 'Latex'],
+  }}
+  actions={<Button variant="outline" size="sm">Open chart</Button>}
+/>`,
+    props: [
+      {
+        name: 'patient',
+        type: 'Patient (the shared record)',
+        description: 'Name, MRN, date of birth, optional sex, photo, status and allergies.',
+        required: true,
+      },
+      { name: 'now', type: 'Date', description: 'Reference date for the age. Defaults to today.' },
+      { name: 'actions', type: 'ReactNode', description: 'Rendered at the end of the bar.' },
+      {
+        name: 'variant',
+        type: "'default' | 'header' | 'muted'",
+        description: 'Framed bar, full-bleed header with a bottom rule, or a quiet muted band.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Less padding and a smaller avatar.' },
+      {
+        name: 'showAvatar',
+        type: 'boolean',
+        description: 'Show the photo or initials. Default true.',
+      },
+      { name: 'loading', type: 'boolean', description: 'Show placeholder shapes.' },
       {
         name: '...props',
         type: "ComponentProps<'section'>",

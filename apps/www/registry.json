@@ -374,6 +374,26 @@
       "categories": ["patient"]
     },
     {
+      "name": "patient-banner-bar",
+      "type": "registry:component",
+      "title": "Patient Banner (bar)",
+      "description": "Bar design of the patient banner: the same Patient record as one slim line for the top of a chart, an order screen or a sticky header. Name, sex and age, date of birth, MRN and status left to right, the allergies in one labelled chip in words, actions at the end; wraps under the name on narrow containers. Default, header and muted looks, dense, loading.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "skeleton",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/patient-banner-bar/patient-banner-bar.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
       "name": "patient-card",
       "type": "registry:component",
       "title": "Patient Card",
