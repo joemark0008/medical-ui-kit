@@ -35,7 +35,7 @@ function renderSidebar(initial = '/components') {
 }
 
 describe('ComponentsSidebar', () => {
-  it('lists every base item with its designs nested underneath', async () => {
+  it('lists one link per page: base items only, designs live on their base page', async () => {
     renderSidebar()
     const nav = await screen.findByRole('navigation', { name: 'Components' })
     for (const item of docsItems.filter((item) => !item.designOf)) {
@@ -44,12 +44,13 @@ describe('ComponentsSidebar', () => {
         `/components/${item.name}`,
       )
     }
-    const base = within(nav).getByRole('link', { name: 'Patient Table' })
-    const designs = within(base.parentElement as HTMLElement).getAllByRole('link')
-    expect(designs.map((link) => link.getAttribute('href'))).toEqual([
-      '/components/patient-table',
-      '/components/patient-table-cards',
-    ])
+    for (const item of docsItems.filter((item) => item.designOf)) {
+      expect(
+        within(nav)
+          .queryAllByRole('link')
+          .some((link) => link.getAttribute('href') === `/components/${item.name}`),
+      ).toBe(false)
+    }
   })
 
   it('starts with Installation, Theming, Customizer, AI tools, Starters and Brand', async () => {
@@ -66,23 +67,23 @@ describe('ComponentsSidebar', () => {
     ])
   })
 
-  it('marks the current page', async () => {
-    renderSidebar('/components/vitals-card')
+  it('marks the current page, also while another design is picked', async () => {
+    renderSidebar('/components/vitals-card?design=vitals-card-list')
     const link = await screen.findByRole('link', { name: 'Vitals Card' })
     expect(link).toHaveAttribute('data-status', 'active')
   })
 
-  it('filters the list as you type and keeps a matching design under its base item', async () => {
+  it('filters the list as you type and finds a design through its base page', async () => {
     const user = userEvent.setup()
     renderSidebar()
     const search = await screen.findByRole('searchbox', { name: 'Search components' })
     await user.type(search, 'patient-table-cards')
     const nav = screen.getByRole('navigation', { name: 'Components' })
-    expect(within(nav).getByRole('link', { name: 'Patient Table' })).toBeInTheDocument()
-    expect(within(nav).getByRole('link', { name: 'Cards' })).toHaveAttribute(
+    expect(within(nav).getByRole('link', { name: 'Patient Table' })).toHaveAttribute(
       'href',
-      '/components/patient-table-cards',
+      '/components/patient-table',
     )
+    expect(within(nav).queryByRole('link', { name: 'Cards' })).not.toBeInTheDocument()
     expect(within(nav).queryByRole('link', { name: 'Vitals Card' })).not.toBeInTheDocument()
     expect(within(nav).queryByRole('link', { name: 'Installation' })).not.toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent(/of \d+ components/)

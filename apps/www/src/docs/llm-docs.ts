@@ -172,7 +172,9 @@ export function itemMarkdown(
   }
   if (item.dependsOn.length > 0) lines.push(`- Also installs: ${item.dependsOn.join(', ')}`)
   lines.push(`- Registry JSON: ${site.registryUrl.replace('{name}', item.name)}`)
-  lines.push(`- Docs page: ${site.url}/components/${item.name}`)
+  lines.push(
+    `- Docs page: ${site.url}/components/${root}${item.designOf ? `?design=${item.name}` : ''}`,
+  )
   if (family.length > 1) {
     lines.push(
       `- Designs of the same data: ${family
