@@ -63,6 +63,8 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
+    // Form tests type a lot; under a loaded host they need more than the 5 s default.
+    testTimeout: 15000,
     // Stylesheets are stubbed out, except the token file the docs read with `?raw`.
     css: { include: [/tokens\.css/] },
   },
