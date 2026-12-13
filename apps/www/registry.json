@@ -1224,6 +1224,30 @@
         }
       ],
       "categories": ["clinical"]
+    },
+    {
+      "name": "fluid-balance",
+      "type": "registry:component",
+      "title": "Fluid Balance",
+      "description": "Intake and output chart: every recorded volume in time order, optional grouping by shift with subtotals, intake, output and balance totals with the sign in words, totals per kind, row selection and an inline add form; default/plain/striped looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "field",
+        "input",
+        "radio-group",
+        "select",
+        "skeleton",
+        "table",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/fluid-balance/fluid-balance.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["clinical"]
     }
   ]
 }
