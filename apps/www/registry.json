@@ -860,6 +860,27 @@
       "categories": ["patient"]
     },
     {
+      "name": "patient-search-dialog",
+      "type": "registry:component",
+      "title": "Patient Search (dialog)",
+      "description": "Command-palette design of patient-search: a trigger button naming the selected patient (or \"Search patients\") with a Ctrl/\u2318 K hint opens the shadcn CommandDialog holding the base search. Same controlled contract (the consumer owns query and results; loading, too-short, empty, \"N more\" and Recent states and the rows come from patient-search), plus open/onOpenChange, selected and shortcut (letter or false). Picking closes the dialog and returns focus to the trigger. default/secondary/ghost trigger looks, dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "button",
+        "command",
+        "kbd",
+        "@medkit/patient-search",
+        "@medkit/medkit-utils"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/patient-search-dialog/patient-search-dialog.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["patient"]
+    },
+    {
       "name": "bed-board",
       "type": "registry:component",
       "title": "Bed Board",
