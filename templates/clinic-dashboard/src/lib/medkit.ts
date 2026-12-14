@@ -2927,3 +2927,76 @@ export interface AuditEvent {
   /** Where from, as the application records it. */
   source?: string
 }
+
+// Permissions: what each role may do in the application. The application owns the catalogue
+// of permissions, the roles and saving; the components only show and edit the grants.
+
+/** One thing a role may be allowed to do ("View patient charts"). */
+export interface Permission {
+  /** Opaque id the application checks, e.g. "patients.read". */
+  id: string
+  label: string
+  description?: string
+  /** Module it belongs to ("Patients", "Orders"); ungrouped ones fall under "General". */
+  group?: string
+  /** Deleting, exporting, break-glass: shown with a "Sensitive" cue. */
+  sensitive?: boolean
+}
+
+/** A role permissions are granted to ("Nurse", "Billing clerk"). */
+export interface PermissionRole {
+  id: string
+  name: string
+  description?: string
+  /** Fixed by the system (e.g. Administrator): its grants are shown but cannot be changed. */
+  locked?: boolean
+}
+
+/** Granted permission ids per role id. */
+export type PermissionGrants = Record<string, string[]>
+
+export interface PermissionGroup {
+  name: string
+  permissions: Permission[]
+}
+
+/** Groups permissions by `group` in first-seen order; ungrouped ones go under `fallback`. */
+export function groupPermissions(
+  permissions: Permission[],
+  fallback = 'General',
+): PermissionGroup[] {
+  const groups = new Map<string, Permission[]>()
+  for (const permission of permissions) {
+    const name = permission.group?.trim() || fallback
+    const list = groups.get(name)
+    if (list) list.push(permission)
+    else groups.set(name, [permission])
+  }
+  return [...groups].map(([name, list]) => ({ name, permissions: list }))
+}
+
+export function hasPermissionGrant(
+  grants: PermissionGrants,
+  roleId: string,
+  permissionId: string,
+): boolean {
+  return grants[roleId]?.includes(permissionId) ?? false
+}
+
+/**
+ * Returns new grants with `permissionIds` granted to (or revoked from) `roleId`. The input is
+ * not changed; other roles and unknown ids in the role's list are kept as they are.
+ */
+export function setPermissionGrant(
+  grants: PermissionGrants,
+  roleId: string,
+  permissionIds: string | string[],
+  granted: boolean,
+): PermissionGrants {
+  const ids = Array.isArray(permissionIds) ? permissionIds : [permissionIds]
+  const current = grants[roleId] ?? []
+  const next = granted
+    ? [...current, ...ids.filter((id, i) => !current.includes(id) && ids.indexOf(id) === i)]
+    : current.filter((id) => !ids.includes(id))
+  return { ...grants, [roleId]: next }
+}

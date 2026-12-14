@@ -195,6 +195,8 @@ import { PatientBanner, PatientTable, VitalsCard } from '@joemark0008/medkit'
 | `invoice-summary-receipt`                               | component | Receipt design of the invoice summary: the same InvoiceRecord as a narrow till receipt that prints at 80 mm. Centred header with an optional clinic…                                                                                                           |
 | `audit-log-table`                                       | component | The access log as a table of AuditEvent records: when, who with role, the action in words with an icon (viewed, created, updated, deleted, printed…                                                                                                            |
 | `audit-log-table-timeline`                              | component | Timeline design of the audit log: the same AuditEvent records and props as audit-log-table, grouped by day in the given time zone as a vertical…                                                                                                               |
+| `permission-matrix`                                     | component | Role permission editor as a checkbox grid: Permission records as rows grouped by module, roles as columns, a tri-state group row per module…                                                                                                                   |
+| `permission-matrix-board`                               | component | Drag-and-drop design of the permission matrix: tabs pick a role, permissions are dragged between Available and Granted columns…                                                                                                                                |
 
 ## Looks and designs
 

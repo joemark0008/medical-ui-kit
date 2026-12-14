@@ -304,6 +304,12 @@ import invoiceSummaryReceiptSource from '@registry/medkit/invoice-summary-receip
 import { AuditLogTableTimelineDemo } from '@/demos/audit-log-table-timeline'
 import auditLogTableTimelineDemoSource from '@/demos/audit-log-table-timeline.tsx?raw'
 import auditLogTableTimelineSource from '@registry/medkit/audit-log-table-timeline/audit-log-table-timeline.tsx?raw'
+import { PermissionMatrixDemo } from '@/demos/permission-matrix'
+import permissionMatrixDemoSource from '@/demos/permission-matrix.tsx?raw'
+import permissionMatrixSource from '@registry/medkit/permission-matrix/permission-matrix.tsx?raw'
+import { PermissionMatrixBoardDemo } from '@/demos/permission-matrix-board'
+import permissionMatrixBoardDemoSource from '@/demos/permission-matrix-board.tsx?raw'
+import permissionMatrixBoardSource from '@registry/medkit/permission-matrix-board/permission-matrix-board.tsx?raw'
 import { ScheduleGridAgendaDemo } from '@/demos/schedule-grid-agenda'
 import scheduleGridAgendaDemoSource from '@/demos/schedule-grid-agenda.tsx?raw'
 import scheduleGridAgendaSource from '@registry/medkit/schedule-grid-agenda/schedule-grid-agenda.tsx?raw'
@@ -10188,6 +10194,180 @@ import { AppSidebar } from '@/components/app-sidebar'
         name: '...props',
         type: "ComponentProps<'section'>",
         description: 'Forwarded to the root section.',
+      },
+    ],
+  },
+  {
+    name: 'permission-matrix',
+    exportName: 'PermissionMatrix',
+    title: 'Permission Matrix',
+    design: 'Checkbox grid',
+    type: 'component',
+    category: 'billing',
+    description:
+      'Decide what each role may do in the system: permissions are rows grouped by module (Patients, Orders, Billing), roles are columns, and every cell is a checkbox. A group row grants or revokes the whole module for a role and shows a mixed state when only part is granted; each column header counts what the role holds. Sensitive permissions carry a "Sensitive" badge with an icon, and locked system roles show their grants without allowing changes. You own the catalogue, the roles and saving.',
+    dependsOn: ['card', 'table', 'checkbox', 'badge', 'skeleton', 'medkit-utils'],
+    demo: PermissionMatrixDemo,
+    demoSource: permissionMatrixDemoSource,
+    source: permissionMatrixSource,
+    usage: `import { PermissionMatrix } from '@/components/permission-matrix'
+import type { Permission, PermissionGrants, PermissionRole } from '@/lib/medkit'
+
+const permissions: Permission[] = [
+  { id: 'patients.read', label: 'View patient charts', group: 'Patients' },
+  { id: 'orders.sign', label: 'Sign orders', group: 'Orders' },
+  { id: 'admin.export', label: 'Export records', group: 'Administration', sensitive: true },
+]
+const roles: PermissionRole[] = [
+  { id: 'admin', name: 'Administrator', locked: true },
+  { id: 'nurse', name: 'Nurse' },
+]
+
+const [grants, setGrants] = useState<PermissionGrants>(saved)
+
+<PermissionMatrix
+  permissions={permissions}
+  roles={roles}
+  value={grants}
+  onValueChange={(next, change) => setGrants(next)}
+  actions={<Button onClick={() => save(grants)}>Save</Button>}
+/>`,
+    props: [
+      {
+        name: 'permissions',
+        type: 'Permission[]',
+        description:
+          'The catalogue in display order: id, label, optional description, group (the module) and sensitive.',
+        required: true,
+      },
+      {
+        name: 'roles',
+        type: 'PermissionRole[]',
+        description:
+          'The roles: id, name, optional description and locked (shown, never editable).',
+        required: true,
+      },
+      {
+        name: 'value / defaultValue',
+        type: 'PermissionGrants',
+        description: 'Controlled or uncontrolled grants: role id → granted permission ids.',
+      },
+      {
+        name: 'onValueChange',
+        type: '(grants: PermissionGrants, change: PermissionChange) => void',
+        description:
+          'Called on every edit with the new grants and { roleId, permissionIds, granted }. Save and audit here.',
+      },
+      {
+        name: 'readOnly',
+        type: 'boolean',
+        description: 'Show the grants without allowing changes.',
+      },
+      {
+        name: 'title / description / actions',
+        type: 'ReactNode',
+        description: 'Header title ("Role permissions"), the line under it and header buttons.',
+      },
+      {
+        name: 'loading / loadingRows',
+        type: 'boolean / number',
+        description: 'Skeleton while the catalogue or grants load.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'striped'",
+        description:
+          'Framed card (default), no frame, or zebra permission rows. Classes are exported as permissionMatrixVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Tighter rows; descriptions hidden.' },
+      {
+        name: '...props',
+        type: 'ComponentProps<typeof Card>',
+        description: 'Forwarded to the root card; className is merged.',
+      },
+    ],
+  },
+  {
+    name: 'permission-matrix-board',
+    exportName: 'PermissionMatrixBoard',
+    title: 'Permission Matrix (board)',
+    designOf: 'permission-matrix',
+    design: 'Board',
+    type: 'component',
+    category: 'billing',
+    description:
+      'Drag-and-drop design of the permission matrix, one role at a time: tabs pick the role, and its permissions sit in two columns, Available and Granted, grouped by module. Drag a card across to grant or revoke it, or use the arrow button on the card (keyboard and touch); Grant all and Revoke all move a whole column. A live region says what changed. Same records, grants and onValueChange as the checkbox grid.',
+    dependsOn: ['card', 'tabs', 'button', 'skeleton', 'permission-matrix', 'medkit-utils'],
+    demo: PermissionMatrixBoardDemo,
+    demoSource: permissionMatrixBoardDemoSource,
+    source: permissionMatrixBoardSource,
+    usage: `import { PermissionMatrixBoard } from '@/components/permission-matrix-board'
+
+<PermissionMatrixBoard
+  permissions={permissions}
+  roles={roles}
+  value={grants}
+  onValueChange={setGrants}
+  role={roleId}
+  onRoleChange={setRoleId}
+/>`,
+    props: [
+      {
+        name: 'permissions',
+        type: 'Permission[]',
+        description:
+          'The catalogue in display order: id, label, optional description, group (the module) and sensitive.',
+        required: true,
+      },
+      {
+        name: 'roles',
+        type: 'PermissionRole[]',
+        description:
+          'The roles: id, name, optional description and locked (shown, never editable).',
+        required: true,
+      },
+      {
+        name: 'value / defaultValue',
+        type: 'PermissionGrants',
+        description: 'Controlled or uncontrolled grants: role id → granted permission ids.',
+      },
+      {
+        name: 'onValueChange',
+        type: '(grants: PermissionGrants, change: PermissionChange) => void',
+        description:
+          'Called on every edit with the new grants and { roleId, permissionIds, granted }. Save and audit here.',
+      },
+      {
+        name: 'readOnly',
+        type: 'boolean',
+        description: 'Show the grants without allowing changes.',
+      },
+      {
+        name: 'title / description / actions',
+        type: 'ReactNode',
+        description: 'Header title ("Role permissions"), the line under it and header buttons.',
+      },
+      {
+        name: 'loading / loadingRows',
+        type: 'boolean / number',
+        description: 'Skeleton while the catalogue or grants load.',
+      },
+      {
+        name: 'role / defaultRole / onRoleChange',
+        type: 'string / string / (roleId: string) => void',
+        description: 'Controlled or uncontrolled active role; defaults to the first.',
+      },
+      {
+        name: 'variant',
+        type: "'default' | 'plain' | 'outline'",
+        description:
+          'Framed card (default), no frame, or ring only. Classes are exported as permissionMatrixBoardVariants.',
+      },
+      { name: 'dense', type: 'boolean', description: 'Smaller cards; descriptions hidden.' },
+      {
+        name: '...props',
+        type: 'ComponentProps<typeof Card>',
+        description: 'Forwarded to the root card; className is merged.',
       },
     ],
   },
