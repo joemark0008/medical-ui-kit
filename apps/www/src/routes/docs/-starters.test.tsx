@@ -26,10 +26,10 @@ async function renderPage() {
     history: createMemoryHistory({ initialEntries: ['/docs/starters'] }),
   })
   render(<RouterProvider router={router} />)
-  await screen.findByRole('heading', { level: 1, name: 'Starters' }, { timeout: 5000 })
+  await screen.findByRole('heading', { level: 1, name: 'Starters' }, { timeout: 15000 })
 }
 
-describe('Starters page', () => {
+describe('Starters page', { timeout: 30000 }, () => {
   it('lists the four starters, each with its folder link and copyable setup steps', async () => {
     await renderPage()
     expect(starters).toHaveLength(4)

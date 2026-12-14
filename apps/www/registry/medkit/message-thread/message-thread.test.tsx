@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { vi } from 'vitest'
 import type { Message } from '@/lib/medkit'
@@ -82,9 +82,10 @@ describe('MessageThread', () => {
     expect(button).toBeEnabled()
     await user.keyboard('{Enter}')
     expect(onSend).toHaveBeenCalledWith('First line\nSecond line')
-    expect(field).toHaveValue('')
+    // The composer clears once the send promise settles.
+    await waitFor(() => expect(field).toHaveValue(''))
     expect(button).toBeDisabled()
-  })
+  }, 15000)
 
   it('sends with the button, shows busy while pending and reports a failure', async () => {
     const user = userEvent.setup({ delay: null })

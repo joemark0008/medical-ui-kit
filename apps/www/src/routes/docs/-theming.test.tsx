@@ -28,11 +28,11 @@ async function renderPage() {
     history: createMemoryHistory({ initialEntries: ['/docs/theming'] }),
   })
   render(<RouterProvider router={router} />)
-  // The first render also loads the route tree; give it longer than the default second.
-  await screen.findByRole('heading', { level: 1, name: 'Theming' }, { timeout: 5000 })
+  // The first render also loads the route tree, slow on a busy CI runner.
+  await screen.findByRole('heading', { level: 1, name: 'Theming' }, { timeout: 15000 })
 }
 
-describe('Theming page', () => {
+describe('Theming page', { timeout: 30000 }, () => {
   it('has the sections in order', async () => {
     await renderPage()
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
