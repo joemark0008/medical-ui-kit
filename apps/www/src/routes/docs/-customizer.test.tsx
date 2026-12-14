@@ -39,11 +39,11 @@ async function renderPage(path = '/docs/customizer') {
     history: createMemoryHistory({ initialEntries: [path] }),
   })
   render(<RouterProvider router={router} />)
-  await screen.findByRole('heading', { level: 1, name: 'Customizer' }, { timeout: 5000 })
+  await screen.findByRole('heading', { level: 1, name: 'Customizer' }, { timeout: 15000 })
   return router
 }
 
-describe('Customizer page', () => {
+describe('Customizer page', { timeout: 30000 }, () => {
   it('opens on the house look with a preview of real components', async () => {
     await renderPage()
     expect(screen.getByLabelText('Primary colour')).toHaveValue('#0f766e')

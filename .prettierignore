@@ -9,3 +9,5 @@ package-lock.json
 .claude/skills
 packages/react/dist
 .claude/settings.local.json
+# Spec Kit integration snippets: fragments pasted into real files, not formattable modules.
+specs/*/integration

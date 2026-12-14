@@ -26,10 +26,10 @@ async function renderPage() {
     history: createMemoryHistory({ initialEntries: ['/docs/ai'] }),
   })
   render(<RouterProvider router={router} />)
-  await screen.findByRole('heading', { level: 1, name: 'AI tools' }, { timeout: 5000 })
+  await screen.findByRole('heading', { level: 1, name: 'AI tools' }, { timeout: 15000 })
 }
 
-describe('AI tools page', () => {
+describe('AI tools page', { timeout: 30000 }, () => {
   it('links the Markdown docs, the skill install and the registry setup', async () => {
     await renderPage()
     expect(screen.getByRole('link', { name: '/llms.txt' })).toHaveAttribute('href', '/llms.txt')

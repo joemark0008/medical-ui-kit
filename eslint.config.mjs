@@ -16,6 +16,8 @@ export default tseslint.config(
       'templates/*/dist/**',
       'apps/www/public/**',
       '.specify/**',
+      // Spec Kit artifacts: integration snippets are fragments, not modules.
+      'specs/*/integration/**',
       '.claude/skills/**',
       'packages/react/dist/**',
     ],

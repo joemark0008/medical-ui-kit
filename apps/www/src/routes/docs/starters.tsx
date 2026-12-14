@@ -56,7 +56,7 @@ type Starter = (typeof starters)[number]
 const repo = site.github.replace('https://github.com/', '')
 
 const commands = (name: string) => ({
-  copy: `npx degit ${repo}/templates/${name} my-app`,
+  copy: `npx degit ${repo}/templates/${name}#main my-app`,
   run: `cd my-app
 npm install
 npm run dev`,
