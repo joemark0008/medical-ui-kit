@@ -146,6 +146,13 @@ import {
   type GrowthReference,
   isAllDay,
   weekdays,
+  groupPermissions,
+  hasPermissionGrant,
+  setPermissionGrant,
+  filterSystemUsers,
+  systemUserStatusLabel,
+  systemUserStatusTone,
+  systemUserStatuses,
 } from './medkit'
 import type { PatientRegistration } from './medkit'
 
@@ -1437,5 +1444,81 @@ describe('phase 6 and 7 records', () => {
     expect(invoiceStatusLabel['partially-paid']).toBe('Partially paid')
     expect(auditActionLabel.denied).toBe('Access denied')
     expect(prescriptionRoutes).toContain('Oral')
+  })
+})
+
+describe('permissions', () => {
+  const permissions = [
+    { id: 'patients.read', label: 'View charts', group: 'Patients' },
+    { id: 'orders.sign', label: 'Sign orders', group: 'Orders' },
+    { id: 'patients.write', label: 'Edit demographics', group: 'Patients' },
+    { id: 'reports.view', label: 'View reports' },
+  ]
+
+  it('groups in first-seen order with a fallback group', () => {
+    const groups = groupPermissions(permissions)
+    expect(groups.map((g) => g.name)).toEqual(['Patients', 'Orders', 'General'])
+    expect(groups[0].permissions.map((p) => p.id)).toEqual(['patients.read', 'patients.write'])
+    expect(groupPermissions(permissions, 'Other')[2].name).toBe('Other')
+  })
+
+  it('reads grants', () => {
+    const grants = { nurse: ['patients.read'] }
+    expect(hasPermissionGrant(grants, 'nurse', 'patients.read')).toBe(true)
+    expect(hasPermissionGrant(grants, 'nurse', 'orders.sign')).toBe(false)
+    expect(hasPermissionGrant(grants, 'clerk', 'patients.read')).toBe(false)
+  })
+
+  it('grants and revokes without changing the input', () => {
+    const grants = { nurse: ['legacy.id', 'patients.read'], doctor: ['orders.sign'] }
+    const granted = setPermissionGrant(
+      grants,
+      'nurse',
+      ['patients.read', 'orders.sign', 'orders.sign'],
+      true,
+    )
+    expect(granted.nurse).toEqual(['legacy.id', 'patients.read', 'orders.sign'])
+    expect(granted.doctor).toBe(grants.doctor)
+    expect(grants.nurse).toEqual(['legacy.id', 'patients.read'])
+    expect(setPermissionGrant(grants, 'nurse', 'patients.read', false).nurse).toEqual(['legacy.id'])
+    expect(setPermissionGrant(grants, 'clerk', 'reports.view', true).clerk).toEqual([
+      'reports.view',
+    ])
+  })
+})
+
+describe('system users', () => {
+  const users = [
+    {
+      id: 'u1',
+      name: 'Ana Reyes',
+      username: 'areyes',
+      status: 'active' as const,
+      roleIds: ['nurse'],
+    },
+    { id: 'u2', name: 'Ben Cruz', email: 'ben@clinic.example', status: 'locked' as const },
+    { id: 'u3', name: 'Carla Dizon', status: 'active' as const, roleIds: ['doctor', 'nurse'] },
+  ]
+
+  it('labels and tones every status', () => {
+    for (const status of systemUserStatuses) {
+      expect(systemUserStatusLabel[status]).toBeTruthy()
+      expect(systemUserStatusTone[status]).toBeTruthy()
+    }
+    expect(systemUserStatusTone.locked).toBe('critical')
+  })
+
+  it('filters by query over name, username and email', () => {
+    expect(filterSystemUsers(users, { query: 'AREY' }).map((u) => u.id)).toEqual(['u1'])
+    expect(filterSystemUsers(users, { query: 'clinic.example' }).map((u) => u.id)).toEqual(['u2'])
+    expect(filterSystemUsers(users, { query: '  ' })).toHaveLength(3)
+  })
+
+  it('filters by status and role together', () => {
+    expect(filterSystemUsers(users, { status: 'locked' }).map((u) => u.id)).toEqual(['u2'])
+    expect(filterSystemUsers(users, { roleId: 'nurse' }).map((u) => u.id)).toEqual(['u1', 'u3'])
+    expect(filterSystemUsers(users, { roleId: 'nurse', status: 'active', query: 'dizon' })).toEqual(
+      [users[2]],
+    )
   })
 })

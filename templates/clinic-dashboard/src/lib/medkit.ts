@@ -2927,3 +2927,146 @@ export interface AuditEvent {
   /** Where from, as the application records it. */
   source?: string
 }
+
+// Permissions: what each role may do in the application. The application owns the catalogue
+// of permissions, the roles and saving; the components only show and edit the grants.
+
+/** One thing a role may be allowed to do ("View patient charts"). */
+export interface Permission {
+  /** Opaque id the application checks, e.g. "patients.read". */
+  id: string
+  label: string
+  description?: string
+  /** Module it belongs to ("Patients", "Orders"); ungrouped ones fall under "General". */
+  group?: string
+  /** Deleting, exporting, break-glass: shown with a "Sensitive" cue. */
+  sensitive?: boolean
+}
+
+/** A role permissions are granted to ("Nurse", "Billing clerk"). */
+export interface PermissionRole {
+  id: string
+  name: string
+  description?: string
+  /** Fixed by the system (e.g. Administrator): its grants are shown but cannot be changed. */
+  locked?: boolean
+}
+
+/** Granted permission ids per role id. */
+export type PermissionGrants = Record<string, string[]>
+
+export interface PermissionGroup {
+  name: string
+  permissions: Permission[]
+}
+
+/** Groups permissions by `group` in first-seen order; ungrouped ones go under `fallback`. */
+export function groupPermissions(
+  permissions: Permission[],
+  fallback = 'General',
+): PermissionGroup[] {
+  const groups = new Map<string, Permission[]>()
+  for (const permission of permissions) {
+    const name = permission.group?.trim() || fallback
+    const list = groups.get(name)
+    if (list) list.push(permission)
+    else groups.set(name, [permission])
+  }
+  return [...groups].map(([name, list]) => ({ name, permissions: list }))
+}
+
+export function hasPermissionGrant(
+  grants: PermissionGrants,
+  roleId: string,
+  permissionId: string,
+): boolean {
+  return grants[roleId]?.includes(permissionId) ?? false
+}
+
+/**
+ * Returns new grants with `permissionIds` granted to (or revoked from) `roleId`. The input is
+ * not changed; other roles and unknown ids in the role's list are kept as they are.
+ */
+export function setPermissionGrant(
+  grants: PermissionGrants,
+  roleId: string,
+  permissionIds: string | string[],
+  granted: boolean,
+): PermissionGrants {
+  const ids = Array.isArray(permissionIds) ? permissionIds : [permissionIds]
+  const current = grants[roleId] ?? []
+  const next = granted
+    ? [...current, ...ids.filter((id, i) => !current.includes(id) && ids.indexOf(id) === i)]
+    : current.filter((id) => !ids.includes(id))
+  return { ...grants, [roleId]: next }
+}
+
+// System users: the accounts that sign in to the application. Roles are PermissionRole ids;
+// the application owns inviting, saving and auditing.
+
+export type SystemUserStatus = 'active' | 'invited' | 'suspended' | 'locked' | 'deactivated'
+
+/** One account that can sign in to the application. */
+export interface SystemUser {
+  id: string
+  name: string
+  /** Sign-in name, e.g. "areyes". */
+  username?: string
+  email?: string
+  avatarUrl?: string
+  /** PermissionRole ids. */
+  roleIds?: string[]
+  /** Department or unit ("Outpatient", "Billing"). */
+  department?: string
+  status: SystemUserStatus
+  /** Two-factor sign-in is set up. */
+  mfa?: boolean
+  /** Absent: never signed in. */
+  lastSignInAt?: DateInput
+}
+
+export const systemUserStatusLabel: Record<SystemUserStatus, string> = {
+  active: 'Active',
+  invited: 'Invited',
+  suspended: 'Suspended',
+  locked: 'Locked',
+  deactivated: 'Deactivated',
+}
+
+/** Colour tone per status; always shown next to the word. */
+export const systemUserStatusTone: Record<SystemUserStatus, StatTone> = {
+  active: 'normal',
+  invited: 'neutral',
+  suspended: 'abnormal',
+  locked: 'critical',
+  deactivated: 'neutral',
+}
+
+/** Statuses in the order filters list them. */
+export const systemUserStatuses: SystemUserStatus[] = [
+  'active',
+  'invited',
+  'suspended',
+  'locked',
+  'deactivated',
+]
+
+export interface SystemUserFilter {
+  /** Matches name, username and email, case-insensitive. */
+  query?: string
+  status?: SystemUserStatus
+  roleId?: string
+}
+
+export function filterSystemUsers(users: SystemUser[], filter: SystemUserFilter): SystemUser[] {
+  const query = filter.query?.trim().toLowerCase()
+  return users.filter(
+    (user) =>
+      (!filter.status || user.status === filter.status) &&
+      (!filter.roleId || (user.roleIds ?? []).includes(filter.roleId)) &&
+      (!query ||
+        [user.name, user.username, user.email].some((field) =>
+          field?.toLowerCase().includes(query),
+        )),
+  )
+}
