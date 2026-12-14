@@ -1,5 +1,17 @@
 # @joemark0008/medkit
 
+## 0.10.0
+
+### Minor Changes
+
+- [#20](https://github.com/joemark0008/medical-ui-kit/pull/20) [`6d582bd`](https://github.com/joemark0008/medical-ui-kit/commit/6d582bd8e6ac7089727848df2a919b4d4d6c94fd) Thanks [@joemark0008](https://github.com/joemark0008)! - permission-matrix-board: drag-and-drop design of permission-matrix. Tabs pick a role; its permissions sit in Available and Granted columns and are dragged across to grant or revoke, with Grant/Revoke buttons and Grant all/Revoke all for keyboard and touch and a live region announcing each change. Same records and grants contract plus role/onRoleChange. Default/plain/outline looks and dense.
+
+- [#20](https://github.com/joemark0008/medical-ui-kit/pull/20) [`6d582bd`](https://github.com/joemark0008/medical-ui-kit/commit/6d582bd8e6ac7089727848df2a919b4d4d6c94fd) Thanks [@joemark0008](https://github.com/joemark0008)! - permission-matrix: role permission editor as a checkbox grid. Permissions are rows grouped by module, roles are columns with a granted count, and a tri-state group row grants or revokes a whole module. Sensitive permissions carry a "Sensitive" badge; locked roles and readOnly show grants without changes. New records in medkit-utils: Permission, PermissionRole, PermissionGrants, with groupPermissions, hasPermissionGrant and setPermissionGrant. Default/plain/striped looks and dense.
+
+- [#20](https://github.com/joemark0008/medical-ui-kit/pull/20) [`6d582bd`](https://github.com/joemark0008/medical-ui-kit/commit/6d582bd8e6ac7089727848df2a919b4d4d6c94fd) Thanks [@joemark0008](https://github.com/joemark0008)! - user-list-cards: card design of user-list. The same SystemUser records, toolbar and actions menu as a responsive grid of cards with status, department, roles, two-factor and last sign-in; with onSelect the name becomes a button covering the card. Default/muted/plain looks and dense.
+
+- [#20](https://github.com/joemark0008/medical-ui-kit/pull/20) [`6d582bd`](https://github.com/joemark0008/medical-ui-kit/commit/6d582bd8e6ac7089727848df2a919b4d4d6c94fd) Thanks [@joemark0008](https://github.com/joemark0008)! - user-list: system user accounts as a table. Name with username or email, role badges from PermissionRole records, account status in words with an icon, two-factor on/off and last sign-in; search, role and status filters with a live count, sorting by name or last sign-in, and a per-user actions menu (hidden, disabled and destructive actions). New records in medkit-utils: SystemUser, SystemUserStatus, systemUserStatusLabel, systemUserStatusTone, systemUserStatuses and filterSystemUsers. Default/striped/plain looks and dense.
+
 ## 0.9.0
 
 ### Minor Changes
