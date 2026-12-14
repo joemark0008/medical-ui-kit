@@ -1,5 +1,11 @@
 # @joemark0008/medkit
 
+## 0.9.0
+
+### Minor Changes
+
+- [#18](https://github.com/joemark0008/medical-ui-kit/pull/18) [`b95299a`](https://github.com/joemark0008/medical-ui-kit/commit/b95299acd9e1c3f82d0ae6f0b5cf4274f330e5e9) Thanks [@joemark0008](https://github.com/joemark0008)! - patient-search-dialog: command-palette design of patient-search. A trigger button naming the selected patient (or "Search patients") with a Ctrl/⌘ K hint opens the shadcn CommandDialog holding the base search, with the same controlled contract (the consumer owns the query and results; rows, loading, empty and Recent states come from patient-search) plus open/onOpenChange, selected and shortcut (a letter or false). Picking closes the dialog and returns focus to the trigger. Default/secondary/ghost trigger looks and dense.
+
 ## 0.8.0
 
 ### Minor Changes
