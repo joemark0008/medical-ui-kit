@@ -149,6 +149,10 @@ import {
   groupPermissions,
   hasPermissionGrant,
   setPermissionGrant,
+  filterSystemUsers,
+  systemUserStatusLabel,
+  systemUserStatusTone,
+  systemUserStatuses,
 } from './medkit'
 import type { PatientRegistration } from './medkit'
 
@@ -1480,5 +1484,41 @@ describe('permissions', () => {
     expect(setPermissionGrant(grants, 'clerk', 'reports.view', true).clerk).toEqual([
       'reports.view',
     ])
+  })
+})
+
+describe('system users', () => {
+  const users = [
+    {
+      id: 'u1',
+      name: 'Ana Reyes',
+      username: 'areyes',
+      status: 'active' as const,
+      roleIds: ['nurse'],
+    },
+    { id: 'u2', name: 'Ben Cruz', email: 'ben@clinic.example', status: 'locked' as const },
+    { id: 'u3', name: 'Carla Dizon', status: 'active' as const, roleIds: ['doctor', 'nurse'] },
+  ]
+
+  it('labels and tones every status', () => {
+    for (const status of systemUserStatuses) {
+      expect(systemUserStatusLabel[status]).toBeTruthy()
+      expect(systemUserStatusTone[status]).toBeTruthy()
+    }
+    expect(systemUserStatusTone.locked).toBe('critical')
+  })
+
+  it('filters by query over name, username and email', () => {
+    expect(filterSystemUsers(users, { query: 'AREY' }).map((u) => u.id)).toEqual(['u1'])
+    expect(filterSystemUsers(users, { query: 'clinic.example' }).map((u) => u.id)).toEqual(['u2'])
+    expect(filterSystemUsers(users, { query: '  ' })).toHaveLength(3)
+  })
+
+  it('filters by status and role together', () => {
+    expect(filterSystemUsers(users, { status: 'locked' }).map((u) => u.id)).toEqual(['u2'])
+    expect(filterSystemUsers(users, { roleId: 'nurse' }).map((u) => u.id)).toEqual(['u1', 'u3'])
+    expect(filterSystemUsers(users, { roleId: 'nurse', status: 'active', query: 'dizon' })).toEqual(
+      [users[2]],
+    )
   })
 })

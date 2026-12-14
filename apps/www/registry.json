@@ -2900,6 +2900,54 @@
         }
       ],
       "categories": ["billing"]
+    },
+    {
+      "name": "user-list",
+      "type": "registry:component",
+      "title": "User List",
+      "description": "System user accounts as a table of SystemUser records: avatar with initials, name with username or email, role badges from PermissionRole records (unknown ids shown raw, \"No role\" when none), account status in words with an icon (active, invited, suspended, locked, deactivated), two-factor on/off with an icon, and last sign-in or \"Never\". A toolbar searches name, username and email and filters by role and status with a live count; name and last sign-in sort through header buttons with aria-sort; each row has an actions menu (\"Actions for <name>\") of UserListAction items that can be hidden, disabled or destructive per user, reported through onAction(actionId, user); selectable rows by click, Enter and Space; title, description and header actions; loading, empty and no-match states; default/striped/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "avatar",
+        "badge",
+        "button",
+        "dropdown-menu",
+        "input",
+        "label",
+        "select",
+        "skeleton",
+        "table",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/user-list/user-list.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["billing"]
+    },
+    {
+      "name": "user-list-cards",
+      "type": "registry:component",
+      "title": "User List (cards)",
+      "description": "Card design of user-list: the same SystemUser records, roles, actions and toolbar as a responsive grid of cards. Each card shows the avatar, name with username or email, status in words with an icon, department, role badges, and two-factor and last sign-in as a description list, with the actions menu in its corner; with onSelect the name becomes a button stretched over the card (aria-pressed for the selected one). Loading, empty and no-match states; default/muted/plain looks and dense.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "card",
+        "skeleton",
+        "@medkit/user-list",
+        "@medkit/medkit-utils",
+        "@medkit/medkit-theme"
+      ],
+      "files": [
+        {
+          "path": "registry/medkit/user-list-cards/user-list-cards.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["billing"]
     }
   ]
 }

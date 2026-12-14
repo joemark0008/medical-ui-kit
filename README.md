@@ -197,6 +197,8 @@ import { PatientBanner, PatientTable, VitalsCard } from '@joemark0008/medkit'
 | `audit-log-table-timeline`                              | component | Timeline design of the audit log: the same AuditEvent records and props as audit-log-table, grouped by day in the given time zone as a vertical…                                                                                                               |
 | `permission-matrix`                                     | component | Role permission editor as a checkbox grid: Permission records as rows grouped by module, roles as columns, a tri-state group row per module…                                                                                                                   |
 | `permission-matrix-board`                               | component | Drag-and-drop design of the permission matrix: tabs pick a role, permissions are dragged between Available and Granted columns…                                                                                                                                |
+| `user-list`                                             | component | System user accounts as a table: roles, status in words with an icon, two-factor, last sign-in; search, role and status filters, sorting and a per-user actions menu                                                                                           |
+| `user-list-cards`                                       | component | Card design of the user list: the same records, filters and actions menu as a responsive grid of cards                                                                                                                                                         |
 
 ## Looks and designs
 

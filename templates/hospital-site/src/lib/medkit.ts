@@ -3000,3 +3000,73 @@ export function setPermissionGrant(
     : current.filter((id) => !ids.includes(id))
   return { ...grants, [roleId]: next }
 }
+
+// System users: the accounts that sign in to the application. Roles are PermissionRole ids;
+// the application owns inviting, saving and auditing.
+
+export type SystemUserStatus = 'active' | 'invited' | 'suspended' | 'locked' | 'deactivated'
+
+/** One account that can sign in to the application. */
+export interface SystemUser {
+  id: string
+  name: string
+  /** Sign-in name, e.g. "areyes". */
+  username?: string
+  email?: string
+  avatarUrl?: string
+  /** PermissionRole ids. */
+  roleIds?: string[]
+  /** Department or unit ("Outpatient", "Billing"). */
+  department?: string
+  status: SystemUserStatus
+  /** Two-factor sign-in is set up. */
+  mfa?: boolean
+  /** Absent: never signed in. */
+  lastSignInAt?: DateInput
+}
+
+export const systemUserStatusLabel: Record<SystemUserStatus, string> = {
+  active: 'Active',
+  invited: 'Invited',
+  suspended: 'Suspended',
+  locked: 'Locked',
+  deactivated: 'Deactivated',
+}
+
+/** Colour tone per status; always shown next to the word. */
+export const systemUserStatusTone: Record<SystemUserStatus, StatTone> = {
+  active: 'normal',
+  invited: 'neutral',
+  suspended: 'abnormal',
+  locked: 'critical',
+  deactivated: 'neutral',
+}
+
+/** Statuses in the order filters list them. */
+export const systemUserStatuses: SystemUserStatus[] = [
+  'active',
+  'invited',
+  'suspended',
+  'locked',
+  'deactivated',
+]
+
+export interface SystemUserFilter {
+  /** Matches name, username and email, case-insensitive. */
+  query?: string
+  status?: SystemUserStatus
+  roleId?: string
+}
+
+export function filterSystemUsers(users: SystemUser[], filter: SystemUserFilter): SystemUser[] {
+  const query = filter.query?.trim().toLowerCase()
+  return users.filter(
+    (user) =>
+      (!filter.status || user.status === filter.status) &&
+      (!filter.roleId || (user.roleIds ?? []).includes(filter.roleId)) &&
+      (!query ||
+        [user.name, user.username, user.email].some((field) =>
+          field?.toLowerCase().includes(query),
+        )),
+  )
+}
